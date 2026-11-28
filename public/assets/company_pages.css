@@ -200,7 +200,7 @@
 .pr-terms { margin-block: var(--flush); margin-block-start: 0; padding-block: 16px; font-size: 13px; text-align: center; }
 .fp--pricing .pr-plans { margin-block-end: calc(-1 * var(--fp-gap)); }
 
-/* The savings calculator: what you pay today on one side, what Moeen replaces it with on the other. */
+/* The savings calculator: what you pay today on one side, what Deer replaces it with on the other. */
 .calc { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin: var(--flush) var(--bleed); }
 .calc > * { min-inline-size: 0; padding: 36px var(--pad); }
 .calc__tools > p { margin-block-start: 16px; font-size: 12px; line-height: 1.7; }

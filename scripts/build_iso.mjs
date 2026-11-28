@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const appRoot = process.argv[2];
-if (!appRoot) throw new Error('Pass the path to the Moeen App checkout.');
+if (!appRoot) throw new Error('Pass the path to the Deer App checkout.');
 
 const destination = fileURLToPath(new URL('../public/assets/iso/', import.meta.url));
 const plans = { free: 'records', plus: 'projects', pro: 'workflow' };

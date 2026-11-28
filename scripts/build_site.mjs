@@ -10,6 +10,8 @@ try{process.loadEnvFile(root+'.env');}catch(error){if(error.code!=='ENOENT')thro
 const endpoint=new URL(process.env.WAITLIST_API_URL??'');
 if(endpoint.pathname!=='/api/public/actions'||endpoint.username||endpoint.password||endpoint.search||endpoint.hash)throw Error('Invalid public waitlist endpoint.');
 if(endpoint.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(endpoint.hostname))throw Error('HTTPS is required.');
+const contactEmail = process.env.TEAM_EMAIL?.trim() || undefined;
+if (contactEmail && (contactEmail.length > 254 || !/^[a-z0-9][a-z0-9._+-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(contactEmail))) throw Error('Invalid team email address.');
 // Keep fictional customer proof in the local preview only.
 const production=Boolean(process.env.RENDER);
 const landing=await readFile(root+'public/index.html','utf8');
@@ -44,5 +46,5 @@ const escape=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 let html=await readFile(root+'public/waitlist/index.html','utf8');
 for(const [tag,key]of [['h1','headline'],['p','lead'],['label','label'],['button','button']])html=html.replace(new RegExp(`(<${tag}[^>]*data-text="${key}"[^>]*>)(</${tag}>)`),`$1${escape(copy.ar[key])}$2`);
 await writeFile(root+'dist/waitlist/index.html',html.replace('<!-- THMANYAH_WEBFONT -->', fontScript));
-console.log('Built the Moeen landing page and the waitlist page with the public enrollment action.');
-await buildProductPages(root, endpoint.origin, landing, fontScript);
+console.log('Built the Deer landing page and the waitlist page with the public enrollment action.');
+await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail);

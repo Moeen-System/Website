@@ -1,5 +1,5 @@
 const WAITLIST_ENDPOINT = '__WAITLIST_ENDPOINT__';
-  const COPY = {"ar":{"title":"مُعين","headline":"بعد ثلاثين عاماً، صار للبرمجيات طريقة استخدام أفضل.","lead":"مُعين نظام هجين صُمم للناس ولوكلاء الذكاء الاصطناعي بالقدر نفسه، يمنحك تحكّم البرمجيات التطبيقية وقدرة البنية التحتية على التوسع.","label":"البريد الإلكتروني للعمل","button":"انضم إلى قائمة الانتظار","invalid":"أدخل بريداً إلكترونياً صحيحاً.","offline":"قائمة الانتظار غير متصلة بعد. لم يُرسل شيء.","done":"أصبحت في القائمة. سنراسلك حين تجهز دعوتك.","failed":"تعذّر الانضمام الآن. حاول مرة أخرى بعد قليل.","language":"Switch to English"},"en":{"title":"Moeen","headline":"After thirty years, software has a better way to be used.","lead":"Moeen is a hybrid system, architected for people and agents in equal measure, with the control of application software and the scale of infrastructure.","label":"Work email","button":"Join the waitlist","invalid":"Enter a valid email address.","offline":"The waitlist is not connected yet. Nothing was sent.","done":"You're on the list. We'll write when your invite is ready.","failed":"Could not join right now. Try again in a moment.","language":"التبديل إلى العربية"}};
+  const COPY = {"ar":{"title":"دير","headline":"بعد ثلاثين عاماً، صار للبرمجيات طريقة استخدام أفضل.","lead":"دير نظام هجين صُمم للناس ولوكلاء الذكاء الاصطناعي بالقدر نفسه، يمنحك تحكّم البرمجيات التطبيقية وقدرة البنية التحتية على التوسع.","label":"البريد الإلكتروني للعمل","button":"انضم إلى قائمة الانتظار","invalid":"أدخل بريداً إلكترونياً صحيحاً.","offline":"قائمة الانتظار غير متصلة بعد. لم يُرسل شيء.","done":"أصبحت في القائمة. سنراسلك حين تجهز دعوتك.","failed":"تعذّر الانضمام الآن. حاول مرة أخرى بعد قليل.","language":"Switch to English"},"en":{"title":"Deer","headline":"After thirty years, software has a better way to be used.","lead":"Deer is a hybrid system, architected for people and agents in equal measure, with the control of application software and the scale of infrastructure.","label":"Work email","button":"Join the waitlist","invalid":"Enter a valid email address.","offline":"The waitlist is not connected yet. Nothing was sent.","done":"You're on the list. We'll write when your invite is ready.","failed":"Could not join right now. Try again in a moment.","language":"التبديل إلى العربية"}};
   const form = document.getElementById('waitlist'), status = document.getElementById('status'), email = document.getElementById('email');
   const language = document.getElementById('language');
   let locale = 'ar', message = null;
@@ -9,7 +9,7 @@ const WAITLIST_ENDPOINT = '__WAITLIST_ENDPOINT__';
     const text = COPY[locale];
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
-    document.title = locale === 'ar' ? 'مُعين · Moeen' : 'Moeen · مُعين';
+    document.title = locale === 'ar' ? 'دير · Deer' : 'Deer · دير';
     document.querySelectorAll('[data-text]').forEach((node) => { node.textContent = text[node.dataset.text]; });
     language.setAttribute('aria-label', text.language);
     language.title = text.language;

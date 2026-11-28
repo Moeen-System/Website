@@ -1,4 +1,4 @@
-/* Moeen landing page.
+/* Deer landing page.
    The frame: two rails run the whole page; sections open on a double seam filled with a brand
    pattern, and a plus marks each point where a line meets a rail. Type is small and dense,
    headlines are two-tone (ink, then grey), and every product picture is a real capture. */
@@ -1093,7 +1093,7 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
   .section.section--feedback { --feedback-columns: 12; }
 }
 
-/* Download: one button for the visitor's system, above a dock where Moeen is the lit app and
+/* Download: one button for the visitor's system, above a dock where Deer is the lit app and
    the tools it brings together are only outlines. Guides run from the dock to the rails. */
 .download { display: grid; justify-items: center; gap: 10px; padding-block-start: 28px; text-align: center; }
 .download .eyebrow { justify-self: center; margin-block-end: 4px; }
@@ -1190,13 +1190,12 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 .ask-ai__link { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--panel); transition: border-color .2s, translate .2s var(--ease); }
 .ask-ai__link:hover { border-color: var(--ink); translate: 0 -2px; }
 [data-theme="dark"] .ask-ai__link [data-mono="chatgpt"], [data-theme="dark"] .ask-ai__link [data-mono="grok"] { filter: invert(1); }
-/* The closing word: Thmanyah's long ending, set in the brand's dots and fading into the page. */
+/* The supplied Arabic wordmark, filled with the brand's dot pattern. */
 .footer-word { position: relative; overflow: clip; margin-block-start: clamp(28px, 4vw, 56px); margin-inline: calc(1px - var(--pad)); border-block-start: 1px solid var(--line); text-align: center; user-select: none; }
 .footer-word span {
-  display: inline-block; padding: .02em .12em .2em; font: 700 clamp(104px, 25vw, 300px)/1.12 var(--font-ar); font-feature-settings: "swsh" 1;
-  color: transparent; background: radial-gradient(circle, var(--brand) 1.35px, transparent 1.75px) center / 6px 6px;
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / .28) 86%); mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / .28) 86%);
+  display: block; inline-size: min(78%, 790px); aspect-ratio: 1481 / 597; margin: 24px auto;
+  background: radial-gradient(circle, var(--brand) 1.35px, transparent 1.75px) center / 6px 6px;
+  mask: url(/assets/brand/wordmark_black.svg) center / contain no-repeat;
 }
 @media (max-width: 639px) { .footer-word span { background-size: 4px 4px; background-image: radial-gradient(circle, var(--brand) 1px, transparent 1.3px); } }
 @media (max-width:900px) {

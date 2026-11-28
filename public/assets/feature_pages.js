@@ -117,7 +117,7 @@ const pages = {
       ${seam('hatch')}
       <section class="views">
         <div class="views__head">${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>
-        <div class="views__frame">${shot('showcase_board', t('لوحة المهام في مُعين موزّعة حسب حالة العمل', 'Moeen task board grouped by status'))}</div>
+        <div class="views__frame">${shot('showcase_board', t('لوحة المهام في دير موزّعة حسب حالة العمل', 'Deer task board grouped by status'))}</div>
         <ul class="views__list">${items(0).map((item) => `<li><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ul>
       </section>
 
@@ -172,7 +172,7 @@ const pages = {
       ${seam('cross')}
       <section class="fp-scene"><div>${h2(title(0))}<p>${L(blocks[0]?.body)}</p></div>${shot('mod_chat', t('نقاش في قناة المنتج يتضمّن ردًا من AI', 'The product channel with a team discussion and an AI reply'))}</section>
 
-      <a class="ch-cta" href="/waitlist/"><span>${t('اكتب أول رسالة لفريقك في مُعين', 'Write your team’s first message in Moeen')}</span><span class="ch-cta__send">${t('انضم إلى قائمة الانتظار', 'Join the waitlist')}${ic('send')}</span></a>
+      <a class="ch-cta" href="/waitlist/"><span>${t('اكتب أول رسالة لفريقك في دير', 'Write your team’s first message in Deer')}</span><span class="ch-cta__send">${t('انضم إلى قائمة الانتظار', 'Join the waitlist')}${ic('send')}</span></a>
     </div>`;
   },
 
@@ -213,7 +213,7 @@ const pages = {
       </section>
 
       ${seam('cross')}
-      <section class="fp-scene fp-scene--wide"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('setup_teams', t('صفحة فريق تجريبي في مُعين', 'A demo team page in Moeen'))}</section>
+      <section class="fp-scene fp-scene--wide"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('setup_teams', t('صفحة فريق تجريبي في دير', 'A demo team page in Deer'))}</section>
     </div>`;
   },
 
@@ -250,7 +250,7 @@ const pages = {
       <section class="handoff">
         <div>${h2(t('قبل تسليم مجلد العمل إلى الفريق', 'Before handing over a folder'), t('راجع هذه النقاط أولاً.', 'Check these points first.'))}
           <ol>${[t('افتح المعاينة وتأكّد من النسخة التي ستسلّمها.', 'Preview the file to confirm the version.'), t('اختر اسماً يصف محتوى الملف.', 'Give it a name that describes its contents.'), t('راجع المجلد الوجهة ومن يستطيع فتحه.', 'Check the destination folder and who can open it.')].map((s) => `<li>${s}</li>`).join('')}</ol></div>
-        ${shot('workspace_data', t('مجلد الملفات الخاصة ومجلد ملفات مساحة العمل في مُعين', 'The private and workspace file folders in Moeen'))}
+        ${shot('workspace_data', t('مجلد الملفات الخاصة ومجلد ملفات مساحة العمل في دير', 'The private and workspace file folders in Deer'))}
       </section>
     </div>`;
   },
@@ -337,7 +337,7 @@ const pages = {
       ${seam('dash')}
       <section class="postmarks">${h2(title(0), t('اعثر على الرسالة، وراجع، ثم تابع.', 'Find the message, review, then follow up.'))}<ol>${items(0).map((item, i) => `<li><span class="postmarks__n">0${i + 1}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
       ${seam('dots')}
-      <section class="fp-scene"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('mail', t('رسالة مفتوحة في بريد مُعين', 'An open message in Moeen Mail'))}</section>
+      <section class="fp-scene"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('mail', t('رسالة مفتوحة في بريد دير', 'An open message in Deer Mail'))}</section>
     </div>`;
   },
 
@@ -359,10 +359,10 @@ const pages = {
       ['14:05', t('شارك خطة الإطلاق', 'Share the launch plan'), t('تغيير المشاركة ينتظر صاحب الطلب. يرى الملف ومن سيطّلع عليه، ثم يقرّر.', 'A sharing change waits for the person who asked. They see the file and who will open it, then decide.'),
         `<div class="permit" data-permit><header>${ic('shield')}<b>${t('موافقتك مطلوبة', 'Your approval is needed')}</b></header><div class="permit__body"><h4>${t('مشاركة ملف', 'Share a file')}</h4><dl><div><dt>${t('الملف', 'File')}</dt><dd>${t('خطة الإطلاق التجريبي', 'Beta launch plan')}.md</dd></div><div><dt>${t('سيطّلع عليه', 'Shared with')}</dt><dd>${t('فريق التسويق', 'Marketing team')}</dd></div></dl></div><footer data-permit-ask><button type="button" data-permit-answer="yes">${ic('check')}${t('موافقة وتنفيذ', 'Approve and run')}</button><button type="button" data-permit-answer="no">${t('رفض', 'Reject')}</button></footer><p class="permit__done" data-permit-done aria-live="polite" hidden data-yes="${t('وافقت، فشُورك الملف مع فريق التسويق.', 'You approved it. The file is now shared with Marketing.')}" data-no="${t('رفضت الطلب، ولم تتغيّر المشاركة.', 'You rejected it. Nothing changed.')}"></p></div>`],
       ['16:40', t('اكتب ملخّص اليوم بصيغة فريقك', 'Write today’s recap your team’s way'), t('أرفق مهارة محفوظة مع الطلب، فيكتب بالصيغة التي اتفق عليها الفريق.', 'Attach a saved skill to the request and it follows the format your team agreed on.'),
-        `<div class="day__wide">${capture('workspace_skills', 894, 439, t('المهارات المحفوظة في مُعين', 'Saved skills in Moeen'))}</div>`],
+        `<div class="day__wide">${capture('workspace_skills', 894, 439, t('المهارات المحفوظة في دير', 'Saved skills in Deer'))}</div>`],
     ];
     const bounds = [
-      [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('إنشاء المهام وتعديلها وإسنادها', 'Create, edit, and assign tasks'), t('جدولة الاجتماعات في مُعين', 'Schedule meetings in Moeen'), t('الكتابة في القنوات المتاحة لك', 'Post in channels you can access'), t('البحث في المستندات المتاحة لك', 'Search documents you can read')]],
+      [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('إنشاء المهام وتعديلها وإسنادها', 'Create, edit, and assign tasks'), t('جدولة الاجتماعات في دير', 'Schedule meetings in Deer'), t('الكتابة في القنوات المتاحة لك', 'Post in channels you can access'), t('البحث في المستندات المتاحة لك', 'Search documents you can read')]],
       [t('ينتظر موافقتك', 'Waits for your approval'), [t('الحذف', 'Deletion'), t('مشاركة الملفات ونقلها', 'Sharing and moving files'), t('تغيير أعضاء القنوات والفرق', 'Changing channel and team members'), t('دعوة الأعضاء وإزالتهم', 'Inviting and removing members')]],
       [t('لا يصل إليه في هذا الإصدار', 'Out of reach in this release'), [t('البريد', 'Email'), t('التقاويم والملفات الخارجية', 'External calendars and drives'), t('المكالمات وتسجيلاتها', 'Calls and recordings'), t('كلمات المرور والفوترة', 'Passwords and billing')]],
     ];
@@ -404,7 +404,7 @@ const pages = {
   mcp(locale) {
     const { t, L, cta, hero, items, title, blocks, h2 } = kit('mcp', locale);
     const scopes = blocks[0]?.rows ?? [];
-    const lanes = [t('العميل الخارجي', 'External client'), t('مُعين', 'Moeen'), t('المسؤول', 'Approver')];
+    const lanes = [t('العميل الخارجي', 'External client'), t('دير', 'Deer'), t('المسؤول', 'Approver')];
     const seq = [[0, 1, t('يطلب حذف مهمة', 'Requests a task deletion')], [1, 2, t('يعرض الطلب للموافقة', 'Shows the request for approval')], [2, 1, t('يوافق مرة واحدة', 'Approves once')], [0, 1, t('يعيد الطلب مع معرّف الموافقة', 'Retries with the approval ID')]];
     return `<div class="fp fp--mcp">
       <header class="ref-hero">
@@ -463,7 +463,7 @@ const pages = {
       <section class="layers">${h2(title(1), t('الفهرسة، ثم الصلاحيات، ثم المشاركة.', 'Indexing, then access, then sharing.'))}<ol>${items(1).map((item, i) => `<li style="--i:${i}"><h3>${L(item.title)}</h3><p>${L(item.body)}</p>${i === 0 ? `<p class="layers__types">${types.map((x) => `<span dir="ltr">${x}</span>`).join('')}</p>` : ''}</li>`).join('')}</ol></section>
 
       ${seam('dots')}
-      <section class="fp-scene fp-scene--wide"><div>${h2(t('إذا لم يجد AI ما طلبت', 'When a detail cannot be found'))}<p>${t('ابدأ باسم الملف وصلاحية قراءته، ثم تحقّق من حالة الفهرسة. قد يحتاج المستند الممسوح ضوئياً إلى نسخة بنص قابل للاستخراج.', 'Start with the filename and your access, then check indexing. A scanned document may need a version with extractable text.')}</p></div>${shot('ai_scene_library', t('مستندات الإطلاق في مكتبة مُعين', 'Launch documents in the Moeen library'))}</section>
+      <section class="fp-scene fp-scene--wide"><div>${h2(t('إذا لم يجد AI ما طلبت', 'When a detail cannot be found'))}<p>${t('ابدأ باسم الملف وصلاحية قراءته، ثم تحقّق من حالة الفهرسة. قد يحتاج المستند الممسوح ضوئياً إلى نسخة بنص قابل للاستخراج.', 'Start with the filename and your access, then check indexing. A scanned document may need a version with extractable text.')}</p></div>${shot('ai_scene_library', t('مستندات الإطلاق في مكتبة دير', 'Launch documents in the Deer library'))}</section>
     </div>`;
   },
 

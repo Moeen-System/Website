@@ -20,12 +20,13 @@ ${fontScript}
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#fafafa">
-<link rel="canonical" href="https://moeen.dev${path}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://deerapp.co${path}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
+<link rel="apple-touch-icon" href="/apple_touch_icon.png">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
-<meta property="og:url" content="https://moeen.dev${path}">
-<meta property="og:image" content="https://moeen.dev/og_ar.png">
+<meta property="og:url" content="https://deerapp.co${path}">
+<meta property="og:image" content="https://deerapp.co/og_ar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
@@ -67,7 +68,7 @@ async function getFeed(page, url) {
   }
 }
 
-export async function buildProductPages(root, origin, landing, fontScript) {
+export async function buildProductPages(root, origin, landing, fontScript, contactEmail) {
   const [changelog, roadmap, productIcons, captureNames] = await Promise.all([
     getFeed('changelog', origin + '/changelog/releases.json'),
     getFeed('roadmap', origin + '/roadmap.json'),
@@ -85,7 +86,11 @@ export async function buildProductPages(root, origin, landing, fontScript) {
   await Promise.all(pages.map(async page => {
     const folder = root + 'dist' + sitePages[page].path;
     await mkdir(folder, { recursive: true });
-    await writeFile(folder + 'index.html', pageDocument(page, { origin, feed: feeds[page] ?? null, ...(page === 'changelog' ? { activity, captureNames } : {}) }, symbols, fontScript));
+    await writeFile(folder + 'index.html', pageDocument(page, { origin, contactEmail, feed: feeds[page] ?? null, ...(page === 'changelog' ? { activity, captureNames } : {}) }, symbols, fontScript));
   }));
+  // Preserve shared links to the assistant's former path on static hosts.
+  const oldAssistant = root + 'dist/ai/ai-moeen';
+  await mkdir(oldAssistant, { recursive: true });
+  await writeFile(oldAssistant + '/index.html', '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>AI · Deer</title><link rel="canonical" href="https://deerapp.co/ai/assistant/"><meta http-equiv="refresh" content="0; url=/ai/assistant/"></head><body><a href="/ai/assistant/">AI</a></body></html>');
   console.log(`Built ${pages.length} product, company and resource pages.`);
 }

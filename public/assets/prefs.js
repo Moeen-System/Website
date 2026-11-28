@@ -8,7 +8,7 @@
     if (savedLocale === 'en' || savedLocale === 'ar') locale = savedLocale;
     if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
   } catch (error) {}
-  // A shared link can ask for a language: moeen.dev/?lang=en
+  // A shared link can ask for a language: deerapp.co/?lang=en
   var asked = new URLSearchParams(location.search).get('lang');
   if (asked === 'en' || asked === 'ar') {
     locale = asked;

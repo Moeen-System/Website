@@ -6,15 +6,15 @@ const scene = (item, image) => ({ kind: 'scene', ...item, image });
 const example = (title, ar, en, note) => ({ kind: 'example', title, quote: pair(ar, en), note });
 
 const images = {
-  task: shot('mod_tasks', 1200, 750, 'مهمة تظهر في مراحل مختلفة على لوحة مُعين', 'A task shown at different stages of the Moeen board'),
+  task: shot('mod_tasks', 1200, 750, 'مهمة تظهر في مراحل مختلفة على لوحة دير', 'A task shown at different stages of the Deer board'),
   chat: shot('mod_chat', 1200, 750, 'نقاش في قناة المنتج يتضمّن ردًا من AI', 'The product channel with a team discussion and an AI reply'),
-  team: shot('setup_teams', 1424, 720, 'صفحة فريق تجريبي في مُعين', 'A demo team page in Moeen'),
-  data: shot('workspace_data', 930, 670, 'مجلد الملفات الخاصة ومجلد ملفات مساحة العمل في مُعين', 'The private and workspace file folders in Moeen'),
+  team: shot('setup_teams', 1424, 720, 'صفحة فريق تجريبي في دير', 'A demo team page in Deer'),
+  data: shot('workspace_data', 930, 670, 'مجلد الملفات الخاصة ومجلد ملفات مساحة العمل في دير', 'The private and workspace file folders in Deer'),
   meeting: shot('workspace_meetings', 1338, 968, 'قائمة الاجتماعات المقبلة في مساحة عمل تجريبية', 'Upcoming meetings in a demo workspace'),
   mail: shot('mod_mail', 1200, 750, 'رسالة بريدية وبجانبها مهمة لمتابعتها', 'An email alongside its follow-up task'),
   audit: shot('audit', 1520, 960, 'سجل التدقيق في مساحة عمل تجريبية', 'The audit log in a demo workspace'),
   skills: shot('workspace_skills', 1788, 878, 'قائمة المهارات المفعّلة وغير المفعّلة في مساحة تجريبية', 'Enabled and disabled skills in a demo workspace'),
-  workspace: shot('setup_company', 1000, 716, 'إعداد مساحة عمل تجريبية في مُعين', 'A demo workspace setup in Moeen'),
+  workspace: shot('setup_company', 1000, 716, 'إعداد مساحة عمل تجريبية في دير', 'A demo workspace setup in Deer'),
 };
 
 export const pageStories = {
@@ -55,7 +55,7 @@ export const pageStories = {
   data: {
     image: images.data,
     blocks: [
-      scene(point('ملفاتك وملفات مساحة العمل', 'Private and workspace files', 'ابدأ من المجلد المناسب، وراجع صلاحياته قبل نقل ملف أو مشاركته. يمكنك معاينة الملف أو تنزيله، وتغيير الاسم أو المكان عندما تسمح صلاحياتك بذلك.', 'Start in the right folder and review its access before moving or sharing anything. Preview or download files, and rename or move them when your permissions allow it.'), shot('ai_scene_library', 1324, 900, 'ملفات في مجلد عمل داخل مُعين', 'Files in a work folder in Moeen')),
+      scene(point('ملفاتك وملفات مساحة العمل', 'Private and workspace files', 'ابدأ من المجلد المناسب، وراجع صلاحياته قبل نقل ملف أو مشاركته. يمكنك معاينة الملف أو تنزيله، وتغيير الاسم أو المكان عندما تسمح صلاحياتك بذلك.', 'Start in the right folder and review its access before moving or sharing anything. Preview or download files, and rename or move them when your permissions allow it.'), shot('ai_scene_library', 1324, 900, 'ملفات في مجلد عمل داخل دير', 'Files in a work folder in Deer')),
       block('rows', pair('كيف تجد الملف مرة أخرى؟', 'How do you find a file again?'), [
         point('من المجلد', 'From a folder', 'استعرض المجلدات في «المستكشف»، أو اختر القائمة لمراجعة أسماء الملفات، أو الشبكة لمعاينة ما تبحث عنه.', 'Browse folders in Explorer, scan filenames in List view, or use Grid view to recognize what you’re looking for.'),
         point('من القناة أو الفريق', 'From a channel or team', 'تظهر مرفقات القناة في مجلد باسمها في «البيانات»، وتظهر أيضًا في تبويب «البيانات» للفريق المرتبط بها. يظل الملف خاضعًا لصلاحيات القناة.', 'Channel attachments appear in a folder named for the channel and in the linked team’s Data tab. The channel’s permissions still control access.'),
@@ -78,7 +78,7 @@ export const pageStories = {
     ],
   },
   mail: {
-    image: shot('mail', 1200, 800, 'رسالة مفتوحة في بريد مُعين', 'An open message in Moeen Mail'),
+    image: shot('mail', 1200, 800, 'رسالة مفتوحة في بريد دير', 'An open message in Deer Mail'),
     blocks: [
       block('grid', pair('من البريد الوارد إلى مهام الفريق', 'From inbox to follow-up'), [
         point('اعثر على الرسالة', 'Find the message', 'ابحث في البريد المتصل أو تصفّح مجلدات حسابك. افتح المحادثة لمراجعة الرسائل السابقة قبل الرد.', 'Search connected mail or browse the account folders. Open the thread to review previous replies before you respond.'),
@@ -91,10 +91,10 @@ export const pageStories = {
   architecture: {
     image: null,
     blocks: [
-      block('pipeline', pair('كيف ينتقل الطلب من النية إلى التنفيذ في مُعين؟', 'What happens between the request and the result?'), [
+      block('pipeline', pair('كيف ينتقل الطلب من النية إلى التنفيذ في دير؟', 'What happens between the request and the result?'), [
         point('طلب من الواجهة أو الوكيل', 'Request from a person or agent', 'مثل إنشاء مهمة من اللوحة أو تفويضها إلى AI.', 'For example, create a task from the board or delegate it to AI.'),
-        point('إجراء مشترك', 'Shared action', 'يحدّد مُعين الإجراء ويتحقّق من وصول من طلبه إلى السجل.', 'Moeen resolves the action and checks the requester’s access to the record.'),
-        point('موافقة عند الحاجة', 'Approval where required', 'يعرض مُعين تفاصيل الإجراءات التي تنتظر قرار شخص قبل التنفيذ.', 'Moeen shows the details of actions that need a person’s decision before they run.'),
+        point('إجراء مشترك', 'Shared action', 'يحدّد دير الإجراء ويتحقّق من وصول من طلبه إلى السجل.', 'Deer resolves the action and checks the requester’s access to the record.'),
+        point('موافقة عند الحاجة', 'Approval where required', 'يعرض دير تفاصيل الإجراءات التي تنتظر قرار شخص قبل التنفيذ.', 'Deer shows the details of actions that need a person’s decision before they run.'),
         point('نتيجة وسجل تدقيق', 'Result and audit record', 'تظهر النتيجة على السجل، ويمكن معرفة من طلب الإجراء ومن نفّذه.', 'The result appears on the record, with attribution for who requested and performed it.'),
       ]),
       scene(point('ما الذي يرجع إليه وكيلك؟', 'Where does the agent get its context?', 'إذا طلبت إنشاء مهمة من نقاش، يمكن أن يستفيد الوكيل من سياق المحادثة المتاح له. وتضيف قاعدة المعرفة في خطة برو البحث في المستندات المسموح بقراءتها.', 'When you ask for a task from a discussion, the agent can use the conversation context available to it. The Pro knowledge base adds search across documents you’re allowed to read.'), shot('app', 2080, 1300, 'قائمة مهام بجانب طلب أنشأ منه AI مهمة في مساحة تجريبية', 'A task list next to a task created by AI in a demo workspace')),
@@ -110,7 +110,7 @@ export const pageStories = {
         point('أعد استخدام تعليمات الفريق', 'Use your team’s instructions', 'اختر مهارة لإضافة صيغة الملخّص أو طريقة العمل التي يتّبعها فريقك إلى الطلب.', 'Select a skill to add your team’s summary format or working instructions to the request.'),
       ]),
       block('faq', pair('التوفّر والصلاحيات', 'Access and availability'), [
-        point('متى أراجع الإجراء قبل تنفيذه؟', 'When do I review an action before it runs?', 'يعرض مُعين الإجراءات التي تحتاج إلى موافقة، مثل الحذف أو تغيير صلاحية المشاركة، حتى تراجع طلبك أولًا.', 'Moeen shows actions that need your approval, such as deletion or a change to sharing access, so you can review your request first.'),
+        point('متى أراجع الإجراء قبل تنفيذه؟', 'When do I review an action before it runs?', 'يعرض دير الإجراءات التي تحتاج إلى موافقة، مثل الحذف أو تغيير صلاحية المشاركة، حتى تراجع طلبك أولًا.', 'Deer shows actions that need your approval, such as deletion or a change to sharing access, so you can review your request first.'),
         point('كيف يتوفّر AI؟', 'How do I get access to AI?', 'تحتاج مساحة العمل إلى خطة برو مفعّلة وإعداد مزوّد الذكاء الاصطناعي.', 'The workspace needs an active Pro plan and a configured AI provider.'),
       ]),
     ],
@@ -122,16 +122,16 @@ export const pageStories = {
         headings: [pair('الصلاحية', 'Scope'), pair('ما الذي تتيحه؟', 'What it allows')],
         rows: [
           [{ code: 'tasks:read' }, pair('عرض المهام التي يسمح بها الاتصال.', 'List tasks the connection is permitted to read.')],
-          [{ code: 'tasks:write' }, pair('إنشاء المهام أو تعديلها ضمن نطاق الاتصال. يحتاج الحذف إلى موافقة داخل مُعين.', 'Create or update tasks within the connection’s scope. Deletion requires approval in Moeen.')],
+          [{ code: 'tasks:write' }, pair('إنشاء المهام أو تعديلها ضمن نطاق الاتصال. يحتاج الحذف إلى موافقة داخل دير.', 'Create or update tasks within the connection’s scope. Deletion requires approval in Deer.')],
         ],
       },
       block('steps', pair('أعدّ الاتصال من مساحة عملك', 'Set up a workspace connection'), [
         point('أنشئ اتصالًا من الإعدادات', 'Create a connection in Settings', 'يفتح المالك أو المشرف المخوّل صفحة MCP ويختار الصلاحيات المناسبة لاستخدام العميل.', 'An owner or authorized admin opens MCP settings and chooses the scopes the client needs.'),
-        point('أضف الإعداد إلى العميل', 'Add the configuration to the client', 'احفظ الإعداد الذي يعرضه مُعين مرة واحدة. استخدم رابط مساحة العمل وترويسة المصادقة في عميل يدعم Streamable HTTP.', 'Save the one-time configuration shown in Moeen. Use the workspace URL and authorization header in a client that supports Streamable HTTP.'),
+        point('أضف الإعداد إلى العميل', 'Add the configuration to the client', 'احفظ الإعداد الذي يعرضه دير مرة واحدة. استخدم رابط مساحة العمل وترويسة المصادقة في عميل يدعم Streamable HTTP.', 'Save the one-time configuration shown in Deer. Use the workspace URL and authorization header in a client that supports Streamable HTTP.'),
         point('راجع الاتصال عند تغيّر الحاجة', 'Review the connection over time', 'راجع ما نفّذه الاتصال في سجل التدقيق، وألغِ بيانات اعتماده من قائمة الاتصالات عند انتهاء الحاجة إليه.', 'Check what the connection performed in the audit log and revoke its credential when you no longer need it.'),
       ]),
       block('faq', pair('الموافقة على طلبات الحذف', 'Approving task deletion'), [
-        point('ماذا يحدث عندما يطلب العميل حذف مهمة؟', 'What happens when the client requests a task deletion?', 'راجع الطلب في مُعين. بعد الموافقة، يعيد العميل إرسال الطلب نفسه مع معرّف الموافقة.', 'Review the request in Moeen. After approval, the client retries the same request with its approval ID.'),
+        point('ماذا يحدث عندما يطلب العميل حذف مهمة؟', 'What happens when the client requests a task deletion?', 'راجع الطلب في دير. بعد الموافقة، يعيد العميل إرسال الطلب نفسه مع معرّف الموافقة.', 'Review the request in Deer. After approval, the client retries the same request with its approval ID.'),
       ]),
     ],
   },
@@ -141,7 +141,7 @@ export const pageStories = {
       block('rows', pair('من رفع الملف إلى إجابة للفريق', 'From upload to an answer you can share'), [
         point('تُفهرس الملفات المدعومة', 'Supported files are indexed', 'تبحث قاعدة المعرفة في ملفات PDF وDOCX وXLSX وCSV وملفات النص وJSON وMarkdown المدعومة بعد فهرستها. تحتاج ملفات PDF الممسوحة إلى نص قابل للاستخراج.', 'The knowledge base can search supported PDF, DOCX, XLSX, CSV, text, JSON, and Markdown files after indexing. Scanned PDFs need extractable text.'),
         point('يراعي البحث صلاحياتك', 'Retrieval checks your access', 'يبحث AI في المحادثة الخاصة ضمن المستندات والمحادثات التي يمكنك الرجوع إليها. إذا تعذّر الوصول إلى ملف سمّيته، يبقى البحث محصورًا في الملف المطلوب.', 'In private chat, AI searches documents and conversations you can access. If a named file is unavailable, the search stays scoped to that file.'),
-        point('يراعي النشر أعضاء القناة', 'Sharing checks the channel audience', 'يتحقّق مُعين من صلاحيات من سيرى الرد. مشاركة رابط ملف خاص لا تمنح أعضاء القناة حق قراءته.', 'Moeen checks access for the people who will see the reply. Sharing a private file link does not give channel members access to it.'),
+        point('يراعي النشر أعضاء القناة', 'Sharing checks the channel audience', 'يتحقّق دير من صلاحيات من سيرى الرد. مشاركة رابط ملف خاص لا تمنح أعضاء القناة حق قراءته.', 'Deer checks access for the people who will see the reply. Sharing a private file link does not give channel members access to it.'),
       ]),
     ],
   },
@@ -158,7 +158,7 @@ export const pageStories = {
   integrations: {
     blocks: [
       block('providers', pair('اختر التطبيق بحسب ما تحتاج إليه', 'Choose the app for the work you need'), [
-        { logo: 'gmail', ...point('Gmail', 'Gmail', 'اقرأ المحادثات البريدية واكتب الردود من بريد مُعين بعد ربط الحساب.', 'Read threads and write replies in Moeen Mail after connecting your account.') },
+        { logo: 'gmail', ...point('Gmail', 'Gmail', 'اقرأ المحادثات البريدية واكتب الردود من بريد دير بعد ربط الحساب.', 'Read threads and write replies in Deer Mail after connecting your account.') },
         { logo: 'outlook', ...point('Outlook', 'Outlook', 'اربط بريد Outlook، أو اعرض مواعيد التقويم وجدول اجتماعات من التقاويم التي يمكنك تعديلها.', 'Connect Outlook Mail, or view calendar events and schedule on calendars you can edit.') },
         { logo: 'google_calendar', ...point('Google Calendar', 'Google Calendar', 'اعرض مواعيدك واختر تقويمًا للجدولة. يتوفّر رابط Google Meet إذا أتاحه التقويم.', 'View events and choose a scheduling calendar. Google Meet links are available when the calendar allows them.') },
         { logo: 'zoom', ...point('Zoom', 'Zoom', 'أنشئ رابط Zoom لاجتماع بعد ربط حساب يسمح بإنشاء الاجتماعات.', 'Create a Zoom meeting link after connecting an account with meeting creation access.') },
@@ -173,8 +173,8 @@ export const pageStories = {
   about: {
     blocks: [
       block('prose', pair('ما الذي نحاول تغييره في يوم عملك؟', 'What are we trying to change about the workday?'), [
-        point('من النقاش إلى التنفيذ', 'From discussion to follow-through', 'كثير من العمل يبدأ برسالة أو اجتماع وينتهي عند شخص يحتاج إلى معرفة ما عليه. نبني مُعين ليبقى القرار قريبًا من المهمة والملفات التي يحتاجها من سينفّذها.', 'A lot of work starts in a message or meeting and ends up with someone who needs to know what to do. We build Moeen so the decision stays close to the task and the files the owner will need.'),
-        point('العربية في تفاصيل العمل', 'Arabic in everyday work', 'تبدأ واجهة مُعين بالعربية، وتدعم الإنجليزية أيضًا. يمكن لأعضاء الفريق استخدام اللغة المناسبة لهم وهم يعملون على المهام والمحادثات نفسها.', 'Moeen starts with Arabic and also supports English. Teammates can use the language that works for them while sharing the same tasks and conversations.'),
+        point('من النقاش إلى التنفيذ', 'From discussion to follow-through', 'كثير من العمل يبدأ برسالة أو اجتماع وينتهي عند شخص يحتاج إلى معرفة ما عليه. نبني دير ليبقى القرار قريبًا من المهمة والملفات التي يحتاجها من سينفّذها.', 'A lot of work starts in a message or meeting and ends up with someone who needs to know what to do. We build Deer so the decision stays close to the task and the files the owner will need.'),
+        point('العربية في تفاصيل العمل', 'Arabic in everyday work', 'تبدأ واجهة دير بالعربية، وتدعم الإنجليزية أيضًا. يمكن لأعضاء الفريق استخدام اللغة المناسبة لهم وهم يعملون على المهام والمحادثات نفسها.', 'Deer starts with Arabic and also supports English. Teammates can use the language that works for them while sharing the same tasks and conversations.'),
       ]),
       scene(point('فريق بشري ووكيل يتشاركان السجلات', 'People and agents work on the same records', 'تجمع البنية الهجينة بين العمل من الواجهة وتفويضه إلى الوكيل. تبقى الصلاحيات والموافقات جزءًا من الإجراء، ويمكن للمسؤول مراجعة التنفيذ.', 'The hybrid architecture supports work from the interface and delegation to an agent. Permissions and approvals stay with the action, and administrators can review its execution.'), images.workspace),
     ],
@@ -182,7 +182,7 @@ export const pageStories = {
   affiliate: {
     blocks: [
       block('rows', pair('هل يناسب البرنامج عملك؟', 'Who might the program suit?'), [
-        point('من يساعد الفرق على اختيار أدواتها', 'People who help teams choose tools', 'إذا كنت تساعد فرقًا على ترتيب المحادثات والمهام والملفات، تعرّف على طريقة جمعها في مُعين قبل التوصية به.', 'If you help teams organize their chat, tasks, and files, see how Moeen brings them together before recommending it.'),
+        point('من يساعد الفرق على اختيار أدواتها', 'People who help teams choose tools', 'إذا كنت تساعد فرقًا على ترتيب المحادثات والمهام والملفات، تعرّف على طريقة جمعها في دير قبل التوصية به.', 'If you help teams organize their chat, tasks, and files, see how Deer brings them together before recommending it.'),
         point('من يشرح أدوات العمل لجمهوره', 'People who explain work tools', 'يمكنك الاطّلاع على صفحات المنتج والأسعار لمعرفة الميزات المتاحة وما يحتاج إلى حساب أو خطة محدّدة.', 'Use the product and pricing pages to understand what’s available and what requires a connected account or a particular plan.'),
       ]),
       block('faq', pair('الشروط وتقديم الطلبات', 'Applications and terms'), [
@@ -196,7 +196,7 @@ export const pageStories = {
       {
         kind: 'resources', title: pair('بمَ نساعدك؟', 'What do you need help with?'),
         items: [
-          { href: 'https://app.moeen.dev/', ...point('الدخول إلى مساحة العمل', 'Access your workspace', 'سجّل الدخول بالبريد الذي استقبل دعوة فريقك. اطلب من مسؤول المساحة مراجعة الدعوة إذا تعذّر فتحها.', 'Sign in with the email that received your team’s invitation. If the invite won’t open, ask the workspace admin to check it.') },
+          { href: 'https://app.deerapp.co/', ...point('الدخول إلى مساحة العمل', 'Access your workspace', 'سجّل الدخول بالبريد الذي استقبل دعوة فريقك. اطلب من مسؤول المساحة مراجعة الدعوة إذا تعذّر فتحها.', 'Sign in with the email that received your team’s invitation. If the invite won’t open, ask the workspace admin to check it.') },
           { href: '/#download', ...point('تنزيل التطبيق', 'Download the app', 'اختر نسخة سطح المكتب المناسبة لجهازك من صفحة التنزيل.', 'Choose the desktop build for your device from the downloads section.') },
           { href: '/ai/integrations/', ...point('ربط البريد أو التقويم', 'Connect mail or a calendar', 'تحقّق من الحساب والأذونات المطلوبة للتكامل الذي تريد ربطه.', 'Check the account and provider permissions required for the integration you want.') },
           { href: '/#faq', ...point('أسئلة عن النسخة التجريبية', 'Questions about the beta', 'راجع تفاصيل البدء والحساب واستضافة البيانات.', 'Look up how to get started, account details, and where data is hosted.') },
