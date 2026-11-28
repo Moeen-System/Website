@@ -10,11 +10,11 @@ import { companyPage, companyPageIds, pricingPage } from './company_pages.js';
 
 const strings = {
   ar: {
-    brand: 'مُعين',
-    waitlist: 'انضم إلى قائمة الانتظار', login: 'تسجيل الدخول', copyright: '© 2026 مُعين',
+    brand: 'دير',
+    waitlist: 'انضم إلى قائمة الانتظار', login: 'تسجيل الدخول', copyright: '© 2026 دير',
     pricing: 'الأسعار', pricingLead: 'قارن الخطط واختر ما يناسب فريقك.',
-    roadmap: 'خريطة الطريق', roadmapLead: 'تابع ما نعمل عليه وما نخطط له وما اكتمل في مُعين.',
-    changelog: 'سجل التحديثات', changelogLead: 'تابع الميزات الجديدة والتحسينات والإصلاحات في كل إصدار من مُعين.',
+    roadmap: 'خريطة الطريق', roadmapLead: 'تابع ما نعمل عليه وما نخطط له وما اكتمل في دير.',
+    changelog: 'سجل التحديثات', changelogLead: 'تابع الميزات الجديدة والتحسينات والإصلاحات في كل إصدار من دير.',
     cadence: 'دورة الفوترة', annual: 'سنوي', monthly: 'شهري', perSeat: 'لكل مقعد شهريًا',
     monthlyNote: 'فوترة شهرية', annualNote: amount => `${amount} لكل مقعد سنويًا`,
     freeNote: 'مجانية لكل مساحة عمل', freeSeats: count => `حتى ${count} مقاعد`, paidSeats: 'المقاعد حسب الاشتراك',
@@ -25,14 +25,14 @@ const strings = {
     in_progress: 'نعمل عليها الآن', planned: 'التالي', later: 'ما بعد ذلك', done: 'اكتملت',
     snapshot: 'تُعرض نسخة محفوظة من خريطة الطريق.', emptyRoadmap: 'سننشر الخطط هنا حين تصبح جاهزة للمشاركة.',
     loading: 'جارٍ تحميل خريطة الطريق…', roadmapError: 'تعذّر تحميل خريطة الطريق.', retry: 'إعادة المحاولة',
-    releaseError: 'تعذّر عرض سجل التحديثات الآن.', openReleases: 'افتح سجل التحديثات في مُعين',
+    releaseError: 'تعذّر عرض سجل التحديثات الآن.', openReleases: 'افتح سجل التحديثات في دير',
   },
   en: {
-    brand: 'Moeen',
-    waitlist: 'Join the waitlist', login: 'Sign in', copyright: '© 2026 Moeen',
+    brand: 'Deer',
+    waitlist: 'Join the waitlist', login: 'Sign in', copyright: '© 2026 Deer',
     pricing: 'Pricing', pricingLead: 'Compare plans and choose what fits your team.',
-    roadmap: 'Roadmap', roadmapLead: 'See what we’re building, what’s planned, and what’s done in Moeen.',
-    changelog: 'Changelog', changelogLead: 'Follow new features, improvements, and fixes in each Moeen release.',
+    roadmap: 'Roadmap', roadmapLead: 'See what we’re building, what’s planned, and what’s done in Deer.',
+    changelog: 'Changelog', changelogLead: 'Follow new features, improvements, and fixes in each Deer release.',
     cadence: 'Billing period', annual: 'Yearly', monthly: 'Monthly', perSeat: 'per seat/month',
     monthlyNote: 'Billed monthly', annualNote: amount => `${amount} per seat, billed yearly`,
     freeNote: 'Free per workspace', freeSeats: count => `Up to ${count} seats`, paidSeats: 'Seats based on subscription',
@@ -43,7 +43,7 @@ const strings = {
     in_progress: 'In progress', planned: 'Planned', later: 'Later', done: 'Done',
     snapshot: 'Showing a saved copy of the roadmap.', emptyRoadmap: 'We’ll share plans here when they’re ready.',
     loading: 'Loading the roadmap…', roadmapError: 'The roadmap couldn’t load.', retry: 'Try again',
-    releaseError: 'The changelog is temporarily unavailable.', openReleases: 'Open the changelog in Moeen',
+    releaseError: 'The changelog is temporarily unavailable.', openReleases: 'Open the changelog in Deer',
   },
 };
 
@@ -104,9 +104,9 @@ const pricingQuestions = {
   ],
 };
 
-function pricing(locale) {
+function pricing(locale, contactEmail) {
   const text = copy(locale);
-  return pricingPage(locale, { plans, lifetimePrice: 500_000, questions: pricingQuestions, text, title: pageTitle('pricing', locale), lead: text.pricingLead, label: text.pricing });
+  return pricingPage(locale, { plans, lifetimePrice: 500_000, questions: pricingQuestions, text, title: pageTitle('pricing', locale), lead: text.pricingLead, label: text.pricing, contactEmail });
 }
 
 // Changelog and roadmap open with the home page's two-tone headline.
@@ -154,7 +154,7 @@ function releaseImage(release, locale, captureFiles) {
       width="${width}" height="${height}" loading="lazy" decoding="async" alt="${localized(capture.alt, locale)}"></figure>`;
   }
   if (release.changes.some(change => change.id === 'workspace_ai_agents')) {
-    const alt = locale === 'ar' ? 'محادثة مع وكيل في مساحة عمل مُعين' : 'A conversation with an agent in a Moeen workspace';
+    const alt = locale === 'ar' ? 'محادثة مع وكيل في مساحة عمل دير' : 'A conversation with an agent in a Deer workspace';
     return `<figure class="release-image"><img width="1200" height="750" data-shot="workspace_agents_release"
       src="/assets/shots2/workspace_agents_release_${locale}_light.png" loading="lazy" decoding="async" alt="${alt}"></figure>`;
   }
@@ -273,31 +273,31 @@ function post(page, locale) {
     ${pageStories[page].blocks.map(part => storySection(part, locale)).join('')}</article>`;
 }
 
-function pageComposition(page, locale, feed) {
+function pageComposition(page, locale, feed, contactEmail) {
   if (featurePageIds.includes(page)) return featurePage(page, locale);
-  if (companyPageIds.includes(page)) return companyPage(page, locale, { questions: pricingQuestions.items, feed });
+  if (companyPageIds.includes(page)) return companyPage(page, locale, { questions: pricingQuestions.items, feed, contactEmail });
   if (page === 'architecture') return architecturePage(locale);
   return post(page, locale);
 }
 
-function information(page, locale, feed) {
+function information(page, locale, feed, contactEmail) {
   if (page === 'docs') return '';
   if (page === 'blog') return blog(locale);
 
   const entry = infoPages[page];
   const links = entry.related?.map(id => sitePages[id]) ?? [];
   return `
-    ${pageComposition(page, locale, feed)}
+    ${pageComposition(page, locale, feed, contactEmail)}
     ${links.length ? `${seam('hatch')}<aside class="related" style="--n:${links.length}">
       <h2>${locale === 'ar' ? 'اقرأ كذلك' : 'Explore related pages'}</h2>
       ${links.map(link => `<a href="${link.path}"><strong>${localized(link.label, locale)}</strong>${link.teaser ? `<small>${localized(link.teaser, locale)}</small>` : ''}${icon('arrow', 'i i--sm flip')}</a>`).join('')}
     </aside>` : ''}`;
 }
 
-export function renderContent(page, locale, { feed, origin, status, activity, captureNames } = {}) {
-  const html = page === 'pricing' ? pricing(locale)
+export function renderContent(page, locale, { feed, origin, status, activity, captureNames, contactEmail } = {}) {
+  const html = page === 'pricing' ? pricing(locale, contactEmail)
     : page === 'roadmap' ? roadmap(locale, feed, status)
     : page === 'changelog' ? changelog(locale, feed, origin, activity, captureNames)
-    : information(page, locale, feed);
+    : information(page, locale, feed, contactEmail);
   return locale === 'ar' ? swashHeaders(html) : html;
 }

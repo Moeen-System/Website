@@ -73,15 +73,15 @@ export function buildNavigation(page = 'home') {
   return `<header class="nav">
     <div class="wrap nav__bar">
       <a class="skip-link" href="#${page === 'home' ? 'top' : 'main'}">${label({ ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' })}</a>
-      <a class="nav__logo" href="/" ${aria({ ar: 'مُعين، الصفحة الرئيسية', en: 'Moeen home' })}>
-        <img width="29" height="22" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt="">
-        ${label({ ar: 'مُعين', en: 'Moeen' })}
+      <a class="nav__logo" href="/" ${aria({ ar: 'دير، الصفحة الرئيسية', en: 'Deer home' })}>
+        <img width="17" height="22" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt="">
+        ${label({ ar: 'دير', en: 'Deer' })}
       </a>
       <nav class="nav__menu" ${aria(controls)}>${navigation.map(navItem).join('')}</nav>
       <div class="nav__end">
         <button type="button" class="icon-btn" data-language aria-label="Switch to English"><span aria-hidden="true" data-nav-en="ع">EN</span></button>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="التبديل إلى المظهر الداكن">${icon('moon', 'i i--moon')}${icon('sun', 'i i--sun')}</button>
-        <a class="btn btn--ghost nav__login" href="https://app.moeen.dev/">${label(login)}</a>
+        <a class="btn btn--ghost nav__login" href="https://app.deerapp.co/">${label(login)}</a>
         <a class="btn btn--solid nav__cta" href="/waitlist/">${label(cta)}<span class="btn__arrow" aria-hidden="true">${icon('arrow', 'i i--xs flip')}</span></a>
         <button type="button" class="icon-btn nav__toggle" aria-expanded="false" aria-controls="sheet" ${aria({ ar: 'القائمة', en: 'Menu' })}><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
@@ -90,7 +90,7 @@ export function buildNavigation(page = 'home') {
     <nav class="sheet" id="sheet" hidden ${aria(controls)}>
       <div class="wrap sheet__list">
         ${navigation.map(mobileItem).join('')}
-        <a href="https://app.moeen.dev/">${label(login)}</a>
+        <a href="https://app.deerapp.co/">${label(login)}</a>
         <a class="btn btn--solid" href="/waitlist/">${label(cta)}</a>
       </div>
     </nav>

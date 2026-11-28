@@ -1,3 +1,9 @@
+## 2026-11-29 - Deer identity
+
+- Use Deer and دير throughout the website, with the supplied logos, favicon, waitlist artwork and share cards.
+- Target deerapp.co and app.deerapp.co for public pages and the workspace. Preserve the previous assistant path for shared links.
+- Refresh bilingual product screenshots from App Beta 0.43.
+
 ## 2026-11-28 - Localized pricing and website refresh
 
 - Select SAR, JD or USD by visitor country and let visitors choose a display currency. Round displayed prices and calculator totals to whole units.

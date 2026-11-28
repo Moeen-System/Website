@@ -10,7 +10,7 @@ import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, formatPrice, wholePrice } from './p
 
 export const companyPageIds = ['affiliate', 'support', 'join', 'about'];
 
-const EMAIL = 'team@moeen.dev';
+const defaultTeamEmail = 'team@deerapp.co';
 
 const iso = (name) => `<img class="co-iso" alt="" src="/assets/iso/light/${name}.svg" data-light="/assets/iso/light/${name}.svg" data-dark="/assets/iso/dark/${name}.svg">`;
 const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
@@ -37,7 +37,7 @@ const pages = {
     const reads = [
       ['pricing', t('الخطط وما تشمله كل واحدة منها.', 'The plans and what each one includes.')],
       ['roadmap', t('ما نعمل عليه الآن وما يأتي بعده.', 'What we’re building now and what comes next.')],
-      ['changelog', t('ما وصل إلى مُعين في كل إصدار.', 'What reached Moeen in each release.')],
+      ['changelog', t('ما وصل إلى دير في كل إصدار.', 'What reached Deer in each release.')],
     ];
     return `<div class="fp fp--aff">
       <header class="aff-hero"><div class="aff-hero__copy">${h1}${cta}</div>
@@ -51,7 +51,7 @@ const pages = {
       ${seam('hatch')}
       <section class="share" data-share>${h2(t('ابدأ من مشكلة الفريق', 'Start with the team’s problem'), t('واعرف الصفحة التي تشرح له الحل.', 'Find the page that explains the answer.'))}
         <div class="share__stage"><div class="share__list" role="group" aria-label="${t('مشكلة الفريق', 'The team’s problem')}">${problems.map(([, name], i) => `<button type="button" data-share-pick="${i}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
-        ${problems.map(([id, , image], i) => { const entry = infoPages[id], url = `moeen.dev${entry.path}`; return `<article class="share__card" data-share-card="${i}"${i ? ' hidden' : ''}>
+        ${problems.map(([id, , image], i) => { const entry = infoPages[id], url = `deerapp.co${entry.path}`; return `<article class="share__card" data-share-card="${i}"${i ? ' hidden' : ''}>
           <div class="share__art"><img data-shot="${image}" src="/assets/shots2/${image}_${locale}_light.png" alt="" loading="lazy" decoding="async"></div>
           <div class="share__text"><h3>${L(entry.title)}</h3><p>${L(entry.lead)}</p>
             <div class="share__link"><bdi dir="ltr">${url}</bdi><button type="button" data-copy="https://${url}" data-copied="${t('نُسخ الرابط', 'Link copied')}">${t('انسخ الرابط', 'Copy link')}</button></div>
@@ -63,7 +63,7 @@ const pages = {
         <div class="co-cells co-cells--2">${items(0).map((item, i) => `<article class="aff-who">${iso(['people', 'chat'][i])}<h3>${L(item.title)}</h3><p>${L(item.body)}</p></article>`).join('')}</div></section>
 
       ${seam('cross')}
-      <section class="co-section">${h2(t('قبل أن توصي بمُعين', 'Before you recommend Moeen'), t('راجع ما يعمل اليوم وما سيأتي.', 'Check what works today and what’s coming.'))}
+      <section class="co-section">${h2(t('قبل أن توصي بدير', 'Before you recommend Deer'), t('راجع ما يعمل اليوم وما سيأتي.', 'Check what works today and what’s coming.'))}
         <div class="co-cells co-cells--3">${reads.map(([id, body]) => `<a class="co-link" href="${sitePages[id].path}"><h3>${L(sitePages[id].label)}</h3><p>${body}</p>${arrow}</a>`).join('')}</div></section>
 
       ${seam('dash')}
@@ -72,7 +72,7 @@ const pages = {
   },
 
   // ---- Support: a help palette, then the team's address -----------------------------------------------
-  support(locale, { questions }) {
+  support(locale, { questions, contactEmail = defaultTeamEmail }) {
     const { t, L, h1, h2, items } = kit('support', locale);
     const from = (page, index) => pageStories[page].blocks[index].items;
     const groups = [
@@ -101,10 +101,10 @@ const pages = {
       </section>
 
       ${seam('hatch')}
-      <section class="mailto"><div class="mailto__copy">${h2(t('راسل فريق مُعين', 'Write to the Moeen team'), t('إن لم تجد جوابك هنا.', 'If your answer isn’t here.'))}
-          <p class="mailto__subjects">${subjects.map((name) => `<a href="mailto:${EMAIL}?subject=${encodeURIComponent(name)}">${name}</a>`).join('')}</p></div>
-        <div class="mailto__card"><span class="mailto__stamp" aria-hidden="true">${mark()}</span><small>${t('إلى', 'To')}</small><a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <div><button type="button" class="btn btn--solid" data-copy="${EMAIL}" data-copied="${t('نُسخ العنوان', 'Address copied')}">${t('انسخ العنوان', 'Copy the address')}</button><a class="btn btn--ghost" href="mailto:${EMAIL}">${t('اكتب رسالة', 'Write an email')}</a></div></div>
+      <section class="mailto"><div class="mailto__copy">${h2(t('راسل فريق دير', 'Write to the Deer team'), t('إن لم تجد جوابك هنا.', 'If your answer isn’t here.'))}
+          <p class="mailto__subjects">${subjects.map((name) => `<a href="mailto:${contactEmail}?subject=${encodeURIComponent(name)}">${name}</a>`).join('')}</p></div>
+        <div class="mailto__card"><span class="mailto__stamp" aria-hidden="true">${mark()}</span><small>${t('إلى', 'To')}</small><a href="mailto:${contactEmail}" dir="ltr">${contactEmail}</a><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <div><button type="button" class="btn btn--solid" data-copy="${contactEmail}" data-copied="${t('نُسخ العنوان', 'Address copied')}">${t('انسخ العنوان', 'Copy the address')}</button><a class="btn btn--ghost" href="mailto:${contactEmail}">${t('اكتب رسالة', 'Write an email')}</a></div></div>
       </section>
     </div>`;
   },
@@ -129,7 +129,7 @@ const pages = {
       <section class="roles" aria-labelledby="roles-title">
         <div class="roles__table" aria-hidden="true"><div class="roles__head">${columns.map((name) => `<span>${name}</span>`).join('')}</div>
           ${widths.map((row) => `<div class="roles__row">${row.map((w) => `<span><i style="inline-size:${w}%"></i></span>`).join('')}</div>`).join('')}</div>
-        <div class="roles__empty"><h2 id="roles-title">${title(1)}</h2><h3>${t('لا توجد وظائف حالياً.', 'No jobs yet.')} ${L(notice.title)}</h3><p>${L(notice.body)}</p><a class="btn btn--ghost" href="/company/about/">${t('تعرّف على مُعين', 'Get to know Moeen')}${arrow}</a></div>
+        <div class="roles__empty"><h2 id="roles-title">${title(1)}</h2><h3>${t('لا توجد وظائف حالياً.', 'No jobs yet.')} ${L(notice.title)}</h3><p>${L(notice.body)}</p><a class="btn btn--ghost" href="/company/about/">${t('تعرّف على دير', 'Get to know Deer')}${arrow}</a></div>
       </section>
 
       ${seam('dots')}
@@ -140,7 +140,7 @@ const pages = {
           ${next.length ? `<ul class="build__next">${next.map((item) => `<li data-tone="${item.status}"><small><svg class="i" aria-hidden="true"><use href="#i-${stage[item.status][0]}"/></svg>${stage[item.status][1]}</small><h3>${L(item.title)}</h3><p>${L(item.summary)}</p></li>`).join('')}</ul>` : ''}
         </div></section>
 
-      <section class="vision"><div class="vision__head">${h2(t('رؤيتنا لمُعين', 'Our vision for Moeen'), t('ما نسعى إليه في كل إصدار.', 'What we aim for in each release.'))}</div>
+      <section class="vision"><div class="vision__head">${h2(t('رؤيتنا لدير', 'Our vision for Deer'), t('ما نسعى إليه في كل إصدار.', 'What we aim for in each release.'))}</div>
         <ol>${vision.map(([art, name, body], i) => `<li><span dir="ltr">0${i + 1}</span><img src="/assets/principles/${art}.svg" alt="" width="360" height="240" loading="lazy"><h3>${name}</h3><p>${body}</p></li>`).join('')}</ol></section>
     </div>`;
   },
@@ -152,7 +152,7 @@ pages.about = (locale, { feed }) => {
   const entry = infoPages.about;
   const parts = [
     [t('المشكلة في أدوات العمل اليوم', 'The problem with work tools today'), t('كثير من العمل يبدأ برسالة أو اجتماع، ثم يتفرّق. القرار في محادثة، والملف في مجلد، والمهمة في أداة أخرى. ومن سينفّذ العمل يبحث عمّا اتفق عليه الفريق قبل أن يبدأ. ثم دخل الذكاء الاصطناعي من خارج ذلك كله: يجيب عن الأسئلة، لكنه لا يعرف ما يجري في الفريق، ولا يرى الفريق ما يفعله.', 'A lot of work starts in a message or a meeting, then scatters. The decision sits in a chat, the file in a folder, the task in another tool. Whoever does the work has to find out what was agreed before they can begin. Then AI arrived from outside all of it: it answers questions, yet it doesn’t know what is happening in the team, and the team can’t see what it does.')],
-    [t('ما نبنيه', 'What we’re building'), t('مُعين مساحة عمل يتشاركها الناس ووكلاء الذكاء الاصطناعي. تجتمع فيها المهام والمحادثات والاجتماعات والبريد والملفات، ويعمل الجميع على السجلات نفسها. ما تنجزه من الواجهة يمكنك أن تفوّضه إلى وكيل ضمن صلاحياتك، وما يحتاج إلى قرار ينتظر موافقة إنسان، ويبقى أثره في سجل التدقيق.', 'Moeen is a workspace shared by people and AI agents. Tasks, chat, meetings, mail and files live together, and everyone works on the same records. What you do from the interface, you can delegate to an agent within your permissions. What needs a decision waits for a person, and its trace stays in the audit log.')],
+    [t('ما نبنيه', 'What we’re building'), t('دير مساحة عمل يتشاركها الناس ووكلاء الذكاء الاصطناعي. تجتمع فيها المهام والمحادثات والاجتماعات والبريد والملفات، ويعمل الجميع على السجلات نفسها. ما تنجزه من الواجهة يمكنك أن تفوّضه إلى وكيل ضمن صلاحياتك، وما يحتاج إلى قرار ينتظر موافقة إنسان، ويبقى أثره في سجل التدقيق.', 'Deer is a workspace shared by people and AI agents. Tasks, chat, meetings, mail and files live together, and everyone works on the same records. What you do from the interface, you can delegate to an agent within your permissions. What needs a decision waits for a person, and its trace stays in the audit log.')],
     [t('لماذا نبدأ بالعربية', 'Why we start with Arabic'), t('لأن الفريق الذي يعمل بالعربية يستحق أداة صُمّمت بلغته من البداية. نكتب كل شاشة بالعربية أولاً، ونبنيها من اليمين، ثم نتيحها بالإنجليزية لمن أرادها. ويعمل الفريق بلغتيه على المهام والمحادثات نفسها.', 'Because a team that works in Arabic deserves a tool designed in its language from the start. We write every screen in Arabic first and build it from the right, then offer it in English to anyone who prefers it. Both languages work on the same tasks and conversations.')],
   ];
   const record = feed?.commits ? contributionCalendar(feed, locale) : '';
@@ -160,7 +160,7 @@ pages.about = (locale, { feed }) => {
     <section class="letter"><img class="letter__bg" src="/assets/hero/meadow.webp" alt="" width="1536" height="1024"><div class="letter__fade" aria-hidden="true"></div>
       <header><span class="eyebrow">${L(entry.label)}</span><h1><span>${L(entry.title)}</span></h1></header>
       <article class="letter__paper">${parts.map(([name, body], i) => `<section><h2 data-plain><span dir="ltr">0${i + 1}</span>${name}</h2><p>${body}</p></section>`).join('')}
-        <footer><span class="letter__sign" aria-hidden="true" lang="ar" dir="rtl">مُعين</span><b>${t('فريق مُعين', 'The Moeen team')}</b><small dir="ltr">moeen.dev</small></footer></article></section>
+        <footer><span class="letter__sign" aria-hidden="true" lang="ar" dir="rtl">دير</span><b>${t('فريق دير', 'The Deer team')}</b><small dir="ltr">deerapp.co</small></footer></article></section>
     ${record ? `${seam('hatch')}${record}` : ''}
   </div>`;
 };
@@ -206,23 +206,23 @@ const AI_TOOLS = new Set(TOOLS.filter(tool => tool.category === 'ai').map(tool =
 function savings(tools, seats, rates) {
   const now = tools.reduce((sum, [, cents]) => sum + cents, 0) * seats * 12;
   const plan = tools.some(([id]) => AI_TOOLS.has(id)) ? 'pro' : seats > 3 ? 'plus' : 'free';
-  const moeen = rates[plan] * seats * 12;
-  return { now, plan, moeen, save: Math.max(0, now - moeen), share: now ? Math.min(100, Math.round((moeen / now) * 100)) : 0 };
+  const deer = rates[plan] * seats * 12;
+  return { now, plan, deer, save: Math.max(0, now - deer), share: now ? Math.min(100, Math.round((deer / now) * 100)) : 0 };
 }
 
-export function pricingPage(locale, { plans, lifetimePrice, questions, text, title, lead, label }) {
+export function pricingPage(locale, { plans, lifetimePrice, questions, text, title, lead, label, contactEmail = defaultTeamEmail }) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => pair[locale];
   const cta = `<a class="btn pr-btn" href="/waitlist/">${text.waitlist}</a>`;
   const about = {
-    free: t('لفريق صغير يبدأ العمل على مُعين.', 'For a small team getting started.'),
+    free: t('لفريق صغير يبدأ العمل على دير.', 'For a small team getting started.'),
     plus: t('لفريق يحتاج إلى أكثر من ثلاثة مقاعد.', 'For a team that needs more than three seats.'),
     pro: t('لفريق يفوّض عملاً إلى AI.', 'For a team that delegates work to AI.'),
   };
   const base = [t('الفرق والمهام', 'Teams and tasks'), t('المحادثات والاجتماعات', 'Chat and meetings'), t('الملفات والبريد', 'Files and email'), t('التكاملات', 'Integrations')];
   const privateSupport = t('دعم في مجموعة خاصة 7 أيام في الأسبوع', 'Private group support 7 days a week');
   const featureRequest = t('اطلب أي ميزة تحتاجها', 'Request any feature you’d like');
-  const featureRequestLink = `<a href="mailto:${EMAIL}?subject=${encodeURIComponent(t('اقتراح ميزة لمُعين', 'Moeen feature request'))}">${featureRequest}</a>`;
+  const featureRequestLink = `<a href="mailto:${contactEmail}?subject=${encodeURIComponent(t('اقتراح ميزة لدير', 'Deer feature request'))}">${featureRequest}</a>`;
   const supportChannels = `<span class="pr-plan__channels">
     <img src="/assets/logos/whatsapp.svg" alt="WhatsApp" width="16" height="16">
     <img src="/assets/logos/slack.svg" alt="Slack" width="16" height="16">
@@ -275,22 +275,22 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
           <p class="pr-plan__for">${t('تحديثات ودعم مدى الحياة.', 'Lifetime updates and support.')}</p>
         </header>
         <div class="pr-plan__cost"><p><strong>${money(lifetimePrice)}</strong><span>${t('دفعة واحدة', 'one-time payment')}</span></p></div>
-        <a class="btn pr-btn" href="mailto:${EMAIL}?subject=${encodeURIComponent(t('خطة مُعين مدى الحياة', 'Moeen Lifetime plan'))}">${t('استفسر عن الخطة', 'Ask about Lifetime')}</a>
+        <a class="btn pr-btn" href="mailto:${contactEmail}?subject=${encodeURIComponent(t('خطة دير مدى الحياة', 'Deer Lifetime plan'))}">${t('استفسر عن الخطة', 'Ask about Lifetime')}</a>
       </article>
     </section>
     <p class="pr-terms">${text.priceTerms}</p>
 
     ${seam('hatch')}
     <section class="calc" data-calc data-currency="${DEFAULT_CURRENCY}" data-plans="${plans.map((plan) => `${plan.id}:${plan.annual}`).join(',')}">
-      <div class="calc__tools"><h2><span>${t('احسب ما توفّره مع مُعين.', 'See what you save with Moeen.')}</span> <span class="dim">${t('ضع علامة على ما تدفعه اليوم.', 'Tick what you pay for today.')}</span></h2>
+      <div class="calc__tools"><h2><span>${t('احسب ما توفّره مع دير.', 'See what you save with Deer.')}</span> <span class="dim">${t('ضع علامة على ما تدفعه اليوم.', 'Tick what you pay for today.')}</span></h2>
         <ul>${TOOLS.map(({ id, name, category, cents, selected, logo = id }) => `<li><label><input type="checkbox" data-calc-tool="${id}"${selected ? ' checked' : ''}><img src="/assets/logos/${logo}.svg" alt="" width="18" height="18"${id === 'chatgpt' ? ' data-mono="chatgpt"' : ''}><span><b><bdi>${name}</bdi></b><small>${t(...TOOL_CATEGORIES[category])}</small></span></label><span class="calc__price" dir="ltr"><span data-calc-unit>$</span><input type="number" inputmode="numeric" min="0" max="${wholePrice(MAX_TOOL_PRICE, DEFAULT_CURRENCY)}" step="1" value="${wholePrice(cents, DEFAULT_CURRENCY)}" data-calc-price="${id}" data-calc-cents="${cents}" aria-label="${t(`سعر المقعد شهريًا في ${name}`, `${name} price per seat per month`)}" aria-describedby="calc-currency"></span></li>`).join('')}</ul>
-        <p>${t('أسعار إرشادية لكل مقعد شهرياً مع الفوترة السنوية، راجعناها في نوفمبر 2026. عدّلها إلى ما تدفعه فعلاً، فالخطط تختلف في ميزاتها ولا يغطي مُعين كل ميزة في كل أداة.', 'Guide prices per seat per month, billed yearly, checked in November 2026. Change them to what you actually pay: plans differ, and Moeen doesn’t cover every feature of every tool.')}</p></div>
+        <p>${t('أسعار إرشادية لكل مقعد شهرياً مع الفوترة السنوية، راجعناها في نوفمبر 2026. عدّلها إلى ما تدفعه فعلاً، فالخطط تختلف في ميزاتها ولا يغطي دير كل ميزة في كل أداة.', 'Guide prices per seat per month, billed yearly, checked in November 2026. Change them to what you actually pay: plans differ, and Deer doesn’t cover every feature of every tool.')}</p></div>
       <span id="calc-currency" class="page-sr">${DEFAULT_CURRENCY}</span>
       <div class="calc__result" aria-live="polite">
         <label class="calc__seats"><span>${t('عدد المقاعد', 'Seats')}</span><output data-calc-seats>${seatCount(10, locale)}</output><input type="range" min="1" max="100" value="10" data-calc-range aria-label="${t('عدد المقاعد', 'Seats')}"></label>
         <p class="calc__save"><small>${t('توفّر تقديراً في السنة', 'Estimated savings a year')}</small><strong data-calc-save dir="ltr">${formatPrice(start.save, DEFAULT_CURRENCY)}</strong></p>
         <div class="calc__bars"><div><p><span>${t('اشتراكاتك اليوم', 'Your subscriptions today')}</span><b data-calc-now dir="ltr">${formatPrice(start.now, DEFAULT_CURRENCY)}</b></p><i class="is-now" data-calc-bar-now></i></div>
-          <div><p><span>${t('مُعين', 'Moeen')} <em data-calc-plan>${L(plans.find((plan) => plan.id === start.plan).title)}</em></span><b data-calc-moeen dir="ltr">${formatPrice(start.moeen, DEFAULT_CURRENCY)}</b></p><i class="is-moeen" data-calc-bar style="inline-size:${start.share}%"></i></div></div>
+          <div><p><span>${t('دير', 'Deer')} <em data-calc-plan>${L(plans.find((plan) => plan.id === start.plan).title)}</em></span><b data-calc-deer dir="ltr">${formatPrice(start.deer, DEFAULT_CURRENCY)}</b></p><i class="is-moeen" data-calc-bar style="inline-size:${start.share}%"></i></div></div>
         <p class="calc__none" data-calc-none hidden>${t('بهذه الأرقام لا يظهر توفير. أضف أداة أو غيّر السعر.', 'These numbers show no saving. Add a tool or change a price.')}</p>
       </div>
     </section>
@@ -336,7 +336,7 @@ function updateSavings(calc) {
   calc.querySelector('[data-calc-range]').style.setProperty('--at', `${((seats - 1) / 99) * 100}%`);
   calc.querySelector('[data-calc-seats]').textContent = seatCount(seats, document.documentElement.lang);
   calc.querySelector('[data-calc-now]').textContent = formatPrice(result.now, currency);
-  calc.querySelector('[data-calc-moeen]').textContent = formatPrice(result.moeen, currency);
+  calc.querySelector('[data-calc-deer]').textContent = formatPrice(result.deer, currency);
   calc.querySelector('[data-calc-save]').textContent = formatPrice(result.save, currency);
   calc.querySelector('[data-calc-bar]').style.inlineSize = `${result.share}%`;
   calc.querySelector('[data-calc-bar-now]').style.inlineSize = result.now ? '100%' : '0';

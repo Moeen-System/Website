@@ -31,8 +31,8 @@ export function contributionCalendar({ commits, releases }, locale) {
   const maximum = Math.max(1, ...counts.map(({ count }) => count));
   const total = counts.reduce((sum, { count }) => sum + count, 0);
   const summary = t(
-    `${changeCount(total, locale)} على شيفرة مُعين من ${on.format(start)} إلى ${on.format(through)}`,
-    `${changeCount(total, locale)} to Moeen’s code from ${on.format(start)} to ${on.format(through)}`,
+    `${changeCount(total, locale)} على شيفرة دير من ${on.format(start)} إلى ${on.format(through)}`,
+    `${changeCount(total, locale)} to Deer’s code from ${on.format(start)} to ${on.format(through)}`,
   );
 
   const cells = '<i aria-hidden="true"></i>'.repeat(offset);

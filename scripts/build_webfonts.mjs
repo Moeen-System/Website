@@ -43,7 +43,7 @@ export async function buildWebfonts(root) {
       const length = lengths.getUint32(4 * index);
       const data = new Uint8Array(bytes, offset, length);
       offset += length;
-      return new FontFace('Moeen Thmanyah Sans', data, { weight });
+      return new FontFace('Deer Thmanyah Sans', data, { weight });
     });
     const loaded = await Promise.all(faces.map(face => face.load()));
     // A slow download must not reflow text the reader can already see.
