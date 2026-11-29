@@ -1,6 +1,13 @@
 // Runs in <head> before the first paint: applies the saved language and theme so the
 // page never flashes the wrong one. The docs share these keys.
 (function () {
+  // deerapp.co replaced moeen.dev. Render still answers the old name from this same site, so
+  // visitors continue on the same page at the new address. Every page's canonical link
+  // already names deerapp.co, which tells search engines to merge the two.
+  if (/(^|\.)moeen\.dev$/.test(location.hostname)) {
+    location.replace('https://deerapp.co' + location.pathname + location.search + location.hash);
+    return;
+  }
   var root = document.documentElement, locale = 'ar', theme = 'light', KEY = 'moeen.landing.locale';
   var savedLocale = null;
   try {

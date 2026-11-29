@@ -14,7 +14,7 @@ Each public page is a static page in each language:
 
 Crawlers read the page without running scripts, so the English text has to be in the HTML of its own address. Before this, English existed only after the language switch ran in the browser.
 
-- `public/assets/locale_paths.js` maps an Arabic path to its English twin and rewrites same-site links on English pages to stay in English. The build and the browser share it.
+- `public/assets/locale_paths.js` maps an Arabic path to its English twin and rewrites same-site links on English pages to stay in English. Every page folder gets a twin automatically; files with an extension, `/assets/` and `/waitlist/` do not. The build and the browser share it.
 - The landing page's English copy lives in `public/assets/landing_copy.js`, keyed by the `data-i18n` names in `public/index.html`. The build fails if an English string sits inside nested markup that it cannot swap.
 - The navigation and footer carry their English text in `data-nav-en` attributes; `englishChrome()` in `scripts/seo.mjs` writes it in statically for `/en/`.
 - Redirect stubs (`/product/data/`, `/ai/ai-moeen/`, docs section roots) carry `noindex` and a canonical link to their target.
@@ -61,6 +61,12 @@ Prices come from `plans` and `lifetimePrice` in `product_content.js`, the same s
 | `/docs/<section>/<slug>.md`, `/en/docs/<section>/<slug>.md` | Each docs page as clean Markdown with absolute links. |
 
 The facts in `llms.txt` come from the site's own data (plans, page copy, the docs release in `content/docs/sync.json`) and from the docs introduction. Keep them true: anything planned stays under Coming soon. The build fails if these files contain an en or em dash.
+
+## The old moeen.dev address
+
+Render still answers `moeen.dev` and `www.moeen.dev` from this site, so without a redirect the whole site was live twice. `prefs.js` now sends any visitor on a moeen.dev name to the same page, query and anchor on `https://deerapp.co`, and every page's canonical link already names deerapp.co, so search engines merge the two. `app.moeen.dev` is a separate App compatibility origin and is not affected.
+
+A server-side 301 is stronger, because crawlers that do not run scripts see it too. To add one, remove the two moeen.dev domains from this Render service, attach them to a small separate static site whose only rule redirects `/*` to `https://deerapp.co/*` with a 301, and confirm the path is kept. Leave `app.moeen.dev` as it is.
 
 ## After a production deploy
 
