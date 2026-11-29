@@ -42,7 +42,7 @@ export function buildFooter(page = 'home') {
       ${group(text('الموارد', 'Resources'), resources.map(id => link(id, page)).join('') + extras)}
       ${groups.filter(item => item.id === 'company').map(menuColumn).join('')}
     </nav>
-    <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('/waitlist/', text('قائمة الانتظار', 'Waitlist'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))}</div>
+    <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('https://app.deerapp.co/signup', text('إنشاء حساب', 'Create account'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))}</div>
     <div class="footer-socials">${socials.map(([name, mark]) => `<button type="button" disabled aria-label="${name}" title="${name}">${mark}</button>`).join('')}</div></div>
     <p class="footer-legal">${label(text('أسماء المنتجات وشعاراتها علامات تجارية لمالكيها.', 'Product names and logos are trademarks of their owners.'))}</p>
     <p class="footer-word" aria-hidden="true" lang="ar" dir="rtl"><span></span></p></div></footer>`;

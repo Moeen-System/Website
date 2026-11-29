@@ -55,7 +55,7 @@ export function kit(page, locale) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => esc(pair?.[locale] ?? pair?.ar ?? '');
   const entry = infoPages[page], blocks = pageStories[page]?.blocks ?? [];
-  const cta = `<a class="btn btn--solid btn--lg" href="/waitlist/"><span>${t('انضم إلى قائمة الانتظار', 'Join the waitlist')}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>`;
+  const cta = `<a class="btn btn--solid btn--lg" href="https://app.deerapp.co/signup"><span>${t('جرّب دير', 'Try Deer')}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>`;
   const heading = (tag, lead, rest) => {
     const ink = stop(lead);
     return `<${tag}><span>${ink}</span>${rest ? ` <span class="dim">${rest}</span>` : ''}</${tag}>`;
@@ -172,7 +172,7 @@ const pages = {
       ${seam('cross')}
       <section class="fp-scene"><div>${h2(title(0))}<p>${L(blocks[0]?.body)}</p></div>${shot('mod_chat', t('نقاش في قناة المنتج يتضمّن ردًا من AI', 'The product channel with a team discussion and an AI reply'))}</section>
 
-      <a class="ch-cta" href="/waitlist/"><span>${t('اكتب أول رسالة لفريقك في دير', 'Write your team’s first message in Deer')}</span><span class="ch-cta__send">${t('انضم إلى قائمة الانتظار', 'Join the waitlist')}${ic('send')}</span></a>
+      <a class="ch-cta" href="https://app.deerapp.co/signup"><span>${t('اكتب أول رسالة لفريقك في دير', 'Write your team’s first message in Deer')}</span><span class="ch-cta__send">${t('جرّب دير', 'Try Deer')}${ic('send')}</span></a>
     </div>`;
   },
 

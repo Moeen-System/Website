@@ -69,7 +69,7 @@ export function buildNavigation(page = 'home') {
     </details>`;
   };
   const login = { ar: 'تسجيل الدخول', en: 'Sign in' };
-  const cta = { ar: 'انضم إلى قائمة الانتظار', en: 'Join the waitlist' };
+  const cta = { ar: 'جرّب دير', en: 'Try Deer' };
   return `<header class="nav">
     <div class="wrap nav__bar">
       <a class="skip-link" href="#${page === 'home' ? 'top' : 'main'}">${label({ ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' })}</a>
@@ -82,7 +82,7 @@ export function buildNavigation(page = 'home') {
         <button type="button" class="icon-btn" data-language aria-label="Switch to English"><span aria-hidden="true" data-nav-en="ع">EN</span></button>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="التبديل إلى المظهر الداكن">${icon('moon', 'i i--moon')}${icon('sun', 'i i--sun')}</button>
         <a class="btn btn--ghost nav__login" href="https://app.deerapp.co/">${label(login)}</a>
-        <a class="btn btn--solid nav__cta" href="/waitlist/">${label(cta)}<span class="btn__arrow" aria-hidden="true">${icon('arrow', 'i i--xs flip')}</span></a>
+        <a class="btn btn--solid nav__cta" href="https://app.deerapp.co/signup">${label(cta)}<span class="btn__arrow" aria-hidden="true">${icon('arrow', 'i i--xs flip')}</span></a>
         <button type="button" class="icon-btn nav__toggle" aria-expanded="false" aria-controls="sheet" ${aria({ ar: 'القائمة', en: 'Menu' })}><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
     </div>
@@ -91,7 +91,7 @@ export function buildNavigation(page = 'home') {
       <div class="wrap sheet__list">
         ${navigation.map(mobileItem).join('')}
         <a href="https://app.deerapp.co/">${label(login)}</a>
-        <a class="btn btn--solid" href="/waitlist/">${label(cta)}</a>
+        <a class="btn btn--solid" href="https://app.deerapp.co/signup">${label(cta)}</a>
       </div>
     </nav>
   </header>`;

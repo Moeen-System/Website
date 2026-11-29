@@ -213,7 +213,7 @@ function savings(tools, seats, rates) {
 export function pricingPage(locale, { plans, lifetimePrice, questions, text, title, lead, label, contactEmail = defaultTeamEmail }) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => pair[locale];
-  const cta = `<a class="btn pr-btn" href="/waitlist/">${text.waitlist}</a>`;
+  const cta = `<a class="btn pr-btn" href="https://app.deerapp.co/signup">${text.trial}</a>`;
   const about = {
     free: t('لفريق صغير يبدأ العمل على دير.', 'For a small team getting started.'),
     plus: t('لفريق يحتاج إلى أكثر من ثلاثة مقاعد.', 'For a team that needs more than three seats.'),
