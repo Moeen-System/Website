@@ -155,6 +155,8 @@ The client sees only the tasks you can see, including private teams you belong t
 
 ## Approve a request {#approve-a-request}
 
+You can also decide in **Actions**, under **Approvals**. For a write that does not require approval, see [retry keys](/docs/connect/mcp_tools/#retry-writes).
+
 When a client asks to delete a task, an **Approval requests** section appears on the **Connections** tab of the person who created the connection. Each request shows **Delete task**, the task title and the client name.
 
 Select **Approve deletion** or **Reject**. After you approve, the request shows **Approved. The client can retry the call.** The client then repeats the same call with the approval ID. A request expires 15 minutes after the client made it.
@@ -178,7 +180,7 @@ Every connection created, every revocation and every tool call is recorded in th
 - **Choose the least access.** Use **Read** unless the client really needs to change tasks.
 - **Access follows you.** A connection stops working if you leave the workspace, if your MCP access is removed, or if the workspace requires two-step verification and you have not set it up.
 - **Browser pages cannot borrow it.** Deer refuses MCP requests sent by web pages on other sites.
-- **Limits.** The MCP endpoint accepts up to 120 requests a minute from one network address, and each request body can be up to 64 KB.
+- **Limits.** The MCP endpoint accepts up to 120 requests a minute from one network address, and each request body can be up to 15,029,592 bytes.
 
 :::cards
 - [MCP tools](/docs/connect/mcp_tools/) Every tool, its input and the approval retry.

@@ -41,6 +41,7 @@ A few rules apply to every invitation:
 - An address can have only one pending invitation in a workspace. Someone who is already a member cannot be invited again.
 - Sending an invitation does not give access. The person joins only when they accept.
 - Pending invitations take up seats. On the Free plan, the owner, every member and every unexpired invitation count toward the limit of three seats. When the workspace is full, Deer refuses new invitations. See [Billing](/docs/admin/billing/#seats).
+- During first workspace setup, use **Invite more** after sending to add another batch within the available seats. An invitation accepted in **Deer notifications** appears in the workspace member list.
 
 You can also invite people while you set up a new workspace. The setup flow has its own invitation step and uses the same rules.
 

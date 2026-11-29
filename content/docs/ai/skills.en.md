@@ -68,15 +68,11 @@ There are two ways to put a skill to work.
 
 Add the skill under **Skills** when you create or edit an [AI agent](/docs/ai/agents/). The agent applies it whenever it is relevant to a request. This suits skills you want used every time, such as a house style for minutes.
 
-### Name it in your request {#name-it-in-a-request}
+### Choose skills for a request {#name-it-in-a-request}
 
-In any conversation with AI, type `@` and choose the skill from the list, or name it in your words. For example: "Use the Weekly team update skill for the Mobile team." AI reads the skill and follows its instructions for that request.
+In an AI conversation, open **Skills** in the composer, choose from the enabled skills you can use, then send your request. Deer checks access when you send and when the request starts. Choose skills for this request, or attach a skill to an agent if you want the agent to use it in future work.
 
-AI applies a skill only when you ask for it or when it is attached to the agent you are using. It does not pick up skills on its own.
-
-**Use with AI** on a skill opens AI beside the page. Name the skill in your request so AI applies it.
-
-Only enabled skills appear in the `@` list. Turn a disabled skill back on to use it again.
+You can name a skill in your prompt. To attach its instructions to this request explicitly, select it through **Skills**.
 
 ## Write a good skill {#write-a-good-skill}
 

@@ -84,6 +84,8 @@ An approval is bound to the exact request: the action, its arguments and the cur
 - **AI** shows the proposed action in the conversation. The person who asked approves or rejects it there.
 - **MCP** returns `MCP_APPROVAL_REQUIRED` with an approval id. The connection owner decides in Settings, and the client retries with the id. See [MCP tools](/docs/connect/mcp_tools/#approval-flow).
 
+The AI requester or MCP connection owner can review their pending requests in **Actions**, under **Approvals**.
+
 ## Audit events {#audit-events}
 
 Every attempt to run an action writes an audit event, including attempts that are refused:
@@ -102,7 +104,7 @@ Each event records the action id, the person, the actor kind and, for AI and MCP
 
 The Deer interface sends a unique key with every write. If the same key arrives again with the same input, for example after a network retry, Deer returns the stored result instead of running the action twice. The same key with different input is refused with `IDEMPOTENCY_CONFLICT`.
 
-MCP tool calls do not carry an idempotency key, so a repeated call runs again. Deletion is protected by its one-time approval id. For other writes, see [Retries and idempotency](/docs/developers/errors_and_approvals/#retries).
+MCP write tools that run without approval accept an optional key to deduplicate calls from the same connection for 24 hours. Deletion uses a single-use approval ID. See [Retry a write](/docs/connect/mcp_tools/#retry-writes).
 
 Work that leaves Deer, such as sending mail or running an app tool, is never retried automatically when its outcome is uncertain. It is flagged for a person to check.
 

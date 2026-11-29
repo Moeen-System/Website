@@ -61,7 +61,7 @@ The command palette searches across the workspace: members, channels and convers
 
 Every page has the same controls at the top:
 
-- **Notifications** (the bell) opens your notifications. A dot means you have unread ones.
+- **Deer notifications** (the bell) opens account notices. A dot means you have unread notices.
 - **Ask AI** opens AI in the side panel. The shortcut is <kbd>⌘</kbd> <kbd>J</kbd> (<kbd>Ctrl</kbd> <kbd>J</kbd> on Windows).
 - An arrow opens the side panel or a separate window for a page.
 
@@ -83,14 +83,15 @@ Deer works fully in Arabic and English. Switch from:
 
 The interface and its direction change immediately. The theme can be **Light**, **Dark** or **System**, which follows your device. These choices are saved on the device you are using.
 
+### Interface colors {#interface-colors}
+
+In **Settings**, open **Appearance & language**, then **Interface colors**. Under **My colors**, follow the workspace defaults or set your own primary button color and optionally apply it to the sidebar. Owners and admins can set **Workspace defaults** for people who follow them.
+
 ## Notifications {#notifications}
 
-There are two places to follow what happens:
-
-- **Notifications**, from the bell in the page header, collects direct messages, mentions, replies and updates to your work. Filter by **All**, **Unread**, **Messages** or **Work**, and select **Mark all as read** when you are done.
-- **Actions**, in the sidebar, focuses on work that needs you: updates to tasks, teams and meetings, and workspace invitations. Chat messages and AI approval requests reach you in **Notifications**.
-
-Choose which messages alert you in **Settings**, under **Notifications**. The desktop app can also show system notifications; see [Desktop app](/docs/get_started/desktop_app/#notifications).
+- **Deer notifications** in the bell collects workspace access invitations, Deer updates, service notices and billing notices.
+- **Actions** in the sidebar shows task, team and meeting updates, workspace invitations and approval requests.
+- **Chat** shows messages, replies and mention indicators. Set message alerts in **Settings**, then **Notifications**. The desktop app can also show [system notices](/docs/get_started/desktop_app/#notifications).
 
 ## Settings {#settings}
 

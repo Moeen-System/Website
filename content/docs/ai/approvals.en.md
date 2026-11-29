@@ -47,7 +47,7 @@ A workspace owner or admin can also turn on **Require approval for AI write acti
 When AI reaches an action that needs approval, its reply shows a card such as **Proposed task**, **Proposed change** or **Proposed action**, with the details it will use and the note **Nothing happens until you approve.** Above the message box, **Waiting for your approval** names the action. Select **Review** to jump to the card.
 
 #### Find it later in Actions
-If you step away, the request waits for you. It reaches you in **Notifications** (the bell in the page header) and on Home under **Waiting for your decision**. Open it to go back to the conversation and decide there.
+Open **Actions**, then **Approvals**, to find requests waiting for your decision. Review and decide there, or return to the card in the conversation.
 
 #### Decide
 Select **Approve** to run exactly the action on the card. Select **Reject** to skip it. AI continues the rest of the request without that step and tells you where things stand.

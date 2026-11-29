@@ -43,6 +43,8 @@ Open **Settings** and choose **AI control and usage**. Every member can see this
 
 A warning appears when usage reaches the alert threshold: **Usage reached this workspace's alert threshold.** At the limit it reads **The workspace reached its monthly token limit.**
 
+Deer checks Pro eligibility when you use AI. If the workspace moves to Free, requests and indexing pause until it returns to Pro. See [What happens if a payment is missed](/docs/admin/billing/#missed-payments).
+
 ## Workspace controls {#workspace-controls}
 
 Workspace owners and admins can change these settings in **AI control and usage**.

@@ -15,7 +15,7 @@ Actions shows changes to work you can open:
 - Updates to meetings on your calendar, including meetings from a connected calendar.
 - Invitations to join another workspace, sent to your email address.
 
-Your own changes do not appear. Chat messages, mentions and replies stay in [Chat](/docs/workspace/chat/) and in [Notifications](#notifications), not in Actions.
+Your own changes do not appear. Chat messages, mentions and replies stay in [Chat](/docs/workspace/chat/).
 
 ## Read the feed {#read-the-feed}
 
@@ -35,7 +35,7 @@ Use the tabs at the top of the page:
 | **Unread** | Only what you have not read, with a count. |
 | **Tasks** | Updates about tasks and teams. |
 | **Meetings** | Updates about meetings. |
-| **Approvals** | Approval items. |
+| **Approvals** | Pending AI and MCP requests you can decide. |
 | **Workspace invitations** | Invitations to join other workspaces, with a count. |
 
 ## Mark items read {#mark-read}
@@ -51,13 +51,9 @@ An invitation shows the workspace name and logo, the role you will have (**Admin
 
 ## Notifications {#notifications}
 
-The bell in the page header opens **Notifications**, a personal list that complements Actions. It holds direct messages, mentions, replies, tasks assigned to you, meeting changes, approval requests, reminders and invitations.
+The bell in the page header opens **Deer notifications**. It shows workspace access invitations, Deer updates, service notices and billing notices. Filter by **Access**, **Updates**, **Service** or **Unread**. You can accept an invitation from the bell or from **Workspace invitations** in Actions.
 
-- Use the **All**, **Unread**, **Messages** and **Work** tabs to narrow the list.
-- Select **Mark as read** or **Mark as unread** on any item, or **Mark all as read**.
-- Select **Notification settings** to choose what you hear about.
-
-The same unread items feed **Needs you** on [Home](/docs/workspace/home/#needs-you).
+Direct messages, mentions, replies and reminders are available through **Chat** and **Home** as appropriate. Look in **Actions** for approval requests.
 
 ## Approve or reject non-human work {#approve-or-reject}
 
@@ -69,10 +65,10 @@ When AI needs your approval, it stops before the action runs:
 
 :::steps
 #### Notice the request
-You get an **Approval requested** notification, and it appears on Home under **Waiting for your decision**. In the conversation, a **Waiting for your approval** strip sits above the message box.
+Open **Actions**, then **Approvals**, for the AI requests waiting for you. In the conversation, **Waiting for your approval** appears above the message box.
 
 #### Review the card
-Open the notification or select **Review**. The card shows exactly what AI will do and says **Nothing happens until you approve.**
+Open the card in Actions or select **Review** in the conversation. The card shows the proposed action and its inputs.
 
 #### Decide
 Select **Approve** to let the action run, or **Reject** to stop it. AI continues the conversation with the result.
@@ -87,7 +83,7 @@ AI always waits for approval before an external action, a deletion, an admin act
 An MCP client, such as Claude Desktop or Cursor, can ask to delete a task. Deer does not delete it straight away:
 
 1. The client receives a response that the action is waiting for approval in Deer.
-2. The person who owns the MCP connection opens **Settings → MCP**. Under **Approval requests**, each request shows the task and the client name.
+2. The MCP connection owner opens **Actions**, then **Approvals**, or returns to **Approval requests** in **Settings**, then **MCP**.
 3. Select **Approve deletion** or **Reject**. After approval, the card reads **Approved. The client can retry the call.**
 
 A request expires after 15 minutes. See [MCP](/docs/connect/mcp/) for how clients retry an approved call.

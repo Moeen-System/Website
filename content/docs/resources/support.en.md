@@ -31,6 +31,12 @@ The [Support page](/company/support/) on the Deer website has common help topics
 
 See the [pricing page](/pricing/) for the full comparison.
 
+### Open a Deer Support channel {#deer-support}
+
+In a Plus or Pro workspace, choose **Deer Support** in the sidebar and consent to opening a channel shared with the support team. The person who opened it, workspace owners and admins, and authorized Deer support staff can read and respond. The workspace's other conversations and files stay outside this channel.
+
+If the workspace moves to Free, an existing support channel stays open for one month from the downgrade. Messaging and history are then locked until renewal.
+
 ## Report a bug {#report-a-bug}
 
 A good report lets us reproduce the problem quickly. Include:

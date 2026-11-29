@@ -117,7 +117,7 @@ The response is the same whether the address is new or already on the list, so t
 
 | Interface | Request rate | Body size |
 | --- | --- | --- |
-| MCP endpoint | 120 requests a minute from one network address | 64 KB |
+| MCP endpoint | 120 requests a minute from one network address | 15,029,592 bytes |
 | Public actions `POST` | 10 requests a minute from one network address | 2 KB |
 
 MCP responses and public `POST` responses are marked `Cache-Control: no-store`. A request over a limit is refused with `429` or `413`. See [Errors and approvals](/docs/developers/errors_and_approvals/).

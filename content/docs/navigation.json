@@ -93,6 +93,7 @@
         "audit_log",
         "billing",
         "data_and_privacy",
+        "move_from_pumble",
         "security"
       ],
       "description": {
