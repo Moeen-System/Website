@@ -13,7 +13,7 @@ content/docs/
 
 Every page exists in both languages with the same claims, the same headings in the same order and the same heading ids. Arabic is written first, from meaning, following the App repository's Arabic natural writing skill. It is not a word-for-word translation of the English.
 
-A page is published at `/docs/<section>/<slug>/`. Section and slug ids are snake_case; URLs use them as they are.
+A page is published at `/docs/<section>/<slug>/` in Arabic and `/en/docs/<section>/<slug>/` in English. Both addresses carry both languages for the in-page search; the address decides which one shows. Each page is also published as plain Markdown at `/docs/<section>/<slug>.md` and `/en/docs/<section>/<slug>.md` for AI assistants. Section and slug ids are snake_case; URLs use them as they are.
 
 ## Who reads it
 
