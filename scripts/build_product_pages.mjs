@@ -1,6 +1,7 @@
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, escape, hasStory, pageLead, pages, pageTitle, renderContent, validFeed } from '../public/assets/product_content.js';
+import { comparisonPages } from '../public/assets/comparison_content.js';
 import { sitePages } from '../public/assets/site_content.js';
 import { buildNavigation } from './build_navigation.mjs';
 
@@ -39,6 +40,7 @@ ${fontScript}
 <link rel="stylesheet" href="/assets/feature_pages.css">
 <link rel="stylesheet" href="/assets/workspace_pages.css">
 <link rel="stylesheet" href="/assets/company_pages.css">
+${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/comparison_page.css">' : ''}
 ${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
 </head>
@@ -99,5 +101,5 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     await mkdir(root + 'dist/' + from, { recursive: true });
     await writeFile(root + 'dist/' + from + '/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${name} · Deer</title><link rel="canonical" href="https://deerapp.co${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${name}</a></body></html>`);
   }));
-  console.log(`Built ${productPages.length} product, company and resource pages.`);
+  console.log(`Built ${productPages.length} product, company, comparison and resource pages.`);
 }
