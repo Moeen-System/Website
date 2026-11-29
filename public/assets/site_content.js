@@ -24,7 +24,7 @@ export const infoPages = {
     related: ['tasks', 'data'],
   },
   data: {
-    path: '/product/data/', label: pair('الملفات', 'Files'), teaser: pair('ملفات ومجلدات بصلاحيات واضحة', 'Files, folders, and access controls'),
+    path: '/product/storage/', label: pair('التخزين', 'Storage'), teaser: pair('ملفات ومجلدات بصلاحيات واضحة', 'Files, folders, and access controls'),
     title: pair('احتفظ بملفات العمل بجانب الفريق.', 'Keep work files with the team.'),
     lead: pair('رتّب الملفات في مجلدات، واعرضها من مساحة العمل، وحدّد من يستطيع الوصول إليها.', 'Organize files in folders, preview them in the workspace, and control who can open them.'),
     image: image('ai_scene_library', 1324, 900, 'ملفات عمل منظّمة في مكتبة دير', 'Work files organized in the Deer library'),
