@@ -33,19 +33,19 @@ export function layout(locale, theme = 'light') {
   const shot = (name, alt, eager) => capture(name, alt, locale, theme, eager);
   const hero = (page, image, alt) => `<header class="lp-hero">
       <p class="lp-eyebrow">${L(infoPages[page].label)}</p>
-      <h1 data-plain>${L(infoPages[page].title)}</h1>
+      <h1>${L(infoPages[page].title)}</h1>
       <p class="lp-lead">${L(infoPages[page].lead)}</p>
       <div class="lp-actions">${cta()}<a class="btn btn--ghost btn--lg" href="https://app.deerapp.co/">${t('تسجيل الدخول', 'Sign in')}</a></div>
       <figure class="lp-frame">${shot(image, alt, true)}</figure>
     </header>`;
-  const text = (title, body) => `<div class="lp-text"><h2 data-plain>${title}</h2><p>${body}</p></div>`;
+  const text = (title, body) => `<div class="lp-text"><h2>${title}</h2><p>${body}</p></div>`;
   // A crop: the capture sits inside a soft panel and runs off its far edge.
   const crop = (name, alt, kind = '') => `<figure class="${['lp-crop', ...kind.split(' ').filter(Boolean).map((k) => `lp-crop--${k}`)].join(' ')}">${shot(name, alt)}</figure>`;
   const split = (title, body, name, alt, kind = '', flip = false) => `<section class="lp-sec lp-split${flip ? ' lp-split--flip' : ''}">${text(title, body)}${crop(name, alt, kind)}</section>`;
   const wide = (title, body, name, alt, kind = 'wide') => `<section class="lp-sec">${text(title, body)}${crop(name, alt, kind)}</section>`;
   const pair = (title, body, cards) => `<section class="lp-sec">${text(title, body)}<div class="lp-pair">${cards.map(([name, alt, head, line, kind = '']) => `<article>${crop(name, alt, `card ${kind}`)}<h3>${head}</h3><p>${line}</p></article>`).join('')}</div></section>`;
-  const list = (title, items) => `<section class="lp-sec lp-more"><h2 data-plain>${title}</h2><ul class="lp-list">${items.map(([head, line]) => `<li><h3>${head}</h3><p>${line}</p></li>`).join('')}</ul></section>`;
-  const end = (title) => `<section class="lp-end"><h2 data-plain>${title}</h2>${cta()}</section>`;
+  const list = (title, items) => `<section class="lp-sec lp-more"><h2>${title}</h2><ul class="lp-list">${items.map(([head, line]) => `<li><h3>${head}</h3><p>${line}</p></li>`).join('')}</ul></section>`;
+  const end = (title) => `<section class="lp-end"><h2>${title}</h2>${cta()}</section>`;
   return { t, L, hero, split, wide, pair, list, end, shot, text, crop };
 }
 

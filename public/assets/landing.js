@@ -1,5 +1,5 @@
 import { initNavigation } from './navigation.js';
-import { swash } from './swash.js';
+import { swashHeading } from './swash.js';
 
 // Landing page. Arabic is the static HTML; English comes from this file. The switches swap
 // words, labels, artwork and the real product captures. Menus and answers animate;
@@ -189,7 +189,7 @@ function render() {
     if (node.textContent !== text) node.textContent = text;
   });
   document.querySelectorAll('[data-i18n-label]').forEach((node) => { node.setAttribute('aria-label', pick(node.dataset.i18nLabel, AR.label)); });
-  if (locale === 'ar') document.querySelectorAll(SWASH).forEach((node) => { node.innerHTML = swash(node.innerHTML); });
+  if (locale === 'ar') document.querySelectorAll('main :is(h1, h2, h3, caption)').forEach(swashHeading);
   document.querySelectorAll('[data-i18n-alt]').forEach((node) => { node.alt = pick(node.dataset.i18nAlt, AR.alt); });
   document.querySelectorAll('img[data-light]').forEach((node) => { const src = node.dataset[theme]; if (!node.src.endsWith(src)) node.src = src; });
   document.querySelectorAll('img[data-shot]').forEach((node) => {
@@ -199,8 +199,6 @@ function render() {
   renderNavigation(locale, theme);
   root.classList.remove('i18n-pending');
 }
-// The headers that close on Thmanyah's swash in Arabic (swash.js).
-const SWASH = 'main h1, main h2, .work-chapter__main h3';
 // Language and theme changes crossfade where the browser supports view transitions.
 const change = (update) => { if (document.startViewTransition && !still.matches) document.startViewTransition(() => { update(); render(); }); else { update(); render(); } };
 const switchLanguage = () => change(() => { locale = locale === 'ar' ? 'en' : 'ar'; save('moeen.landing.locale', locale); });

@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { escape, render } from './docs_markdown.mjs';
+import { arabicWordmark, swashHeaders } from '../public/assets/swash.js';
 
 // The App release the docs describe; the docs update records it in content/docs/sync.json.
 const sync = JSON.parse(await readFile(new URL('../content/docs/sync.json', import.meta.url), 'utf8'));
@@ -84,7 +85,7 @@ async function loadPages(root) {
 function brand() {
   return `<a class="brand" href="/docs/" ${biAttr('aria-label', pair('دليل دير', 'Deer documentation'))}>
     <span class="brand__mark" aria-hidden="true"><img class="brand__outline" src="/assets/brand/mark_outline_white.svg" alt="" width="17" height="22"><img class="brand__fill" src="/assets/brand/mark_white.svg" alt="" width="17" height="22"></span>
-    <span class="brand__name">${bi(ui.brand)}</span><span class="brand__rule" aria-hidden="true"></span><span class="brand__docs">${bi(ui.docs)}</span>
+    <span class="brand__name wordmark">${bi({ ...ui.brand, ar: arabicWordmark })}</span><span class="brand__rule" aria-hidden="true"></span><span class="brand__docs">${bi(ui.docs)}</span>
   </a>`;
 }
 
@@ -367,7 +368,7 @@ export async function buildDocs(root, fontScript = '') {
   }
   const out = root + 'dist/docs/';
   await mkdir(out, { recursive: true });
-  const withFont = html => html.replace('<!-- THMANYAH_WEBFONT -->', fontScript);
+  const withFont = html => swashHeaders(html).replace('<!-- THMANYAH_WEBFONT -->', fontScript);
   await writeFile(out + 'index.html', withFont(homePage(sections, symbols)));
   await Promise.all(order.map(async page => {
     await mkdir(root + 'dist' + page.url, { recursive: true });

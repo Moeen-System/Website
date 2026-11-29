@@ -1,7 +1,9 @@
+import { arabicWordmark } from '../public/assets/swash.js';
 import { navigation, sitePages } from '../public/assets/site_content.js';
 import { escape, icon } from '../public/assets/product_content.js';
 
 export const label = (text, tag = 'span') => `<${tag} data-nav-en="${escape(text.en)}">${escape(text.ar)}</${tag}>`;
+export const textWordmark = () => `<span class="wordmark" data-nav-en="Deer">${arabicWordmark}</span>`;
 export const aria = text => `aria-label="${escape(text.ar)}" data-nav-en-label="${escape(text.en)}"`;
 const current = (id, page) => id === page ? ' aria-current="page"' : '';
 
@@ -78,7 +80,7 @@ export function buildNavigation(page = 'home') {
       <a class="skip-link" href="#${page === 'home' ? 'top' : 'main'}">${label({ ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' })}</a>
       <a class="nav__logo" href="/" ${aria({ ar: 'دير، الصفحة الرئيسية', en: 'Deer home' })}>
         <img width="17" height="22" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt="">
-        ${label({ ar: 'دير', en: 'Deer' })}
+        ${textWordmark()}
       </a>
       <nav class="nav__menu" ${aria(controls)}>${navigation.map(navItem).join('')}</nav>
       <div class="nav__end">
