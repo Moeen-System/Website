@@ -41,13 +41,12 @@ ${fontScript}
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true">${symbols}</svg>
 ${buildNavigation(page)}
-${page === 'docs' ? '<main id="main" class="section product-page product-page--empty" tabindex="-1" data-product-content></main>' : `
 <main id="main" class="section product-page${hasStory(page) ? ' product-page--story' : ''}" tabindex="-1">
   <div class="wrap product-page__wrap">
     <div data-product-content>${renderContent(page, 'ar', context)}</div>
     ${page === 'roadmap' ? `<noscript><p class="page-status"><a href="${escape(origin)}/roadmap.json">خريطة الطريق بصيغة JSON</a></p></noscript>` : ''}
   </div>
-</main>`}
+</main>
 ${buildFooter(page)}
 <script type="application/json" id="product-data">${data}</script>
 </body>
@@ -83,7 +82,9 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
   const commits = JSON.parse(await readFile(root + 'scripts/commit_log.json', 'utf8'));
   const activity = { releases, commits };
   const feeds = { roadmap, changelog, join: roadmap, about: activity };
-  await Promise.all(pages.map(async page => {
+  // The docs have their own builder: scripts/build_docs.mjs.
+  const productPages = pages.filter(page => page !== 'docs');
+  await Promise.all(productPages.map(async page => {
     const folder = root + 'dist' + sitePages[page].path;
     await mkdir(folder, { recursive: true });
     await writeFile(folder + 'index.html', pageDocument(page, { origin, contactEmail, feed: feeds[page] ?? null, ...(page === 'changelog' ? { activity, captureNames } : {}) }, symbols, fontScript));
@@ -92,5 +93,5 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
   const oldAssistant = root + 'dist/ai/ai-moeen';
   await mkdir(oldAssistant, { recursive: true });
   await writeFile(oldAssistant + '/index.html', '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>AI · Deer</title><link rel="canonical" href="https://deerapp.co/ai/assistant/"><meta http-equiv="refresh" content="0; url=/ai/assistant/"></head><body><a href="/ai/assistant/">AI</a></body></html>');
-  console.log(`Built ${pages.length} product, company and resource pages.`);
+  console.log(`Built ${productPages.length} product, company and resource pages.`);
 }

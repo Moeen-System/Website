@@ -1,6 +1,7 @@
 import { buildFooter } from './build_footer.mjs';
 import { buildNavigation } from './build_navigation.mjs';
 import { buildProductPages } from './build_product_pages.mjs';
+import { buildDocs } from './build_docs.mjs';
 import { buildWebfonts } from './build_webfonts.mjs';
 import { swashHeaders } from '../public/assets/swash.js';
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
@@ -48,3 +49,4 @@ for(const [tag,key]of [['h1','headline'],['p','lead'],['label','label'],['button
 await writeFile(root+'dist/waitlist/index.html',html.replace('<!-- THMANYAH_WEBFONT -->', fontScript));
 console.log('Built the Deer landing page and the waitlist page with the public enrollment action.');
 await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail);
+await buildDocs(root, fontScript);

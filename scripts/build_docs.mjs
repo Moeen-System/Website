@@ -1,0 +1,393 @@
+import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { escape, render } from './docs_markdown.mjs';
+
+// The App release the docs describe; the docs update records it in content/docs/sync.json.
+const sync = JSON.parse(await readFile(new URL('../content/docs/sync.json', import.meta.url), 'utf8'));
+const VERSION = sync.app_version;
+const ORIGIN = 'https://deerapp.co';
+const EDIT = 'https://github.com/Moeen-System/Website/edit/main/content/docs/';
+const LOCALES = ['ar', 'en'];
+const sectionIcons = { spark: 'rocket', grid: 'grid', bot: 'agents', plug: 'integrations', shield: 'shield', code: 'code', book: 'book' };
+const pageIcons = {
+  introduction: 'book', quickstart: 'rocket', core_concepts: 'layers', navigation: 'command', desktop_app: 'monitor',
+  home: 'home', actions: 'inbox', tasks: 'tasks', projects: 'board', chat: 'chat', meetings: 'meetings', mail: 'mail', files: 'folder', people: 'users', reminders: 'bell',
+  overview: 'agents', agents: 'agents', skills: 'zap', knowledge_base: 'database', approvals: 'shield', usage: 'target',
+  integrations: 'integrations', mcp: 'mcp', mcp_tools: 'braces',
+  members_and_teams: 'users', roles_and_permissions: 'key', audit_log: 'audit', billing: 'card', data_and_privacy: 'database', security: 'lock',
+  hybrid_model: 'blocks', actions_reference: 'list', api: 'terminal', errors_and_approvals: 'alert',
+  glossary: 'book', keyboard_shortcuts: 'keyboard', faq: 'help', releases: 'history', support: 'help',
+};
+
+const pair = (ar, en) => ({ ar, en });
+const ui = {
+  docs: pair('الدليل', 'Docs'),
+  brand: pair('دير', 'Deer'),
+  home: pair('دليل دير', 'Deer documentation'),
+  search: pair('ابحث في الدليل', 'Search the docs'),
+  onThisPage: pair('في هذه الصفحة', 'On this page'),
+  previous: pair('السابق', 'Previous'),
+  next: pair('التالي', 'Next'),
+  edit: pair('عدّل هذه الصفحة على GitHub', 'Edit this page on GitHub'),
+  top: pair('العودة إلى الأعلى', 'Back to top'),
+  menu: pair('قائمة الدليل', 'Docs menu'),
+  close: pair('إغلاق', 'Close'),
+  cta: pair('جرّب دير', 'Try Deer'),
+  signIn: pair('تسجيل الدخول', 'Sign in'),
+  changelog: pair('سجل التحديثات', 'Changelog'),
+  roadmap: pair('خريطة الطريق', 'Roadmap'),
+  site: pair('الموقع', 'Website'),
+  skip: pair('تخطَّ إلى المحتوى', 'Skip to content'),
+  language: pair('Switch to English', 'التبديل إلى العربية'),
+  version: pair(`يصف هذا الدليل الإصدار \u2066${VERSION}\u2069`, `Describes Deer ${VERSION}`),
+  help: pair('تحتاج إلى مساعدة؟', 'Need help?'),
+  helpLead: pair('راسل فريق دير، وسنرد عليك في أقرب وقت.', 'Write to the Deer team and we will get back to you.'),
+  lead: pair('كل ما تحتاج إليه لتنظيم عمل فريقك في دير، وتفويض جزء منه إلى AI ووكلاء الذكاء الاصطناعي مع بقاء القرار بيدك.',
+    'Everything you need to run your team’s work in Deer, and to hand part of it to AI and AI agents while the decisions stay with you.'),
+  start: pair('ابدأ الآن', 'Start here'),
+  startHint: pair('أنشئ مساحة عملك في دقائق', 'Set up your workspace in minutes'),
+  starters: pair('ابدأ بهذه الصفحات', 'Good places to start'),
+  sections: pair('أقسام الدليل', 'Browse the docs'),
+  pages: pair('صفحات', 'pages'),
+  copyright: pair('© 2026 دير', '© 2026 Deer'),
+};
+
+const icon = (name, classes = 'i') => `<svg class="${classes}" aria-hidden="true"><use href="#d-${name}"/></svg>`;
+// Both languages ship in the page; the stylesheet shows the one on <html lang>.
+const bi = (text, tag = 'span', attrs = '') => LOCALES.map(locale => `<${tag} data-locale="${locale}"${attrs}>${escape(text[locale])}</${tag}>`).join('');
+const biAttr = (name, text) => `${name}="${escape(text.ar)}" data-${name}-ar="${escape(text.ar)}" data-${name}-en="${escape(text.en)}"`;
+const noDashes = /[\u2013\u2014]/;
+
+async function exists(path) { try { await access(path); return true; } catch { return false; } }
+
+async function loadPages(root) {
+  const nav = JSON.parse(await readFile(root + 'content/docs/navigation.json', 'utf8'));
+  const sections = [];
+  const problems = [];
+  for (const section of nav.sections) {
+    const pages = [];
+    for (const slug of section.pages) {
+      const page = { slug, section, url: `/docs/${section.id}/${slug}/`, icon: pageIcons[slug] ?? 'docs', source: {} };
+      let complete = true;
+      for (const locale of LOCALES) {
+        const file = `${root}content/docs/${section.id}/${slug}.${locale}.md`;
+        if (!(await exists(file))) { complete = false; problems.push(`missing ${section.id}/${slug}.${locale}.md`); continue; }
+        page.source[locale] = await readFile(file, 'utf8');
+        if (noDashes.test(page.source[locale])) problems.push(`${section.id}/${slug}.${locale}.md uses an em or en dash`);
+      }
+      if (complete) pages.push(page);
+    }
+    if (pages.length) sections.push({ ...section, icon: sectionIcons[section.icon] ?? 'docs', pages });
+  }
+  return { sections, problems };
+}
+
+function brand() {
+  return `<a class="brand" href="/docs/" ${biAttr('aria-label', pair('دليل دير', 'Deer documentation'))}>
+    <span class="brand__mark" aria-hidden="true"><img class="brand__outline" src="/assets/brand/mark_outline_white.svg" alt="" width="17" height="22"><img class="brand__fill" src="/assets/brand/mark_white.svg" alt="" width="17" height="22"></span>
+    <span class="brand__name">${bi(ui.brand)}</span><span class="brand__rule" aria-hidden="true"></span><span class="brand__docs">${bi(ui.docs)}</span>
+  </a>`;
+}
+
+function topbar() {
+  return `<header class="topbar">
+  <div class="topbar__inner">
+    <button type="button" class="icon-btn topbar__menu" data-sidebar-open aria-controls="sidebar" aria-expanded="false" ${biAttr('aria-label', ui.menu)}>${icon('sidebar')}</button>
+    ${brand()}
+    <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog">${icon('search', 'i i--sm')}<span class="search-trigger__text">${bi(ui.search)}</span><span class="search-trigger__keys" aria-hidden="true"><kbd data-mod>⌘</kbd><kbd>K</kbd></span></button>
+    <nav class="topbar__links" ${biAttr('aria-label', pair('روابط دير', 'Deer links'))}>
+      <a href="/changelog/">${bi(ui.changelog)}</a>
+      <a href="/roadmap/">${bi(ui.roadmap)}</a>
+      <a href="/">${bi(ui.site)}</a>
+    </nav>
+    <div class="topbar__end">
+      <button type="button" class="icon-btn topbar__search" data-search-open ${biAttr('aria-label', ui.search)}>${icon('search')}</button>
+      <button type="button" class="icon-btn" data-language ${biAttr('aria-label', ui.language)}>${icon('languages')}</button>
+      <a class="btn btn--ghost topbar__signin" href="https://app.deerapp.co/">${bi(ui.signIn)}</a>
+      <a class="btn btn--solid" href="https://app.deerapp.co/signup">${bi(ui.cta)}</a>
+    </div>
+  </div>
+</header>`;
+}
+
+function sidebar(sections, current) {
+  // Groups start closed; the reader's own section opens. docs.js remembers what they open.
+  const groups = sections.map(section => `<details class="sidebar__group${current?.section.id === section.id ? ' is-current' : ''}" data-group="${section.id}"${current?.section.id === section.id ? ' open' : ''}>
+    <summary class="sidebar__label">${icon(section.icon, 'i i--sm')}${bi(section.label)}${icon('chevron-down', 'i i--xs sidebar__chevron')}</summary>
+    <ul>${section.pages.map(page => {
+      const titles = pageTitles(page, true);
+      return `<li><a href="${page.url}"${current === page ? ' aria-current="page"' : ''}>${bi(titles)}</a></li>`;
+    }).join('')}</ul>
+  </details>`).join('');
+  return `<aside class="sidebar" id="sidebar" ${biAttr('aria-label', ui.menu)}>
+  <div class="sidebar__head"><span>${bi(ui.menu)}</span><button type="button" class="icon-btn" data-sidebar-close ${biAttr('aria-label', ui.close)}>${icon('close')}</button></div>
+  <nav class="sidebar__scroll">
+    <a class="sidebar__home" href="/docs/"${current ? '' : ' aria-current="page"'}>${icon('home', 'i i--sm')}${bi(ui.home)}</a>
+    ${groups}
+  </nav>
+  <p class="sidebar__version"><span class="dot" aria-hidden="true"></span>${bi(ui.version)}</p>
+</aside>`;
+}
+
+function pageTitles(page, short = false) {
+  return Object.fromEntries(LOCALES.map(locale => [locale, (short && page.rendered[locale].data.nav) || page.rendered[locale].data.title || page.slug]));
+}
+
+function head({ title, description, path, locale = 'ar' }) {
+  return `<!doctype html>
+<html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}" class="docs">
+<head>
+<meta charset="utf-8">
+<!-- THMANYAH_WEBFONT -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${escape(title.ar)}</title>
+<meta name="description" content="${escape(description.ar)}">
+<meta name="theme-color" content="#131313">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="${ORIGIN}${path}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
+<link rel="apple-touch-icon" href="/apple_touch_icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="دير · Deer">
+<meta property="og:title" content="${escape(title.ar)}">
+<meta property="og:description" content="${escape(description.ar)}">
+<meta property="og:url" content="${ORIGIN}${path}">
+<meta property="og:image" content="${ORIGIN}/og_ar.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="/assets/prefs.js"></script>
+<link rel="stylesheet" href="/assets/arabic_font.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body data-title-ar="${escape(title.ar)}" data-title-en="${escape(title.en)}">`;
+}
+
+function searchDialog() {
+  return `<div class="search" id="search" role="dialog" aria-modal="true" ${biAttr('aria-label', ui.search)} hidden>
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel">
+    <label class="search__field">${icon('search')}<input type="search" id="search-input" autocomplete="off" spellcheck="false" ${biAttr('placeholder', pair('ابحث عن صفحة أو موضوع', 'Search for a page or topic'))} aria-controls="search-results"><kbd class="search__esc">Esc</kbd></label>
+    <div class="search__results" id="search-results" role="listbox"></div>
+    <div class="search__foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd>${bi(pair('للتنقل', 'to move'))}</span>
+      <span><kbd>↵</kbd>${bi(pair('للفتح', 'to open'))}</span>
+      <span><kbd>Esc</kbd>${bi(pair('للإغلاق', 'to close'))}</span>
+    </div>
+  </div>
+</div>`;
+}
+
+function footer() {
+  return `<footer class="docs-footer">
+  <div class="docs-footer__inner">
+    <a class="docs-footer__brand" href="/"><img src="/assets/brand/mark_white.svg" alt="" width="14" height="18">${bi(ui.copyright)}</a>
+    <nav ${biAttr('aria-label', pair('روابط الموقع', 'Site links'))}>
+      <a href="/pricing/">${bi(pair('الأسعار', 'Pricing'))}</a>
+      <a href="/changelog/">${bi(ui.changelog)}</a>
+      <a href="/roadmap/">${bi(ui.roadmap)}</a>
+      <a href="/company/support/">${bi(pair('الدعم', 'Support'))}</a>
+      <a href="mailto:team@deerapp.co" dir="ltr">team@deerapp.co</a>
+    </nav>
+  </div>
+</footer>`;
+}
+
+function shell(symbols, body) {
+  return `<svg width="0" height="0" class="sprite" aria-hidden="true"><defs>${symbols}</defs></svg>
+<a class="skip-link" href="#content">${bi(ui.skip)}</a>
+<div class="dots" aria-hidden="true"></div>
+${topbar()}
+${body}
+${searchDialog()}
+</body>
+</html>
+`;
+}
+
+// The construction frame from the waitlist page, around the Arabic wordmark.
+function stage() {
+  return `<div class="stage" aria-hidden="true"><span class="v a"></span><span class="v b"></span><svg class="mark" viewBox="-120 -120 1721 837" fill="none">
+<defs><pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V18" class="hatch"/></pattern></defs>
+<rect x="-120" y="0" width="120" height="597" fill="url(#hatch)"/>
+<rect x="1481" y="0" width="120" height="597" fill="url(#hatch)"/>
+<rect x="0" y="-120" width="1481" height="120" fill="url(#hatch)"/>
+<rect x="0" y="597" width="1481" height="120" fill="url(#hatch)"/>
+<rect x="-118" y="-118" width="1717" height="833" class="frame"/>
+<image class="outline" href="/assets/brand/wordmark_outline_white.svg" x="-6" y="-6" width="1493" height="609"/>
+<image class="fill" href="/assets/brand/wordmark_white.svg" width="1481" height="597"/>
+</svg></div>`;
+}
+
+function homePage(sections, symbols) {
+  const all = sections.flatMap(section => section.pages);
+  const find = (section, slug) => all.find(page => page.section.id === section && page.slug === slug);
+  const starters = [['get_started', 'quickstart'], ['get_started', 'core_concepts'], ['ai', 'overview'], ['connect', 'mcp'], ['workspace', 'tasks'], ['admin', 'roles_and_permissions']]
+    .map(([section, slug]) => find(section, slug)).filter(Boolean);
+  const sectionCards = sections.map((section, index) => `<article class="section-card">
+    <a class="section-card__head" href="${section.pages[0].url}">
+      <span class="section-card__icon">${icon(section.icon)}</span>
+      <span class="section-card__index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+      <h3>${bi(section.label)}</h3>
+      <p>${bi(section.description)}</p>
+    </a>
+    <ul>${section.pages.slice(0, 5).map(page => `<li><a href="${page.url}">${bi(pageTitles(page, true))}${icon('chevron-end', 'i i--xs flip')}</a></li>`).join('')}</ul>
+    ${section.pages.length > 5 ? `<a class="section-card__more" href="${section.pages[0].url}">${bi(pair(`${section.pages.length} صفحات في هذا القسم`, `${section.pages.length} pages in this section`))}</a>` : ''}
+  </article>`).join('');
+  const description = pair(ui.lead.ar, ui.lead.en);
+  return head({ title: pair('دليل دير', 'Deer documentation'), description, path: '/docs/' }) + shell(symbols, `
+<div class="shell shell--home">
+${sidebar(sections, null)}
+<main id="content" class="home" tabindex="-1">
+  <section class="hero">
+    ${stage()}
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${bi(ui.version)}</p>
+    <h1>${bi(ui.home)}</h1>
+    <p class="hero__lead">${bi(ui.lead)}</p>
+    <div class="hero__actions">
+      <button type="button" class="hero__search" data-search-open>${icon('search')}<span>${bi(ui.search)}</span><span class="search-trigger__keys" aria-hidden="true"><kbd data-mod>⌘</kbd><kbd>K</kbd></span></button>
+      ${find('get_started', 'quickstart') ? `<a class="btn btn--solid btn--lg" href="${find('get_started', 'quickstart').url}">${bi(ui.start)}${icon('arrow-end', 'i i--sm flip')}</a>` : ''}
+    </div>
+  </section>
+  <section class="home__block">
+    <div class="block-head"><h2>${bi(ui.starters)}</h2><span class="block-head__rule" aria-hidden="true"></span></div>
+    <div class="starters">${starters.map(page => `<a class="starter" href="${page.url}">
+      <span class="starter__icon">${icon(page.icon)}</span>
+      <strong>${bi(pageTitles(page))}</strong>
+      <span class="starter__text">${LOCALES.map(locale => `<span data-locale="${locale}">${escape(page.rendered[locale].data.description || '')}</span>`).join('')}</span>
+      <span class="starter__go">${bi(page.section.label)}${icon('arrow-end', 'i i--xs flip')}</span>
+    </a>`).join('')}</div>
+  </section>
+  <section class="home__block">
+    <div class="block-head"><h2>${bi(ui.sections)}</h2><span class="block-head__rule" aria-hidden="true"></span></div>
+    <div class="section-grid">${sectionCards}</div>
+  </section>
+  ${helpBand()}
+  ${footer()}
+</main>
+</div>`);
+}
+
+function helpBand() {
+  return `<section class="help-band">
+    <span class="help-band__icon">${icon('help')}</span>
+    <div><h2>${bi(ui.help)}</h2><p>${bi(ui.helpLead)}</p></div>
+    <a class="btn btn--ghost" href="mailto:team@deerapp.co" dir="ltr">team@deerapp.co</a>
+  </section>`;
+}
+
+function articlePage(page, order, sections, symbols) {
+  const index = order.indexOf(page);
+  const previous = order[index - 1], next = order[index + 1];
+  const titles = pageTitles(page);
+  const description = Object.fromEntries(LOCALES.map(locale => [locale, page.rendered[locale].data.description || '']));
+  const pager = locale => `<nav class="pager" aria-label="${locale === 'ar' ? 'التنقل بين الصفحات' : 'Page navigation'}">
+    ${previous ? `<a class="pager__link pager__link--prev" href="${previous.url}"><span class="pager__dir">${icon('arrow-end', 'i i--xs flip-back')}${escape(ui.previous[locale])}</span><strong>${escape(pageTitles(previous)[locale])}</strong></a>` : '<span></span>'}
+    ${next ? `<a class="pager__link pager__link--next" href="${next.url}"><span class="pager__dir">${escape(ui.next[locale])}${icon('arrow-end', 'i i--xs flip')}</span><strong>${escape(pageTitles(next)[locale])}</strong></a>` : '<span></span>'}
+  </nav>`;
+  const articles = LOCALES.map(locale => {
+    const { data, html } = page.rendered[locale];
+    return `<article class="article" data-locale="${locale}" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
+    <header class="article__head">
+      <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="${page.section.pages[0].url}">${escape(page.section.label[locale])}</a></nav>
+      <div class="article__title"><span class="article__icon" aria-hidden="true">${icon(page.icon)}</span><h1>${escape(data.title)}</h1></div>
+      ${data.description ? `<p class="article__lead">${escape(data.description)}</p>` : ''}
+      <span class="article__rule" aria-hidden="true"></span>
+    </header>
+    <div class="prose">${html}</div>
+    <div class="article__meta">
+      <a class="article__edit" href="${EDIT}${page.section.id}/${page.slug}.${locale}.md" target="_blank" rel="noopener">${icon('edit', 'i i--sm')}${escape(ui.edit[locale])}</a>
+      <a class="article__top" href="#content">${escape(ui.top[locale])}</a>
+    </div>
+    ${pager(locale)}
+  </article>`;
+  }).join('\n');
+  const toc = LOCALES.map(locale => {
+    const items = page.rendered[locale].toc;
+    if (!items.length) return '';
+    return `<div class="toc__list" data-locale="${locale}"><p class="toc__label">${icon('list', 'i i--sm')}${escape(ui.onThisPage[locale])}</p><ul>${items.map(item => `<li class="toc__item toc__item--${item.level}"><a href="#${item.id}" data-toc="${item.id}">${escape(item.text)}</a></li>`).join('')}</ul></div>`;
+  }).join('');
+  const title = Object.fromEntries(LOCALES.map(locale => [locale, `${titles[locale]} | ${ui.home[locale]}`]));
+  return head({ title, description, path: page.url }) + shell(symbols, `
+<div class="shell">
+${sidebar(sections, page)}
+<main id="content" class="doc" tabindex="-1">
+  <span class="guide guide--a" aria-hidden="true"></span><span class="guide guide--b" aria-hidden="true"></span>
+  ${articles}
+  ${footer()}
+</main>
+<aside class="toc" ${biAttr('aria-label', ui.onThisPage)}>${toc}</aside>
+</div>`);
+}
+
+const plain = html => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+function searchIndex(order) {
+  const index = { ar: [], en: [] };
+  for (const page of order) {
+    for (const locale of LOCALES) {
+      const { data, html } = page.rendered[locale];
+      const section = page.section.label[locale];
+      const parts = html.split(/(?=<h[23] id=")/);
+      for (const part of parts) {
+        const heading = part.match(/^<h[23] id="([^"]+)">([\s\S]*?)<\/h[23]>/);
+        const text = plain(heading ? part.slice(heading[0].length) : part).slice(0, 700);
+        index[locale].push({ u: page.url, p: data.title, s: section, i: page.icon, ...(heading ? { a: heading[1], h: plain(heading[2]) } : { d: data.description || '' }), x: text });
+      }
+    }
+  }
+  return index;
+}
+
+export async function buildDocs(root, fontScript = '') {
+  const symbols = await readFile(root + 'scripts/docs_icons.svg', 'utf8');
+  const { sections, problems } = await loadPages(root);
+  const order = sections.flatMap(section => section.pages);
+  const pagesByUrl = new Map(order.map(page => [page.url, page]));
+  for (const page of order) {
+    page.rendered = {};
+    for (const locale of LOCALES) page.rendered[locale] = render(page.source[locale], { locale, pages: pagesByUrl });
+    const ids = LOCALES.map(locale => page.rendered[locale].toc.map(item => item.id).join(','));
+    if (ids[0] !== ids[1]) problems.push(`${page.url}: Arabic and English heading ids differ`);
+  }
+  // Every internal docs link must reach a page and, when it names one, a heading.
+  for (const page of order) for (const locale of LOCALES) {
+    for (const link of page.rendered[locale].links) {
+      if (!link.startsWith('/docs/')) continue;
+      const [path, hash] = link.split('#');
+      const target = pagesByUrl.get(path.endsWith('/') ? path : path + '/');
+      if (path !== '/docs/' && !target) problems.push(`${page.url} (${locale}): broken link ${link}`);
+      else if (hash && target && !target.rendered[locale].toc.some(item => item.id === hash)) problems.push(`${page.url} (${locale}): missing anchor ${link}`);
+    }
+    for (const shot of page.rendered[locale].shots) {
+      if (!(await exists(`${root}public/assets/shots2/${shot}_${locale}_dark.png`))) problems.push(`${page.url} (${locale}): missing screenshot ${shot}`);
+    }
+  }
+  const out = root + 'dist/docs/';
+  await mkdir(out, { recursive: true });
+  const withFont = html => html.replace('<!-- THMANYAH_WEBFONT -->', fontScript);
+  await writeFile(out + 'index.html', withFont(homePage(sections, symbols)));
+  await Promise.all(order.map(async page => {
+    await mkdir(root + 'dist' + page.url, { recursive: true });
+    await writeFile(root + 'dist' + page.url + 'index.html', withFont(articlePage(page, order, sections, symbols)));
+  }));
+  // Section roots open their first page.
+  await Promise.all(sections.map(async section => {
+    const folder = `${out}${section.id}/`;
+    await mkdir(folder, { recursive: true });
+    const target = section.pages[0].url;
+    await writeFile(folder + 'index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${escape(section.label.ar)}</title><link rel="canonical" href="${ORIGIN}${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${escape(section.label.ar)}</a></body></html>`);
+  }));
+  await writeFile(out + 'search_index.json', JSON.stringify(searchIndex(order)));
+  for (const problem of problems) console.warn(`docs: ${problem}`);
+  if (process.env.DOCS_STRICT && problems.length) throw new Error(`${problems.length} docs problems`);
+  console.log(`Built ${order.length} docs pages in ${sections.length} sections.`);
+  return { pages: order.length, problems };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { fileURLToPath } = await import('node:url');
+  await buildDocs(fileURLToPath(new URL('../', import.meta.url)));
+}
