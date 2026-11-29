@@ -5,15 +5,21 @@
 export const ORIGIN = 'https://deerapp.co';
 export const LOCALES = ['ar', 'en'];
 
-// Paths that have an English twin. Assets, feeds and redirect stubs do not.
-const localized = /^\/(?:$|#|product\/|ai\/|company\/|blog\/|docs\/|pricing\/|roadmap\/|changelog\/)/;
+// Every page address has an English twin. Assets, files (anything with an extension, such
+// as /roadmap.json or /llms.txt) and the closed waitlist do not. New page folders need no
+// change here.
+function isPage(path) {
+  const [route] = path.split(/[?#]/);
+  if (!route.startsWith('/') || /^\/(?:en|assets|waitlist|cdn-cgi)(?:\/|$)/.test(route)) return false;
+  return !/\.[a-z0-9]+$/i.test(route.split('/').pop());
+}
 
 // The Arabic path of any address, with or without the /en prefix.
 export const basePath = path => (path === '/en' || path === '/en/' ? '/' : path.startsWith('/en/') ? path.slice(3) : path);
 
 export function localePath(path, locale) {
   const base = basePath(path);
-  return locale === 'en' && localized.test(base) ? '/en' + base : base;
+  return locale === 'en' && isPage(base) ? '/en' + base : base;
 }
 
 export const localeUrl = (path, locale) => ORIGIN + localePath(path, locale);
@@ -21,5 +27,5 @@ export const localeUrl = (path, locale) => ORIGIN + localePath(path, locale);
 // Point same-site page links at the page's own language.
 export function localizeLinks(html, locale) {
   if (locale !== 'en') return html;
-  return html.replace(/href="(\/[^"]*)"/g, (match, path) => (localized.test(path) ? `href="${localePath(path, 'en')}"` : match));
+  return html.replace(/href="(\/[^"]*)"/g, (match, path) => (isPage(path) ? `href="${localePath(path, 'en')}"` : match));
 }
