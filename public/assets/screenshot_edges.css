@@ -1,0 +1,17 @@
+:root { --screenshot-edge: oklch(0 0 0 / .1); }
+:root:is([data-theme="dark"], .docs) { --screenshot-edge: oklch(1 0 0 / .1); }
+
+/* Apply one inset edge to each visible capture or its crop frame. Transparent
+   illustrations and the floating prompt already have their own silhouette. */
+:where(
+  img[data-shot]:not([data-shot="ask"], .stage__window img, .ai-scene__library img,
+    .ai-scene__message img, .platform-tile__log img, .workspace-tools__screen img,
+    .day__crop img, .day__wide img, .feature-visual img),
+  .stage__window, .ai-scene__library, .ai-scene__message, .platform-tile__log,
+  .workspace-tools__screen, .day__crop, .day__wide, .download__visual img,
+  .ch-window, .feature-visual, .release-image, .lp-frame, .lp-crop .lp-img,
+  .shot__frame img, .work-chapter__visual--isometric img
+) {
+  outline: 1px solid var(--screenshot-edge);
+  outline-offset: -1px;
+}
