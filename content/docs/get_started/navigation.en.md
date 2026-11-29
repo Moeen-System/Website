@@ -1,0 +1,99 @@
+---
+title: Navigation
+description: Find your way around Deer with the sidebar, the command palette, the side panel, notifications and the language and theme switches.
+nav: Navigation
+---
+
+Deer keeps the same layout on every page: the sidebar on one side, the page in the middle, and an optional panel beside it. In Arabic the sidebar sits on the right; in English it sits on the left.
+
+## Sidebar {#sidebar}
+
+The sidebar lists everything you can open. From top to bottom:
+
+- **The workspace menu**, with the workspace name and logo.
+- **Search or run…**, which opens the [command palette](#command-palette).
+- **Home**, **Actions** and **Teams**.
+- **Work**: **Meetings**, **Mail**, **Tasks**, **Files**, **People**, **Skills** and **Integrations**.
+- **Channels** and **Chats**: your channels, direct messages and **AI**.
+- **Teams**: the teams you belong to. This section starts collapsed.
+- At the bottom: the Deer version badge, **Upgrade** on the Free plan, **Settings**, and your name.
+
+You see only the modules your role allows, so two members may see different lists. **Actions** and **Mail** show a count of unread items.
+
+Hide or show the sidebar with <kbd>⌘</kbd> <kbd>\</kbd> (<kbd>Ctrl</kbd> <kbd>\</kbd> on Windows). Drag its edge to make it wider or narrower. On a narrow window, the sidebar opens over the page instead of beside it.
+
+### Workspace menu {#workspace-menu}
+
+Select the workspace name to:
+
+- switch to another workspace you belong to,
+- **Invite members**,
+- open **Workspace settings**.
+
+### Your menu {#your-menu}
+
+Select your name at the bottom of the sidebar to open **My profile**, **Preferences**, **Language**, **Appearance**, **Keyboard shortcuts** and **Sign out**. The **Help** button next to it opens **Help and shortcuts**.
+
+## Command palette {#command-palette}
+
+Press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> on Windows), or select **Search or run…** in the sidebar. One field lets you go somewhere, find a record, run an action or ask AI.
+
+The palette groups its results:
+
+| Group | What you find |
+| --- | --- |
+| **Workspace members**, **Channels & conversations**, **Teams**, **Tasks**, **Messages** | Records that match what you type. |
+| **Apps** | Your integrations. |
+| **Go to** | Every module you can open. |
+| **Actions** | Every action available to you. Destructive and external actions carry a badge. |
+| **AI** | Send what you typed to AI. |
+| **Preferences** | Switch the language or the theme. |
+
+Use <kbd>↑</kbd> <kbd>↓</kbd> to move and <kbd>Enter</kbd> to choose. If nothing matches, press <kbd>Enter</kbd> to ask AI. Press <kbd>Esc</kbd> to close.
+
+The **Actions** group is the same list that AI and MCP clients use, filtered by your permissions. The footer shows how many actions are available to you.
+
+## Search {#search}
+
+The command palette searches across the workspace: members, channels and conversations, teams, tasks and messages. Pages with long lists, such as **Tasks** and **Files**, also have their own search field and filters for that page.
+
+## Page header {#page-header}
+
+Every page has the same controls at the top:
+
+- **Notifications** (the bell) opens your notifications. A dot means you have unread ones.
+- **Ask AI** opens AI in the side panel. The shortcut is <kbd>⌘</kbd> <kbd>J</kbd> (<kbd>Ctrl</kbd> <kbd>J</kbd> on Windows).
+- An arrow opens the side panel or a separate window for a page.
+
+In the desktop app, the header also has **Refresh page**.
+
+## Side panel {#side-panel}
+
+When you select a task, a file or another record in a list, it opens in a side panel next to the list. You keep the list in view while you read or edit the record.
+
+The panel can hold several tabs. Use **Sheet view options** to choose **Side peek**, which docks the panel beside the page, or **Popover peek**, which floats it so you can move it. Drag the panel's edge to resize it. Press <kbd>Esc</kbd> to close the panel or an open menu.
+
+## Language and theme {#language-and-theme}
+
+Deer works fully in Arabic and English. Switch from:
+
+- your menu at the bottom of the sidebar, under **Language** and **Appearance**,
+- the command palette, under **Preferences**,
+- **Settings**, under **Appearance & language**.
+
+The interface and its direction change immediately. The theme can be **Light**, **Dark** or **System**, which follows your device. These choices are saved on the device you are using.
+
+## Notifications {#notifications}
+
+There are two places to follow what happens:
+
+- **Notifications**, from the bell in the page header, collects direct messages, mentions, replies and updates to your work. Filter by **All**, **Unread**, **Messages** or **Work**, and select **Mark all as read** when you are done.
+- **Actions**, in the sidebar, focuses on work that needs you: updates to tasks, teams and meetings, and workspace invitations. Chat messages and AI approval requests reach you in **Notifications**.
+
+Choose which messages alert you in **Settings**, under **Notifications**. The desktop app can also show system notifications; see [Desktop app](/docs/get_started/desktop_app/#notifications).
+
+## Settings {#settings}
+
+Select **Settings** at the bottom of the sidebar. The sidebar then shows the settings pages, grouped into your account, your preferences, the workspace, plans and billing, and **About Deer**. Select **Workspace** at the top to return to your work. What you can change depends on your role. See [Members and teams](/docs/admin/members_and_teams/).
+
+For every shortcut, see [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/).

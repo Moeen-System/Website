@@ -1,0 +1,100 @@
+---
+title: AI in Deer
+description: Ask AI to find information and get work done across your workspace, with your permissions and your approval.
+nav: Overview
+---
+
+**AI** is the built-in AI agent in every Deer workspace. It reads what you are allowed to read, works through the same actions you use in the interface, and stops for your approval before anything sensitive. AI and its [knowledge base](/docs/ai/knowledge_base/) are part of the {{badge:Pro}} plan.
+
+![A message in a channel that mentions AI and asks it to summarize what is left before beta](shot:ai_scene_request)
+
+## Open AI {#open-ai}
+
+You can reach AI from several places. Each one starts a request with you as the requester.
+
+| Where | What happens |
+| --- | --- |
+| **Ask AI** in the page header, or <kbd>⌘</kbd> <kbd>J</kbd> (<kbd>Ctrl</kbd> <kbd>J</kbd> on Windows) | Opens your private AI conversation in a panel beside the page. |
+| **AI** under **Chats** in the sidebar | Opens your latest private conversation. Right-click it and choose **New chat** to start a separate one. |
+| `@AI` in a channel or direct message | AI answers in that conversation, where everyone in it can see the reply. |
+| **Ask AI** in a message's menu | Sends that message's text to your private AI conversation as a new request. |
+| An AI agent | Opens a conversation with an agent you or a teammate set up. See [AI agents](/docs/ai/agents/). |
+
+A private AI conversation is visible only to you. You can keep several conversations, and each one keeps its own history.
+
+### Mention AI in a conversation {#mention-ai}
+
+Type `@AI` anywhere in a message to call it in a channel or direct message. `@Deer` and `@دير` reach the same agent. Mentions inside quotes, code or links do not call AI.
+
+To answer a question AI asked you in a shared conversation, choose **Reply to message** in its message menu, or mention it again. A normal message without a mention does not reach AI.
+
+## What AI can do {#what-ai-can-do}
+
+AI works only through Deer's own actions, the same ones people use. Every action checks your permissions, so AI can never do more than you can.
+
+| Area | Examples |
+| --- | --- |
+| Tasks | Find tasks, create a task, change its status, assign it, comment on it. |
+| Teams | Look up a team, create one, update its members or details. |
+| Chat | Summarize a channel, send a message, create a channel, pin or react. |
+| Reminders | Create, list, edit, snooze or cancel your personal reminders. |
+| Meetings | Check availability, schedule, reschedule or cancel a Deer meeting. |
+| Files | Find and read documents, create a text file, rename, move or share files. |
+| Skills | List skills and use one you ask for. |
+| Workspace | Invite or remove members, update workspace details, if you are an admin. |
+
+When important details are missing, AI asks a short set of questions before it acts. A request such as "Make a meeting tomorrow" brings back questions about the time, length and who should attend, not an invented meeting. Answer in the same conversation and AI continues the request.
+
+Meetings that AI schedules are Deer meetings. AI does not send calendar invitations to outside calendars or create meeting links.
+
+### What AI does not do {#what-ai-does-not-do}
+
+AI does not use **Mail**, connected apps, external calendars or automations. It does not join calls, record audio or video, manage sign-in and security, or change billing. You can still do all of these yourself. See the [roadmap](/roadmap/) for what is planned.
+
+## Read attached files {#attached-files}
+
+Attach files to your message and AI reads them with your request, without waiting for the knowledge base to index them.
+
+- **Documents**: PDF, Word, Excel and PowerPoint files (DOCX, XLSX, PPTX and their template and macro variants), OpenDocument files, EPUB, RTF, HTML and plain text such as CSV, JSON, Markdown, XML or YAML.
+- **Length**: AI reads about 40,000 characters of each file and 120,000 for the whole request. It can read the rest of a long document once the document is indexed.
+- **Images and scanned PDFs**: AI looks at PNG, JPEG, WebP and GIF images, and at PDFs without a text layer, when your workspace's AI can read images. If it cannot, the message box tells you before you send.
+- **Not read**: audio, video, archives and older formats such as DOC, XLS, PPT, Pages, Numbers and Keynote. Save Office files as DOCX, XLSX or PPTX and attach them again.
+
+AI checks that you can open each file before reading it. If the file is later deleted, the answer that used it is hidden.
+
+## How AI's work is labelled {#labelled-work}
+
+Everything AI does is marked as AI's work, never as yours:
+
+- Its replies appear under its name and its bot avatar. **What it did** lists each step it took.
+- Tasks, files and other records it creates or changes carry the AI mark.
+- The [audit log](/docs/admin/audit_log/) records AI as the actor, with the agent and the request it belonged to.
+
+![AI's reply in a channel, explaining which tasks remain and which one it created](shot:ai_scene_response)
+
+When AI uses a document, the answer links to it. Opening the link checks your access again before the file downloads.
+
+## Example requests {#example-requests}
+
+Write the way you would ask a colleague. AI answers in the language you write in.
+
+- "What remains before the customer app launch?"
+- "Create a task called Review invoice and assign it to Sara."
+- "Schedule a 30-minute shipment review with Sara tomorrow at 14:00."
+- "Remind me every Sunday at 9:00 to review the sprint."
+- "Summarize the latest in the product channel."
+- "What is the acceptance code in `shipment_export_requirements.md`?"
+- "Move the Q3 reports into the Finance folder."
+
+Some of these stop for your approval first. See [Approvals and trust](/docs/ai/approvals/).
+
+## Stop a request {#stop-a-request}
+
+While AI is working, select **Stop** under its reply. The remaining steps are cancelled. Anything already done stays done and is listed in the reply.
+
+:::cards
+- [AI agents](/docs/ai/agents/) Set up agents with their own instructions and skills.
+- [Skills](/docs/ai/skills/) Save instructions AI can follow again and again.
+- [Approvals and trust](/docs/ai/approvals/) What stops for your decision, and why.
+- [Usage and limits](/docs/ai/usage/) Monthly tokens per plan and what happens at the limit.
+:::
