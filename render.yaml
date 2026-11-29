@@ -10,9 +10,12 @@ services:
       - type: redirect
         source: /ai/ai-moeen/
         destination: /ai/assistant/
-      - type: rewrite
+      - type: redirect
         source: /waitlist
-        destination: /waitlist/index.html
+        destination: https://app.deerapp.co/signup
+      - type: redirect
+        source: /waitlist/
+        destination: https://app.deerapp.co/signup
     envVars:
       - key: WAITLIST_API_URL
         value: https://app.deerapp.co/api/public/actions

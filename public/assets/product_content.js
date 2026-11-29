@@ -11,7 +11,7 @@ import { companyPage, companyPageIds, pricingPage } from './company_pages.js';
 const strings = {
   ar: {
     brand: 'دير',
-    waitlist: 'انضم إلى قائمة الانتظار', login: 'تسجيل الدخول', copyright: '© 2026 دير',
+    trial: 'جرّب دير', login: 'تسجيل الدخول', copyright: '© 2026 دير',
     pricing: 'الأسعار', pricingLead: 'قارن الخطط واختر ما يناسب فريقك.',
     roadmap: 'خريطة الطريق', roadmapLead: 'تابع ما نعمل عليه وما نخطط له وما اكتمل في دير.',
     changelog: 'سجل التحديثات', changelogLead: 'تابع الميزات الجديدة والتحسينات والإصلاحات في كل إصدار من دير.',
@@ -29,7 +29,7 @@ const strings = {
   },
   en: {
     brand: 'Deer',
-    waitlist: 'Join the waitlist', login: 'Sign in', copyright: '© 2026 Deer',
+    trial: 'Try Deer', login: 'Sign in', copyright: '© 2026 Deer',
     pricing: 'Pricing', pricingLead: 'Compare plans and choose what fits your team.',
     roadmap: 'Roadmap', roadmapLead: 'See what we’re building, what’s planned, and what’s done in Deer.',
     changelog: 'Changelog', changelogLead: 'Follow new features, improvements, and fixes in each Deer release.',
