@@ -11,6 +11,8 @@ You can sign in to Deer at https://app.deerapp.co in two ways:
 - **Email and password.** Choose **Continue with email**, then enter your email and password.
 - **A Google, GitHub or Microsoft account.** Choose **Continue with Google**, **Continue with GitHub** or **Continue with Microsoft**. The sign-in screen shows only the providers that are turned on.
 
+If provider sign-in cannot finish, Deer returns you to the sign-in or sign-up screen with an explanation. Try again there or choose another sign-in method.
+
 Signing in with Google or Microsoft does not give Deer access to your mail, files or calendar. Connecting those is a separate step in **Integrations**, with its own permission request. See [Integrations](/docs/connect/integrations/).
 
 Single sign-on with SAML and automatic provisioning with SCIM are not available in the beta.

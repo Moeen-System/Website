@@ -112,16 +112,17 @@ A deleted file or folder stays in **Trash** for 30 days, then it is deleted for 
 
 ## Storage limits {#storage-limits}
 
-Files is available on every plan: Free, Plus and Pro. During the beta, the storage limits are the same for everyone:
+Files is available on every plan. Your workspace plan sets the upload and storage limits.
 
-| Limit | Value |
-| --- | --- |
-| Size of one file | 10 MB |
-| Storage per workspace | 100 MB |
+| Plan | Maximum file size | Workspace storage |
+| --- | --- | --- |
+| Free | 10 MB | 100 MB |
+| Plus | 25 MB | 10 GB |
+| Pro | 50 MB | 50 GB |
 
-If your workspace reaches the limit, delete files forever from Trash to make room for new ones. Plan details are in [Billing](/docs/admin/billing/).
+If the workspace reaches its storage limit, you can permanently delete unneeded files from Trash to make room. See [Plans and billing](/docs/admin/billing/#file-storage).
 
-Using files in AI answers through the [knowledge base](/docs/ai/knowledge_base/) is a {{badge:Pro}} feature, and AI reads only the files you are allowed to read.
+Using files in AI answers through the [knowledge base](/docs/ai/knowledge_base/) requires Pro. AI can read only the files you can open.
 
 ## Actions {#actions}
 

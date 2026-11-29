@@ -209,6 +209,12 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.usage_get` | Reads AI usage and limits. | Read | Members |
 | `settings.export_workspace` | Downloads an archive of workspace data. Recorded in the audit log. | Read | Owner |
 | `settings.delete_workspace` | Permanently deletes the workspace and all its data. | Destructive | Owner |
+| `settings.connect_import` | Checks a Pumble key and previews channels before a move. | External | Plus and Pro owners and admins |
+| `settings.start_import` | Starts moving the selected public channels. | Write | Plus and Pro owners and admins |
+| `settings.cancel_import` | Stops the move and deletes its key. Moved data stays. | Write | Owners and admins |
+| `settings.list_imports` | Lists moves and their progress. | Read | Owners and admins |
+| `settings.appearance_workspace` | Saves the workspace's default interface colors. | Write | Owners and admins |
+| `settings.appearance_personal` | Saves your own color preference in the workspace. | Write | Members with access |
 
 ## Your account {#account}
 

@@ -52,6 +52,8 @@ Owners and admins share most workspace settings: the workspace name and logo, me
 - Export the workspace data. See [Data and privacy](/docs/admin/data_and_privacy/#export-workspace-data).
 - Delete the workspace.
 
+Owners and admins can set workspace colors, export audit results to CSV, and move Pumble channels in Plus and Pro workspaces. The full workspace archive is available to owners.
+
 Admins can open the audit log but, like everyone else, cannot change or delete its entries.
 
 ## Permission overrides {#permission-overrides}

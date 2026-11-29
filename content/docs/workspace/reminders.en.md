@@ -11,9 +11,8 @@ A reminder is a short note that Deer sends back to you at a time you choose, onc
 When a reminder is due, Deer does two things:
 
 - It posts the text as a message in your private conversation with **AI** in Chat.
-- It adds a **Reminder** item to your **Notifications** page, marked as automated, with a link to that message.
 
-Delivery runs on Deer's servers. You can close the browser or quit the desktop app, and the reminder still arrives: you will find it in Chat and Notifications when you come back.
+Deer delivers reminders from its servers even when the browser or desktop app is closed. Find the message in your AI conversation when you return.
 
 > [!NOTE]
 > Reminders arrive only inside Deer. They are not sent by email, to your phone or to an external calendar.
@@ -89,11 +88,7 @@ A reminder needs AI to be available in your workspace, because it arrives in you
 
 ### The Notifications page {#notifications-page}
 
-Select the bell at the top of any page to open **Notifications**. It lists direct messages, mentions, replies, reminders and updates to your work. Use the tabs **All**, **Unread**, **Messages** and **Work** to narrow the list. Reminders appear under **Work**.
-
-Select an item to open it; that also marks it as read. Use **Mark all as read**, or the button beside an item to mark it read or unread.
-
-Updates to tasks, teams and meetings also appear on the [Actions](/docs/workspace/actions/) page.
+The **Deer notifications** bell shows access invitations, updates, service and billing notices. Reminders arrive in your AI conversation. See [Actions](/docs/workspace/actions/#notifications) for where work notifications appear.
 
 ### Message notifications {#message-notifications}
 
@@ -120,7 +115,7 @@ In the [desktop app](/docs/get_started/desktop_app/), **Settings > Notifications
 
 Focus mode or system permissions can still hide an alert. Click an alert to open its conversation. Closing the window keeps Deer running, so alerts still arrive.
 
-System alerts are for messages from people. A reminder from AI does not show a system alert, but it plays a short sound and appears in **Notifications**.
+System alerts are for messages from people. An AI reminder can play a short sound in the conversation.
 
 ## Sounds {#sounds}
 
@@ -146,7 +141,7 @@ Each tone can be **Default**, **Ringtone 029** or **Ringtone 037**. Use **Previe
 | Mute this device | Turn off **Enable sounds** in **Appearance & language**. |
 | Hide message text in system alerts | Leave **Show sender and message preview** off. |
 
-Muting your AI conversation also silences reminders. They still appear in Chat and on the **Notifications** page.
+Muting your AI conversation silences reminders. The messages still arrive in the conversation.
 
 ## Reminder and notification actions {#actions}
 

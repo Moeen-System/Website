@@ -16,7 +16,7 @@ Open **Meetings** from the sidebar. The page has three tabs:
 | **Past meetings** | Events that have ended, most recent first. |
 | **Recordings & minutes** | Recordings, minutes and transcripts. Recording is not available yet {{badge:Soon}}. |
 
-Each row shows the time, duration, source and participants. Select the title or **View details** to open the event beside the list. When an upcoming event has a call link, **Join call** opens it in a new tab.
+Under **Upcoming**, the next or **Live now** meeting is featured. Select **Details** to open it beside the list. You can enter an available Deer meeting from the page. External meeting links open in a new tab.
 
 Times follow your workspace region or your device, as shown under the list in **Times in**.
 
@@ -122,7 +122,7 @@ Google Meet, Teams and Zoom meetings open in their own app through **Join call**
 
 ## Follow-up tasks {#follow-up-tasks}
 
-Recordings, AI minutes, transcripts and turning action items into tasks automatically are not available yet {{badge:Soon}}. The **Recordings & minutes** tab says so until they arrive. See the [roadmap](/roadmap/).
+In a call, **Transcript and AI minutes** shows that recording, transcription and minutes are coming {{badge:Soon}}. Automatically creating tasks from action items is also planned. See the [roadmap](/roadmap/).
 
 For now, create follow-up tasks in [Tasks](/docs/workspace/tasks/), or ask AI to create them for you after the meeting.
 

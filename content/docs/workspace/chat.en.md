@@ -6,8 +6,6 @@ nav: Chat
 
 Chat is where your workspace talks. Channels hold team and topic conversations, and direct messages hold private ones. Your conversations with AI sit in the same list, so asking AI feels like asking a colleague.
 
-![A channel with reactions, an AI reply and a huddle in progress](shot:mod_chat)
-
 ## Find your conversations {#conversations}
 
 Conversations live in the sidebar, under three groups:
@@ -60,7 +58,7 @@ Type in the message box and press <kbd>Enter</kbd> to send. The toolbar under th
 
 Type `@` to open the list of **People, skills, apps and records**:
 
-- `@` and a name mentions a person. They get a notification, and the mention appears in their [Notifications](/docs/workspace/actions/#notifications) and on Home.
+- Type `@` and a person's name. The mention is highlighted in Chat and appears for them on Home.
 - `#` and a name links a channel.
 - `@` and a task key, such as `@APP-148`, links that task.
 
@@ -115,6 +113,10 @@ Hover a message and select **Turn into task**. The task form opens with the mess
 ## Start a huddle {#huddles}
 
 Select **Huddle** in a channel header to start a quick audio call. When a huddle is running, the channel shows **Huddle in progress** with a **Join** button. See [Meetings](/docs/workspace/meetings/).
+
+## Messages moved from Pumble {#moved-messages}
+
+Deer shows moved messages with their original timestamps and replies. If the author does not match a workspace member, their name carries the **From Pumble** mark. Moved messages do not notify members or add to unread counts. See [Move channels from Pumble](/docs/admin/move_from_pumble/).
 
 ## Chat actions {#chat-actions}
 

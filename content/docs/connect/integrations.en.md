@@ -106,6 +106,10 @@ In the current beta, AI cannot use your connected apps, their tools, your mail o
 
 The approval rule is already part of every integration action. `integrations.connect` and `integrations.run_tool` are **External**. When an AI agent, an MCP client or an automation asks to run an External action, it stops for a person's approval. See [Approvals](/docs/ai/approvals/).
 
+## Move channels from Pumble {#move-from-pumble}
+
+    To bring over public channel history, messages and files, use **Move from another app** in workspace settings. See [Move channels from Pumble](/docs/admin/move_from_pumble/).
+
 ## Integration actions {#integration-actions}
 
 Everything on this page runs through these actions, with the same permission check and audit record.

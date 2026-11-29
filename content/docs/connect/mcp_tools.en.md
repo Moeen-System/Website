@@ -108,7 +108,7 @@ Send `assignee` or `assignees`. Each person must be a member of the workspace.
 | `text` | string | Up to 20,000 characters. |
 | `uploads` | array | Items of `{ "name", "mime", "content" }`, with base64 `content`. |
 
-Send `text`, `uploads` or both. Uploads accept up to five PNG, JPEG, WebP or GIF images and one WebM, MP4 or Ogg recording. MCP requests are limited to 64 KB, so only small attachments fit. If the task's team has linked channels selected for comments and you can post in chat, the comment is mirrored there.
+Send `text`, `uploads` or both. A comment can include up to five PNG, JPEG, WebP or GIF images and one WebM, MP4 or Ogg audio recording, up to 10 MiB combined. With `mcp-remote`, as in the Claude Desktop setup, keep total attachments under about 7.5 MiB to allow for base64 and the rest of the message. If the task team has linked comment channels and you can post in them, Deer mirrors the comment there.
 
 ### tasks.set_subtask {#tasks-set-subtask}
 
@@ -148,6 +148,12 @@ Every `tools/call` result has one `text` content item that holds a JSON object, 
 ```
 
 `message` is always given in Arabic and English. When a call fails, the object carries a stable `code` instead. See [Errors and approvals](/docs/developers/errors_and_approvals/).
+
+## Retry a write without duplicating it {#retry-writes}
+
+Some write tools that run without approval accept the optional `_moeen_idempotency_key` argument. Check the tool schema in `tools/list`. Use a unique value per intended change, such as a UUID, with 1 to 128 visible ASCII characters.
+
+After a timeout, repeat the same call with the same key and arguments from the same MCP connection within 24 hours. Deer returns the first result without repeating the change. Reusing a key with different arguments returns `IDEMPOTENCY_CONFLICT`. `tasks.delete` uses a single-use approval ID instead.
 
 ## Approval flow {#approval-flow}
 

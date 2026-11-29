@@ -8,6 +8,8 @@ nav: Overview
 
 ![A message in a channel that mentions AI and asks it to summarize what is left before beta](shot:ai_scene_request)
 
+To apply saved instructions in an AI conversation, choose them from **Skills** in the composer before sending. See [Skills](/docs/ai/skills/#name-it-in-a-request).
+
 ## Open AI {#open-ai}
 
 You can reach AI from several places. Each one starts a request with you as the requester.
