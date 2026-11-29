@@ -51,6 +51,12 @@ const strings = {
 export const pages = Object.keys(sitePages);
 export const copy = locale => strings[locale];
 export const pageTitle = (page, locale) => sitePages[page].title?.[locale] ?? sitePages[page].label[locale];
+// The browser and search result title. Product pages lead with their name and short
+// description (Tasks: Status, owner, and due date) instead of the page headline.
+export const documentTitle = (page, locale) => {
+  const { label, teaser } = sitePages[page];
+  return `${teaser ? `${label[locale]}: ${teaser[locale]}` : pageTitle(page, locale)} | ${strings[locale].brand}`;
+};
 export const pageLead = (page, locale) => infoPages[page]?.lead?.[locale] ?? copy(locale)[page + 'Lead'] ?? '';
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -80,13 +86,15 @@ export function validFeed(page, data) {
 }
 
 // Mirrors WORKSPACE_PLANS in App packages/core/src/billing.ts, in USD cents.
-const plans = [
+// The one-time Lifetime offer, in USD cents.
+export const lifetimePrice = 500_000;
+export const plans = [
   { id: 'free', title: { ar: 'مجانية', en: 'Free' }, monthly: 0, annual: 0, seats: 3 },
   { id: 'plus', title: { ar: 'بلس', en: 'Plus' }, monthly: 500, annual: 400 },
   { id: 'pro', title: { ar: 'برو', en: 'Pro' }, monthly: 800, annual: 700 },
 ];
 
-const pricingQuestions = {
+export const pricingQuestions = {
   kind: 'faq',
   title: bilingual('أسئلة عن الاشتراك', 'Questions about billing'),
   items: [
@@ -107,7 +115,7 @@ const pricingQuestions = {
 
 function pricing(locale, contactEmail) {
   const text = copy(locale);
-  return pricingPage(locale, { plans, lifetimePrice: 500_000, questions: pricingQuestions, text, title: pageTitle('pricing', locale), lead: text.pricingLead, label: text.pricing, contactEmail });
+  return pricingPage(locale, { plans, lifetimePrice, questions: pricingQuestions, text, title: pageTitle('pricing', locale), lead: text.pricingLead, label: text.pricing, contactEmail });
 }
 
 // Changelog and roadmap open with the home page's two-tone headline.

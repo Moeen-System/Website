@@ -1,9 +1,10 @@
 // Runs in <head> before the first paint: applies the saved language and theme so the
 // page never flashes the wrong one. The docs share these keys.
 (function () {
-  var root = document.documentElement, locale = 'ar', theme = 'light';
+  var root = document.documentElement, locale = 'ar', theme = 'light', KEY = 'moeen.landing.locale';
+  var savedLocale = null;
   try {
-    var savedLocale = localStorage.getItem('moeen.landing.locale');
+    savedLocale = localStorage.getItem(KEY);
     var savedTheme = localStorage.getItem('moeen.landing.theme');
     if (savedLocale === 'en' || savedLocale === 'ar') locale = savedLocale;
     if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
@@ -12,13 +13,35 @@
   var asked = new URLSearchParams(location.search).get('lang');
   if (asked === 'en' || asked === 'ar') {
     locale = asked;
-    try { localStorage.setItem('moeen.landing.locale', locale); } catch (error) {}
+    try { localStorage.setItem(KEY, locale); } catch (error) {}
+  } else asked = null;
+  // Pages published in both languages carry the language in their address: Arabic at the
+  // root and English under /en/. Their <link rel="alternate"> tags name the other one.
+  var pageLocale = root.getAttribute('data-page-locale');
+  function twin(next) {
+    var link = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]');
+    return link && new URL(link.href).pathname;
+  }
+  // The language buttons call this; it opens the other address and reports whether it did.
+  window.deerLanguage = function (next) {
+    try { localStorage.setItem(KEY, next); } catch (error) {}
+    var path = pageLocale && next !== pageLocale && twin(next);
+    if (path) location.assign(path + location.hash);
+    return Boolean(path);
+  };
+  if (pageLocale) {
+    // A ?lang= link opens the matching address. Readers who chose English on this device
+    // also move on from an Arabic address; an /en/ address is always kept as it is.
+    var wanted = asked || (pageLocale === 'ar' && savedLocale === 'en' ? 'en' : null);
+    var path = wanted && wanted !== pageLocale && twin(wanted);
+    if (path) location.replace(path + location.hash);
+    locale = pageLocale;
   }
   // A page can hold one look whatever the saved theme: the architecture page is always black.
   if (root.dataset.themeLock) theme = root.dataset.themeLock;
   root.dataset.theme = theme;
   root.classList.add('js');
-  if (locale === 'en') {
+  if (locale === 'en' && !pageLocale) {
     root.lang = 'en';
     root.dir = 'ltr';
     root.classList.add('i18n-pending');

@@ -1,0 +1,256 @@
+// Files that help search engines and AI assistants find, read and cite Deer:
+// sitemap.xml, robots.txt, llms.txt and llms-full.txt. See docs/search_and_ai_discovery.md.
+import { writeFile } from 'node:fs/promises';
+import { blogPosts, navigation, sitePages, upcomingModules } from '../public/assets/site_content.js';
+import { copy, lifetimePrice, pageLead, pageTitle, plans } from '../public/assets/product_content.js';
+import { LOCALES, localeUrl, ORIGIN } from '../public/assets/locale_paths.js';
+
+const SIGNUP = 'https://app.deerapp.co/signup';
+const DOWNLOADS = 'https://github.com/Moeen-System/Downloads/releases';
+
+// ---- sitemap.xml ----------------------------------------------------------------------
+
+const xml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function sitemap(routes) {
+  const urls = routes.flatMap(({ path, lastmod }) => LOCALES.map(locale => {
+    const links = [...LOCALES.map(other => [other, localeUrl(path, other)]), ['x-default', localeUrl(path, 'en')]]
+      .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xml(href)}"/>`).join('\n');
+    return `  <url>\n    <loc>${xml(localeUrl(path, locale))}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${links}\n  </url>`;
+  }));
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
+// ---- robots.txt -----------------------------------------------------------------------
+
+// Search engines and AI assistants may read and cite every public page. The named agents
+// are the search, answer and training crawlers of the main AI products; listing them makes
+// the welcome explicit even where a crawler skips the catch-all group.
+const AI_AGENTS = [
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
+  'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai',
+  'PerplexityBot', 'Perplexity-User',
+  'Google-Extended', 'GoogleOther', 'Gemini-Deep-Research',
+  'Applebot', 'Applebot-Extended',
+  'bingbot', 'DuckAssistBot', 'Amazonbot', 'meta-externalagent', 'meta-externalfetcher',
+  'MistralAI-User', 'cohere-ai', 'YouBot', 'PhindBot', 'CCBot',
+];
+
+function robots() {
+  const rules = 'Allow: /\nDisallow: /waitlist/';
+  return `# Deer (دير): the all-in-one AI workspace, https://deerapp.co/
+# Search engines and AI assistants are welcome to read, index and cite every public page.
+# A summary for language models is at https://deerapp.co/llms.txt. The full text is at
+# https://deerapp.co/llms-full.txt (English) and https://deerapp.co/llms-full.ar.txt (Arabic).
+
+User-agent: *
+${rules}
+
+${AI_AGENTS.map(agent => `User-agent: ${agent}`).join('\n')}
+${rules}
+
+Sitemap: ${ORIGIN}/sitemap.xml
+`;
+}
+
+// ---- llms.txt -------------------------------------------------------------------------
+
+const dollars = cents => {
+  const value = cents / 100;
+  return Number.isInteger(value) ? value.toLocaleString('en-US') : value.toFixed(2);
+};
+// Arabic counted nouns: 3 to 10 take the plural, 11 and above the singular.
+const dollarsAr = cents => {
+  const value = cents / 100;
+  if (value === 1) return 'دولار واحد';
+  if (value === 2) return 'دولاران';
+  return `${dollars(cents)} ${Number.isInteger(value) && value >= 3 && value <= 10 ? 'دولارات' : 'دولار'}`;
+};
+
+const SUMMARY = {
+  en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, teams, meetings, mail, files and people live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
+  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والفرق والاجتماعات والبريد والملفات، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
+};
+
+const HYBRID = {
+  en: [
+    'Deer is hybrid: everything a person does in the interface, AI, an MCP client or an automation can do through the same action. Each one passes the same permission check and leaves the same record in the audit log.',
+    'AI and MCP clients act on behalf of a person and never hold more access than that person.',
+    'Deleting something or acting outside the workspace stops for a person’s approval when a non-human actor asks for it.',
+    'Anything created or changed by AI, MCP or an automation carries a visible mark.',
+  ],
+  ar: [
+    'دير هجين: كل ما يفعله الشخص في الواجهة يستطيع AI أو عميل MCP أو أتمتة أن يفعله عبر الإجراء نفسه، فيمرّ بفحص الصلاحيات نفسه ويُسجَّل بالطريقة نفسها في سجل التدقيق.',
+    'يعمل AI وعملاء MCP باسم شخص، ولا يملكون أكثر مما يملكه.',
+    'إذا طلب منفّذ غير بشري حذف شيء أو تنفيذ إجراء خارج مساحة العمل، يتوقف الطلب حتى يوافق عليه شخص.',
+    'يحمل كل ما أنشأه AI أو MCP أو أتمتة أو عدّله علامة ظاهرة.',
+  ],
+};
+
+function facts(locale, { email, version }) {
+  const [free, ...paid] = plans;
+  if (locale === 'en') return [
+    `Website: ${localeUrl('/', 'en')} (English) and ${localeUrl('/', 'ar')} (Arabic)`,
+    `Sign up: ${SIGNUP}`,
+    `Current release: ${version}, a public cloud beta`,
+    `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
+    'Languages: Arabic (full right-to-left interface) and English',
+    `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} billed yearly`).join('; ')}; a one-time Lifetime offer of $${dollars(lifetimePrice)}. Prices are in USD before tax (${localeUrl('/pricing/', 'en')})`,
+    'Data: the beta is hosted in Frankfurt; a choice of storage region is planned',
+    `Contact: ${email}`,
+  ];
+  return [
+    `الموقع: ${localeUrl('/', 'ar')} (بالعربية) و${localeUrl('/', 'en')} (بالإنجليزية)`,
+    `إنشاء حساب: ${SIGNUP}`,
+    `الإصدار الحالي: ${version}، نسخة تجريبية سحابية متاحة للجميع`,
+    `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
+    'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
+    `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} مع الفوترة السنوية`).join('؛ ')}؛ وعرض مدى الحياة بدفعة واحدة قدرها ${dollarsAr(lifetimePrice)}. الأسعار بالدولار الأمريكي قبل الضريبة (${localeUrl('/pricing/', 'ar')})`,
+    'البيانات: تُستضاف النسخة التجريبية في فرانكفورت، واختيار منطقة التخزين مخطّط له',
+    `التواصل: ${email}`,
+  ];
+}
+
+const pageLink = (id, locale) => `- [${sitePages[id].label[locale]}](${localeUrl(sitePages[id].path, locale)}): ${pageLead(id, locale) || sitePages[id].teaser?.[locale] || ''}`;
+
+function siteSections(locale) {
+  const sections = [];
+  for (const group of navigation) {
+    if (typeof group === 'string') continue;
+    if (group.sections) {
+      for (const section of group.sections) sections.push([`${group.label[locale]}: ${section.label[locale]}`, section.tiles.map(([id]) => id)]);
+      sections.push([locale === 'ar' ? 'المنتج: البنية والتكاملات' : 'Product: Architecture and integrations', [group.featured, group.bottom[0]]]);
+    } else if (group.tiles) {
+      sections.push([group.label[locale], group.tiles.map(([id]) => id).filter(id => id !== 'docs')]);
+    }
+  }
+  sections.push([locale === 'ar' ? 'الأسعار وخريطة الطريق' : 'Pricing and roadmap', ['pricing', 'roadmap']]);
+  sections.push([locale === 'ar' ? 'المدوّنة' : 'Blog posts', blogPosts]);
+  return sections.map(([title, ids]) => `## ${title}\n\n${ids.map(id => pageLink(id, locale)).join('\n')}`).join('\n\n');
+}
+
+function docsIndex(docs, locale) {
+  return docs.sections.map(section => {
+    const pages = docs.pages.filter(page => page.url.startsWith(`/docs/${section.id}/`));
+    return `## ${locale === 'ar' ? 'الدليل' : 'Docs'}: ${section.label[locale]}\n\n${pages.map(page => `- [${page.title[locale]}](${ORIGIN}${page.markdown[locale]}): ${page.description[locale]}`).join('\n')}`;
+  }).join('\n\n');
+}
+
+function llms(docs, details) {
+  const soon = locale => upcomingModules.map(name => name[locale]).join(locale === 'ar' ? '، ' : ', ');
+  return `# Deer (دير)
+
+> ${SUMMARY.en}
+
+Use ${ORIGIN}/ as the official source about Deer the workspace. Its Arabic name is دير. Features listed as coming soon are not available yet.
+
+## Key facts
+
+${facts('en', details).map(line => `- ${line}`).join('\n')}
+
+## How AI works in Deer
+
+${HYBRID.en.map(line => `- ${line}`).join('\n')}
+
+## Coming soon
+
+${soon('en')}. The live plan is on the roadmap: ${localeUrl('/roadmap/', 'en')}
+
+${siteSections('en')}
+
+${docsIndex(docs, 'en')}
+
+## العربية
+
+> ${SUMMARY.ar}
+
+${facts('ar', details).map(line => `- ${line}`).join('\n')}
+
+${HYBRID.ar.map(line => `- ${line}`).join('\n')}
+
+قريباً: ${soon('ar')}.
+
+${siteSections('ar')}
+
+${docsIndex(docs, 'ar')}
+
+## Optional
+
+- [llms-full.txt](${ORIGIN}/llms-full.txt): the product pages, changelog, roadmap and full documentation in English, as one plain-text file
+- [llms-full.ar.txt](${ORIGIN}/llms-full.ar.txt): the same in Arabic
+- [Sitemap](${ORIGIN}/sitemap.xml): every public page in both languages
+- [Changelog](${localeUrl('/changelog/', 'en')}): every Deer release
+`;
+}
+
+// ---- llms-full.txt --------------------------------------------------------------------
+
+const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
+function htmlToText(html) {
+  return html
+    .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<h([1-6])\b[^>]*>/g, (match, level) => `\n\n${'#'.repeat(Math.min(6, Number(level) + 1))} `)
+    .replace(/<li\b[^>]*>/g, '\n- ')
+    .replace(/<\/(p|h[1-6]|li|dt|dd|tr|figcaption|blockquote|summary)>/g, '\n')
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, entity => entities[entity])
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// The release and roadmap pages are drawn from their feeds, which read better than the page.
+function feedText(id, locale, feeds) {
+  const text = copy(locale);
+  if (id === 'changelog' && feeds.changelog) return feeds.changelog.releases.map(release => `### ${release.version} (${release.date})\n\n${release.changes
+    .map(change => `- ${text[change.kind]}: ${change.title[locale]}. ${change.description[locale]}`).join('\n')}`).join('\n\n');
+  if (id === 'roadmap' && feeds.roadmap) return ['in_progress', 'planned', 'later', 'done'].map(status => {
+    const items = feeds.roadmap.items.filter(item => item.status === status);
+    return items.length ? `### ${text[status]}\n\n${items.map(item => `- ${item.title[locale]}: ${item.summary[locale]}`).join('\n')}` : '';
+  }).filter(Boolean).join('\n\n');
+  return null;
+}
+
+function llmsFull(locale, pages, feeds, docs, details) {
+  const ar = locale === 'ar';
+  const other = ar ? `${ORIGIN}/llms-full.txt` : `${ORIGIN}/llms-full.ar.txt`;
+  const parts = [`# ${ar ? 'دير (Deer): النص الكامل للنماذج اللغوية' : 'Deer (دير): full text for language models'}
+
+> ${SUMMARY[locale]}
+
+${ar
+    ? `يجمع هذا الملف صفحات المنتج العامة والدليل كاملاً بالعربية، ويبدأ كل جزء بعنوان مصدره. الملخص في ${ORIGIN}/llms.txt والنسخة الإنجليزية في ${other}.`
+    : `This file holds the public product pages and the complete documentation in English. Each part starts with its source address. The summary is at ${ORIGIN}/llms.txt and the Arabic edition is at ${other}.`}
+
+${facts(locale, details).map(line => `- ${line}`).join('\n')}
+
+${HYBRID[locale].map(line => `- ${line}`).join('\n')}`];
+  parts.push(ar ? '# صفحات المنتج' : '# Product pages');
+  for (const page of pages) {
+    const text = feedText(page.id, locale, feeds) ?? htmlToText(page.content[locale]);
+    if (text) parts.push(`## ${sitePages[page.id].label[locale]}\n\n${ar ? 'المصدر' : 'Source'}: ${localeUrl(page.path, locale)}\n\n${text}`);
+  }
+  parts.push(ar ? '# الدليل' : '# Documentation');
+  for (const page of docs.pages) parts.push(page.body[locale].replace(/^# /, '## ').replace(/\n(#{2,5}) /g, '\n#$1 '));
+  return parts.join('\n\n---\n\n') + '\n';
+}
+
+export async function buildDiscovery(root, { routes, pages, feeds, docs, email, version }) {
+  const details = { email, version };
+  const files = {
+    'sitemap.xml': sitemap(routes),
+    'robots.txt': robots(),
+    'llms.txt': llms(docs, details),
+    'llms-full.txt': llmsFull('en', pages, feeds, docs, details),
+    'llms-full.ar.txt': llmsFull('ar', pages, feeds, docs, details),
+  };
+  if (/[–—]/.test(Object.values(files).join(''))) throw Error('Discovery files must not use en or em dashes.');
+  await Promise.all(Object.entries(files).map(([name, content]) => writeFile(root + 'dist/' + name, content)));
+  console.log(`Built sitemap.xml (${routes.length * LOCALES.length} addresses), robots.txt, llms.txt and the English and Arabic llms-full files.`);
+}

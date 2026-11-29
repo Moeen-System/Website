@@ -1,0 +1,235 @@
+// Search and answer-engine metadata shared by every page builder: titles, canonical and
+// hreflang links, social cards, structured data, and the switch of shared chrome to English.
+import { execFileSync } from 'node:child_process';
+import { ORIGIN, localePath, localeUrl } from '../public/assets/locale_paths.js';
+import { escape } from '../public/assets/product_content.js';
+
+export const SITE_NAME = 'دير · Deer';
+const CARD = {
+  ar: { image: '/og_ar.png', alt: 'دير: حقبة جديدة في صناعة البرمجيات', og: 'ar_AR' },
+  en: { image: '/og_en.png', alt: 'Deer: A new era of software building', og: 'en_US' },
+};
+const ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+// Owners add these in Render to prove the site to Google Search Console, Bing Webmaster
+// Tools (which also feeds ChatGPT search and Copilot) and Yandex.
+const VERIFICATION = [
+  ['google-site-verification', 'GOOGLE_SITE_VERIFICATION'],
+  ['msvalidate.01', 'BING_SITE_VERIFICATION'],
+  ['yandex-verification', 'YANDEX_VERIFICATION'],
+];
+const verification = () => VERIFICATION
+  .map(([name, key]) => [name, process.env[key]?.trim()])
+  .filter(([, value]) => value && /^[\w-]{6,120}$/.test(value))
+  .map(([name, value]) => `<meta name="${name}" content="${value}">`).join('\n');
+
+const json = data => JSON.stringify(data).replaceAll('<', '\\u003c');
+
+/**
+ * Head tags for one language of one page. `path` is the Arabic path; the English twin is
+ * derived from it. Pages with `twin: false` exist in one address only (no hreflang).
+ */
+export function seoHead({ locale, path, title, description, type = 'website', image, imageAlt, graph = [], twin = true, home = false, markdown }) {
+  const card = CARD[locale];
+  const url = twin ? localeUrl(path, locale) : ORIGIN + path;
+  const picture = image ?? ORIGIN + card.image;
+  const alt = imageAlt ?? card.alt;
+  const alternates = twin ? [
+    ['ar', localeUrl(path, 'ar')], ['en', localeUrl(path, 'en')], ['x-default', localeUrl(path, 'en')],
+  ].map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`).join('\n') : '';
+  const other = locale === 'ar' ? 'en' : 'ar';
+  return [
+    `<title>${escape(title)}</title>`,
+    `<meta name="description" content="${escape(description)}">`,
+    `<meta name="robots" content="${ROBOTS}">`,
+    home ? verification() : '',
+    `<link rel="canonical" href="${url}">`,
+    alternates,
+    markdown ? `<link rel="alternate" type="text/markdown" href="${ORIGIN}${markdown}" title="Markdown">` : '',
+    `<link rel="alternate" type="text/plain" href="${ORIGIN}/llms.txt" title="llms.txt">`,
+    `<meta property="og:type" content="${type}">`,
+    `<meta property="og:site_name" content="${SITE_NAME}">`,
+    `<meta property="og:title" content="${escape(title)}">`,
+    `<meta property="og:description" content="${escape(description)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:locale" content="${card.og}">`,
+    twin ? `<meta property="og:locale:alternate" content="${CARD[other].og}">` : '',
+    `<meta property="og:image" content="${picture}">`,
+    image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${escape(alt)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${escape(title)}">`,
+    `<meta name="twitter:description" content="${escape(description)}">`,
+    `<meta name="twitter:image" content="${picture}">`,
+    `<meta name="twitter:image:alt" content="${escape(alt)}">`,
+    graph.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>` : '',
+  ].filter(Boolean).join('\n');
+}
+
+// Redirect stubs and other pages that should pass their signal on and stay out of results.
+export const noindex = '<meta name="robots" content="noindex, follow">';
+
+// ---- Structured data ------------------------------------------------------------------
+
+const ID = { org: ORIGIN + '/#organization', site: ORIGIN + '/#website', app: ORIGIN + '/#software' };
+const ref = id => ({ '@id': id });
+
+// Deer is a web product open to teams everywhere, written first for the Arabic-speaking region.
+const MENA = ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman', 'Jordan', 'Egypt', 'Iraq', 'Lebanon', 'Palestine', 'Syria', 'Yemen', 'Morocco', 'Algeria', 'Tunisia', 'Libya', 'Sudan', 'Mauritania'];
+const areaServed = [
+  { '@type': 'Place', name: 'Worldwide' },
+  { '@type': 'Place', name: 'Middle East and North Africa' },
+  ...MENA.map(name => ({ '@type': 'Country', name })),
+];
+
+export function organization(email) {
+  return {
+    '@type': 'Organization', '@id': ID.org,
+    name: 'Deer', alternateName: ['دير', 'Deer App', 'deerapp.co'],
+    url: ORIGIN + '/',
+    logo: { '@type': 'ImageObject', url: ORIGIN + '/apple_touch_icon.png', width: 180, height: 180 },
+    email,
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email, availableLanguage: ['Arabic', 'English'] }],
+    areaServed,
+    knowsLanguage: ['ar', 'en'],
+    sameAs: ['https://github.com/Moeen-System'],
+  };
+}
+
+export function website() {
+  return {
+    '@type': 'WebSite', '@id': ID.site, url: ORIGIN + '/',
+    name: 'Deer', alternateName: ['دير', 'Deer App'],
+    inLanguage: ['ar', 'en'], publisher: ref(ID.org),
+  };
+}
+
+const APP_COPY = {
+  ar: {
+    name: 'دير',
+    description: 'مساحة عمل متكاملة تبدأ بالعربية، تجمع المهام والمحادثات والاجتماعات والبريد والملفات، ويعمل فيها AI ووكلاء الذكاء الاصطناعي ضمن صلاحيات الفريق نفسها.',
+    category: 'مساحة عمل بالذكاء الاصطناعي',
+  },
+  en: {
+    name: 'Deer',
+    description: 'An Arabic-first, all-in-one AI workspace for tasks, chat, meetings, mail, and files, where AI and AI agents work within the same permissions as the team.',
+    category: 'AI workspace',
+  },
+};
+
+/** `plans` mirror the App's seat prices in USD cents. */
+export function softwareApplication(locale, { plans, lifetimePrice, features, version }) {
+  const text = APP_COPY[locale];
+  const usd = cents => (cents / 100).toFixed(2);
+  const offers = plans.map(plan => ({
+    '@type': 'Offer', name: plan.title[locale], price: usd(plan.monthly), priceCurrency: 'USD',
+    url: localeUrl('/pricing/', locale), availability: 'https://schema.org/InStock',
+    ...(plan.monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: usd(plan.monthly), priceCurrency: 'USD', unitText: locale === 'ar' ? 'لكل مقعد شهرياً' : 'per seat per month', billingDuration: 'P1M' } } : {}),
+  }));
+  if (lifetimePrice) offers.push({ '@type': 'Offer', name: locale === 'ar' ? 'مدى الحياة' : 'Lifetime', price: usd(lifetimePrice), priceCurrency: 'USD', url: localeUrl('/pricing/', locale) });
+  return {
+    '@type': 'SoftwareApplication', '@id': ID.app,
+    name: 'Deer', alternateName: 'دير',
+    description: text.description,
+    url: localeUrl('/', locale),
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: text.category,
+    operatingSystem: 'Web, macOS, Windows',
+    downloadUrl: 'https://github.com/Moeen-System/Downloads/releases',
+    installUrl: 'https://app.deerapp.co/signup',
+    ...(version ? { softwareVersion: version } : {}),
+    inLanguage: ['ar', 'en'],
+    availableLanguage: ['Arabic', 'English'],
+    featureList: features,
+    screenshot: `${ORIGIN}/assets/shots2/app_${locale}_light.png`,
+    image: ORIGIN + CARD[locale].image,
+    offers,
+    areaServed,
+    publisher: ref(ID.org),
+    provider: ref(ID.org),
+  };
+}
+
+export function webPage(locale, path, { title, description, type = 'WebPage', crumbs, image, twin = true } = {}) {
+  const url = twin ? localeUrl(path, locale) : ORIGIN + path;
+  const page = {
+    '@type': type, '@id': url + '#webpage', url, name: title, description,
+    inLanguage: locale, isPartOf: ref(ID.site), about: ref(ID.app), publisher: ref(ID.org),
+    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image } } : {}),
+  };
+  const graph = [page];
+  if (crumbs?.length) {
+    page.breadcrumb = ref(url + '#breadcrumb');
+    graph.push({
+      '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+      itemListElement: crumbs.map(([name, crumbPath], index) => ({
+        '@type': 'ListItem', position: index + 1, name,
+        item: twin ? localeUrl(crumbPath, locale) : ORIGIN + crumbPath,
+      })),
+    });
+  }
+  return graph;
+}
+
+export function faqPage(locale, path, items) {
+  return {
+    '@type': 'FAQPage', '@id': localeUrl(path, locale) + '#faq', inLanguage: locale,
+    mainEntity: items.map(({ question, answer }) => ({
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+}
+
+export function article(locale, path, { type = 'Article', title, description, image, modified, section }) {
+  const url = localeUrl(path, locale);
+  return {
+    '@type': type, '@id': url + '#article', headline: title, description,
+    inLanguage: locale, mainEntityOfPage: ref(url + '#webpage'),
+    author: ref(ID.org), publisher: ref(ID.org), about: ref(ID.app),
+    ...(section ? { articleSection: section } : {}),
+    ...(image ? { image } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+  };
+}
+
+// ---- Shared chrome in English ---------------------------------------------------------
+
+/**
+ * The navigation and footer are written in Arabic with their English text in data
+ * attributes (build_navigation.mjs). The /en/ pages carry the English text statically.
+ */
+export function englishChrome(html) {
+  return html
+    .replace(/(<([a-z0-9]+)\b[^>]*\sdata-nav-en="([^"]*)"[^>]*>)[^<]*(<\/\2>)/g, '$1$3$4')
+    .replace(/aria-label="[^"]*"( data-nav-en-label="([^"]*)")/g, 'aria-label="$2"$1')
+    .replace(/href="[^"]*"([^>]*?) data-href-en="([^"]*)"/g, 'href="$2"$1 data-href-en="$2"')
+    .replace('data-language aria-label="Switch to English"', 'data-language aria-label="التبديل إلى العربية"')
+    .replace('data-theme-toggle aria-label="التبديل إلى المظهر الداكن"', 'data-theme-toggle aria-label="Switch to dark theme"');
+}
+
+// Language attributes on <html>: the address decides the language (see prefs.js).
+export function htmlLanguage(html, locale) {
+  return html.replace(/<html\b([^>]*)>/, (tag, attributes) => {
+    const rest = attributes.replace(/\s(?:lang|dir|data-page-locale)="[^"]*"/g, '');
+    return `<html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}" data-page-locale="${locale}"${rest}>`;
+  });
+}
+
+// ---- Dates ----------------------------------------------------------------------------
+
+const dates = new Map();
+/** The last commit date (YYYY-MM-DD) touching any of `files`, or null outside a Git checkout. */
+export function lastModified(root, files) {
+  const key = files.join('\n');
+  if (!dates.has(key)) {
+    let date = null;
+    try {
+      date = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
+    } catch {}
+    dates.set(key, date);
+  }
+  return dates.get(key);
+}
+
+export { localePath, localeUrl, ORIGIN };
