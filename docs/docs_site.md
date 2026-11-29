@@ -1,6 +1,15 @@
 # Docs site
 
-The public Deer documentation is served at `/docs/`. It is dark only and shares the waitlist page's tokens, dot grid, construction frame and wordmark wipe. `node scripts/build_site.mjs` builds it with the rest of the site through `scripts/build_docs.mjs`.
+The public Deer documentation is served at **https://docs.deerapp.co/**. It is dark only and shares the waitlist page's tokens, dot grid, construction frame and wordmark wipe. `node scripts/build_site.mjs` builds it with the rest of the site through `scripts/build_docs.mjs`, into its own folder, `dist_docs/`.
+
+## Its own address
+
+docs.deerapp.co is a second Render static site (`deer-docs` in `render.yaml`) that runs the same build and publishes `dist_docs/`. The docs folder holds the pages, their Markdown copies, `search_index.json`, its own `sitemap.xml` and `robots.txt`, copies of `llms.txt` and the assets its pages load (styles, scripts, brand marks, fonts and the screenshots the pages use).
+
+- The website's **Docs** links (menu, mobile menu and footer) open https://docs.deerapp.co/ in a new tab, or https://docs.deerapp.co/en/ from an English page.
+- deerapp.co no longer publishes `/docs/`. Render redirects `/docs/*` and `/en/docs/*` to the same page on docs.deerapp.co with a 301, so shared links and search results move with their ranking.
+- Links from the docs to the rest of the site (Website, Changelog, Roadmap, Pricing, Support) go to deerapp.co in the reader's language.
+- Link preview cards for docs pages are in [link_previews.md](link_previews.md).
 
 ## Where content lives
 
@@ -13,7 +22,9 @@ content/docs/
 
 Every page exists in both languages with the same claims, the same headings in the same order and the same heading ids. Arabic is written first, from meaning, following the App repository's Arabic natural writing skill. It is not a word-for-word translation of the English.
 
-A page is published at `/docs/<section>/<slug>/` in Arabic and `/en/docs/<section>/<slug>/` in English. Both addresses carry both languages for the in-page search; the address decides which one shows. Each page is also published as plain Markdown at `/docs/<section>/<slug>.md` and `/en/docs/<section>/<slug>.md` for AI assistants. Section and slug ids are snake_case; URLs use them as they are.
+A page is published at `docs.deerapp.co/<section>/<slug>/` in Arabic and `docs.deerapp.co/en/<section>/<slug>/` in English. Both addresses carry both languages for the in-page search; the address decides which one shows. Each page is also published as plain Markdown at `/<section>/<slug>.md` and `/en/<section>/<slug>.md` for AI assistants. Section and slug ids are snake_case; URLs use them as they are.
+
+Pages and links in `content/docs/` keep their `/docs/` paths (`[Tasks](/docs/workspace/tasks/)`). The build checks them against the pages and writes them as docs.deerapp.co addresses.
 
 ## Who reads it
 
@@ -100,4 +111,4 @@ The App's `AGENTS.md` tells coding agents to run it after merging a user-facing 
 
 ## Search
 
-The build writes `/docs/search_index.json` with every page title, heading and paragraph in both languages. The docs script loads it the first time a reader opens search (<kbd>⌘</kbd> <kbd>K</kbd> or <kbd>/</kbd>).
+The build writes `search_index.json` at the root of docs.deerapp.co with every page title, heading and paragraph in both languages. The docs script loads it the first time a reader opens search (<kbd>⌘</kbd> <kbd>K</kbd> or <kbd>/</kbd>).

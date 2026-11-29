@@ -29,6 +29,7 @@ const publishable=production
 if(!landing.includes('<!-- SITE_NAVIGATION -->'))throw Error('Missing site navigation marker.');
 if(production && /data-placeholder="proof"/.test(publishable))throw Error('Placeholder proof remains in the production landing page.');
 await rm(root+'dist',{recursive:true,force:true});
+await rm(root+'dist_docs',{recursive:true,force:true});
 await mkdir(root+'dist');
 await cp(root+'public',root+'dist',{
   recursive:true,
@@ -99,5 +100,6 @@ console.log('Built the Deer landing page in Arabic and English.');
 const product = await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail, version);
 const docs = await buildDocs(root, fontScript);
 const homeRoute = { path: '/', lastmod: lastModified(root, ['public/index.html', 'public/assets/landing_copy.js']) };
-await buildDiscovery(root, { routes: [homeRoute, ...product.routes, ...docs.routes], pages: product.pages, feeds: product.feeds, docs, email, version });
+// The docs are served from docs.deerapp.co, with their own sitemap (see build_discovery.mjs).
+await buildDiscovery(root, { routes: [homeRoute, ...product.routes], pages: product.pages, feeds: product.feeds, docs, email, version });
 if (english.missing.length) console.warn(`English landing copy falls back to Arabic for: ${english.missing.join(', ')}`);

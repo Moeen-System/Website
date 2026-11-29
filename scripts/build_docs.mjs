@@ -1,12 +1,11 @@
-import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile, access, cp } from 'node:fs/promises';
 import { escape, render } from './docs_markdown.mjs';
-import { localePath, localizeLinks } from '../public/assets/locale_paths.js';
+import { DOCS_ORIGIN, ORIGIN, docsPath, docsUrl, isDocsPath, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { article, lastModified, noindex, organization, seoHead, webPage, website } from './seo.mjs';
 
 // The App release the docs describe; the docs update records it in content/docs/sync.json.
 const sync = JSON.parse(await readFile(new URL('../content/docs/sync.json', import.meta.url), 'utf8'));
 const VERSION = sync.app_version;
-const ORIGIN = 'https://deerapp.co';
 const CONTACT = 'team@deerapp.co';
 const EDIT = 'https://github.com/Moeen-System/Website/edit/main/content/docs/';
 const LOCALES = ['ar', 'en'];
@@ -61,7 +60,16 @@ const biAttr = (name, text) => `${name}="${escape(text.ar)}" data-${name}-ar="${
 const noDashes = /[\u2013\u2014]/;
 // Accessible names start in Arabic and docs.js swaps them; English addresses ship them in English.
 const englishAttributes = html => html.replace(/(aria-label|placeholder|title)="[^"]*"( data-\1-ar="[^"]*" data-\1-en="([^"]*)")/g, '$1="$3"$2');
-const forLocale = (html, locale) => (locale === 'en' ? englishAttributes(localizeLinks(html, 'en')) : html);
+// The docs are published at the root of docs.deerapp.co with their own copies of the shared
+// assets. Pages are written with /docs/ paths; every other site link goes to deerapp.co.
+const HOST_FILES = /^\/(?:assets\/|favicon|apple_touch_icon)/;
+function toDocsHost(html) {
+  return html.replace(/(\s(?:href|src))="(\/[^"]*)"/g, (match, attribute, path) => {
+    if (isDocsPath(path)) return `${attribute}="${docsPath(path, path.startsWith('/en/') ? 'en' : 'ar')}"`;
+    return HOST_FILES.test(path) ? match : `${attribute}="${ORIGIN}${path}"`;
+  });
+}
+const forLocale = (html, locale) => toDocsHost(locale === 'en' ? englishAttributes(localizeLinks(html, 'en')) : html);
 
 async function exists(path) { try { await access(path); return true; } catch { return false; } }
 
@@ -145,7 +153,7 @@ function head({ title, description, path, locale, graph, markdown }) {
 <meta charset="utf-8">
 <!-- THMANYAH_WEBFONT -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-${seoHead({ locale, path, title: title[locale], description: description[locale], type: markdown ? 'article' : 'website', graph, markdown })}
+${seoHead({ locale, path: docsPath(path, 'ar'), origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: markdown ? 'article' : 'website', graph, markdown })}
 <meta name="theme-color" content="#131313">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
@@ -234,7 +242,7 @@ function homePage(sections, symbols, locale) {
   </article>`).join('');
   const description = pair(ui.lead.ar, ui.lead.en);
   const title = pair('دليل دير', 'Deer documentation');
-  const graph = [organization(CONTACT), website(), ...webPage(locale, '/docs/', { title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], '/docs/']] })];
+  const graph = [organization(CONTACT), website(), ...webPage(locale, docsPath('/docs/', 'ar'), { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)]] })];
   return head({ title, description, path: '/docs/', locale, graph }) + shell(symbols, `
 <div class="shell shell--home">
 ${sidebar(sections, null)}
@@ -310,10 +318,11 @@ function articlePage(page, order, sections, symbols, locale, modified) {
     return `<div class="toc__list" data-locale="${locale}"><p class="toc__label">${icon('list', 'i i--sm')}${escape(ui.onThisPage[locale])}</p><ul>${items.map(item => `<li class="toc__item toc__item--${item.level}"><a href="#${item.id}" data-toc="${item.id}">${escape(item.text)}</a></li>`).join('')}</ul></div>`;
   }).join('');
   const title = Object.fromEntries(LOCALES.map(locale => [locale, `${titles[locale]} | ${ui.home[locale]}`]));
-  const crumbs = [[ui.brand[locale], '/'], [ui.docs[locale], '/docs/'], [page.section.label[locale], sectionUrl], [titles[locale], page.url]];
+  const crumbs = [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)], [page.section.label[locale], docsUrl(sectionUrl, locale)], [titles[locale], docsUrl(page.url, locale)]];
+  const hostPath = docsPath(page.url, 'ar');
   const graph = [organization(CONTACT), website(),
-    ...webPage(locale, page.url, { title: title[locale], description: description[locale], crumbs }),
-    article(locale, page.url, { type: 'TechArticle', title: titles[locale], description: description[locale], modified, section: page.section.label[locale] })];
+    ...webPage(locale, hostPath, { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], crumbs }),
+    article(locale, hostPath, { origin: DOCS_ORIGIN, type: 'TechArticle', title: titles[locale], description: description[locale], modified, section: page.section.label[locale] })];
   return head({ title, description, path: page.url, locale, graph, markdown: markdownPath(page, locale) }) + shell(symbols, `
 <div class="shell">
 ${sidebar(sections, page)}
@@ -339,7 +348,7 @@ function searchIndex(order) {
       for (const part of parts) {
         const heading = part.match(/^<h[23] id="([^"]+)">([\s\S]*?)<\/h[23]>/);
         const text = plain(heading ? part.slice(heading[0].length) : part).slice(0, 700);
-        index[locale].push({ u: page.url, p: data.title, s: section, i: page.icon, ...(heading ? { a: heading[1], h: plain(heading[2]) } : { d: data.description || '' }), x: text });
+        index[locale].push({ u: docsPath(page.url, 'ar'), p: data.title, s: section, i: page.icon, ...(heading ? { a: heading[1], h: plain(heading[2]) } : { d: data.description || '' }), x: text });
       }
     }
   }
@@ -348,14 +357,14 @@ function searchIndex(order) {
 
 // ---- Markdown for AI assistants ------------------------------------------------------
 // Each page is also published as plain Markdown next to its address, as llms.txt suggests:
-// /docs/<section>/<slug>.md in Arabic and /en/docs/<section>/<slug>.md in English.
-const markdownPath = (page, locale) => localePath(page.url, locale).replace(/\/$/, '.md');
+// docs.deerapp.co/<section>/<slug>.md in Arabic and docs.deerapp.co/en/<section>/<slug>.md in English.
+const markdownPath = (page, locale) => docsPath(page.url, locale).replace(/\/$/, '.md');
 
 function markdownExport(page, locale) {
   const source = page.source[locale];
   const { data } = page.rendered[locale];
   const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
-  const absolute = path => ORIGIN + localePath(path, locale);
+  const absolute = path => (isDocsPath(path) ? docsUrl(path, locale) : ORIGIN + localePath(path, locale));
   let fence = false;
   const lines = body.split('\n').map(line => {
     if (/^\s*```/.test(line)) { fence = !fence; return line; }
@@ -368,9 +377,22 @@ function markdownExport(page, locale) {
       .replace(/!\[([^\]]*)\]\(shot:([\w-]+)\)/g, (match, alt, shot) => `![${alt}](${ORIGIN}/assets/shots2/${shot}_${locale}_dark.png)`)
       .replace(/\]\((\/[^)\s]*)\)/g, (match, path) => `](${absolute(path)})`);
   });
-  const url = ORIGIN + localePath(page.url, locale);
+  const url = docsUrl(page.url, locale);
   const note = locale === 'ar' ? `المصدر: ${url}` : `Source: ${url}`;
   return `# ${data.title}\n\n> ${data.description || ''}\n\n${note}\n\n${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+}
+
+// The docs host serves its own copy of the files its pages load, taken from the built site
+// (dist/), so production font handling carries over. Screenshots are copied as used.
+const SHARED = ['assets/docs.css', 'assets/docs.js', 'assets/prefs.js', 'assets/arabic_font.css', 'assets/brand',
+  'assets/fonts', 'assets/thmanyah_web.js', 'assets/thmanyah_web.pack', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'apple_touch_icon.png'];
+async function copyAssets(root, out, order) {
+  const shots = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].shots.map(shot => `assets/shots2/${shot}_${locale}_dark.png`))));
+  // The IndexNow key file proves the docs host too (scripts/indexnow.mjs).
+  const keys = (await readdir(root + 'dist')).filter(name => /^[0-9a-f]{32}\.txt$/.test(name));
+  await Promise.all([...SHARED, ...keys, ...shots].map(async file => {
+    if (await exists(root + 'dist/' + file)) await cp(root + 'dist/' + file, `${out}/${file}`, { recursive: true });
+  }));
 }
 
 export async function buildDocs(root, fontScript = '') {
@@ -397,31 +419,33 @@ export async function buildDocs(root, fontScript = '') {
       if (!(await exists(`${root}public/assets/shots2/${shot}_${locale}_dark.png`))) problems.push(`${page.url} (${locale}): missing screenshot ${shot}`);
     }
   }
-  const out = root + 'dist/docs/';
+  // docs.deerapp.co is a separate static site: everything it serves is built into dist_docs/.
+  const out = root + 'dist_docs';
   await mkdir(out, { recursive: true });
   const withFont = html => html.replace('<!-- THMANYAH_WEBFONT -->', fontScript);
   for (const page of order) page.modified = lastModified(root, LOCALES.map(locale => `content/docs/${page.section.id}/${page.slug}.${locale}.md`));
-  // Every docs page is published twice: Arabic under /docs/ and English under /en/docs/.
+  // Every docs page is published twice: Arabic at the root and English under /en/.
   // Both carry both languages for the in-page search; the address decides which one shows.
   await Promise.all(LOCALES.map(async locale => {
-    const dist = root + 'dist' + localePath('/docs/', locale);
+    const dist = out + docsPath('/docs/', locale);
     await mkdir(dist, { recursive: true });
     await writeFile(dist + 'index.html', withFont(forLocale(homePage(sections, symbols, locale), locale)));
     await Promise.all(order.map(async page => {
-      const folder = root + 'dist' + localePath(page.url, locale);
+      const folder = out + docsPath(page.url, locale);
       await mkdir(folder, { recursive: true });
       await writeFile(folder + 'index.html', withFont(forLocale(articlePage(page, order, sections, symbols, locale, page.modified), locale)));
-      await writeFile(root + 'dist' + markdownPath(page, locale), markdownExport(page, locale));
+      await writeFile(out + markdownPath(page, locale), markdownExport(page, locale));
     }));
     // Section roots open their first page.
     await Promise.all(sections.map(async section => {
-      const folder = root + 'dist' + localePath(`/docs/${section.id}/`, locale);
+      const folder = out + docsPath(`/docs/${section.id}/`, locale);
       await mkdir(folder, { recursive: true });
-      const target = localePath(section.pages[0].url, locale);
-      await writeFile(folder + 'index.html', `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${escape(section.label[locale])}</title>${noindex}<link rel="canonical" href="${ORIGIN}${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${escape(section.label[locale])}</a></body></html>`);
+      const target = docsPath(section.pages[0].url, locale);
+      await writeFile(folder + 'index.html', `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${escape(section.label[locale])}</title>${noindex}<link rel="canonical" href="${DOCS_ORIGIN}${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${escape(section.label[locale])}</a></body></html>`);
     }));
   }));
-  await writeFile(out + 'search_index.json', JSON.stringify(searchIndex(order)));
+  await writeFile(out + '/search_index.json', JSON.stringify(searchIndex(order)));
+  await copyAssets(root, out, order);
   for (const problem of problems) console.warn(`docs: ${problem}`);
   if (process.env.DOCS_STRICT && problems.length) throw new Error(`${problems.length} docs problems`);
   console.log(`Built ${order.length} docs pages in ${sections.length} sections, in Arabic and English, with Markdown copies.`);
@@ -430,7 +454,7 @@ export async function buildDocs(root, fontScript = '') {
   const entries = order.map(page => ({
     url: page.url, section: page.section.label, modified: page.modified,
     title: pageTitles(page), description: Object.fromEntries(LOCALES.map(locale => [locale, page.rendered[locale].data.description || ''])),
-    markdown: Object.fromEntries(LOCALES.map(locale => [locale, markdownPath(page, locale)])),
+    markdown: Object.fromEntries(LOCALES.map(locale => [locale, DOCS_ORIGIN + markdownPath(page, locale)])),
     body: Object.fromEntries(LOCALES.map(locale => [locale, markdownExport(page, locale)])),
   }));
   return { pages: entries, sections: sections.map(section => ({ id: section.id, label: section.label, description: section.description })), routes, problems };

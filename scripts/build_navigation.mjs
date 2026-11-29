@@ -4,10 +4,14 @@ import { escape, icon } from '../public/assets/product_content.js';
 export const label = (text, tag = 'span') => `<${tag} data-nav-en="${escape(text.en)}">${escape(text.ar)}</${tag}>`;
 export const aria = text => `aria-label="${escape(text.ar)}" data-nav-en-label="${escape(text.en)}"`;
 const current = (id, page) => id === page ? ' aria-current="page"' : '';
+// Pages on another address (the docs) carry both languages' links and open in a new tab.
+const target = entry => entry.url
+  ? `href="${entry.url.ar}" data-href-en="${entry.url.en}" target="_blank" rel="noopener"`
+  : `href="${entry.path}"`;
 
 export function link(id, page, classes = '') {
   const entry = sitePages[id];
-  return `<a${classes ? ` class="${classes}"` : ''} href="${entry.path}"${current(id, page)}>${label(entry.navLabel ?? entry.label)}</a>`;
+  return `<a${classes ? ` class="${classes}"` : ''} ${target(entry)}${current(id, page)}>${label(entry.navLabel ?? entry.label)}</a>`;
 }
 
 function illustration(drawing) {
@@ -16,7 +20,7 @@ function illustration(drawing) {
 
 function tile(id, drawing, page, { description = false, trailing = '' } = {}) {
   const entry = sitePages[id];
-  return `<a class="tile" href="${entry.path}"${current(id, page)}>
+  return `<a class="tile" ${target(entry)}${current(id, page)}>
     ${illustration(drawing)}<span class="tile__text">${label(entry.label, 'strong')}${description && entry.teaser ? label(entry.teaser, 'small') : ''}</span>${id === 'ai_moeen' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}${trailing}
   </a>`;
 }

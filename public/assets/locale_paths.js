@@ -3,6 +3,9 @@
 // published as its own static page. The build and the browser share these helpers.
 
 export const ORIGIN = 'https://deerapp.co';
+// The documentation has its own address. Its pages are written with /docs/ paths (the
+// Markdown links and the docs builder use them) and published at the root of this host.
+export const DOCS_ORIGIN = 'https://docs.deerapp.co';
 export const LOCALES = ['ar', 'en'];
 
 // Every page address has an English twin. Assets, files (anything with an extension, such
@@ -23,6 +26,14 @@ export function localePath(path, locale) {
 }
 
 export const localeUrl = (path, locale) => ORIGIN + localePath(path, locale);
+
+export const isDocsPath = path => /^\/(?:en\/)?docs(?:\/|$)/.test(path);
+// '/docs/workspace/tasks/' is '/workspace/tasks/' on the docs host, and '/en/workspace/tasks/' in English.
+export function docsPath(path, locale) {
+  const route = basePath(path).replace(/^\/docs(?=\/|$)/, '') || '/';
+  return localePath(route, locale);
+}
+export const docsUrl = (path, locale) => DOCS_ORIGIN + docsPath(path, locale);
 
 // Point same-site page links at the page's own language.
 export function localizeLinks(html, locale) {

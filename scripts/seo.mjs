@@ -26,16 +26,17 @@ const verification = () => VERIFICATION
 const json = data => JSON.stringify(data).replaceAll('<', '\\u003c');
 
 /**
- * Head tags for one language of one page. `path` is the Arabic path; the English twin is
- * derived from it. Pages with `twin: false` exist in one address only (no hreflang).
+ * Head tags for one language of one page. `path` is the Arabic path on `origin`; the English
+ * twin is derived from it. Pages with `twin: false` exist in one address only (no hreflang).
  */
-export function seoHead({ locale, path, title, description, type = 'website', image, imageAlt, graph = [], twin = true, home = false, markdown }) {
+export function seoHead({ locale, path, title, description, type = 'website', image, imageAlt, graph = [], twin = true, home = false, markdown, origin = ORIGIN }) {
   const card = CARD[locale];
-  const url = twin ? localeUrl(path, locale) : ORIGIN + path;
+  const address = (route, lang) => origin + (twin ? localePath(route, lang) : route);
+  const url = address(path, locale);
   const picture = image ?? ORIGIN + card.image;
   const alt = imageAlt ?? card.alt;
   const alternates = twin ? [
-    ['ar', localeUrl(path, 'ar')], ['en', localeUrl(path, 'en')], ['x-default', localeUrl(path, 'en')],
+    ['ar', address(path, 'ar')], ['en', address(path, 'en')], ['x-default', address(path, 'en')],
   ].map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`).join('\n') : '';
   const other = locale === 'ar' ? 'en' : 'ar';
   return [
@@ -45,7 +46,7 @@ export function seoHead({ locale, path, title, description, type = 'website', im
     home ? verification() : '',
     `<link rel="canonical" href="${url}">`,
     alternates,
-    markdown ? `<link rel="alternate" type="text/markdown" href="${ORIGIN}${markdown}" title="Markdown">` : '',
+    markdown ? `<link rel="alternate" type="text/markdown" href="${origin}${markdown}" title="Markdown">` : '',
     `<link rel="alternate" type="text/plain" href="${ORIGIN}/llms.txt" title="llms.txt">`,
     `<meta property="og:type" content="${type}">`,
     `<meta property="og:site_name" content="${SITE_NAME}">`,
@@ -150,8 +151,9 @@ export function softwareApplication(locale, { plans, lifetimePrice, features, ve
   };
 }
 
-export function webPage(locale, path, { title, description, type = 'WebPage', crumbs, image, twin = true } = {}) {
-  const url = twin ? localeUrl(path, locale) : ORIGIN + path;
+// Crumb paths are site paths, or absolute addresses for crumbs on another host.
+export function webPage(locale, path, { title, description, type = 'WebPage', crumbs, image, twin = true, origin = ORIGIN } = {}) {
+  const url = origin + (twin ? localePath(path, locale) : path);
   const page = {
     '@type': type, '@id': url + '#webpage', url, name: title, description,
     inLanguage: locale, isPartOf: ref(ID.site), about: ref(ID.app), publisher: ref(ID.org),
@@ -164,7 +166,7 @@ export function webPage(locale, path, { title, description, type = 'WebPage', cr
       '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
       itemListElement: crumbs.map(([name, crumbPath], index) => ({
         '@type': 'ListItem', position: index + 1, name,
-        item: twin ? localeUrl(crumbPath, locale) : ORIGIN + crumbPath,
+        item: /^https?:/.test(crumbPath) ? crumbPath : twin ? localeUrl(crumbPath, locale) : ORIGIN + crumbPath,
       })),
     });
   }
@@ -181,8 +183,8 @@ export function faqPage(locale, path, items) {
   };
 }
 
-export function article(locale, path, { type = 'Article', title, description, image, modified, section }) {
-  const url = localeUrl(path, locale);
+export function article(locale, path, { type = 'Article', title, description, image, modified, section, origin = ORIGIN }) {
+  const url = origin + localePath(path, locale);
   return {
     '@type': type, '@id': url + '#article', headline: title, description,
     inLanguage: locale, mainEntityOfPage: ref(url + '#webpage'),

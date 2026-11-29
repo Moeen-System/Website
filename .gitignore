@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 dist/
+dist_docs/
 .DS_Store
 node_modules/
 .taste-skill/

@@ -163,7 +163,7 @@
   }
   async function load() {
     if (searchIndex) return searchIndex;
-    loading ??= fetch('/docs/search_index.json').then(response => response.json()).then(data => {
+    loading ??= fetch('/search_index.json').then(response => response.json()).then(data => {
       for (const list of Object.values(data)) for (const entry of list) entry.f = { p: fold(entry.p), h: fold(entry.h || ''), x: fold(entry.x || entry.d || '') };
       return (searchIndex = data);
     });

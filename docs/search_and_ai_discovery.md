@@ -10,7 +10,7 @@ Each public page is a static page in each language:
 | --- | --- |
 | `/` | `/en/` |
 | `/product/tasks/` | `/en/product/tasks/` |
-| `/docs/workspace/tasks/` | `/en/docs/workspace/tasks/` |
+| `docs.deerapp.co/workspace/tasks/` | `docs.deerapp.co/en/workspace/tasks/` |
 
 Crawlers read the page without running scripts, so the English text has to be in the HTML of its own address. Before this, English existed only after the language switch ran in the browser.
 
@@ -58,7 +58,8 @@ Prices come from `plans` and `lifetimePrice` in `product_content.js`, the same s
 | `/llms.txt` | A summary of Deer in English and Arabic following [llmstxt.org](https://llmstxt.org/): key facts, pricing, how AI works in Deer, coming soon, and links to every page and docs Markdown copy. |
 | `/llms-full.txt` | The product pages, changelog, roadmap and full documentation in English, as plain text. |
 | `/llms-full.ar.txt` | The same in Arabic. |
-| `/docs/<section>/<slug>.md`, `/en/docs/<section>/<slug>.md` | Each docs page as clean Markdown with absolute links. |
+| `docs.deerapp.co/<section>/<slug>.md`, `docs.deerapp.co/en/<section>/<slug>.md` | Each docs page as clean Markdown with absolute links. |
+| `docs.deerapp.co/sitemap.xml`, `docs.deerapp.co/robots.txt` | The docs host's own sitemap (every docs page in both languages) and robots rules. `llms.txt` and the llms-full files are copied there too. |
 
 The facts in `llms.txt` come from the site's own data (plans, page copy, the docs release in `content/docs/sync.json`) and from the docs introduction. Keep them true: anything planned stays under Coming soon. The build fails if these files contain an en or em dash.
 
@@ -68,9 +69,16 @@ Render still answers `moeen.dev` and `www.moeen.dev` from this site, so without 
 
 A server-side 301 is stronger, because crawlers that do not run scripts see it too. To add one, remove the two moeen.dev domains from this Render service, attach them to a small separate static site whose only rule redirects `/*` to `https://deerapp.co/*` with a 301, and confirm the path is kept. Leave `app.moeen.dev` as it is.
 
+## Before the first deploy of docs.deerapp.co
+
+1. Create a Render static site from this repository (`deer-docs` in `render.yaml`): branch `production`, build command `node scripts/build_site.mjs`, publish directory `dist_docs`. Give it the same `WAITLIST_API_URL` and the `thmanyah_webfonts.json` secret file as the website, and apply the headers listed for it.
+2. Add `docs.deerapp.co` as its custom domain and create the CNAME record Render shows at the DNS provider.
+3. On the website service, add the four `/docs` redirects from `render.yaml`. The service was created by hand, so Render does not read them from the file.
+4. Deploy the docs site first, then the website, so `/docs/` links redirect to a live address.
+
 ## After a production deploy
 
-1. **Search Console and Bing Webmaster Tools.** Verify the site once, then submit `https://deerapp.co/sitemap.xml` in both. Put the HTML-tag tokens in Render as `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` and, if wanted, `YANDEX_VERIFICATION`; the build adds them to the home page. Bing's index also feeds ChatGPT search and Copilot.
+1. **Search Console and Bing Webmaster Tools.** Verify the site once, then submit `https://deerapp.co/sitemap.xml` in both. Add `docs.deerapp.co` as its own property (or verify the whole `deerapp.co` domain with a DNS record, which covers every subdomain) and submit `https://docs.deerapp.co/sitemap.xml`. Put the HTML-tag tokens in Render as `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` and, if wanted, `YANDEX_VERIFICATION`; the build adds them to the home page. Bing's index also feeds ChatGPT search and Copilot.
 2. **IndexNow.** Run `node scripts/indexnow.mjs` to ask Bing, Yandex, Naver and Seznam to recrawl every address. `--dry-run` lists the addresses without sending. The public key file is `public/121c9a1c85be44e0c61570758364c789.txt`.
 3. **Headers.** `render.yaml` serves `.txt` and `.md` files as UTF-8 so Arabic reads correctly. The service was created by hand, so apply the same two headers on Render's Headers page.
 

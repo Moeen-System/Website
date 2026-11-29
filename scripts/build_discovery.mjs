@@ -1,9 +1,9 @@
 // Files that help search engines and AI assistants find, read and cite Deer:
 // sitemap.xml, robots.txt, llms.txt and llms-full.txt. See docs/search_and_ai_discovery.md.
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { blogPosts, navigation, sitePages, upcomingModules } from '../public/assets/site_content.js';
 import { copy, lifetimePrice, pageLead, pageTitle, plans } from '../public/assets/product_content.js';
-import { LOCALES, localeUrl, ORIGIN } from '../public/assets/locale_paths.js';
+import { DOCS_ORIGIN, LOCALES, docsUrl, localeUrl, ORIGIN } from '../public/assets/locale_paths.js';
 
 const SIGNUP = 'https://app.deerapp.co/signup';
 const DOWNLOADS = 'https://github.com/Moeen-System/Downloads/releases';
@@ -12,11 +12,12 @@ const DOWNLOADS = 'https://github.com/Moeen-System/Downloads/releases';
 
 const xml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function sitemap(routes) {
+// `urlFor` gives a route's address on its host: deerapp.co, or docs.deerapp.co for the docs.
+function sitemap(routes, urlFor = localeUrl) {
   const urls = routes.flatMap(({ path, lastmod }) => LOCALES.map(locale => {
-    const links = [...LOCALES.map(other => [other, localeUrl(path, other)]), ['x-default', localeUrl(path, 'en')]]
+    const links = [...LOCALES.map(other => [other, urlFor(path, other)]), ['x-default', urlFor(path, 'en')]]
       .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xml(href)}"/>`).join('\n');
-    return `  <url>\n    <loc>${xml(localeUrl(path, locale))}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${links}\n  </url>`;
+    return `  <url>\n    <loc>${xml(urlFor(path, locale))}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${links}\n  </url>`;
   }));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -40,9 +41,8 @@ const AI_AGENTS = [
   'MistralAI-User', 'cohere-ai', 'YouBot', 'PhindBot', 'CCBot',
 ];
 
-function robots() {
-  const rules = 'Allow: /\nDisallow: /waitlist/';
-  return `# Deer (دير): the all-in-one AI workspace, https://deerapp.co/
+function robots({ origin = ORIGIN, title = 'Deer (دير): the all-in-one AI workspace', rules = 'Allow: /\nDisallow: /waitlist/' } = {}) {
+  return `# ${title}, ${origin}/
 # Search engines and AI assistants are welcome to read, index and cite every public page.
 # A summary for language models is at https://deerapp.co/llms.txt. The full text is at
 # https://deerapp.co/llms-full.txt (English) and https://deerapp.co/llms-full.ar.txt (Arabic).
@@ -53,7 +53,7 @@ ${rules}
 ${AI_AGENTS.map(agent => `User-agent: ${agent}`).join('\n')}
 ${rules}
 
-Sitemap: ${ORIGIN}/sitemap.xml
+Sitemap: ${origin}/sitemap.xml
 `;
 }
 
@@ -136,7 +136,7 @@ function siteSections(locale) {
 function docsIndex(docs, locale) {
   return docs.sections.map(section => {
     const pages = docs.pages.filter(page => page.url.startsWith(`/docs/${section.id}/`));
-    return `## ${locale === 'ar' ? 'الدليل' : 'Docs'}: ${section.label[locale]}\n\n${pages.map(page => `- [${page.title[locale]}](${ORIGIN}${page.markdown[locale]}): ${page.description[locale]}`).join('\n')}`;
+    return `## ${locale === 'ar' ? 'الدليل' : 'Docs'}: ${section.label[locale]}\n\n${pages.map(page => `- [${page.title[locale]}](${page.markdown[locale]}): ${page.description[locale]}`).join('\n')}`;
   }).join('\n\n');
 }
 
@@ -183,6 +183,7 @@ ${docsIndex(docs, 'ar')}
 - [llms-full.txt](${ORIGIN}/llms-full.txt): the product pages, changelog, roadmap and full documentation in English, as one plain-text file
 - [llms-full.ar.txt](${ORIGIN}/llms-full.ar.txt): the same in Arabic
 - [Sitemap](${ORIGIN}/sitemap.xml): every public page in both languages
+- [Documentation](${docsUrl('/docs/', 'en')}): the Deer docs on their own address, in English and Arabic (${docsUrl('/docs/', 'ar')}), with the sitemap at ${DOCS_ORIGIN}/sitemap.xml
 - [Changelog](${localeUrl('/changelog/', 'en')}): every Deer release
 `;
 }
@@ -243,14 +244,24 @@ ${HYBRID[locale].map(line => `- ${line}`).join('\n')}`];
 
 export async function buildDiscovery(root, { routes, pages, feeds, docs, email, version }) {
   const details = { email, version };
-  const files = {
-    'sitemap.xml': sitemap(routes),
-    'robots.txt': robots(),
+  const llmsFiles = {
     'llms.txt': llms(docs, details),
     'llms-full.txt': llmsFull('en', pages, feeds, docs, details),
     'llms-full.ar.txt': llmsFull('ar', pages, feeds, docs, details),
   };
+  const files = { 'sitemap.xml': sitemap(routes), 'robots.txt': robots(), ...llmsFiles };
+  // docs.deerapp.co has its own sitemap and robots.txt, and the same llms files.
+  const docsFiles = {
+    'sitemap.xml': sitemap(docs.routes, docsUrl),
+    'robots.txt': robots({ origin: DOCS_ORIGIN, title: 'Deer documentation (دليل دير)', rules: 'Allow: /' }),
+    ...llmsFiles,
+  };
   if (/[–—]/.test(Object.values(files).join(''))) throw Error('Discovery files must not use en or em dashes.');
-  await Promise.all(Object.entries(files).map(([name, content]) => writeFile(root + 'dist/' + name, content)));
+  await mkdir(root + 'dist_docs', { recursive: true });
+  await Promise.all([
+    ...Object.entries(files).map(([name, content]) => writeFile(root + 'dist/' + name, content)),
+    ...Object.entries(docsFiles).map(([name, content]) => writeFile(root + 'dist_docs/' + name, content)),
+  ]);
   console.log(`Built sitemap.xml (${routes.length * LOCALES.length} addresses), robots.txt, llms.txt and the English and Arabic llms-full files.`);
+  console.log(`Built the docs.deerapp.co sitemap.xml (${docs.routes.length * LOCALES.length} addresses) and robots.txt.`);
 }

@@ -35,7 +35,7 @@ export function inline(text, context) {
   out = escape(out);
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
     const url = href.replace(/&amp;/g, '&');
-    const external = /^https?:/.test(url) && !/^https:\/\/deerapp\.co\/docs/.test(url);
+    const external = /^https?:/.test(url) && !/^https:\/\/(?:docs\.deerapp\.co|deerapp\.co\/(?:en\/)?docs)(?:\/|$)/.test(url);
     const mail = url.startsWith('mailto:');
     context?.links?.push(url);
     return `<a href="${escape(url)}"${external ? ' target="_blank" rel="noopener"' : ''}${external || mail ? ' class="ext"' : ''}>${label}${external ? icon('arrow-up-right', 'i i--ext') : ''}</a>`;
