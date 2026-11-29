@@ -4,7 +4,6 @@ import { initContributionCalendar, showLatestContributions } from './contributio
 import { initFeaturePage, mountFeaturePage } from './feature_pages.js';
 import { applyPricingCurrency, initCompanyPage } from './company_pages.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, detectPricingCurrency } from './pricing_currency.js';
-import { initArchitecturePage } from './architecture_page.js';
 
 const root = document.documentElement;
 const page = root.dataset.productPage;
@@ -14,7 +13,8 @@ const themeButton = document.querySelector('[data-theme-toggle]');
 const renderNavigation = initNavigation();
 const context = JSON.parse(document.getElementById('product-data').textContent);
 let locale = root.lang === 'en' ? 'en' : 'ar';
-let theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+const themeLock = root.dataset.themeLock;
+let theme = themeLock ?? (root.dataset.theme === 'dark' ? 'dark' : 'light');
 let cadence = 'annual';
 const currencyKey = 'moeen.landing.currency';
 let manualCurrency = null;
@@ -33,13 +33,13 @@ function store(key, value) {
 function applyTheme() {
   root.dataset.theme = theme;
   renderNavigation(locale, theme);
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#131313' : '#fafafa';
+  document.querySelector('meta[name="theme-color"]').content = themeLock ? '#000000' : theme === 'dark' ? '#131313' : '#fafafa';
   for (const image of document.querySelectorAll('img[data-shot]')) {
     const src = `/assets/shots2/${image.dataset.shot}_${image.dataset.locale ?? locale}_${theme}.png`;
     if (image.getAttribute('src') !== src) image.src = src;
   }
   for (const image of document.querySelectorAll('img[data-app]')) {
-    const src = `/assets/app_shots/${image.dataset.app}_${locale}_${theme}.webp`;
+    const src = `/assets/app_shots/${image.dataset.app}_${locale}_${themeLock ?? theme}.webp`;
     if (image.getAttribute('src') !== src) image.src = src;
   }
   for (const image of document.querySelectorAll('img[data-light]')) {
@@ -101,6 +101,7 @@ language.addEventListener('click', toggleLanguage);
 document.querySelector('[data-language-footer]').addEventListener('click', toggleLanguage);
 
 themeButton.addEventListener('click', () => {
+  if (themeLock) return;
   theme = theme === 'dark' ? 'light' : 'dark';
   store('moeen.landing.theme', theme);
   applyTheme();
@@ -158,7 +159,6 @@ if (page === 'roadmap') {
 initFeaturePage(content);
 initCompanyPage(content);
 initContributionCalendar(content);
-initArchitecturePage(content);
 mountFeaturePage(content);
 applyLanguage(locale === 'en');
 

@@ -11,15 +11,17 @@ function pageDocument(page, context, symbols, fontScript) {
   const description = escape(pageLead(page, 'ar'));
   const data = JSON.stringify(context).replaceAll('<', '\\u003c');
   const path = sitePages[page].path;
+  // The architecture page is always black.
+  const dark = page === 'architecture';
   return `<!doctype html>
-<html lang="ar" dir="rtl" data-theme="light" data-density="compact" data-product-page="${page}">
+<html lang="ar" dir="rtl" data-theme="${dark ? 'dark' : 'light'}"${dark ? ' data-theme-lock="dark"' : ''} data-density="compact" data-product-page="${page}">
 <head>
 <meta charset="utf-8">
 ${fontScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="${dark ? '#000000' : '#fafafa'}">
 <link rel="canonical" href="https://deerapp.co${path}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
 <link rel="apple-touch-icon" href="/apple_touch_icon.png">
@@ -37,6 +39,7 @@ ${fontScript}
 <link rel="stylesheet" href="/assets/feature_pages.css">
 <link rel="stylesheet" href="/assets/workspace_pages.css">
 <link rel="stylesheet" href="/assets/company_pages.css">
+${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
 </head>
 <body>

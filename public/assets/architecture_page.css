@@ -1,0 +1,13 @@
+/* The hybrid architecture page is always black: the page locks the dark theme and these tokens make
+   it a true black. Its layout is the workspace pages' own (workspace_pages.css). */
+
+html[data-theme-lock="dark"] {
+  --bg: #000; --panel: #0b0b0c; --panel-2: #121214; --sunken: #08080a;
+  --ink: #f4f4f5; --ink-2: #d4d4d8; --muted: #8e8e96; --dim: #5f5f66;
+  --line: #1d1d21; --line-2: #2c2c31; --plus: #34343a;
+}
+html[data-theme-lock="dark"] [data-theme-toggle] { display: none; }
+.lp--dark .lp-frame { box-shadow: 0 0 0 1px var(--line-2); }
+.lp--dark .lp-crop .lp-img { box-shadow: 0 0 0 1px var(--line-2); }
+.lp--dark .lp-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 639px) { .lp--dark .lp-list--3 { grid-template-columns: minmax(0, 1fr); } }
