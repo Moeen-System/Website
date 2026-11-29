@@ -290,7 +290,7 @@ function articlePage(page, order, sections, symbols) {
     const { data, html } = page.rendered[locale];
     return `<article class="article" data-locale="${locale}" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
     <header class="article__head">
-      <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="${page.section.pages[0].url}">${escape(page.section.label[locale])}</a></nav>
+      <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="/docs/${page.section.id}/">${escape(page.section.label[locale])}</a></nav>
       <div class="article__title"><span class="article__icon" aria-hidden="true">${icon(page.icon)}</span><h1>${escape(data.title)}</h1></div>
       ${data.description ? `<p class="article__lead">${escape(data.description)}</p>` : ''}
       <span class="article__rule" aria-hidden="true"></span>
