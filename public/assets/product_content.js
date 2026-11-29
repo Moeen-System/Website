@@ -1,6 +1,6 @@
 import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
-import { captureFilename, releaseCapture } from './release_capture.js';
+import { captureFilename } from './release_capture.js';
 import { swashHeaders } from './swash.js';
 import { blogPosts, infoPages, sitePages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
@@ -146,19 +146,11 @@ function roadmap(locale, feed, status) {
 }
 
 function releaseImage(release, locale, captureFiles) {
-  const capture = releaseCapture(release);
-  const file = captureFilename(release.version);
-  if (capture && captureFiles.has(file)) {
-    const { width, height } = capture.region;
-    return `<figure class="release-image"><img src="/assets/changelog_captures/${file}"
-      width="${width}" height="${height}" loading="lazy" decoding="async" alt="${localized(capture.alt, locale)}"></figure>`;
-  }
-  if (release.changes.some(change => change.id === 'workspace_ai_agents')) {
-    const alt = locale === 'ar' ? 'محادثة مع وكيل في مساحة عمل دير' : 'A conversation with an agent in a Deer workspace';
-    return `<figure class="release-image"><img width="1200" height="750" data-shot="workspace_agents_release"
-      src="/assets/shots2/workspace_agents_release_${locale}_light.png" loading="lazy" decoding="async" alt="${alt}"></figure>`;
-  }
-  return '';
+  const themes = ['light', 'dark'];
+  if (!themes.every(theme => captureFiles.has(captureFilename(release.version, locale, theme)))) return '';
+  return `<figure class="release-image">${themes.map(theme => `<img data-color="${theme}"
+    src="/assets/changelog_captures/${captureFilename(release.version, locale, theme)}"
+    width="1440" height="820" loading="lazy" decoding="async" alt="">`).join('')}</figure>`;
 }
 
 function releaseMarkup(release, locale, captureFiles) {

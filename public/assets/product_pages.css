@@ -26,6 +26,8 @@
   background: var(--panel);
 }
 .release-image img { block-size: auto; }
+[data-theme="light"] .release-image [data-color="dark"],
+[data-theme="dark"] .release-image [data-color="light"] { display: none; }
 .release-changes { margin-block-start: 20px; }
 .release-changes:first-child { margin-block-start: 0; }
 .release-changes h3::after { content: ""; flex: 1; block-size: 1px; background: var(--line); }
