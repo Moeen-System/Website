@@ -447,18 +447,34 @@
     </div>
   </section>
 
-  <section class="section section--security" id="security">
+  <section class="section section--security" id="security" aria-labelledby="security-title">
     <div class="seam" data-seam="dash" aria-hidden="true"></div>
     <div class="wrap">
       <div class="secure reveal">
         <div class="secure__head">
-          <h2><span data-i18n="sec_a">تحكّم في بيانات مساحة عملك.</span> <span class="dim" data-i18n="sec_b">واعرف من يصل إليها.</span></h2>
-          <a class="link link--quiet" href="#faq"><span data-i18n="sec_more">تفاصيل استضافة البيانات</span><svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div>
+            <h2 id="security-title" data-i18n="security_title">أمن البيانات</h2>
+            <p data-i18n="security_intro">تحدّد صلاحيات الأعضاء ما يمكنهم الاطّلاع عليه أو تعديله. ويبيّن سجل التدقيق من نفّذ الإجراءات المسجّلة ومتى.</p>
+          </div>
+          <a class="link link--quiet" href="https://app.deerapp.co/privacy.html" data-i18n="security_privacy">سياسة الخصوصية</a>
         </div>
-        <ul class="secure__items">
-          <li><span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-globe"/></svg></span><b data-i18n="sec_1">اختيار موقع تخزين البيانات</b><span data-i18n="sec_1s">نخطط لإتاحة اختيار منطقة التخزين. تُستضاف بيانات النسخة التجريبية حاليًا في فرانكفورت، ألمانيا.</span></li>
-          <li><span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-shield"/></svg></span><b data-i18n="sec_2">الأدوار والصلاحيات</b><span data-i18n="sec_2s">حدّد ما يستطيع كل عضو الاطّلاع عليه وما يمكنه تغييره.</span></li>
-          <li><span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-audit"/></svg></span><b data-i18n="m_audit">سجل التدقيق</b><span data-i18n="sec_3s">راجع سجل الإجراءات في مساحة العمل لمعرفة من نفّذها ومتى.</span></li>
+        <ul class="secure__items" role="list">
+          <li>
+            <span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3 data-i18n="security_encryption">تشفير البيانات</h3>
+            <p data-i18n="security_encryption_detail">اتصال متصفحك بدير مشفّر عبر HTTPS، والبيانات المخزّنة في قاعدة بيانات دير مشفّرة أيضًا.</p>
+          </li>
+          <li>
+            <span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3 data-i18n="security_hosting">موقع تخزين البيانات</h3>
+            <p data-i18n="security_hosting_detail">قاعدة بيانات النسخة التجريبية في فرانكفورت، ألمانيا. نخطط لإتاحة اختيار منطقة التخزين.</p>
+          </li>
+          <li>
+            <span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-audit"/></svg></span>
+            <h3 data-i18n="security_pdpl">نظام حماية البيانات الشخصية السعودي</h3>
+            <p data-i18n="security_pdpl_detail">دعم الامتثال للنظام ضمن خطط دير.</p>
+            <a class="link link--quiet" href="/company/support/" data-i18n="security_support">ناقش متطلبات مؤسستك</a>
+          </li>
         </ul>
       </div>
     </div>
