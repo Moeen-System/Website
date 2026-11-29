@@ -13,7 +13,7 @@ Hosting uses the existing Render static site. The Deer cutover targets `deerapp.
 
 ## Public product pages
 
-The landing page and public product pages use the same navigation. Edit the route list, menu order, and bilingual feature and company copy in `public/assets/site_content.js`. The build emits the Product, AI, Company, Blog, Docs, Pricing, Roadmap and Changelog routes. Public pages use the site's saved language and theme and support direct links with `?lang=ar` or `?lang=en`. Docs has a route and a shared header and footer with an empty main area.
+The landing page and public product pages use the same navigation. Edit the route list, menu order, and bilingual feature and company copy in `public/assets/site_content.js`. The build emits the Product, AI, Company, Blog, Docs, Pricing, Roadmap and Changelog routes. Public pages use the site's saved language and theme and support direct links with `?lang=ar` or `?lang=en`. Docs is a separate dark-only section with its own layout, search and bilingual Markdown content; see [docs_site.md](docs_site.md).
 
 Feature, company and article copy lives in `public/assets/page_story_content.js`. Their compositions are rendered in `public/assets/product_content.js` and styled in `public/assets/product_pages.css`. Match the section order to how people work with the feature. Use demo workspace captures with Arabic and English light and dark variants when a screenshot illustrates the workflow. Use the shared 1px media outline for screenshot frames. In transparent illustrations, apply the same edge to the panels during capture so the empty canvas stays transparent. Use the App repository's capability docs to verify product claims before publishing.
 
