@@ -82,6 +82,12 @@ A server-side 301 is stronger, because crawlers that do not run scripts see it t
 2. **IndexNow.** Run `node scripts/indexnow.mjs` to ask Bing, Yandex, Naver and Seznam to recrawl every address. `--dry-run` lists the addresses without sending. The public key file is `public/121c9a1c85be44e0c61570758364c789.txt`.
 3. **Headers.** `render.yaml` serves `.txt` and `.md` files as UTF-8 so Arabic reads correctly. The service was created by hand, so apply the same two headers on Render's Headers page.
 
+## Why a search shows app.deerapp.co, and how sitelinks appear
+
+Until deerapp.co is indexed, a search for دير or Deer can show the App's sign-in page at app.deerapp.co, because it was the only Deer address Google had crawled. Once the sitemap is submitted and the site deployed, the home page (whose structured data names the brand دير, Deer and Deer App) should take its place as the main result.
+
+Sitelinks, the page links under a result, are chosen by Google; no tag requests them. They appear once Google trusts the site's structure: a crawlable navigation, a sitemap, consistent titles, breadcrumbs and enough searches for the brand. This site provides all of the first four. Keep page titles short and distinct (`Tasks: Status, owner, and due date | Deer`), keep the navigation in the HTML, and give it time after the first crawl.
+
 ## Checking a change
 
 After `node scripts/build_site.mjs`, open both addresses of a changed page and confirm the language, the title and the canonical and `hreflang` links. Paste a page into Google's [Rich Results Test](https://search.google.com/test/rich-results) or the [Schema Markup Validator](https://validator.schema.org/) after large changes to the structured data.
