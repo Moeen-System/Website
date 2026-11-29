@@ -18,10 +18,19 @@ Your password needs at least 12 characters, with an uppercase letter, a lowercas
 Deer sends a verification link to your address. Open it to continue. If it does not arrive, the **Verify your email** screen lets you select **Send verification link** again after a short wait.
 
 #### Name your workspace
-Deer asks **What is your workspace called?** Type the **Workspace name**, add a logo if you have one, and select **Create workspace**. You become the workspace **Owner**.
+Fill in **Workspace name**, and add a logo if you like. Choose from the available data storage locations. You can set interface colors during setup or change them later. Select **Create workspace**. You become the workspace **Owner**.
+
+#### Choose what your team needs
+On **What does your team need?**, select Messaging, Tasks or both, then select **Continue**. This records what your team needs. The other modules your role gives you access to remain available.
+
+#### Compare plans
+On **Choose a plan**, compare Free, Plus and Pro, then continue on Free. If you select a paid plan on this screen, Deer saves your interest and the workspace starts on Free. In-app payment is still in preparation.
 
 #### Invite your team
-On **Who is on your team?**, type one or more **Email addresses** and choose a **Role**: **Member**, **Guest** or **Admin**. Select **Send invitations**, or **Skip for now** and invite people later.
+On **Who is on your team?**, enter **Email addresses**, choose a **Role**, and select **Send invitations**. You can **Invite more** while seats are available, or continue. Choose **Skip for now** to invite people later.
+
+#### Tell us where you heard about Deer
+Choose an answer or select **Skip**.
 
 #### Open your workspace
 Deer shows **Your workspace is ready.** Select **Get started** to open it.

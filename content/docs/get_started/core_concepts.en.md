@@ -86,7 +86,7 @@ An **approval** is a person allowing a non-human action before it runs.
 
 AI also asks for approval before administrative steps and before changes that affect access, such as sharing a file or changing channel members. Workspace admins can require approval for every AI write in **Settings**, under **AI control and usage**.
 
-An approval card shows the exact action and its details. Select **Approve** or **Reject**. Requests waiting for you also reach you in **Notifications** (the bell) and on Home under **Waiting for your decision**. See [Approvals](/docs/ai/approvals/).
+An approval card shows the exact action and its inputs. Select **Approve** or **Reject**. Find requests you can decide in **Actions**, then **Approvals**. See [Approvals](/docs/ai/approvals/).
 
 ## Audit log {#audit-log}
 

@@ -72,7 +72,7 @@ Yes. The workspace owner can open **Settings**, then **General**, and under **Ex
 
 ### Where is my data stored? {#data-location}
 
-In Deer's cloud service. During the beta, workspace data is hosted in Frankfurt, Germany. The [privacy policy](https://app.deerapp.co/privacy.html) names the providers that host and process it. Choosing the country where a workspace's data is stored is on the [roadmap](/roadmap/) {{badge:Soon}}.
+In Deer's cloud service in Frankfurt, Germany. To check your workspace's region, open **Settings**, then **General**, under **Data storage location**. Saudi Arabia and UAE data storage are on the [roadmap](/roadmap/) {{badge:Soon}}. See [Data and privacy](/docs/admin/data_and_privacy/#where-your-data-lives) for how connected services process data.
 
 ## Account {#account}
 

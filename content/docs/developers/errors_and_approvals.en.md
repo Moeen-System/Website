@@ -31,7 +31,8 @@ Codes are stable strings meant for programs. Deer never returns provider respons
 | `403` | `ORIGIN_REJECTED` | An MCP request came from a web page on another site. |
 | `403` | `ORIGIN_NOT_ALLOWED` | A public action `POST` came from a site other than Deer's. |
 | `405` | none | `GET` or `DELETE` on the MCP endpoint. Use `POST`. |
-| `413` | `REQUEST_FAILED` | The body is over the limit: 64 KB for MCP, 2 KB for public actions. |
+| `413` | `MCP_REQUEST_TOO_LARGE` | The MCP body exceeds 15,029,592 bytes. The JSON-RPC error is `-32600` and `data.limit` gives the limit. |
+| `413` | `REQUEST_FAILED` | The public action body exceeds 2 KB. |
 | `429` | `REQUEST_FAILED` | Too many requests. Wait before retrying. |
 | `500` | `REQUEST_FAILED` | An unexpected server error. Retry later. |
 
@@ -80,6 +81,8 @@ If the owner's role lacks the tool's scope entirely, the object also carries a b
 
 Once the input passes validation, every refusal is written to the audit log with the status `denied` or `failed`, and the client as the actor.
 
+If a tool returns `IDEMPOTENCY_CONFLICT`, the same retry key was used with different arguments. Use a new key for a new write. See [Retry a write](/docs/connect/mcp_tools/#retry-writes).
+
 ## Approval required {#approval-required}
 
 Destructive and External actions requested by a non-human actor stop for a person. Over MCP this applies to `tasks.delete`.
@@ -108,7 +111,7 @@ The full request and response pair is in [MCP tools](/docs/connect/mcp_tools/#ap
 - **Rate limits.** On `429`, back off and retry later. Spread requests rather than sending bursts.
 - **Server errors.** On `500` or `MCP_TOOL_FAILED`, retry later with increasing delays, after checking that a write did not already succeed.
 - **Validation and permission.** Do not retry `INVALID_INPUT`, `MCP_PERMISSION_REQUIRED` or a `401` unchanged. Fix the input, the scope or the token first.
-- **MCP calls are not deduplicated.** Each `tools/call` runs again. If a `tasks.create` or `tasks.add_comment` call times out, call `tasks.list` to check whether it succeeded before you send it again, or you may create a duplicate.
+- **Retrying an MCP write.** If the tool accepts `_moeen_idempotency_key`, repeat the call with the same key and arguments within 24 hours. If the first call had no key, check whether the change happened before sending it again.
 - **Some writes are safe to repeat.** `tasks.set_status`, `tasks.assign`, `tasks.set_subtask` and `tasks.update` set a value, so repeating the same call leaves the same result.
 - **Deletion runs once.** An approval id can be used once, so a repeated retry cannot delete twice.
 

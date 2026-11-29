@@ -41,15 +41,14 @@ Open **Settings**, then **Audit log** under **Workspace**.
 Four tiles at the top count **Events recorded**, events **By non-human actors**, events that were **Denied or failed**, and requests **Awaiting approval**.
 
 #### Browse the events
-The table lists the 100 most recent events, newest first, with the time, actor, what happened, the action, its risk and its result.
+The table shows workspace events newest first. Select **Load older events** to keep browsing.
 :::
-
-To keep every event, use the workspace export. See [Export the full log](#export-the-full-log).
 
 ## Filter and search {#filter-and-search}
 
 Use the toolbar above the table to narrow the list:
 
+- **Date range**. Choose the last 7, 30 or 90 days, or **All time**. The log starts with the last 30 days.
 - **Search** by a person's name or an action.
 - **Actor type**: choose **All**, **People**, **AI**, **MCP** or **Automation**. Choose **AI**, **MCP** and **Automation** in turn to review everything non-human actors did.
 - **Status**: open **Any status** and choose a result, for example **Denied** to see refused attempts.
@@ -68,7 +67,9 @@ Use the panel to answer questions such as:
 
 ## Export the full log {#export-the-full-log}
 
-The owner can download the whole audit log as part of the workspace export.
+Owners and admins can select **Export CSV** to download every event matching the selected range and filters, including older rows the table has yet to load. If the button is unavailable after filtering, load older events until a matching event appears.
+
+The owner can also download the log as part of the workspace archive.
 
 :::steps
 #### Open General
@@ -81,7 +82,7 @@ Under **Export data**, select **Download archive** next to **Export workspace da
 The ZIP archive includes a file named `audit.jsonl`, with one line per event in the order they happened. Each line has the time, the person's id, the actor type, the AI or MCP client id when there is one, the action id, the result and the target record's id. The export itself is recorded in the audit log. You can export up to five times an hour. See [Data and privacy](/docs/admin/data_and_privacy/#export-workspace-data) for everything else in the archive.
 
 > [!NOTE]
-> Only the owner can export. Admins can read the log in Settings but cannot download it.
+> The full workspace archive is available to the owner. Admins can download CSV from the audit log.
 
 ## How long events are kept {#retention}
 

@@ -6,7 +6,9 @@ nav: Data and privacy
 
 ## Where your data lives {#where-your-data-lives}
 
-Deer's service and database are hosted by Render. In the beta, workspace data is hosted in Frankfurt, Germany. Choosing the country where your data is stored is on the roadmap {{badge:Soon}}. See the [roadmap](/roadmap/).
+Render hosts Deer in Frankfurt, Germany. Workspace setup shows the available places to store data. To see the location for your workspace, open **Settings**, then **General**, and look for **Data storage location**.
+
+Data storage in Saudi Arabia and the United Arab Emirates is on the [roadmap](/roadmap/) {{badge:Soon}}. Changing your display language or region settings does not move your data. Connected services may process data outside the storage region depending on which feature you use.
 
 Each workspace's records, messages and uploaded files are stored separately from other workspaces. Every file download checks again that you are still allowed to open the file.
 

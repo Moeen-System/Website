@@ -47,7 +47,8 @@ Deer uses one word for each idea, in both languages. This page lists the terms y
 | Status | الحالة | Where a task stands, such as To do or Done. |
 | Priority | الأولوية | How urgent a task is. |
 | Due | الاستحقاق | When a task should be done. Overdue: متأخرة. |
-| Notifications | الإشعارات | Messages, mentions, replies and work updates, behind the bell. |
+| Deer notifications | إشعارات دير | Access invitations, Deer updates, service and billing notices, behind the bell. |
+| Move from another app | النقل من تطبيق آخر | Bring public channels, messages and files from an app such as Pumble. |
 | Side panel | اللوحة الجانبية | Where a record opens beside its list. |
 
 ## The hybrid model {#the-hybrid-model}

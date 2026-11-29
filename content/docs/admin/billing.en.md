@@ -26,7 +26,15 @@ Owners and admins can set a lower monthly limit, choose an alert threshold or pa
 
 ### File storage {#file-storage}
 
-Uploading and organising files works on every plan. Each workspace can store up to 100 MB of files in the beta, and each upload can be up to 10 MB. Pro is needed only to index files for AI and search them through the knowledge base. See [Knowledge base](/docs/ai/knowledge_base/).
+| Plan | Maximum file size | Workspace storage |
+| --- | --- | --- |
+| Free | 10 MB | 100 MB |
+| Plus | 25 MB | 10 GB |
+| Pro | 50 MB | 50 GB |
+
+The file size limit applies to each upload and to all attachments in one chat message combined. Task comment attachments retain a separate 10 MB total limit. If your workspace moves to a plan with less storage, your files stay and new uploads stop when you reach the new limit.
+
+Owners and admins of Plus and Pro workspaces can [move public channels from Pumble](/docs/admin/move_from_pumble/). Indexing files for AI requires Pro.
 
 ### Support {#support}
 
@@ -69,6 +77,14 @@ Only owners and admins can change the plan. Other people see a note asking them 
 
 > [!IMPORTANT]
 > Online payment is not available yet {{badge:Soon}}. **Continue to payment** stays unavailable in the beta. Reviewing a plan does not change it and no payment is taken. If you need a paid plan during the beta, write to team@deerapp.co. Follow progress on the [roadmap](/roadmap/).
+
+## If a payment is missed {#missed-payments}
+
+When a missed payment is confirmed, Deer notifies workspace owners and admins. The paid plan continues for 14 days from the payment due date. The workspace then moves to Free.
+
+- If the workspace has more than three members, access to its content pauses until an owner or admin makes a choice. Billing and any existing Deer Support channel are available during recovery.
+- On Free, workspace owners and the selected members stay within the three-seat total. Access for the other members is paused and their private data in that workspace is kept for six months. Pending invitations are canceled if the downgrade exceeds Free capacity.
+- An active paid plan with enough seats restores access for members on hold. After six months, an owner can postpone the review or confirm removal of the listed memberships and their private workspace data. Shared work, Deer accounts and other workspaces remain.
 
 ## Billing details {#billing-details}
 
