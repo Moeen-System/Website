@@ -1,0 +1,141 @@
+{
+  "sections": [
+    {
+      "id": "get_started",
+      "label": {
+        "ar": "البداية",
+        "en": "Get started"
+      },
+      "icon": "spark",
+      "pages": [
+        "introduction",
+        "quickstart",
+        "core_concepts",
+        "navigation",
+        "desktop_app"
+      ],
+      "description": {
+        "ar": "أنشئ مساحة عملك، وتعرّف إلى المفاهيم التي يقوم عليها دير.",
+        "en": "Create your workspace and learn the ideas Deer is built on."
+      }
+    },
+    {
+      "id": "workspace",
+      "label": {
+        "ar": "مساحة العمل",
+        "en": "Workspace"
+      },
+      "icon": "grid",
+      "pages": [
+        "home",
+        "actions",
+        "tasks",
+        "projects",
+        "chat",
+        "meetings",
+        "mail",
+        "files",
+        "people",
+        "reminders"
+      ],
+      "description": {
+        "ar": "المهام والمحادثات والاجتماعات والبريد والملفات، وكيف يرتبط بعضها ببعض.",
+        "en": "Tasks, chat, meetings, mail and files, and how they connect."
+      }
+    },
+    {
+      "id": "ai",
+      "label": {
+        "ar": "الذكاء الاصطناعي",
+        "en": "AI"
+      },
+      "icon": "bot",
+      "pages": [
+        "overview",
+        "agents",
+        "skills",
+        "knowledge_base",
+        "approvals",
+        "usage"
+      ],
+      "description": {
+        "ar": "اطلب من AI، وأنشئ وكلاء الذكاء الاصطناعي والمهارات، وراجع ما ينتظر موافقتك.",
+        "en": "Ask AI, build AI agents and skills, and review what waits for your approval."
+      }
+    },
+    {
+      "id": "connect",
+      "label": {
+        "ar": "التكاملات وMCP",
+        "en": "Integrations and MCP"
+      },
+      "icon": "plug",
+      "pages": [
+        "integrations",
+        "mcp",
+        "mcp_tools"
+      ],
+      "description": {
+        "ar": "اربط بريدك وتقويمك وأدواتك، وأدخل وكلاءك الخارجيين عبر MCP.",
+        "en": "Connect mail, calendars and tools, and bring external agents in over MCP."
+      }
+    },
+    {
+      "id": "admin",
+      "label": {
+        "ar": "الإدارة",
+        "en": "Administration"
+      },
+      "icon": "shield",
+      "pages": [
+        "members_and_teams",
+        "roles_and_permissions",
+        "audit_log",
+        "billing",
+        "data_and_privacy",
+        "security"
+      ],
+      "description": {
+        "ar": "الأعضاء والأدوار والصلاحيات وسجل التدقيق والاشتراك والبيانات.",
+        "en": "Members, roles, permissions, the audit log, billing and data."
+      }
+    },
+    {
+      "id": "developers",
+      "label": {
+        "ar": "المطورون",
+        "en": "Developers"
+      },
+      "icon": "code",
+      "pages": [
+        "hybrid_model",
+        "actions_reference",
+        "api",
+        "errors_and_approvals"
+      ],
+      "description": {
+        "ar": "كيف تعمل الإجراءات والصلاحيات والموافقات، وما تتيحه واجهات HTTP اليوم.",
+        "en": "How actions, permissions and approvals work, and the HTTP surfaces available today."
+      }
+    },
+    {
+      "id": "resources",
+      "label": {
+        "ar": "مراجع",
+        "en": "Resources"
+      },
+      "icon": "book",
+      "pages": [
+        "glossary",
+        "keyboard_shortcuts",
+        "faq",
+        "releases",
+        "support"
+      ],
+      "description": {
+        "ar": "المصطلحات واختصارات لوحة المفاتيح والأسئلة الشائعة والإصدارات والدعم.",
+        "en": "Glossary, keyboard shortcuts, FAQ, releases and support."
+      }
+    }
+  ]
+}
