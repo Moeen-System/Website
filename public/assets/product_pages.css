@@ -20,7 +20,7 @@
 .release-meta time { display: block; color: var(--muted); font-size: 13px; margin-block-start: 4px; }
 .release-image {
   inline-size: fit-content;
-  max-inline-size: min(100%, 520px);
+  max-inline-size: 100%;
   overflow: hidden;
   border-radius: 8px;
   background: var(--panel);

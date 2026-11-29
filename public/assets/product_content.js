@@ -151,7 +151,7 @@ function releaseImage(release, locale, captureFiles) {
   if (!themes.every(theme => captureFiles.has(captureFilename(release.version, locale, theme)))) return '';
   return `<figure class="release-image">${themes.map(theme => `<img data-color="${theme}"
     src="/assets/changelog_captures/${captureFilename(release.version, locale, theme)}"
-    width="1440" height="820" loading="lazy" decoding="async" alt="">`).join('')}</figure>`;
+    loading="lazy" decoding="async" alt="">`).join('')}</figure>`;
 }
 
 function releaseMarkup(release, locale, captureFiles) {
