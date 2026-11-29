@@ -282,6 +282,8 @@ function articlePage(page, order, sections, symbols) {
   const previous = order[index - 1], next = order[index + 1];
   const titles = pageTitles(page);
   const description = Object.fromEntries(LOCALES.map(locale => [locale, page.rendered[locale].data.description || '']));
+  // The breadcrumb's section opens that section's first published page.
+  const sectionUrl = sections.find(section => section.id === page.section.id).pages[0].url;
   const pager = locale => `<nav class="pager" aria-label="${locale === 'ar' ? 'التنقل بين الصفحات' : 'Page navigation'}">
     ${previous ? `<a class="pager__link pager__link--prev" href="${previous.url}"><span class="pager__dir">${icon('arrow-end', 'i i--xs flip-back')}${escape(ui.previous[locale])}</span><strong>${escape(pageTitles(previous)[locale])}</strong></a>` : '<span></span>'}
     ${next ? `<a class="pager__link pager__link--next" href="${next.url}"><span class="pager__dir">${escape(ui.next[locale])}${icon('arrow-end', 'i i--xs flip')}</span><strong>${escape(pageTitles(next)[locale])}</strong></a>` : '<span></span>'}
@@ -290,7 +292,7 @@ function articlePage(page, order, sections, symbols) {
     const { data, html } = page.rendered[locale];
     return `<article class="article" data-locale="${locale}" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
     <header class="article__head">
-      <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="${page.section.pages[0].url}">${escape(page.section.label[locale])}</a></nav>
+      <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="${sectionUrl}">${escape(page.section.label[locale])}</a></nav>
       <div class="article__title"><span class="article__icon" aria-hidden="true">${icon(page.icon)}</span><h1>${escape(data.title)}</h1></div>
       ${data.description ? `<p class="article__lead">${escape(data.description)}</p>` : ''}
       <span class="article__rule" aria-hidden="true"></span>
