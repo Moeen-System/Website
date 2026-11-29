@@ -45,7 +45,7 @@ export const infoPages = {
     related: ['tasks', 'integrations'],
   },
   architecture: {
-    path: '/product/architecture/', label: pair('بنية دير الهجينة', 'Hybrid architecture'), teaser: pair('إجراءات وصلاحيات مشتركة للفريق والوكلاء', 'Shared actions and permissions'),
+    path: '/product/architecture/', label: pair('بنية دير الهجينة', 'Hybrid architecture'), teaser: pair('إجراءات وصلاحيات مشتركة للفريق ووكلاء الذكاء الاصطناعي', 'Shared actions and permissions'),
     title: pair('في دير، الإجراءات نفسها للفريق ووكلاء الذكاء الاصطناعي.', 'People and agents work through the same actions.'),
     lead: pair('يعمل الفريق والوكلاء على السجلات نفسها. ويمر كل إجراء بالصلاحيات والموافقات نفسها بحسب من ينفّذه وما يطلبه.', 'People and agents work on the same records. Each action follows the applicable permissions and approvals for the requester and the operation.'),
     image: image('app', 2080, 1300, 'قائمة المهام في دير بجانب طلب أنشأ منه AI مهمة في مساحة تجريبية', 'Deer’s task list next to a task created by AI in a demo workspace'),

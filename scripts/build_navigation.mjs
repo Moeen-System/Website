@@ -21,10 +21,13 @@ function tile(id, drawing, page, { description = false, trailing = '' } = {}) {
   </a>`;
 }
 
+// The outline variant of the Deer mark, drawn with a stroke that keeps its weight at menu size.
+const outlineMark = '<svg viewBox="-6 -6 504 663" width="40" height="53"><path d="M309.6 0L482.4 115.2L450 175.2C495.6 260.4 512.4 362.4 454.8 488.4L406.8 594C330 631.2 216 650.4 153.6 650.4C55.2 650.4 0 603.6 0 500.4C0 466.8 6 387.6 13.2 324H63.6C79.2 387.6 74.4 423.6 183.6 423.6C228 423.6 332.4 417.6 393.6 412.8C399.6 354 312 295.2 189.6 196.8L261.6 0H309.6Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+
 function featureTile(id, page) {
   const entry = sitePages[id];
   return `<a class="product-menu__feature" href="${entry.path}"${current(id, page)}>
-    <span class="product-menu__art" dir="ltr" aria-hidden="true">AI</span>
+    <span class="product-menu__art" aria-hidden="true">${outlineMark}</span>
     <span class="tile__text">${label(entry.label, 'strong')}${label(entry.teaser, 'small')}</span>
   </a>`;
 }
