@@ -1,11 +1,11 @@
-// The eleven product and AI pages. Each page has its own concept and signature piece, built
+// The five AI pages (the workspace pages are in workspace_pages.js). Each page has its own concept and signature piece, built
 // from live HTML and the real product captures; the copy comes from site_content.js and
 // page_story_content.js. Examples on these pages are illustrations: they never touch a workspace.
 import { seam } from './frame.js';
 import { infoPages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
 
-export const featurePageIds = ['tasks', 'chat', 'teams', 'data', 'meetings', 'mail', 'ai_moeen', 'mcp', 'knowledge_base', 'skills', 'integrations'];
+export const featurePageIds = ['ai_moeen', 'mcp', 'knowledge_base', 'skills', 'integrations'];
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -33,15 +33,16 @@ const PATHS = {
   check: 'm3.5 8.3 3 3 6-6.3',
   plus: 'M8 3v10M3 8h10',
   play: 'M5 3.5v9l7-4.5Z',
+  upload: 'M8 10.5V2.5M4.8 5.6 8 2.5l3.2 3.1M2.5 10.5v3h11v-3',
 };
 export const ic = (name, cls = 'fp-i') => `<svg class="${cls}" viewBox="0 0 16 16" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;
-const status = (name) => `<svg class="i i--sm fp-status fp-status--${name}" aria-hidden="true"><use href="#i-status-${name}"/></svg>`;
+export const status = (name) => `<svg class="i i--sm fp-status fp-status--${name}" aria-hidden="true"><use href="#i-status-${name}"/></svg>`;
 const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const avatar = (seed, size = '') => `<span class="fp-av fp-av--${seed}${size ? ` fp-av--${size}` : ''}" aria-hidden="true"></span>`;
-const shot = (name, alt, cls = '', eager = false) => `<img class="fp-shot ${cls}" data-shot="${name}" src="/assets/shots2/${name}_ar_light.png" alt="${esc(alt)}" decoding="async"${eager ? '' : ' loading="lazy"'}>`;
+export const avatar = (seed, size = '') => `<span class="fp-av fp-av--${seed}${size ? ` fp-av--${size}` : ''}" aria-hidden="true"></span>`;
+export const shot = (name, alt, cls = '', eager = false) => `<img class="fp-shot ${cls}" data-shot="${name}" src="/assets/shots2/${name}_ar_light.png" alt="${esc(alt)}" decoding="async"${eager ? '' : ' loading="lazy"'}>`;
 // The home page headline: an ink sentence, then a grey one. swash.js closes the ink sentence.
 const stop = (text) => (/[.؟?!]$/.test(text) ? text : `${text}.`);
-const logo = (name, size = 28) => `<img src="/assets/logos/${name}.svg" alt="" width="${size}" height="${size}" loading="lazy">`;
+export const logo = (name, size = 28) => `<img src="/assets/logos/${name}.svg" alt="" width="${size}" height="${size}" loading="lazy">`;
 
 /** What AI answers once the owner or the date is crossed out of the request. */
 const markupReply = (owner, due, t) => {
@@ -69,278 +70,6 @@ export function kit(page, locale) {
 }
 
 const pages = {
-  // ---- Tasks: the board is the page ------------------------------------------------------------
-  tasks(locale) {
-    const { t, L, cta, h1, items, title, blocks, h2 } = kit('tasks', locale);
-    const columns = [['backlog', t('قائمة الانتظار', 'Backlog')], ['todo', t('للتنفيذ', 'To do')], ['progress', t('قيد التنفيذ', 'In progress')], ['done', t('مكتملة', 'Done')]];
-    const cards = {
-      backlog: [[t('تحديث صفحة الأسعار', 'Update the pricing page'), 'MKT-20', 'b', t('التسويق', 'Marketing')]],
-      todo: [[t('إعداد خطة الإطلاق التجريبي', 'Prepare the beta launch plan'), 'APP-144', 'c', t('إطلاق التطبيق', 'App launch')]],
-      progress: [[t('إصلاح بطء قائمة الشحنات', 'Fix the slow shipments list'), 'APP-145', 'd', t('إطلاق التطبيق', 'App launch')]],
-      done: [[t('إقفال حسابات أكتوبر', 'Close October books'), 'FIN-10', 'e', t('المالية', 'Finance')]],
-    };
-    const card = ([name, id, who, tag], extra = '') => `<article class="kb-card${extra}"><div class="kb-card__top"><span dir="ltr">${id}</span>${avatar(who, 'sm')}</div><h3>${name}</h3><span class="fp-tag">${tag}</span></article>`;
-    const featured = `<article class="kb-card kb-card--live" data-kanban-card data-step="1"><div class="kb-card__top"><span dir="ltr">APP-148</span>${avatar('a', 'sm')}</div>
-      <h3>${t('مراجعة نص زر التسجيل', 'Review the signup button copy')}</h3><span class="fp-tag fp-tag--blue">${t('الخميس', 'Thursday')}</span>
-      <button type="button" class="kb-next" data-kanban-next>${t('انقلها إلى الحالة التالية', 'Move to the next status')}${arrow}</button></article>`;
-    const notes = [
-      [t('النتيجة المطلوبة', 'Outcome'), t('اكتب ما يجب أن يتحقّق كي تُعدّ المهمة مكتملة.', 'Say what has to be true for the task to count as done.')],
-      [t('المسؤول', 'Owner'), t('شخص واحد يتولّى المهمة، ومن يراجع معه إن لزم.', 'One person owns the task, plus anyone reviewing with them.')],
-      [t('الموعد', 'Due'), t('اربط الموعد بما يعتمد عليه، مثل دعوات التجربة.', 'Tie the date to what depends on it, such as the beta invites.')],
-    ];
-    const checklist = [t('الوصف يحدّد ما سنعدّه مكتملاً.', 'The description explains what counts as done.'), t('المرفق هو النسخة التي راجعها الفريق.', 'The attachment is the version the team reviewed.'), t('تعكس الحالة ما أُنجز بالفعل.', 'The status reflects the work actually completed.')];
-    return `<div class="fp fp--tasks">
-      <header class="fp-hero fp-hero--center">${h1}${cta}</header>
-      <section class="kanban" data-kanban aria-label="${t('لوحة مهام توضيحية', 'An illustrative task board')}">
-        ${columns.map(([key, name], i) => `<div class="kb-col" data-col="${i}"><header>${status(key)}<b>${name}</b><span class="kb-count">${cards[key].length + (i === 1 ? 1 : 0)}</span></header>
-          <div class="kb-stack">${i === 1 ? featured : ''}${cards[key].map((c) => card(c)).join('')}</div></div>`).join('')}
-      </section>
-      <p class="fp-note">${t('جرّب نقل المهمة: هكذا يرى الفريق تقدّم العمل على اللوحة.', 'Try moving the task: this is how the team sees work progress on the board.')}</p>
-
-      ${seam('dots')}
-      <section class="anatomy">
-        <div class="anatomy__copy">${h2(t('ماذا يحتاج من سيتسلّم المهمة بعدك؟', 'What does the next owner need?'), t('سجّل العمل المطلوب بحيث يستطيع زميل لم يحضر النقاش أن يبدأ به.', 'Write the task so someone who missed the discussion can pick it up.'))}</div>
-        <div class="anatomy__stage">
-          <article class="anatomy__card">
-            <header><span dir="ltr">APP-148</span>${status('progress')}<span>${t('قيد التنفيذ', 'In progress')}</span></header>
-            <h3>${t('مراجعة نص زر التسجيل', 'Review the signup button copy')}</h3>
-            <dl>
-              <div data-pin="1"><dt>${t('النتيجة المطلوبة', 'Outcome')}</dt><dd>${t('راجع نص الزر في النسختين العربية والإنجليزية، وأرفق لقطة لكل نسخة.', 'Review the button in Arabic and English and attach a screenshot of each.')}</dd></div>
-              <div data-pin="2"><dt>${t('المسؤول', 'Owner')}</dt><dd>${avatar('a', 'sm')}${t('ريم، وسارة تراجع الهاتف', 'Reem, with Sara on mobile')}</dd></div>
-              <div data-pin="3"><dt>${t('الموعد', 'Due')}</dt><dd>${t('الخميس، قبل دعوات التجربة', 'Thursday, before beta invites')}</dd></div>
-            </dl>
-          </article>
-          <ol class="anatomy__notes">${notes.map(([name, body], i) => `<li data-pin="${i + 1}"><b>${name}</b><p>${body}</p></li>`).join('')}</ol>
-        </div>
-      </section>
-
-      ${seam('hatch')}
-      <section class="views">
-        <div class="views__head">${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>
-        <div class="views__frame">${shot('showcase_board', t('لوحة المهام في دير موزّعة حسب حالة العمل', 'Deer task board grouped by status'))}</div>
-        <ul class="views__list">${items(0).map((item) => `<li><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ul>
-      </section>
-
-      ${seam('cross')}
-      <section class="review" data-checklist>
-        <div class="review__ring" style="--p:0"><span data-checklist-count>0/${checklist.length}</span></div>
-        <div>${h2(t('راجع المهمة قبل تسليمها إلى زميلك', 'Review a task before handing it over'), t('إذا تغيّر المطلوب أو الموعد، حدّثه في المهمة حتى يراه من يتولّى العمل بعدك.', 'If the brief or deadline has changed, update the task so the next owner sees it.'))}
-          <fieldset><legend class="page-sr">${t('قائمة مراجعة تجريبية', 'Sample review checklist')}</legend>${checklist.map((s) => `<label><input type="checkbox"><span>${s}</span></label>`).join('')}</fieldset></div>
-      </section>
-
-      ${seam('dash')}
-      <section class="split-faq">${h2(title(2), t('مهامك، ومهام كل فريق.', 'Your tasks, and each team’s.'))}${items(2).map((q) => `<div><h3>${L(q.title)}</h3><p>${L(q.body)}</p></div>`).join('')}</section>
-    </div>`;
-  },
-
-  // ---- Chat: the page reads as a channel -------------------------------------------------------
-  chat(locale) {
-    const { t, L, cta, h1, items, title, blocks, h2 } = kit('chat', locale);
-    const thread = [
-      ['a', t('ريم', 'Reem'), '09:12', t('لدينا نسختان من شاشة الترحيب. أيّهما نعتمد للتجربة؟', 'We have two versions of the welcome screen. Which one goes into the beta?')],
-      ['b', t('سارة', 'Sara'), '09:17', t('لنعتمد النسخة الأقصر. وضعت ملف النصّين هنا لتبقى المقارنة متاحة.', 'Let’s use the shorter version. I’ve attached both drafts here so we can refer back.')],
-      ['a', t('ريم', 'Reem'), '09:20', t('سأراجعها على الهاتف اليوم، ثم أضع لقطة النتيجة في المهمة.', 'I’ll check it on mobile today and put a screenshot on the task.')],
-    ];
-    const msg = ([who, name, time, text], i) => `<li class="ch-msg" style="--i:${i}">${avatar(who)}<div><p class="ch-msg__meta"><b>${name}</b><time dir="ltr">${time}</time></p><p>${text}</p></div></li>`;
-    const kinds = [['hash', '#'], ['at', '@'], ['phone', '']];
-    return `<div class="fp fp--chat">
-      <header class="ch-hero">
-        <div class="ch-hero__copy">${h1}${cta}</div>
-        <div class="ch-window" aria-hidden="true">
-          <header>${ic('hash')}<b>${t('المنتج', 'product')}</b><span>${t('6 أعضاء', '6 members')}</span></header>
-          <ol>${thread.map(msg).join('')}
-            <li class="ch-msg ch-msg--ai" style="--i:3"><span class="fp-av fp-av--ai"></span><div><p class="ch-msg__meta"><b>AI</b><time dir="ltr">09:21</time></p>
-              <p>${t('أنشأت مهمة المراجعة وأسندتها إلى ريم.', 'I created the review task and assigned it to Reem.')}</p>
-              <span class="ch-task">${status('todo')}<span dir="ltr">APP-148</span>${t('مراجعة شاشة الترحيب على الهاتف', 'Review the welcome screen on mobile')}</span></div></li>
-          </ol>
-          <div class="ch-composer">${t('اكتب رسالة إلى #المنتج', 'Message #product')}${ic('send')}</div>
-        </div>
-      </header>
-
-      ${seam('dots')}
-      <section class="ch-pin">
-        <span class="ch-pin__badge">${ic('pin')}${t('رسالة مثبّتة', 'Pinned message')}</span>
-        <blockquote>${t('اعتمدنا النص القصير. الملف في هذه الرسالة، وريم تتولّى المراجعة على الهاتف.', 'We agreed on the shorter copy. Both drafts are attached here, and Reem owns the mobile review.')}</blockquote>
-        <p>${t('ثبّت رسالة تجمع القرار ومرجعه. يجد العضو الذي ينضم لاحقاً ما اتُّفق عليه دون قراءة النقاش كله.', 'Pin a message that holds the decision and its reference, so anyone joining later finds what was agreed without reading everything.')}</p>
-      </section>
-
-      ${seam('hatch')}
-      <section class="ch-places">${h2(title(1), t('قناة للفريق، ورسالة لزميل، ومكالمة عند الحاجة.', 'A channel for the team, a message for a teammate, a call when you need one.'))}
-        <ul>${items(1).map((item, i) => `<li><span class="ch-places__icon">${ic(kinds[i][0])}</span><div><h3>${L(item.title)}</h3><p>${L(item.body)}</p></div></li>`).join('')}</ul>
-      </section>
-
-      ${seam('cross')}
-      <section class="fp-scene"><div>${h2(title(0))}<p>${L(blocks[0]?.body)}</p></div>${shot('mod_chat', t('نقاش في قناة المنتج يتضمّن ردًا من AI', 'The product channel with a team discussion and an AI reply'))}</section>
-
-      <a class="ch-cta" href="https://app.deerapp.co/signup"><span>${t('اكتب أول رسالة لفريقك في دير', 'Write your team’s first message in Deer')}</span><span class="ch-cta__send">${t('جرّب دير', 'Try Deer')}${ic('send')}</span></a>
-    </div>`;
-  },
-
-  // ---- Teams: an orbit around the team ---------------------------------------------------------
-  teams(locale) {
-    const { t, L, cta, h1, items, title, blocks, h2 } = kit('teams', locale);
-    const satellites = [['hash', t('القناة', 'Channel'), '#المنتج'], ['task', t('المهام', 'Tasks'), t('6 مهام', '6 tasks')], ['folder', t('الملفات', 'Files'), t('12 ملفاً', '12 files')]];
-    return `<div class="fp fp--teams">
-      <header class="fp-hero fp-hero--center">${h1}${cta}</header>
-      <div class="orbit" aria-hidden="true">
-        <div class="orbit__ring orbit__ring--a">${['a', 'b', 'c', 'd', 'e', 'f'].map((s, i) => `<span style="--n:${i}">${avatar(s)}</span>`).join('')}</div>
-        <div class="orbit__ring orbit__ring--b"></div>
-        <div class="orbit__core"><span class="orbit__badge">${ic('users')}</span><b>${t('فريق المنتج', 'Product team')}</b><small>${t('6 أعضاء', '6 members')}</small></div>
-        ${satellites.map(([icon, name, meta], i) => `<span class="orbit__sat orbit__sat--${i}">${ic(icon)}<b>${name}</b><small>${meta}</small></span>`).join('')}
-      </div>
-
-      ${seam('dash')}
-      <section class="charter">
-        <div class="charter__copy">${h2(t('نبذة يبدأ منها كل فريق', 'A brief for every new team'), t('هذا مثال تكيّفه لعضو ينضم غداً.', 'An example to adapt for someone joining tomorrow.'))}</div>
-        <article class="charter__card">
-          <header><span class="orbit__badge">${ic('users')}</span><div><b>${t('فريق التسجيل', 'Signup team')}</b><small>${t('نبذة الفريق', 'Team brief')}</small></div></header>
-          <dl><div><dt>${t('المهمة', 'Remit')}</dt><dd>${t('نتابع التجربة من فتح الدعوة إلى إنشاء أول مهمة.', 'We own the experience from opening an invite to creating a first task.')}</dd></div>
-          <div><dt>${t('ما نراجعه', 'What we review')}</dt><dd>${t('صعوبات البدء كل خميس، ونختار ما سنعالجه في الأسبوع التالي.', 'Onboarding friction every Thursday, then we choose what to fix next week.')}</dd></div></dl>
-          <footer>${['a', 'b', 'c'].map((s) => avatar(s, 'sm')).join('')}<span>${t('3 أعضاء', '3 members')}</span></footer>
-        </article>
-      </section>
-
-      ${seam('dots')}
-      <section class="track">${h2(title(0), t('النبذة، ثم الأعضاء والقناة، ثم المهام والملفات.', 'The brief, then members and a channel, then tasks and files.'))}<ol>${items(0).map((item, i) => `<li><span class="track__n">${i + 1}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
-
-      ${seam('hatch')}
-      <section class="fork">${h2(t('ماذا يحدث عند انضمام عضو إلى الفريق؟', 'What happens when someone joins?'), t('يعتمد ذلك على طريقة ربط القناة.', 'It depends on how the channel was linked.'))}
-        <span class="fork__who">${avatar('f', 'sm')}${t('عضو جديد في الفريق', 'A new team member')}</span>
-        <div class="fork__paths">
-          <div><span class="fork__label">${ic('plus')}${t('قناة أنشأتها للفريق', 'Channel created for the team')}</span><p>${t('تتبع القناة عضوية الفريق. عندما تضمّ زميلاً إلى الفريق، يصبح عضواً في قناته.', 'The channel follows team membership. Adding someone to the team adds them to its channel.')}</p></div>
-          <div><span class="fork__label">${ic('hash')}${t('قناة قائمة اخترت ربطها', 'Existing channel linked later')}</span><p>${t('تحتفظ القناة بأعضائها. تحقّق من وصول الزميل إلى النقاش والملفات قبل إحالة العمل إليه.', 'The channel keeps its own members. Check the teammate can open the discussion and files before handing work over.')}</p></div>
-        </div>
-      </section>
-
-      ${seam('cross')}
-      <section class="fp-scene fp-scene--wide"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('setup_teams', t('صفحة فريق تجريبي في دير', 'A demo team page in Deer'))}</section>
-    </div>`;
-  },
-
-  // ---- Data: a file explorer -------------------------------------------------------------------
-  data(locale) {
-    const { t, L, cta, h1, items, title, h2 } = kit('data', locale);
-    const tree = [
-      [t('ملفاتي', 'My files'), [[t('مسوّدة ملاحظات الإطلاق', 'Launch notes draft'), 'DOCX', '84 KB', t('أنت فقط', 'Only you')]]],
-      [t('ملفات مساحة العمل', 'Workspace files'), [[t('خطة الإطلاق', 'Launch plan'), 'PDF', '1.2 MB', t('كل أعضاء مساحة العمل', 'Everyone in the workspace')], [t('ميزانية الربع', 'Quarter budget'), 'XLSX', '220 KB', t('فريق المالية', 'Finance team')]]],
-      [t('مرفقات #المنتج', '#product attachments'), [[t('نصّا شاشة الترحيب', 'Welcome screen drafts'), 'MD', '6 KB', t('أعضاء قناة #المنتج', 'Members of #product')]]],
-    ];
-    let index = 0;
-    const file = ([name, kind, size, access]) => `<button type="button" class="ex-file${index === 1 ? ' is-on' : ''}" data-file data-name="${esc(name)}" data-kind="${kind}" data-size="${size}" data-access="${esc(access)}" data-i="${index++}"><span class="ex-ext ex-ext--${kind.toLowerCase()}">${kind}</span><span>${name}</span></button>`;
-    const first = tree[1][1][0];
-    const ways = ['folder', 'hash', 'spark'];
-    return `<div class="fp fp--data">
-      <header class="fp-hero fp-hero--start"><div>${h1}${cta}</div></header>
-      <div class="explorer" data-explorer>
-        <nav class="explorer__tree" aria-label="${t('مجلدات توضيحية', 'Example folders')}">
-          ${tree.map(([folder, files], i) => `<details${i < 2 ? ' open' : ''}><summary>${ic('folder')}${folder}</summary>${files.map(file).join('')}</details>`).join('')}
-        </nav>
-        <div class="explorer__preview" aria-live="polite">
-          <span class="ex-ext ex-ext--big ex-ext--${first[1].toLowerCase()}" data-p-kind>${first[1]}</span>
-          <h3 data-p-name>${first[0]}</h3>
-          <dl><div><dt>${t('الحجم', 'Size')}</dt><dd data-p-size dir="ltr">${first[2]}</dd></div><div><dt>${ic('lock')}${t('من يستطيع فتحه', 'Who can open it')}</dt><dd data-p-access>${first[3]}</dd></div></dl>
-          <p class="explorer__hint">${t('اختر ملفاً لترى من يستطيع الوصول إليه. يرث الملف صلاحيات المجلد أو القناة التي يقع فيها.', 'Pick a file to see who can open it. A file inherits access from its folder or channel.')}</p>
-        </div>
-      </div>
-
-      ${seam('dash')}
-      <section class="ways">${h2(title(1), t('من مجلده، أو من القناة، أو بسؤال AI.', 'From its folder, its channel, or by asking AI.'))}<ol>${items(1).map((item, i) => `<li><span class="ways__icon">${ic(ways[i])}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
-
-      ${seam('dots')}
-      <section class="handoff">
-        <div>${h2(t('قبل تسليم مجلد العمل إلى الفريق', 'Before handing over a folder'), t('راجع هذه النقاط أولاً.', 'Check these points first.'))}
-          <ol>${[t('افتح المعاينة وتأكّد من النسخة التي ستسلّمها.', 'Preview the file to confirm the version.'), t('اختر اسماً يصف محتوى الملف.', 'Give it a name that describes its contents.'), t('راجع المجلد الوجهة ومن يستطيع فتحه.', 'Check the destination folder and who can open it.')].map((s) => `<li>${s}</li>`).join('')}</ol></div>
-        ${shot('workspace_data', t('مجلد الملفات الخاصة ومجلد ملفات مساحة العمل في دير', 'The private and workspace file folders in Deer'))}
-      </section>
-    </div>`;
-  },
-
-  // ---- Meetings: a calendar week ---------------------------------------------------------------
-  meetings(locale) {
-    const { t, L, cta, h1, items, title, blocks, h2 } = kit('meetings', locale);
-    const days = [t('الأحد', 'Sun'), t('الإثنين', 'Mon'), t('الثلاثاء', 'Tue'), t('الأربعاء', 'Wed'), t('الخميس', 'Thu')];
-    const events = [[0, 1, 2, t('مزامنة المنتج', 'Product sync'), 'b'], [1, 3, 2, t('مقابلة', 'Interview'), 'c'], [3, 0, 2, t('تخطيط الأسبوع', 'Weekly planning'), 'e'], [4, 4, 2, t('عرض تجريبي', 'Demo'), 'd']];
-    const agenda = [['10:00', t('راجع ما تغيّر', 'Review what changed'), t('افتح اللوحة وحدّد ما اكتمل منذ آخر لقاء.', 'Open the board and see what finished since last time.')], ['10:10', t('احسم قرار الإصدار', 'Make the release decision'), t('سجّل ما يمنع الإطلاق وما يمكن متابعته بعده.', 'Record what blocks the release and what can follow.')], ['10:25', t('اتفق على المتابعة', 'Agree on the follow-up'), t('مسؤول واحد وموعد عودة لكل بند.', 'One owner and a return date for each item.')]];
-    return `<div class="fp fp--meetings">
-      <header class="fp-hero fp-hero--center">${h1}${cta}</header>
-      <div class="cal" data-calendar>
-        <div class="cal__days"><span></span>${days.map((d) => `<b>${d}</b>`).join('')}</div>
-        <div class="cal__grid">
-          <div class="cal__hours">${['09:00', '10:00', '11:00', '12:00'].map((h) => `<span dir="ltr">${h}</span>`).join('')}</div>
-          ${days.map((_, d) => `<div class="cal__day" data-day="${d}"></div>`).join('')}
-          ${events.map(([d, start, len, name, tone]) => `<span class="cal__ev cal__ev--${tone}" style="--d:${d};--s:${start};--l:${len}">${name}</span>`).join('')}
-          <button type="button" class="cal__ev cal__ev--main" style="--d:2;--s:2;--l:2" aria-expanded="false" data-event>${ic('video')}<b>${t('مراجعة الإطلاق', 'Launch review')}</b><small dir="ltr">10:00 - 10:30</small></button>
-          <div class="cal__pop" data-event-pop hidden>
-            <b>${t('مراجعة الإطلاق', 'Launch review')}</b>
-            <p>${['a', 'b', 'c', 'd'].map((s) => avatar(s, 'sm')).join('')}<span>${t('4 مشاركين', '4 people')}</span></p>
-            <ol>${agenda.map(([time, name]) => `<li><time dir="ltr">${time}</time>${name}</li>`).join('')}</ol>
-          </div>
-          <span class="cal__now" style="--d:2;--at:1.4" aria-hidden="true"></span>
-        </div>
-      </div>
-      <p class="fp-note">${t('اضغط على الاجتماع لترى جدول أعماله.', 'Click the meeting to see its agenda.')}</p>
-
-      ${seam('hatch')}
-      <section class="ruler"><div class="ruler__head">${h2(t('جلسة من نصف ساعة لمراجعة الإطلاق', 'A thirty-minute launch review'), t('خصّص لكل بند وقتاً ونتيجة تحتاج إلى حسمها.', 'Give each item a time and a decision to reach.'))}</div>
-        <ol>${agenda.map(([time, name, body]) => `<li><time dir="ltr">${time}</time><div><h3>${name}</h3><p>${body}</p></div></li>`).join('')}</ol></section>
-
-      ${seam('cross')}
-      <section class="phases">${h2(title(0), t('ما تفعله قبل الاجتماع وأثناءه وبعده.', 'What to do at each stage.'))}<ol>${items(0).map((item, i) => `<li><span class="phases__dot">${i + 1}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
-
-      ${seam('dash')}
-      <section class="fp-minutes">
-        <div class="fp-minutes__paper">${h2(t('محضر يعمل منه الفريق', 'Minutes you can act on'))}
-          <p>${t('وافق الفريق على الإطلاق بعد إصلاح رابط الدعوة.', 'The team agreed to launch once the invitation link is fixed.')}</p>
-          <p class="fp-minutes__line"><mark>${t('سارة تصلح رابط الدعوة', 'Sara fixes the invitation link')}</mark></p>
-          <p class="fp-minutes__line"><mark>${t('ريم تختبره يوم الخميس', 'Reem tests it on Thursday')}</mark></p></div>
-        <div class="fp-minutes__tasks">${[[t('إصلاح رابط الدعوة', 'Fix the invitation link'), 'b'], [t('اختبار رابط الدعوة', 'Test the invitation link'), 'a']].map(([name, who], i) => `<article class="kb-card"><div class="kb-card__top"><span dir="ltr">APP-15${i}</span>${avatar(who, 'sm')}</div><h3>${name}</h3><span class="fp-tag">${t('الخميس', 'Thursday')}</span></article>`).join('')}</div>
-      </section>
-
-      ${seam('dots')}
-      <section class="split-faq">${h2(title(2))}${items(2).map((q) => `<div><h3>${L(q.title)}</h3><p>${L(q.body)}</p></div>`).join('')}</section>
-      ${seam('hatch')}
-      <section class="fp-scene"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('mod_meetings', t('اجتماع تتفرّع منه مهام متابعة', 'A meeting with follow-up tasks'))}</section>
-    </div>`;
-  },
-
-  // ---- Mail: from inbox to task ----------------------------------------------------------------
-  mail(locale) {
-    const { t, L, cta, h1, items, title, blocks, h2 } = kit('mail', locale);
-    const inbox = [
-      ['f', t('هشام البلوي', 'Hisham Al-Balawi'), t('ملاحظات على عرض الاشتراك', 'Notes on the subscription offer'), '09:40', true],
-      ['c', t('لمى الراجحي', 'Lama Al-Rajhi'), t('موعد الإطلاق', 'Launch date'), '08:12'],
-      ['d', t('طارق منصور', 'Tariq Mansour'), t('دعوة: مراجعة الربع', 'Invite: quarterly review'), t('أمس', 'Yesterday')],
-      ['e', t('ماجد العنزي', 'Majed Al-Anazi'), t('أسئلة العميل الجديدة', 'New customer questions'), t('أمس', 'Yesterday')],
-    ];
-    return `<div class="fp fp--mail">
-      <header class="fp-hero fp-hero--center">${h1}${cta}</header>
-      <div class="inbox" data-inbox>
-        <ul class="inbox__list">${inbox.map(([who, name, subject, time, open]) => `<li class="${open ? 'is-open' : ''}">${avatar(who, 'sm')}<div><b>${name}</b><span>${subject}</span></div><time>${time}</time></li>`).join('')}</ul>
-        <article class="inbox__letter">
-          <header><div>${avatar('f')}<p><b>${t('هشام البلوي', 'Hisham Al-Balawi')}</b><small dir="ltr">hisham@aramex.example</small></p></div><time dir="ltr">09:40</time></header>
-          <h3>${t('ملاحظات على عرض الاشتراك', 'Notes on the subscription offer')}</h3>
-          <p>${t('شكراً على العرض. نحتاج إلى مراجعة مدة الخدمة قبل عرضه على لجنة المشتريات يوم الخميس.', 'Thanks for the offer. We need the service period reviewed before it goes to the procurement committee on Thursday.')}</p>
-          <span class="inbox__att">${ic('file')}<bdi dir="ltr">Proposal-v3.pdf</bdi></span>
-          <footer><button type="button" class="btn btn--ghost btn--sm" data-to-task>${ic('task')}${t('إلى مهمة', 'To task')}</button><span>${t('رد', 'Reply')}</span></footer>
-          <div class="inbox__task" aria-live="polite"><article class="kb-card"><div class="kb-card__top"><span dir="ltr">APP-151</span>${avatar('a', 'sm')}</div><h3>${t('مراجعة مدة الخدمة في العرض', 'Review the service period in the offer')}</h3><span class="fp-tag fp-tag--blue">${t('الخميس، قبل الظهر', 'Thursday, before noon')}</span></article></div>
-        </article>
-      </div>
-      <p class="fp-note">${t('اضغط «إلى مهمة» لترى كيف تصبح الرسالة عملاً على اللوحة.', 'Press “To task” to see the email become work on the board.')}</p>
-
-      ${seam('cross')}
-      <section class="letters">${h2(t('رسالة واحدة، ومتابعتان مختلفتان', 'One email, two different follow-ups'), t('ردّ إلى العميل، ومهمة يراها الفريق.', 'A reply to the customer, and a task the team can see.'))}
-        <div class="letters__pair">
-          <article class="letters__paper"><span class="letters__stamp">${ic('mail')}</span><h3>${t('ردّ إلى العميل', 'Reply to the customer')}</h3><blockquote>${t('شكراً على الملاحظات. سنراجع مدة الخدمة ونعود إليكم الخميس بالعرض المحدّث.', 'Thank you for the feedback. We’ll review the service period and send the revised proposal on Thursday.')}</blockquote></article>
-          <article class="letters__task"><span class="letters__stamp">${ic('task')}</span><h3>${t('مهمة للفريق', 'Task for the team')}</h3><blockquote>${t('راجعي مدة الخدمة في العرض وأرفقي النسخة المحدّثة قبل ظهر الخميس.', 'Review the service period and attach the revised proposal before noon on Thursday.')}</blockquote></article>
-        </div></section>
-
-      ${seam('dash')}
-      <section class="postmarks">${h2(title(0), t('اعثر على الرسالة، وراجع، ثم تابع.', 'Find the message, review, then follow up.'))}<ol>${items(0).map((item, i) => `<li><span class="postmarks__n">0${i + 1}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
-      ${seam('dots')}
-      <section class="fp-scene"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('mail', t('رسالة مفتوحة في بريد دير', 'An open message in Deer Mail'))}</section>
-    </div>`;
-  },
-
   // ---- AI: a marked-up request ---------------------------------------------------------------
   ai_moeen(locale) {
     const { t, L, cta, h1, blocks, h2 } = kit('ai_moeen', locale);
@@ -538,50 +267,8 @@ export function featurePage(page, locale) {
 /** Interactions for the signature pieces, delegated on the content element so they survive
  *  the re-render that follows a language change. */
 export function initFeaturePage(content) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   content.addEventListener('click', (event) => {
     const target = event.target;
-
-    const next = target.closest('[data-kanban-next]');
-    if (next) {
-      const card = next.closest('[data-kanban-card]'), board = card.closest('[data-kanban]');
-      const columns = [...board.querySelectorAll('.kb-col')];
-      const step = (Number(card.dataset.step) + 1) % columns.length;
-      const first = card.getBoundingClientRect();
-      columns[step].querySelector('.kb-stack').prepend(card);
-      card.dataset.step = String(step);
-      columns.forEach((col, i) => { col.querySelector('.kb-count').textContent = String(col.querySelectorAll('.kb-card').length); col.classList.toggle('is-target', i === step); });
-      if (!still.matches) {
-        const last = card.getBoundingClientRect();
-        card.animate([{ transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-      }
-      return;
-    }
-
-    const fileButton = target.closest('[data-file]');
-    if (fileButton) {
-      const explorer = fileButton.closest('[data-explorer]');
-      explorer.querySelectorAll('[data-file]').forEach((b) => b.classList.toggle('is-on', b === fileButton));
-      const kind = explorer.querySelector('[data-p-kind]');
-      kind.textContent = fileButton.dataset.kind;
-      kind.className = `ex-ext ex-ext--big ex-ext--${fileButton.dataset.kind.toLowerCase()}`;
-      explorer.querySelector('[data-p-name]').textContent = fileButton.dataset.name;
-      explorer.querySelector('[data-p-size]').textContent = fileButton.dataset.size;
-      explorer.querySelector('[data-p-access]').textContent = fileButton.dataset.access;
-      return;
-    }
-
-    const meeting = target.closest('[data-event]');
-    if (meeting) {
-      const pop = meeting.parentElement.querySelector('[data-event-pop]');
-      const open = meeting.getAttribute('aria-expanded') !== 'true';
-      meeting.setAttribute('aria-expanded', String(open));
-      pop.hidden = !open;
-      return;
-    }
-
-    const toTask = target.closest('[data-to-task]');
-    if (toTask) { toTask.closest('[data-inbox]').classList.toggle('is-converted'); return; }
 
     const mark = target.closest('[data-mark="owner"], [data-mark="due"]');
     if (mark) {
@@ -619,14 +306,6 @@ export function initFeaturePage(content) {
       directory.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === filter)));
       directory.querySelectorAll('.directory__grid li').forEach((li) => { li.hidden = filter.dataset.filter !== 'all' && li.dataset.kind !== filter.dataset.filter; });
     }
-  });
-
-  content.addEventListener('change', (event) => {
-    const list = event.target.closest('[data-checklist]');
-    if (!list) return;
-    const boxes = [...list.querySelectorAll('input[type="checkbox"]')], done = boxes.filter((b) => b.checked).length;
-    list.querySelector('.review__ring').style.setProperty('--p', String(done / boxes.length));
-    list.querySelector('[data-checklist-count]').textContent = `${done}/${boxes.length}`;
   });
 
 }

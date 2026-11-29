@@ -14,6 +14,8 @@
     locale = asked;
     try { localStorage.setItem('moeen.landing.locale', locale); } catch (error) {}
   }
+  // A page can hold one look whatever the saved theme: the architecture page is always black.
+  if (root.dataset.themeLock) theme = root.dataset.themeLock;
   root.dataset.theme = theme;
   root.classList.add('js');
   if (locale === 'en') {

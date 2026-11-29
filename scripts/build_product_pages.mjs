@@ -11,15 +11,17 @@ function pageDocument(page, context, symbols, fontScript) {
   const description = escape(pageLead(page, 'ar'));
   const data = JSON.stringify(context).replaceAll('<', '\\u003c');
   const path = sitePages[page].path;
+  // The architecture page is always black.
+  const dark = page === 'architecture';
   return `<!doctype html>
-<html lang="ar" dir="rtl" data-theme="light" data-density="compact" data-product-page="${page}">
+<html lang="ar" dir="rtl" data-theme="${dark ? 'dark' : 'light'}"${dark ? ' data-theme-lock="dark"' : ''} data-density="compact" data-product-page="${page}">
 <head>
 <meta charset="utf-8">
 ${fontScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="${dark ? '#000000' : '#fafafa'}">
 <link rel="canonical" href="https://deerapp.co${path}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
 <link rel="apple-touch-icon" href="/apple_touch_icon.png">
@@ -35,7 +37,9 @@ ${fontScript}
 <link rel="stylesheet" href="/assets/landing.css">
 <link rel="stylesheet" href="/assets/product_pages.css">
 <link rel="stylesheet" href="/assets/feature_pages.css">
+<link rel="stylesheet" href="/assets/workspace_pages.css">
 <link rel="stylesheet" href="/assets/company_pages.css">
+${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
 </head>
 <body>
@@ -89,9 +93,11 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     await mkdir(folder, { recursive: true });
     await writeFile(folder + 'index.html', pageDocument(page, { origin, contactEmail, feed: feeds[page] ?? null, ...(page === 'changelog' ? { activity, captureNames } : {}) }, symbols, fontScript));
   }));
-  // Preserve shared links to the assistant's former path on static hosts.
-  const oldAssistant = root + 'dist/ai/ai-moeen';
-  await mkdir(oldAssistant, { recursive: true });
-  await writeFile(oldAssistant + '/index.html', '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>AI · Deer</title><link rel="canonical" href="https://deerapp.co/ai/assistant/"><meta http-equiv="refresh" content="0; url=/ai/assistant/"></head><body><a href="/ai/assistant/">AI</a></body></html>');
+  // Preserve shared links to former paths on static hosts: the assistant, and Files before it became Storage.
+  const moved = [['ai/ai-moeen', '/ai/assistant/', 'AI'], ['product/data', '/product/storage/', 'Storage']];
+  await Promise.all(moved.map(async ([from, to, name]) => {
+    await mkdir(root + 'dist/' + from, { recursive: true });
+    await writeFile(root + 'dist/' + from + '/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${name} · Deer</title><link rel="canonical" href="https://deerapp.co${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${name}</a></body></html>`);
+  }));
   console.log(`Built ${productPages.length} product, company and resource pages.`);
 }

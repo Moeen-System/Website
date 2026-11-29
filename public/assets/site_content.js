@@ -24,7 +24,7 @@ export const infoPages = {
     related: ['tasks', 'data'],
   },
   data: {
-    path: '/product/data/', label: pair('الملفات', 'Files'), teaser: pair('ملفات ومجلدات بصلاحيات واضحة', 'Files, folders, and access controls'),
+    path: '/product/storage/', label: pair('التخزين', 'Storage'), teaser: pair('ملفات ومجلدات بصلاحيات واضحة', 'Files, folders, and access controls'),
     title: pair('احتفظ بملفات العمل بجانب الفريق.', 'Keep work files with the team.'),
     lead: pair('رتّب الملفات في مجلدات، واعرضها من مساحة العمل، وحدّد من يستطيع الوصول إليها.', 'Organize files in folders, preview them in the workspace, and control who can open them.'),
     image: image('ai_scene_library', 1324, 900, 'ملفات عمل منظّمة في مكتبة دير', 'Work files organized in the Deer library'),
@@ -45,7 +45,7 @@ export const infoPages = {
     related: ['tasks', 'integrations'],
   },
   architecture: {
-    path: '/product/architecture/', label: pair('بنية دير الهجينة', 'Hybrid architecture'), teaser: pair('إجراءات وصلاحيات مشتركة للفريق والوكلاء', 'Shared actions and permissions'),
+    path: '/product/architecture/', label: pair('بنية دير الهجينة', 'Hybrid architecture'), teaser: pair('إجراءات وصلاحيات مشتركة للفريق ووكلاء الذكاء الاصطناعي', 'Shared actions and permissions'),
     title: pair('في دير، الإجراءات نفسها للفريق ووكلاء الذكاء الاصطناعي.', 'People and agents work through the same actions.'),
     lead: pair('يعمل الفريق والوكلاء على السجلات نفسها. ويمر كل إجراء بالصلاحيات والموافقات نفسها بحسب من ينفّذه وما يطلبه.', 'People and agents work on the same records. Each action follows the applicable permissions and approvals for the requester and the operation.'),
     image: image('app', 2080, 1300, 'قائمة المهام في دير بجانب طلب أنشأ منه AI مهمة في مساحة تجريبية', 'Deer’s task list next to a task created by AI in a demo workspace'),
