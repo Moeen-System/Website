@@ -7,8 +7,9 @@ import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 try{process.loadEnvFile(root+'.env');}catch(error){if(error.code!=='ENOENT')throw error;}
+// WAITLIST_API_URL keeps its Render name; the site now uses only its origin, the App, for public feeds.
 const endpoint=new URL(process.env.WAITLIST_API_URL??'');
-if(endpoint.pathname!=='/api/public/actions'||endpoint.username||endpoint.password||endpoint.search||endpoint.hash)throw Error('Invalid public waitlist endpoint.');
+if(endpoint.pathname!=='/api/public/actions'||endpoint.username||endpoint.password||endpoint.search||endpoint.hash)throw Error('Invalid App public actions URL.');
 if(endpoint.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(endpoint.hostname))throw Error('HTTPS is required.');
 const contactEmail = process.env.TEAM_EMAIL?.trim() || undefined;
 if (contactEmail && (contactEmail.length > 254 || !/^[a-z0-9][a-z0-9._+-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(contactEmail))) throw Error('Invalid team email address.');
@@ -38,13 +39,9 @@ if(production){
   const previewFontFiles=/,\n    url\(\/assets\/fonts\/thmanyahsans-[A-Za-z]+\.woff2\) format\("woff2"\)/g;
   await writeFile(root+'dist/assets/arabic_font.css',styles.replace(previewFontFiles,''));
 }
-const script=await readFile(root+'public/site.js','utf8');
-if(!script.includes("'__WAITLIST_ENDPOINT__'"))throw Error('Missing endpoint marker.');
-await writeFile(root+'dist/site.js',script.replace("'__WAITLIST_ENDPOINT__'",JSON.stringify(endpoint.href)));
-const copy=JSON.parse(script.match(/const COPY = (.+);/)[1]);
-const escape=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-let html=await readFile(root+'public/waitlist/index.html','utf8');
-for(const [tag,key]of [['h1','headline'],['p','lead'],['label','label'],['button','button']])html=html.replace(new RegExp(`(<${tag}[^>]*data-text="${key}"[^>]*>)(</${tag}>)`),`$1${escape(copy.ar[key])}$2`);
-await writeFile(root+'dist/waitlist/index.html',html.replace('<!-- THMANYAH_WEBFONT -->', fontScript));
-console.log('Built the Deer landing page and the waitlist page with the public enrollment action.');
+// The waitlist has closed. Shared /waitlist/ links open the App's sign-up instead.
+const signup='https://app.deerapp.co/signup';
+await mkdir(root+'dist/waitlist',{recursive:true});
+await writeFile(root+'dist/waitlist/index.html',`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دير · Deer</title><meta name="robots" content="noindex"><link rel="canonical" href="${signup}"><meta http-equiv="refresh" content="0; url=${signup}"></head><body><a href="${signup}">جرّب دير · Try Deer</a></body></html>`);
+console.log('Built the Deer landing page.');
 await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail);

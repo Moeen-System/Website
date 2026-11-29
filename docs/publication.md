@@ -1,14 +1,14 @@
 # Deer website
 
-The website and waitlist are published separately from Moeen-System/App. Both use the supplied Deer artwork, bilingual copy and the same color modes.
+The website is published separately from Moeen-System/App. It uses the supplied Deer artwork, bilingual copy and the same color modes.
 
-Run `node scripts/build_site.mjs`. It uses the public `WAITLIST_API_URL` from the environment, fills Arabic copy for the first static render and emits `dist/`. Render builds omit the fictional logo and testimonial sections and the standalone Thmanyah files used by the local preview. `WEB_PORT` is only for local preview.
+Run `node scripts/build_site.mjs`. It uses the public `WAITLIST_API_URL` from the environment, whose origin is the App that serves the roadmap and changelog feeds, fills Arabic copy for the first static render and emits `dist/`. Render builds omit the fictional logo and testimonial sections and the standalone Thmanyah files used by the local preview. `WEB_PORT` is only for local preview.
 
-Production reads the project owner's Thmanyah Sans webfont bundle from the Render secret file `thmanyah_webfonts.json`. Its three keys are `400`, `500` and `600 700`, each containing a base64-encoded WOFF2 face. The build combines the faces into one same-origin package that starts downloading in the head of the homepage, product pages and waitlist. The shared font stack prefers an installed Thmanyah Sans face, then the packaged font, then IBM Plex Sans Arabic. If the package finishes after an Arabic page has painted, the page keeps the font it started with. Keep the bundle out of Git. See the [Thmanyah font license](https://font.thmanyah.com/licenses).
+Production reads the project owner's Thmanyah Sans webfont bundle from the Render secret file `thmanyah_webfonts.json`. Its three keys are `400`, `500` and `600 700`, each containing a base64-encoded WOFF2 face. The build combines the faces into one same-origin package that starts downloading in the head of the homepage, and product pages. The shared font stack prefers an installed Thmanyah Sans face, then the packaged font, then IBM Plex Sans Arabic. If the package finishes after an Arabic page has painted, the page keeps the font it started with. Keep the bundle out of Git. See the [Thmanyah font license](https://font.thmanyah.com/licenses).
 
-The form calls the public `settings.join_waitlist` action on the existing Deer API. It omits cookies, validates the address, requires an explicit submission, reports failures truthfully and never creates a workspace or account. The API stores unique normalized addresses and consent metadata. Verified product owners manage the waitlist from the Deer super admin console. No invitation or marketing email is sent by enrollment.
+The website has no waitlist. Sign-up is open, so every call to action reads "جرّب دير" (Try Deer) and opens the App's sign-up at `https://app.deerapp.co/signup`, and the footer offers Create account and Sign in. `/waitlist` and `/waitlist/` redirect to the same sign-up page, through `render.yaml` and a static fallback page, so shared links keep working. The App still owns the public `settings.join_waitlist` action and the existing registrations; the website no longer calls it.
 
-Hosting uses the existing Render static site. The Deer cutover targets `deerapp.co` and redirects `www.deerapp.co` to the apex. The canonical workspace origin is `app.deerapp.co`. Verify DNS, TLS and the App waitlist origin before publishing the new website links. The old publication record below documents the previous domain.
+Hosting uses the existing Render static site. The Deer cutover targets `deerapp.co` and redirects `www.deerapp.co` to the apex. The canonical workspace origin is `app.deerapp.co`. Verify DNS and TLS before publishing the new website links. The old publication record below documents the previous domain.
 
 
 ## Public product pages

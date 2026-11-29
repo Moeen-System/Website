@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build_site.mjs",
-    "check": "node --check public/site.js && node scripts/build_site.mjs"
+    "check": "node scripts/build_site.mjs"
   }
 }

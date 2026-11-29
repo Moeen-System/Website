@@ -1,5 +1,5 @@
 // Runs in <head> before the first paint: applies the saved language and theme so the
-// page never flashes the wrong one. Shared keys with the waitlist page.
+// page never flashes the wrong one. The docs share these keys.
 (function () {
   var root = document.documentElement, locale = 'ar', theme = 'light';
   try {
