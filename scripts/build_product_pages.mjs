@@ -35,6 +35,7 @@ ${fontScript}
 <link rel="stylesheet" href="/assets/landing.css">
 <link rel="stylesheet" href="/assets/product_pages.css">
 <link rel="stylesheet" href="/assets/feature_pages.css">
+<link rel="stylesheet" href="/assets/workspace_pages.css">
 <link rel="stylesheet" href="/assets/company_pages.css">
 <script type="module" src="/assets/product_pages.js"></script>
 </head>

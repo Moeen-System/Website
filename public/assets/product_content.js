@@ -5,6 +5,7 @@ import { swashHeaders } from './swash.js';
 import { blogPosts, infoPages, sitePages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
 import { featurePage, featurePageIds } from './feature_pages.js';
+import { workspacePage, workspacePageIds } from './workspace_pages.js';
 import { architecturePage } from './architecture_page.js';
 import { companyPage, companyPageIds, pricingPage } from './company_pages.js';
 
@@ -266,6 +267,7 @@ function post(page, locale) {
 }
 
 function pageComposition(page, locale, feed, contactEmail) {
+  if (workspacePageIds.includes(page)) return workspacePage(page, locale);
   if (featurePageIds.includes(page)) return featurePage(page, locale);
   if (companyPageIds.includes(page)) return companyPage(page, locale, { questions: pricingQuestions.items, feed, contactEmail });
   if (page === 'architecture') return architecturePage(locale);

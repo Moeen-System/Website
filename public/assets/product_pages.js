@@ -38,6 +38,10 @@ function applyTheme() {
     const src = `/assets/shots2/${image.dataset.shot}_${image.dataset.locale ?? locale}_${theme}.png`;
     if (image.getAttribute('src') !== src) image.src = src;
   }
+  for (const image of document.querySelectorAll('img[data-app]')) {
+    const src = `/assets/app_shots/${image.dataset.app}_${locale}_${theme}.webp`;
+    if (image.getAttribute('src') !== src) image.src = src;
+  }
   for (const image of document.querySelectorAll('img[data-light]')) {
     if (image.getAttribute('src') !== image.dataset[theme]) image.src = image.dataset[theme];
   }
