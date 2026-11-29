@@ -3,6 +3,8 @@
 !.env.example
 dist/
 dist_docs/
+# The build's list of link preview cards (scripts/link_previews.mjs).
+.cache/
 .DS_Store
 node_modules/
 .taste-skill/

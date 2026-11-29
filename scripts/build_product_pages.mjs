@@ -1,7 +1,7 @@
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, documentTitle, escape, hasStory, lifetimePrice, pageLead, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
-import { blogPosts, sitePages } from '../public/assets/site_content.js';
+import { blogPosts, sitePages, upcomingModules } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
 import { article, englishChrome, faqPage, lastModified, noindex, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
@@ -33,6 +33,45 @@ function structuredData(page, locale, { contactEmail, version }) {
   return { title, description, image, imageAlt: entry.image?.alt[locale], graph, type: post ? 'article' : 'website' };
 }
 
+// ---- Link preview cards ---------------------------------------------------------------
+// Each page's card shows its own screenshot, a block drawn from the page's data, or its icon.
+const cardSections = {
+  product: { ar: 'المنتج', en: 'Product' }, ai: { ar: 'الذكاء الاصطناعي', en: 'AI' },
+  company: { ar: 'الشركة', en: 'Company' }, blog: { ar: 'المدوّنة', en: 'Blog' },
+};
+const cardShots = { mcp: 'assets/app_shots/arch_mcp_{locale}_dark.webp', skills: 'assets/shots2/workspace_skills_{locale}_dark.png' };
+const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card' };
+const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents / 100).toFixed(2)}`;
+
+function cardVisual(page, locale, feed) {
+  const entry = sitePages[page];
+  const shot = entry.image ? `assets/shots2/${entry.image.shot}_{locale}_dark.png` : cardShots[page];
+  if (shot) return { type: 'shot', src: 'public/' + shot.replace('{locale}', locale) };
+  const ar = locale === 'ar';
+  if (page === 'pricing') return { type: 'blocks', kind: 'plans', items: plans.map(plan => ({
+    title: plan.title[locale],
+    value: plan.monthly ? price(plan.monthly) : (ar ? 'مجاناً' : 'Free'),
+    note: plan.monthly ? (ar ? 'لكل مقعد شهرياً' : 'per seat / month') : (ar ? `حتى ${plan.seats} مقاعد` : `Up to ${plan.seats} seats`),
+  })) };
+  if (page === 'roadmap') return { type: 'blocks', kind: 'upcoming', label: ar ? 'قريباً' : 'Coming soon', items: upcomingModules.slice(8, 14).map(name => ({ title: name[locale] })) };
+  if (page === 'changelog' && feed?.releases?.length) return { type: 'blocks', kind: 'releases', items: feed.releases.slice(0, 3).map(release => ({
+    title: release.version, note: release.changes?.[0]?.title?.[locale] ?? '', value: release.date,
+  })) };
+  return { type: 'icon', name: cardIcons[page] ?? 'docs' };
+}
+
+function cardFor(page, locale, feed) {
+  const entry = sitePages[page];
+  const section = cardSections[entry.path.split('/')[1]];
+  return {
+    title: entry.title?.[locale] ?? pageTitle(page, locale),
+    description: pageLead(page, locale),
+    eyebrow: [copy(locale).brand, ...(section ? [section[locale]] : []), entry.label[locale]],
+    visual: cardVisual(page, locale, feed),
+    alt: entry.image?.alt[locale],
+  };
+}
+
 function pageDocument(page, locale, context, symbols, fontScript, seo, rendered) {
   const { origin } = context;
   const data = JSON.stringify(context).replaceAll('<', '\\u003c');
@@ -48,7 +87,7 @@ function pageDocument(page, locale, context, symbols, fontScript, seo, rendered)
 <meta charset="utf-8">
 ${fontScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-${seoHead({ locale, path, ...meta })}
+${seoHead({ locale, path, ...meta, preview: cardFor(page, locale, context.feed) })}
 <meta name="theme-color" content="${dark ? '#000000' : '#fafafa'}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
 <link rel="apple-touch-icon" href="/apple_touch_icon.png">

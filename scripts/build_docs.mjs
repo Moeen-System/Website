@@ -146,14 +146,14 @@ function pageTitles(page, short = false) {
   return Object.fromEntries(LOCALES.map(locale => [locale, (short && page.rendered[locale].data.nav) || page.rendered[locale].data.title || page.slug]));
 }
 
-function head({ title, description, path, locale, graph, markdown }) {
+function head({ title, description, path, locale, graph, markdown, preview }) {
   return `<!doctype html>
 <html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}" data-page-locale="${locale}" class="docs">
 <head>
 <meta charset="utf-8">
 <!-- THMANYAH_WEBFONT -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-${seoHead({ locale, path: docsPath(path, 'ar'), origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: markdown ? 'article' : 'website', graph, markdown })}
+${seoHead({ locale, path: docsPath(path, 'ar'), origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: markdown ? 'article' : 'website', graph, markdown, preview: { path, ...preview } })}
 <meta name="theme-color" content="#131313">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
@@ -243,7 +243,8 @@ function homePage(sections, symbols, locale) {
   const description = pair(ui.lead.ar, ui.lead.en);
   const title = pair('دليل دير', 'Deer documentation');
   const graph = [organization(CONTACT), website(), ...webPage(locale, docsPath('/docs/', 'ar'), { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)]] })];
-  return head({ title, description, path: '/docs/', locale, graph }) + shell(symbols, `
+  const preview = { eyebrow: [ui.brand[locale], ui.docs[locale]], visual: { type: 'icon', name: 'book' } };
+  return head({ title, description, path: '/docs/', locale, graph, preview }) + shell(symbols, `
 <div class="shell shell--home">
 ${sidebar(sections, null)}
 <main id="content" class="home" tabindex="-1">
@@ -323,7 +324,13 @@ function articlePage(page, order, sections, symbols, locale, modified) {
   const graph = [organization(CONTACT), website(),
     ...webPage(locale, hostPath, { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], crumbs }),
     article(locale, hostPath, { origin: DOCS_ORIGIN, type: 'TechArticle', title: titles[locale], description: description[locale], modified, section: page.section.label[locale] })];
-  return head({ title, description, path: page.url, locale, graph, markdown: markdownPath(page, locale) }) + shell(symbols, `
+  // The card shows the page's first screenshot, or its icon when it has none.
+  const shot = page.rendered[locale].shots[0];
+  const preview = {
+    title: titles[locale], eyebrow: [ui.brand[locale], ui.docs[locale], page.section.label[locale]],
+    visual: shot ? { type: 'shot', src: `public/assets/shots2/${shot}_${locale}_dark.png` } : { type: 'icon', name: page.icon },
+  };
+  return head({ title, description, path: page.url, locale, graph, markdown: markdownPath(page, locale), preview }) + shell(symbols, `
 <div class="shell">
 ${sidebar(sections, page)}
 <main id="content" class="doc" tabindex="-1">

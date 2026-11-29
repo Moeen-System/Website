@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { ORIGIN, localePath, localeUrl } from '../public/assets/locale_paths.js';
 import { escape } from '../public/assets/product_content.js';
+import { previewCard } from './link_previews.mjs';
 
 export const SITE_NAME = 'دير · Deer';
 const CARD = {
@@ -28,13 +29,15 @@ const json = data => JSON.stringify(data).replaceAll('<', '\\u003c');
 /**
  * Head tags for one language of one page. `path` is the Arabic path on `origin`; the English
  * twin is derived from it. Pages with `twin: false` exist in one address only (no hreflang).
+ * `preview` describes the page's own link preview card (see link_previews.mjs).
  */
-export function seoHead({ locale, path, title, description, type = 'website', image, imageAlt, graph = [], twin = true, home = false, markdown, origin = ORIGIN }) {
+export function seoHead({ locale, path, title, description, type = 'website', image, imageAlt, graph = [], twin = true, home = false, markdown, origin = ORIGIN, preview }) {
   const card = CARD[locale];
   const address = (route, lang) => origin + (twin ? localePath(route, lang) : route);
   const url = address(path, locale);
-  const picture = image ?? ORIGIN + card.image;
-  const alt = imageAlt ?? card.alt;
+  const drawn = preview && previewCard({ path, locale, title, description, url, ...preview });
+  const picture = drawn?.image ?? image ?? ORIGIN + card.image;
+  const alt = drawn?.imageAlt ?? imageAlt ?? card.alt;
   const alternates = twin ? [
     ['ar', address(path, 'ar')], ['en', address(path, 'en')], ['x-default', address(path, 'en')],
   ].map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`).join('\n') : '';
@@ -56,7 +59,7 @@ export function seoHead({ locale, path, title, description, type = 'website', im
     `<meta property="og:locale" content="${card.og}">`,
     twin ? `<meta property="og:locale:alternate" content="${CARD[other].og}">` : '',
     `<meta property="og:image" content="${picture}">`,
-    image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
+    image && !drawn ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
     `<meta property="og:image:alt" content="${escape(alt)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${escape(title)}">`,

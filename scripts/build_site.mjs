@@ -10,6 +10,7 @@ import { escape, lifetimePrice, plans } from '../public/assets/product_content.j
 import { localizeLinks } from '../public/assets/locale_paths.js';
 import { englishChrome, faqPage, htmlLanguage, lastModified, organization, seoHead, softwareApplication, webPage, website } from './seo.mjs';
 import { productFeatures } from './build_product_pages.mjs';
+import { writeCardList } from './link_previews.mjs';
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -70,6 +71,7 @@ function homeHead(locale) {
     ...webPage(locale, '/', { title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale] }),
     faqPage(locale, '/', faq(locale)),
   ];
+  // The home page keeps the brand card (public/og_ar.png and og_en.png).
   return seoHead({ locale, path: '/', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale], graph, home: true });
 }
 
@@ -102,4 +104,6 @@ const docs = await buildDocs(root, fontScript);
 const homeRoute = { path: '/', lastmod: lastModified(root, ['public/index.html', 'public/assets/landing_copy.js']) };
 // The docs are served from docs.deerapp.co, with their own sitemap (see build_discovery.mjs).
 await buildDiscovery(root, { routes: [homeRoute, ...product.routes], pages: product.pages, feeds: product.feeds, docs, email, version });
+// The link preview cards the pages asked for; build_link_previews.mjs draws them from this list.
+await writeCardList(root + '.cache/link_previews.json');
 if (english.missing.length) console.warn(`English landing copy falls back to Arabic for: ${english.missing.join(', ')}`);
