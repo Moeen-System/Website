@@ -1,3 +1,5 @@
+import { comparisonPages } from './comparison_content.js';
+
 const pair = (ar, en) => ({ ar, en });
 const image = (shot, width, height, ar, en) => ({ shot, width, height, alt: pair(ar, en) });
 
@@ -145,7 +147,7 @@ const primaryPages = {
   pricing: { path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing') },
 };
 
-export const sitePages = { ...primaryPages, ...infoPages };
+export const sitePages = { ...primaryPages, ...infoPages, ...comparisonPages };
 
 const upcomingUseCases = [
   [pair('الموارد البشرية', 'Human resources'), 'people'],

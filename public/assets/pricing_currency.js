@@ -5,6 +5,14 @@ export const CURRENCY_OPTIONS = {
   JOD: { rate: 0.709, unit: 'JD', label: 'JD' },
 };
 
+const usdFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger',
+});
+
+export function formatUsdPrice(cents) {
+  return usdFormatter.format(cents / 100);
+}
+
 export function wholePrice(usdCents, currency) {
   return Math.round(usdCents * CURRENCY_OPTIONS[currency].rate / 100);
 }

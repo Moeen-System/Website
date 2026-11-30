@@ -2,12 +2,14 @@ import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
 import { captureFilename } from './release_capture.js';
 import { swashHeaders } from './swash.js';
-import { blogPosts, infoPages, sitePages } from './site_content.js';
+import { blogPosts, sitePages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
 import { featurePage, featurePageIds } from './feature_pages.js';
 import { workspacePage, workspacePageIds } from './workspace_pages.js';
 import { architecturePage } from './architecture_page.js';
 import { companyPage, companyPageIds, pricingPage } from './company_pages.js';
+import { comparisonPages } from './comparison_content.js';
+import { comparisonPage } from './comparison_page.js';
 
 const strings = {
   ar: {
@@ -57,7 +59,7 @@ export const documentTitle = (page, locale) => {
   const { label, teaser } = sitePages[page];
   return `${teaser ? `${label[locale]}: ${teaser[locale]}` : pageTitle(page, locale)} | ${strings[locale].brand}`;
 };
-export const pageLead = (page, locale) => infoPages[page]?.lead?.[locale] ?? copy(locale)[page + 'Lead'] ?? '';
+export const pageLead = (page, locale) => sitePages[page].lead?.[locale] ?? copy(locale)[page + 'Lead'] ?? '';
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -300,6 +302,7 @@ export function renderContent(page, locale, { feed, origin, status, activity, ca
   const html = page === 'pricing' ? pricing(locale, contactEmail)
     : page === 'roadmap' ? roadmap(locale, feed, status)
     : page === 'changelog' ? changelog(locale, feed, origin, activity, captureNames)
+    : Object.hasOwn(comparisonPages, page) ? comparisonPage(page, locale, plans)
     : information(page, locale, feed, contactEmail);
   return locale === 'ar' ? swashHeaders(html) : html;
 }
