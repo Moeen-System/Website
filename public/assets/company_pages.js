@@ -160,7 +160,7 @@ pages.about = (locale, { feed }) => {
   return `<div class="fp fp--about">
     <section class="letter"><img class="letter__bg" src="/assets/hero/meadow.webp" alt="" width="1536" height="1024"><div class="letter__fade" aria-hidden="true"></div>
       <header><span class="eyebrow">${L(entry.label)}</span><h1><span>${L(entry.title)}</span></h1></header>
-      <article class="letter__paper">${parts.map(([name, body], i) => `<section><h2 data-plain><span dir="ltr">0${i + 1}</span>${name}</h2><p>${body}</p></section>`).join('')}
+      <article class="letter__paper">${parts.map(([name, body], i) => `<section><h2><span dir="ltr">0${i + 1}</span>${name}</h2><p>${body}</p></section>`).join('')}
         <footer><span class="letter__sign" aria-hidden="true" lang="ar" dir="rtl">دير</span><b>${t('فريق دير', 'The Deer team')}</b><small dir="ltr">deerapp.co</small></footer></article></section>
     ${record ? `${seam('hatch')}${record}` : ''}
   </div>`;
@@ -236,7 +236,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     <img src="/assets/logos/slack.svg" alt="Slack" width="16" height="16">
     ${mark(text.brand)}
   </span>`;
-  const modules = `<div class="pr-plan__modules"><h3 data-plain>${t('الوحدات القادمة', 'Upcoming modules')}</h3>
+  const modules = `<div class="pr-plan__modules"><h3>${t('الوحدات القادمة', 'Upcoming modules')}</h3>
     <ul class="upcoming-list">${upcomingModules.map(name => `<li><span>${L(name)}</span><small>${t('قريبًا', 'Soon')}</small></li>`).join('')}</ul></div>`;
   const includes = {
     free: [null, [text.freeSeats(3), ...base]],
@@ -270,7 +270,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     </header>
     <section class="pr-plans" aria-label="${t('الخطط', 'Plans')}">${plans.map((plan) => { const [intro, list] = includes[plan.id]; return `<article class="pr-plan pr-plan--${plan.id}">
       <img class="pr-plan__art" alt="" width="96" height="76" src="/assets/iso/light/plan_${plan.id}.svg" data-light="/assets/iso/light/plan_${plan.id}.svg" data-dark="/assets/iso/dark/plan_${plan.id}.svg">
-      <header><h2 data-plain>${L(plan.title)}</h2>${plan.id === 'pro' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}</header>
+      <header><h2>${L(plan.title)}</h2>${plan.id === 'pro' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}</header>
       <p class="pr-plan__for">${about[plan.id]}</p>
       <div class="pr-plan__cost">${['annual', 'monthly'].map((id) => `<div data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><p><strong>${money(plan[id])}</strong><span>${plan.monthly ? text.perSeat : ''}</span></p><small>${plan.monthly ? (id === 'annual' ? text.annualNote(money(plan.annual * 12)) : text.monthlyNote) : text.freeNote}</small></div>`).join('')}</div>
       ${cta}
@@ -279,7 +279,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     </article>`; }).join('')}
       <article class="pr-plan pr-plan--lifetime">
         <header>
-          <h2 data-plain>${t('مدى الحياة', 'Lifetime')}</h2>
+          <h2>${t('مدى الحياة', 'Lifetime')}</h2>
           <p class="pr-plan__for">${t('تحديثات ودعم مدى الحياة.', 'Lifetime updates and support.')}</p>
         </header>
         <div class="pr-plan__cost"><p><strong>${money(lifetimePrice)}</strong><span>${t('دفعة واحدة', 'one-time payment')}</span></p></div>

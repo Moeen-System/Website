@@ -1,4 +1,4 @@
-// Use the App's exported, text-free screenshots for the releases it chose to feature.
+// Use the App's populated feature screenshots for the releases it chose to feature.
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

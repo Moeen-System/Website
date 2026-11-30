@@ -7,7 +7,7 @@ html[data-theme-lock="dark"] {
   --line: #1d1d21; --line-2: #2c2c31; --plus: #34343a;
 }
 html[data-theme-lock="dark"] [data-theme-toggle] { display: none; }
-.lp--dark .lp-frame { box-shadow: 0 0 0 1px var(--line-2); }
-.lp--dark .lp-crop .lp-img { box-shadow: 0 0 0 1px var(--line-2); }
+.lp--dark .lp-frame { box-shadow: none; }
+.lp--dark .lp-crop .lp-img { box-shadow: none; }
 .lp--dark .lp-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 639px) { .lp--dark .lp-list--3 { grid-template-columns: minmax(0, 1fr); } }

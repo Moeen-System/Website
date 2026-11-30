@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile, access, cp } from 'node:fs/promise
 import { escape, render } from './docs_markdown.mjs';
 import { DOCS_ORIGIN, ORIGIN, docsPath, docsUrl, isDocsPath, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { article, lastModified, noindex, organization, seoHead, webPage, website } from './seo.mjs';
+import { arabicWordmark, swashHeaders } from '../public/assets/swash.js';
 
 // The App release the docs describe; the docs update records it in content/docs/sync.json.
 const sync = JSON.parse(await readFile(new URL('../content/docs/sync.json', import.meta.url), 'utf8'));
@@ -98,7 +99,7 @@ async function loadPages(root) {
 function brand() {
   return `<a class="brand" href="/docs/" ${biAttr('aria-label', pair('دليل دير', 'Deer documentation'))}>
     <span class="brand__mark" aria-hidden="true"><img class="brand__outline" src="/assets/brand/mark_outline_white.svg" alt="" width="17" height="22"><img class="brand__fill" src="/assets/brand/mark_white.svg" alt="" width="17" height="22"></span>
-    <span class="brand__name">${bi(ui.brand)}</span><span class="brand__rule" aria-hidden="true"></span><span class="brand__docs">${bi(ui.docs)}</span>
+    <span class="brand__name wordmark">${bi({ ...ui.brand, ar: arabicWordmark })}</span><span class="brand__rule" aria-hidden="true"></span><span class="brand__docs">${bi(ui.docs)}</span>
   </a>`;
 }
 
@@ -391,7 +392,7 @@ function markdownExport(page, locale) {
 
 // The docs host serves its own copy of the files its pages load, taken from the built site
 // (dist/), so production font handling carries over. Screenshots are copied as used.
-const SHARED = ['assets/docs.css', 'assets/docs.js', 'assets/prefs.js', 'assets/arabic_font.css', 'assets/brand',
+const SHARED = ['assets/docs.css', 'assets/screenshot_edges.css', 'assets/docs.js', 'assets/prefs.js', 'assets/arabic_font.css', 'assets/brand',
   'assets/fonts', 'assets/thmanyah_web.js', 'assets/thmanyah_web.pack', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'apple_touch_icon.png'];
 async function copyAssets(root, out, order) {
   const shots = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].shots.map(shot => `assets/shots2/${shot}_${locale}_dark.png`))));
@@ -429,7 +430,7 @@ export async function buildDocs(root, fontScript = '') {
   // docs.deerapp.co is a separate static site: everything it serves is built into dist_docs/.
   const out = root + 'dist_docs';
   await mkdir(out, { recursive: true });
-  const withFont = html => html.replace('<!-- THMANYAH_WEBFONT -->', fontScript);
+  const withFont = html => swashHeaders(html).replace('<!-- THMANYAH_WEBFONT -->', fontScript);
   for (const page of order) page.modified = lastModified(root, LOCALES.map(locale => `content/docs/${page.section.id}/${page.slug}.${locale}.md`));
   // Every docs page is published twice: Arabic at the root and English under /en/.
   // Both carry both languages for the in-page search; the address decides which one shows.

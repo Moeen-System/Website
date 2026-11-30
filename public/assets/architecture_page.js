@@ -24,14 +24,14 @@ export function architecturePage(locale) {
   return `<div class="lp lp--dark">
     <header class="lp-hero">
       <p class="lp-eyebrow">${L(page.label)}</p>
-      <h1 data-plain>${L(page.title)}</h1>
+      <h1>${L(page.title)}</h1>
       <p class="lp-lead">${L(page.lead)}</p>
       <div class="lp-actions"><a class="btn btn--solid btn--lg" href="https://app.deerapp.co/signup"><span>${t('جرّب دير', 'Try Deer')}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a></div>
       <figure class="lp-frame">${shot('chat_channel', t('قناة يطلب فيها خالد من AI إنشاء المهام الناقصة', 'A channel where Khalid asks AI to create the missing tasks'), true)}</figure>
     </header>
 
     <section class="lp-sec">
-      <div class="lp-text"><h2 data-plain>${t('إجراء واحد لكل تغيير', 'One action for every change')}</h2>
+      <div class="lp-text"><h2>${t('إجراء واحد لكل تغيير', 'One action for every change')}</h2>
         <p>${t('كل إنشاء وتعديل وحذف وإرسال في دير إجراءٌ له تعريف واحد. تنفّذه الواجهة وAI وعملاء MCP بالطريقة نفسها، ويمرّ بفحص الصلاحيات نفسه، ويُكتب في سجل التدقيق.', 'Every create, edit, delete and send in Deer is an action with one definition. The interface, AI and MCP clients run it the same way, through the same permission check, and every run is written to the audit log.')}</p></div>
       <ul class="lp-list lp-list--3">${actors.map(([head, line]) => `<li><h3>${head}</h3><p>${line}</p></li>`).join('')}</ul>
     </section>
@@ -39,7 +39,7 @@ export function architecturePage(locale) {
     ${split(t('بعض الإجراءات تنتظر شخصاً', 'Some actions wait for a person'), t('حين يطلب AI أو عميل MCP حذف شيء، أو عملاً يخرج من مساحة العمل مثل إرسال بريد، يتوقّف الطلب حتى يوافق عليه شخص. وترتبط الموافقة بالمحتوى الذي رآه، فإن تغيّر قبلها احتاج الطلب إلى موافقة جديدة.', 'When AI or an MCP client asks to delete something, or to act outside the workspace such as sending email, the request stops until a person approves it. The approval is tied to the content they saw, so if it changes first, the request needs a new approval.'), 'arch_approval', t('رسالة صاغها AI بانتظار الموافقة', 'An email drafted by AI, waiting for approval'), 'tall')}
 
     <section class="lp-sec">
-      <div class="lp-text"><h2 data-plain>${t('أربع درجات، وقاعدة واحدة', 'Four risk levels, one rule')}</h2>
+      <div class="lp-text"><h2>${t('أربع درجات، وقاعدة واحدة', 'Four risk levels, one rule')}</h2>
         <p>${t('لكل إجراء درجة تحدّد ما يحدث قبل تنفيذه. يستطيع المشرف أن يطلب موافقة على كل تعديل، ولا يمكن تخفيف القاعدة للحذف والإجراءات الخارجية.', 'Each action has a level that decides what happens before it runs. An admin can require approval for every change. The rule can’t be loosened for deletes or external actions.')}</p></div>
       <table class="lp-table"><thead><tr><th scope="col">${t('الدرجة', 'Level')}</th><th scope="col">${t('حين يطلبه شخص', 'When a person asks')}</th><th scope="col">${t('حين يطلبه AI أو MCP', 'When AI or MCP asks')}</th></tr></thead>
         <tbody>${risks.map(([name, body, person, agent]) => `<tr><th scope="row"><b>${name}</b><small>${body}</small></th><td>${person}</td><td${agent === stops ? ' class="is-wait"' : ''}>${agent}</td></tr>`).join('')}</tbody></table>

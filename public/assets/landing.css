@@ -1,4 +1,5 @@
 @import url("/assets/iso/iso_motion.css");
+@import url("/assets/screenshot_edges.css");
 /* Deer landing page.
    The frame: two rails run the whole page; sections open on a double seam filled with a brand
    pattern, and a plus marks each point where a line meets a rail. Type is small and dense,
@@ -43,18 +44,6 @@ body { background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--font);
 :lang(ar) body { font-family: var(--font-ar); }
 html.i18n-pending main, html.i18n-pending .nav, html.i18n-pending .footer { visibility: hidden; }
 img { display: block; max-width: 100%; height: auto; }
-/* Captures have one edge, either on the image or on its cropping surface.
-   Composited artwork and the prompt carry the edge in the capture itself. */
-:where(img[data-shot]:not([data-shot^="mod_"], [data-shot="ask"],
-    .stage__window img, .ai-scene__library img, .ai-scene__message img,
-    .platform-tile__log img, .workspace-tools__screen img, .day__crop img, .day__wide img,
-    .feature-visual img),
-  .stage__window, .ai-scene__library, .ai-scene__message, .platform-tile__log,
-  .workspace-tools__screen, .tile__art, .day__crop, .day__wide, .download__visual img,
-  .ch-window, .feature-visual, .release-image) {
-  outline: 1px solid var(--media-edge);
-  outline-offset: -1px;
-}
 a { color: inherit; }
 h1, h2, h3, p, dl, dd, ol, ul, figure, blockquote { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
@@ -134,8 +123,6 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 :lang(ar) h2 { font-size: 30px; line-height: 1.5; letter-spacing: 0; }
 :lang(ar) h3 { letter-spacing: 0; }
 .dim { color: var(--dim); }
-/* The last word of an Arabic headline closes on Thmanyah's long connected ending. */
-.swash { font-feature-settings: "swsh" 1; }
 .lead { color: var(--muted); font-size: 15.5px; max-inline-size: 46ch; }
 @media (max-width: 639px) { h1, :lang(ar) h1 { font-size: 34px; } h2, :lang(ar) h2 { font-size: 25px; } }
 .eyebrow { display: inline-flex; align-self: start; justify-self: start; padding: 1px 7px; border: 1px solid #d4d4d4; border-radius: 6px; background: #fff; color: #0a0a0a; font-size: 13px; font-weight: 500; }
@@ -259,7 +246,7 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 .product-menu__bottom .tile > .i { margin-inline: auto 7px; color: var(--muted); }
 .tile { display: flex; align-items: center; gap: 7px; min-block-size: 35px; padding: 3px 5px; border-radius: 6px; text-decoration: none; transition: background-color .2s var(--ease); }
 .tile:hover, .tile[aria-current="page"] { background: var(--panel-2); }
-.tile__art { display: grid; place-items: center; flex: none; inline-size: 29px; block-size: 29px; overflow: hidden; border-radius: 7px; }
+.tile__art { display: grid; place-items: center; flex: none; inline-size: 29px; block-size: 29px; overflow: hidden; border-radius: 7px; outline: 1px solid var(--media-edge); outline-offset: -1px; }
 .tile__art img, .tile__art svg { inline-size: 23px; block-size: 23px; }
 .tile__art svg { color: var(--ink); overflow: visible; }
 .tile__text { display: grid; gap: 1px; }
@@ -922,7 +909,6 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 .work-chapter__visual--isometric img {
   inline-size: 75%;
   height: auto;
-  border: 1px solid var(--media-edge);
   border-radius: 8px;
   box-shadow: var(--shadow);
   /* Project a vertical face with equal-length axes at 120 degrees. */
