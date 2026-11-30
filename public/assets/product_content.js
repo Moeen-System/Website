@@ -2,7 +2,7 @@ import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
 import { captureFilename } from './release_capture.js';
 import { swashHeaders } from './swash.js';
-import { blogPosts, sitePages } from './site_content.js';
+import { blogPosts, infoPages, sitePages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
 import { featurePage, featurePageIds } from './feature_pages.js';
 import { workspacePage, workspacePageIds } from './workspace_pages.js';
