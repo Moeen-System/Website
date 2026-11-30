@@ -4,29 +4,12 @@
 <meta charset="utf-8">
 <!-- THMANYAH_WEBFONT -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دير | مساحة عمل لفريقك ووكلاء الذكاء الاصطناعي</title>
-<meta name="description" content="اجمع مهام فريقك ومحادثاته وملفاته في دير، وفوّض ما تحتاج إليه إلى AI.">
+<!-- SITE_SEO: title, description, canonical, hreflang, social cards and structured data (scripts/seo.mjs) -->
 <meta name="theme-color" content="#fafafa">
-<link rel="canonical" href="https://deerapp.co/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
 <link rel="apple-touch-icon" href="/apple_touch_icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon_32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon_16.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="دير · Deer">
-<meta property="og:title" content="دير | مساحة عمل لفريقك ووكلاء الذكاء الاصطناعي">
-<meta property="og:description" content="مساحة عمل لفريقك ووكلاء الذكاء الاصطناعي. One workspace for people and AI agents.">
-<meta property="og:url" content="https://deerapp.co/">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://deerapp.co/og_ar.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="دير، النظام الذكي لعمل فريقك">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="دير | مساحة عمل لفريقك ووكلاء الذكاء الاصطناعي">
-<meta name="twitter:description" content="اجمع عمل فريقك في دير، وفوّض إلى AI.">
-<meta name="twitter:image" content="https://deerapp.co/og_ar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&family=Newsreader:opsz,wght@6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -447,18 +430,34 @@
     </div>
   </section>
 
-  <section class="section section--security" id="security">
+  <section class="section section--security" id="security" aria-labelledby="security-title">
     <div class="seam" data-seam="dash" aria-hidden="true"></div>
     <div class="wrap">
       <div class="secure reveal">
         <div class="secure__head">
-          <h2><span data-i18n="sec_a">تحكّم في بيانات مساحة عملك.</span> <span class="dim" data-i18n="sec_b">واعرف من يصل إليها.</span></h2>
-          <a class="link link--quiet" href="#faq"><span data-i18n="sec_more">تفاصيل استضافة البيانات</span><svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div>
+            <h2 id="security-title" data-i18n="security_title">أمن البيانات</h2>
+            <p data-i18n="security_intro">تحدّد صلاحيات الأعضاء ما يمكنهم الاطّلاع عليه أو تعديله. ويبيّن سجل التدقيق من نفّذ الإجراءات المسجّلة ومتى.</p>
+          </div>
+          <a class="link link--quiet" href="https://app.deerapp.co/privacy.html" data-i18n="security_privacy">سياسة الخصوصية</a>
         </div>
-        <ul class="secure__items">
-          <li><span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-globe"/></svg></span><b data-i18n="sec_1">اختيار موقع تخزين البيانات</b><span data-i18n="sec_1s">نخطط لإتاحة اختيار منطقة التخزين. تُستضاف بيانات النسخة التجريبية حاليًا في فرانكفورت، ألمانيا.</span></li>
-          <li><span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-shield"/></svg></span><b data-i18n="sec_2">الأدوار والصلاحيات</b><span data-i18n="sec_2s">حدّد ما يستطيع كل عضو الاطّلاع عليه وما يمكنه تغييره.</span></li>
-          <li><span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-audit"/></svg></span><b data-i18n="m_audit">سجل التدقيق</b><span data-i18n="sec_3s">راجع سجل الإجراءات في مساحة العمل لمعرفة من نفّذها ومتى.</span></li>
+        <ul class="secure__items" role="list">
+          <li>
+            <span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3 data-i18n="security_encryption">تشفير البيانات</h3>
+            <p data-i18n="security_encryption_detail">اتصال متصفحك بدير مشفّر عبر HTTPS، والبيانات المخزّنة في قاعدة بيانات دير مشفّرة أيضًا.</p>
+          </li>
+          <li>
+            <span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3 data-i18n="security_hosting">موقع تخزين البيانات</h3>
+            <p data-i18n="security_hosting_detail">قاعدة بيانات النسخة التجريبية في فرانكفورت، ألمانيا. نخطط لإتاحة اختيار منطقة التخزين.</p>
+          </li>
+          <li>
+            <span class="badge-tile"><svg class="i i--md" aria-hidden="true"><use href="#i-audit"/></svg></span>
+            <h3 data-i18n="security_pdpl">نظام حماية البيانات الشخصية السعودي</h3>
+            <p data-i18n="security_pdpl_detail">دعم الامتثال للنظام ضمن خطط دير.</p>
+            <a class="link link--quiet" href="/company/support/" data-i18n="security_support">ناقش متطلبات مؤسستك</a>
+          </li>
         </ul>
       </div>
     </div>

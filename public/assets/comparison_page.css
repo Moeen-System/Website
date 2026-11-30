@@ -1,0 +1,81 @@
+.comparison__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.comparison__hero p { max-inline-size: 42ch; font-size: 17px; }
+
+.comparison__prices {
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sunken);
+}
+
+.comparison__prices h2,
+.comparison__details h2 { font-size: 20px; }
+
+.comparison__prices > p,
+.comparison__links { font-size: 13px; }
+
+.comparison__prices table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 14px;
+}
+
+.comparison__prices th,
+.comparison__prices td {
+  padding: 9px 6px;
+  border-block-start: 1px solid var(--line);
+}
+
+.comparison__prices th { font-weight: 500; text-align: start; }
+.comparison__prices th small { display: block; color: var(--muted); font-size: 12px; }
+.comparison__prices td { text-align: end; font-variant-numeric: tabular-nums; }
+.comparison__pro { background: var(--panel-2); }
+.comparison__links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.comparison a:not(.btn) { text-underline-offset: 3px; }
+
+.comparison__features { display: grid; gap: 24px; }
+.comparison__feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 16px 24px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--line);
+}
+
+.comparison__feature dl,
+.comparison__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(16px, 4vw, 48px);
+}
+
+.comparison__feature h3 { font-size: 17px; font-weight: 600; }
+.comparison__feature dt { font-weight: 500; margin-block-end: 4px; }
+.comparison__feature dd { color: var(--ink-2); }
+.comparison__details {
+  gap: 24px clamp(16px, 4vw, 48px);
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 12px;
+  background: var(--sunken);
+}
+.comparison__details > div { display: grid; align-content: start; gap: 8px; }
+.comparison__details a { display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
+
+@media (max-width: 760px) {
+  .comparison__intro,
+  .comparison__feature { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .comparison__feature dl,
+  .comparison__details { grid-template-columns: minmax(0, 1fr); }
+}

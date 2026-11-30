@@ -1,5 +1,6 @@
-import { copy, pageLead, pageTitle, renderContent, validFeed } from './product_content.js';
+import { copy, documentTitle, pageLead, renderContent, validFeed } from './product_content.js';
 import { initNavigation } from './navigation.js';
+import { localizeLinks } from './locale_paths.js';
 import { initContributionCalendar, showLatestContributions } from './contribution_calendar.js';
 import { initFeaturePage, mountFeaturePage } from './feature_pages.js';
 import { applyPricingCurrency, initCompanyPage } from './company_pages.js';
@@ -61,7 +62,7 @@ function openLinkedRelease() {
 }
 
 function updateContent() {
-  content.innerHTML = renderContent(page, locale, context);
+  content.innerHTML = localizeLinks(renderContent(page, locale, context), locale);
   mountFeaturePage(content);
   showLatestContributions(content);
   if (page === 'pricing') {
@@ -76,8 +77,8 @@ function applyLanguage(rebuild = true) {
   const text = copy(locale);
   root.lang = locale;
   root.dir = locale === 'ar' ? 'rtl' : 'ltr';
-  const title = pageTitle(page, locale), description = pageLead(page, locale);
-  document.title = `${title} | ${text.brand}`;
+  const description = pageLead(page, locale);
+  document.title = documentTitle(page, locale);
   document.querySelector('meta[name="description"]').content = description;
   for (const node of document.querySelectorAll('[data-page-text]')) node.textContent = text[node.dataset.pageText];
   if (rebuild) updateContent();
@@ -90,6 +91,8 @@ function applyLanguage(rebuild = true) {
 }
 
 function toggleLanguage() {
+  // Pages with an English twin open the other address; prefs.js saves the choice.
+  if (window.deerLanguage?.(locale === 'ar' ? 'en' : 'ar')) return;
   locale = locale === 'ar' ? 'en' : 'ar';
   store('moeen.landing.locale', locale);
   const url = new URL(location.href);
@@ -160,7 +163,8 @@ initFeaturePage(content);
 initCompanyPage(content);
 initContributionCalendar(content);
 mountFeaturePage(content);
-applyLanguage(locale === 'en');
+// The static page is already in its address's language; rebuild only after a ?lang= switch.
+applyLanguage(locale !== (root.dataset.pageLocale ?? 'ar'));
 
 if (page === 'pricing' && !manualCurrency) {
   void detectPricingCurrency().then((detected) => {

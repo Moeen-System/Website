@@ -6,7 +6,8 @@ import { contributionCalendar } from './contribution_calendar.js';
 import { ic, kit } from './feature_pages.js';
 import { infoPages, sitePages, upcomingModules } from './site_content.js';
 import { pageStories } from './page_story_content.js';
-import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, formatPrice, wholePrice } from './pricing_currency.js';
+import { comparisonPages } from './comparison_content.js';
+import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, formatPrice, formatUsdPrice, wholePrice } from './pricing_currency.js';
 
 export const companyPageIds = ['affiliate', 'support', 'join', 'about'];
 
@@ -159,7 +160,7 @@ pages.about = (locale, { feed }) => {
   return `<div class="fp fp--about">
     <section class="letter"><img class="letter__bg" src="/assets/hero/meadow.webp" alt="" width="1536" height="1024"><div class="letter__fade" aria-hidden="true"></div>
       <header><span class="eyebrow">${L(entry.label)}</span><h1><span>${L(entry.title)}</span></h1></header>
-      <article class="letter__paper">${parts.map(([name, body], i) => `<section><h2 data-plain><span dir="ltr">0${i + 1}</span>${name}</h2><p>${body}</p></section>`).join('')}
+      <article class="letter__paper">${parts.map(([name, body], i) => `<section><h2><span dir="ltr">0${i + 1}</span>${name}</h2><p>${body}</p></section>`).join('')}
         <footer><span class="letter__sign" aria-hidden="true" lang="ar" dir="rtl">دير</span><b>${t('فريق دير', 'The Deer team')}</b><small dir="ltr">deerapp.co</small></footer></article></section>
     ${record ? `${seam('hatch')}${record}` : ''}
   </div>`;
@@ -188,19 +189,26 @@ const TOOL_CATEGORIES = {
   mail: ['البريد والتقويم', 'Email and calendar'],
   ai: ['الذكاء الاصطناعي', 'AI'],
 };
+function competitorTool(id, category, options) {
+  const { name, plan, cents } = comparisonPages[id];
+  return { id, name: `${name} ${plan}`, category, cents, ...options };
+}
 const TOOLS = [
-  { id: 'slack', name: 'Slack', category: 'chat', cents: 725, selected: true },
+  competitorTool('slack', 'chat', { selected: true }),
+  competitorTool('pumble', 'chat', { logo: null }),
   { id: 'jira', name: 'Jira', category: 'tasks', cents: 791, selected: true },
   { id: 'asana', name: 'Asana Starter', category: 'tasks', cents: 1099 },
   { id: 'trello', name: 'Trello Standard', category: 'tasks', cents: 500 },
-  { id: 'linear', name: 'Linear Basic', category: 'tasks', cents: 1000 },
-  { id: 'notion', name: 'Notion', category: 'docs', cents: 1000, selected: true },
+  competitorTool('linear', 'tasks'),
+  competitorTool('notion', 'docs', { selected: true }),
   { id: 'google_workspace', name: 'Google Workspace Starter', category: 'mail', cents: 700, logo: 'gmail' },
   { id: 'zoom', name: 'Zoom', category: 'meetings', cents: 1333 },
   { id: 'chatgpt', name: 'ChatGPT Business', category: 'ai', cents: 2000, selected: true },
   { id: 'claude', name: 'Claude Team', category: 'ai', cents: 2000 },
 ];
 const AI_TOOLS = new Set(TOOLS.filter(tool => tool.category === 'ai').map(tool => tool.id));
+const calculatorAmount = (cents, currency) => currency === 'USD' ? cents / 100 : wholePrice(cents, currency);
+const calculatorPrice = (cents, currency) => currency === 'USD' ? formatUsdPrice(cents) : formatPrice(cents, currency);
 
 /** Yearly totals in cents. AI needs Pro; more than three seats need Plus; otherwise Free is enough. */
 function savings(tools, seats, rates) {
@@ -228,7 +236,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     <img src="/assets/logos/slack.svg" alt="Slack" width="16" height="16">
     ${mark(text.brand)}
   </span>`;
-  const modules = `<div class="pr-plan__modules"><h3 data-plain>${t('الوحدات القادمة', 'Upcoming modules')}</h3>
+  const modules = `<div class="pr-plan__modules"><h3>${t('الوحدات القادمة', 'Upcoming modules')}</h3>
     <ul class="upcoming-list">${upcomingModules.map(name => `<li><span>${L(name)}</span><small>${t('قريبًا', 'Soon')}</small></li>`).join('')}</ul></div>`;
   const includes = {
     free: [null, [text.freeSeats(3), ...base]],
@@ -262,7 +270,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     </header>
     <section class="pr-plans" aria-label="${t('الخطط', 'Plans')}">${plans.map((plan) => { const [intro, list] = includes[plan.id]; return `<article class="pr-plan pr-plan--${plan.id}">
       <img class="pr-plan__art" alt="" width="96" height="76" src="/assets/iso/light/plan_${plan.id}.svg" data-light="/assets/iso/light/plan_${plan.id}.svg" data-dark="/assets/iso/dark/plan_${plan.id}.svg">
-      <header><h2 data-plain>${L(plan.title)}</h2>${plan.id === 'pro' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}</header>
+      <header><h2>${L(plan.title)}</h2>${plan.id === 'pro' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}</header>
       <p class="pr-plan__for">${about[plan.id]}</p>
       <div class="pr-plan__cost">${['annual', 'monthly'].map((id) => `<div data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><p><strong>${money(plan[id])}</strong><span>${plan.monthly ? text.perSeat : ''}</span></p><small>${plan.monthly ? (id === 'annual' ? text.annualNote(money(plan.annual * 12)) : text.monthlyNote) : text.freeNote}</small></div>`).join('')}</div>
       ${cta}
@@ -271,7 +279,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     </article>`; }).join('')}
       <article class="pr-plan pr-plan--lifetime">
         <header>
-          <h2 data-plain>${t('مدى الحياة', 'Lifetime')}</h2>
+          <h2>${t('مدى الحياة', 'Lifetime')}</h2>
           <p class="pr-plan__for">${t('تحديثات ودعم مدى الحياة.', 'Lifetime updates and support.')}</p>
         </header>
         <div class="pr-plan__cost"><p><strong>${money(lifetimePrice)}</strong><span>${t('دفعة واحدة', 'one-time payment')}</span></p></div>
@@ -281,16 +289,24 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     <p class="pr-terms">${text.priceTerms}</p>
 
     ${seam('hatch')}
-    <section class="calc" data-calc data-currency="${DEFAULT_CURRENCY}" data-plans="${plans.map((plan) => `${plan.id}:${plan.annual}`).join(',')}">
+    <section class="calc" id="calculator" data-calc data-currency="${DEFAULT_CURRENCY}" data-plans="${plans.map((plan) => `${plan.id}:${plan.annual}`).join(',')}">
       <div class="calc__tools"><h2><span>${t('احسب ما توفّره مع دير.', 'See what you save with Deer.')}</span> <span class="dim">${t('ضع علامة على ما تدفعه اليوم.', 'Tick what you pay for today.')}</span></h2>
-        <ul>${TOOLS.map(({ id, name, category, cents, selected, logo = id }) => `<li><label><input type="checkbox" data-calc-tool="${id}"${selected ? ' checked' : ''}><img src="/assets/logos/${logo}.svg" alt="" width="18" height="18"${id === 'chatgpt' ? ' data-mono="chatgpt"' : ''}><span><b><bdi>${name}</bdi></b><small>${t(...TOOL_CATEGORIES[category])}</small></span></label><span class="calc__price" dir="ltr"><span data-calc-unit>$</span><input type="number" inputmode="numeric" min="0" max="${wholePrice(MAX_TOOL_PRICE, DEFAULT_CURRENCY)}" step="1" value="${wholePrice(cents, DEFAULT_CURRENCY)}" data-calc-price="${id}" data-calc-cents="${cents}" aria-label="${t(`سعر المقعد شهريًا في ${name}`, `${name} price per seat per month`)}" aria-describedby="calc-currency"></span></li>`).join('')}</ul>
+        <ul>${TOOLS.map(({ id, name, category, cents, selected, logo = id }) => {
+          const compared = comparisonPages[id];
+          const glyph = logo ? `<img src="/assets/logos/${logo}.svg" alt="" width="18" height="18"${id === 'chatgpt' ? ' data-mono="chatgpt"' : ''}>` : ic('hash', 'i calc__tool-glyph');
+          return `<li>
+            <label><input type="checkbox" data-calc-tool="${id}"${selected ? ' checked' : ''}>${glyph}<span><b><bdi>${name}</bdi></b><small>${t(...TOOL_CATEGORIES[category])}</small></span></label>
+            ${compared ? `<a class="calc__compare" href="${compared.path}" aria-label="${t(`قارن دير مع ${compared.name}`, `Compare Deer with ${compared.name}`)}">${t('قارن', 'Compare')}</a>` : ''}
+            <span class="calc__price" dir="ltr"><span data-calc-unit>$</span><input type="number" inputmode="decimal" min="0" max="${calculatorAmount(MAX_TOOL_PRICE, DEFAULT_CURRENCY)}" step="0.01" value="${calculatorAmount(cents, DEFAULT_CURRENCY)}" data-calc-price="${id}" data-calc-cents="${cents}" aria-label="${t(`سعر المقعد شهريًا في ${name}`, `${name} price per seat per month`)}" aria-describedby="calc-currency"></span>
+          </li>`;
+        }).join('')}</ul>
         <p>${t('أسعار إرشادية لكل مقعد شهرياً مع الفوترة السنوية، راجعناها في نوفمبر 2026. عدّلها إلى ما تدفعه فعلاً، فالخطط تختلف في ميزاتها ولا يغطي دير كل ميزة في كل أداة.', 'Guide prices per seat per month, billed yearly, checked in November 2026. Change them to what you actually pay: plans differ, and Deer doesn’t cover every feature of every tool.')}</p></div>
       <span id="calc-currency" class="page-sr">${DEFAULT_CURRENCY}</span>
       <div class="calc__result" aria-live="polite">
         <label class="calc__seats"><span>${t('عدد المقاعد', 'Seats')}</span><output data-calc-seats>${seatCount(10, locale)}</output><input type="range" min="1" max="100" value="10" data-calc-range aria-label="${t('عدد المقاعد', 'Seats')}"></label>
-        <p class="calc__save"><small>${t('توفّر تقديراً في السنة', 'Estimated savings a year')}</small><strong data-calc-save dir="ltr">${formatPrice(start.save, DEFAULT_CURRENCY)}</strong></p>
-        <div class="calc__bars"><div><p><span>${t('اشتراكاتك اليوم', 'Your subscriptions today')}</span><b data-calc-now dir="ltr">${formatPrice(start.now, DEFAULT_CURRENCY)}</b></p><i class="is-now" data-calc-bar-now></i></div>
-          <div><p><span>${t('دير', 'Deer')} <em data-calc-plan>${L(plans.find((plan) => plan.id === start.plan).title)}</em></span><b data-calc-deer dir="ltr">${formatPrice(start.deer, DEFAULT_CURRENCY)}</b></p><i class="is-moeen" data-calc-bar style="inline-size:${start.share}%"></i></div></div>
+        <p class="calc__save"><small>${t('توفّر تقديراً في السنة', 'Estimated savings a year')}</small><strong data-calc-save dir="ltr">${calculatorPrice(start.save, DEFAULT_CURRENCY)}</strong></p>
+        <div class="calc__bars"><div><p><span>${t('اشتراكاتك اليوم', 'Your subscriptions today')}</span><b data-calc-now dir="ltr">${calculatorPrice(start.now, DEFAULT_CURRENCY)}</b></p><i class="is-now" data-calc-bar-now></i></div>
+          <div><p><span>${t('دير', 'Deer')} <em data-calc-plan>${L(plans.find((plan) => plan.id === start.plan).title)}</em></span><b data-calc-deer dir="ltr">${calculatorPrice(start.deer, DEFAULT_CURRENCY)}</b></p><i class="is-moeen" data-calc-bar style="inline-size:${start.share}%"></i></div></div>
         <p class="calc__none" data-calc-none hidden>${t('بهذه الأرقام لا يظهر توفير. أضف أداة أو غيّر السعر.', 'These numbers show no saving. Add a tool or change a price.')}</p>
       </div>
     </section>
@@ -335,9 +351,9 @@ function updateSavings(calc) {
   const { currency } = calc.dataset;
   calc.querySelector('[data-calc-range]').style.setProperty('--at', `${((seats - 1) / 99) * 100}%`);
   calc.querySelector('[data-calc-seats]').textContent = seatCount(seats, document.documentElement.lang);
-  calc.querySelector('[data-calc-now]').textContent = formatPrice(result.now, currency);
-  calc.querySelector('[data-calc-deer]').textContent = formatPrice(result.deer, currency);
-  calc.querySelector('[data-calc-save]').textContent = formatPrice(result.save, currency);
+  calc.querySelector('[data-calc-now]').textContent = calculatorPrice(result.now, currency);
+  calc.querySelector('[data-calc-deer]').textContent = calculatorPrice(result.deer, currency);
+  calc.querySelector('[data-calc-save]').textContent = calculatorPrice(result.save, currency);
   calc.querySelector('[data-calc-bar]').style.inlineSize = `${result.share}%`;
   calc.querySelector('[data-calc-bar-now]').style.inlineSize = result.now ? '100%' : '0';
   calc.querySelector('[data-calc-none]').hidden = result.save > 0;
@@ -356,16 +372,20 @@ export function applyPricingCurrency(content, currency) {
     unit.textContent = CURRENCY_OPTIONS[currency].unit;
   }
   for (const input of calc.querySelectorAll('[data-calc-price]')) {
-    input.max = wholePrice(MAX_TOOL_PRICE, currency);
-    input.value = wholePrice(Number(input.dataset.calcCents), currency);
+    input.step = currency === 'USD' ? '0.01' : '1';
+    input.inputMode = currency === 'USD' ? 'decimal' : 'numeric';
+    input.max = calculatorAmount(MAX_TOOL_PRICE, currency);
+    input.value = calculatorAmount(Number(input.dataset.calcCents), currency);
   }
   updateSavings(calc);
 }
 
 function updateEditedPrice(input, currency) {
-  const amount = Math.min(Number(input.max), Math.max(0, Math.round(input.valueAsNumber || 0)));
-  input.dataset.calcCents = amount * 100 / CURRENCY_OPTIONS[currency].rate;
-  return amount;
+  const amount = Math.min(Number(input.max), Math.max(0, input.valueAsNumber || 0));
+  const decimals = currency === 'USD' ? 100 : 1;
+  const rounded = Math.round(amount * decimals) / decimals;
+  input.dataset.calcCents = Math.round(rounded * 100) / CURRENCY_OPTIONS[currency].rate;
+  return rounded;
 }
 
 /** Delegated on the content element, so they survive the re-render after a language change. */

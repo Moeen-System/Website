@@ -1,5 +1,6 @@
+import { comparisonPages } from '../public/assets/comparison_content.js';
 import { navigation } from '../public/assets/site_content.js';
-import { aria, label, link, upcomingList } from './build_navigation.mjs';
+import { aria, label, link, textWordmark, upcomingList } from './build_navigation.mjs';
 
 const text = (ar, en) => ({ ar, en });
 // Each assistant opens with the question ready. Gemini's link can't carry one, so it is copied.
@@ -33,7 +34,7 @@ export function buildFooter(page = 'home') {
   ];
   return `<footer class="footer site-footer"><div class="wrap">
     <div class="site-footer__top">
-      <a class="site-footer__brand" href="/" ${aria(text('دير، الصفحة الرئيسية', 'Deer home'))}><img alt="" src="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" data-light="/assets/brand/mark_black.svg" width="20" height="26">${label(text('دير', 'Deer'))}</a>
+      <a class="site-footer__brand" href="/" ${aria(text('دير، الصفحة الرئيسية', 'Deer home'))}><img alt="" src="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" data-light="/assets/brand/mark_black.svg" width="20" height="26">${textWordmark()}</a>
       <div class="site-footer__actions"><div class="ask-ai">${label(text('اسأل الذكاء الاصطناعي عنّا:', 'Ask AI about us:'))}${assistants.map(assistant).join('')}</div>
       <button class="btn btn--ghost" type="button" data-language-footer>${label(text('English', 'العربية'))}</button></div>
     </div>
@@ -41,6 +42,7 @@ export function buildFooter(page = 'home') {
       ${groups.filter(item => item.id !== 'company').map(menuColumn).join('')}
       ${group(text('الموارد', 'Resources'), resources.map(id => link(id, page)).join('') + extras)}
       ${groups.filter(item => item.id === 'company').map(menuColumn).join('')}
+      ${group(text('المقارنات', 'Compare'), Object.keys(comparisonPages).map(id => link(id, page)).join(''))}
     </nav>
     <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('https://app.deerapp.co/signup', text('إنشاء حساب', 'Create account'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))}</div>
     <div class="footer-socials">${socials.map(([name, mark]) => `<button type="button" disabled aria-label="${name}" title="${name}">${mark}</button>`).join('')}</div></div>

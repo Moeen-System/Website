@@ -16,6 +16,19 @@ services:
       - type: redirect
         source: /waitlist/
         destination: https://app.deerapp.co/signup
+      # The docs moved to docs.deerapp.co. dist/ holds no docs files, so these rules apply.
+      - type: redirect
+        source: /docs
+        destination: https://docs.deerapp.co/
+      - type: redirect
+        source: /docs/*
+        destination: https://docs.deerapp.co/*
+      - type: redirect
+        source: /en/docs
+        destination: https://docs.deerapp.co/en/
+      - type: redirect
+        source: /en/docs/*
+        destination: https://docs.deerapp.co/en/*
     envVars:
       - key: WAITLIST_API_URL
         value: https://app.deerapp.co/api/public/actions
@@ -32,3 +45,43 @@ services:
       - path: /*
         name: Cache-Control
         value: no-cache
+      # llms.txt, llms-full.txt, robots.txt and the docs Markdown copies carry Arabic text.
+      - path: /*.txt
+        name: Content-Type
+        value: text/plain; charset=utf-8
+      - path: /*.md
+        name: Content-Type
+        value: text/markdown; charset=utf-8
+
+  # docs.deerapp.co: the same build, publishing the docs output. See docs/docs_site.md.
+  - type: web
+    name: deer-docs
+    runtime: static
+    branch: production
+    autoDeployTrigger: off
+    buildCommand: node scripts/build_site.mjs
+    staticPublishPath: dist_docs
+    domains:
+      - docs.deerapp.co
+    envVars:
+      - key: WAITLIST_API_URL
+        value: https://app.deerapp.co/api/public/actions
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /*.txt
+        name: Content-Type
+        value: text/plain; charset=utf-8
+      - path: /*.md
+        name: Content-Type
+        value: text/markdown; charset=utf-8

@@ -1,3 +1,5 @@
+import { comparisonPages } from './comparison_content.js';
+
 const pair = (ar, en) => ({ ar, en });
 const image = (shot, width, height, ar, en) => ({ shot, width, height, alt: pair(ar, en) });
 
@@ -134,7 +136,8 @@ export const infoPages = {
     image: image('mod_meetings', 1200, 750, 'اجتماع تجريبي مع مهام متابعة', 'A demo meeting with follow-up tasks'),
     related: ['meetings', 'tasks'],
   },
-  docs: { path: '/docs/', label: pair('الدليل', 'Docs') },
+  // The docs live on their own address and open in a new tab.
+  docs: { path: '/docs/', url: pair('https://docs.deerapp.co/', 'https://docs.deerapp.co/en/'), label: pair('الدليل', 'Docs') },
 };
 
 export const blogPosts = ['conversations_post', 'approvals_post', 'meetings_post'];
@@ -144,7 +147,7 @@ const primaryPages = {
   pricing: { path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing') },
 };
 
-export const sitePages = { ...primaryPages, ...infoPages };
+export const sitePages = { ...primaryPages, ...infoPages, ...comparisonPages };
 
 const upcomingUseCases = [
   [pair('الموارد البشرية', 'Human resources'), 'people'],

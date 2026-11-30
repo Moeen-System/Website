@@ -4,6 +4,8 @@
   const body = document.body;
   const KEY = 'moeen.landing.locale';
   const locale = () => (root.lang === 'en' ? 'en' : 'ar');
+  // Search results stay in the address's language.
+  const prefix = root.dataset.pageLocale === 'en' ? '/en' : '';
   const t = (ar, en) => (locale() === 'ar' ? ar : en);
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,6 +26,8 @@
   }
   document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click', () => {
     const next = locale() === 'ar' ? 'en' : 'ar';
+    // Each docs page has an Arabic address and an English one under /en/.
+    if (window.deerLanguage?.(next)) return;
     try { localStorage.setItem(KEY, next); } catch {}
     const url = new URL(location.href);
     if (url.searchParams.has('lang')) { url.searchParams.set('lang', next); history.replaceState(null, '', url); }
@@ -159,7 +163,7 @@
   }
   async function load() {
     if (searchIndex) return searchIndex;
-    loading ??= fetch('/docs/search_index.json').then(response => response.json()).then(data => {
+    loading ??= fetch('/search_index.json').then(response => response.json()).then(data => {
       for (const list of Object.values(data)) for (const entry of list) entry.f = { p: fold(entry.p), h: fold(entry.h || ''), x: fold(entry.x || entry.d || '') };
       return (searchIndex = data);
     });
@@ -177,7 +181,7 @@
     list.forEach((entry, index) => {
       if (entry.s !== group) { group = entry.s; html += `<p class="search__group">${esc(group)}</p>`; }
       const title = entry.h ? `${mark(entry.h, terms)} <span>· ${esc(entry.p)}</span>` : mark(entry.p, terms);
-      html += `<a class="search__item" role="option" id="sr-${index}" href="${entry.u}${entry.a ? '#' + entry.a : ''}" aria-selected="${index === 0}"><span class="search__icon">${iconUse(entry.h ? 'hash' : entry.i || 'docs')}</span><span class="search__text"><span class="search__title">${title}</span><span class="search__snippet">${mark(snippet(entry.x || entry.d || '', terms), terms)}</span></span></a>`;
+      html += `<a class="search__item" role="option" id="sr-${index}" href="${prefix}${entry.u}${entry.a ? '#' + entry.a : ''}" aria-selected="${index === 0}"><span class="search__icon">${iconUse(entry.h ? 'hash' : entry.i || 'docs')}</span><span class="search__text"><span class="search__title">${title}</span><span class="search__snippet">${mark(snippet(entry.x || entry.d || '', terms), terms)}</span></span></a>`;
     });
     results.innerHTML = html;
     input.setAttribute('aria-activedescendant', 'sr-0');
