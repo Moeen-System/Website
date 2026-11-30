@@ -587,7 +587,7 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 @media (max-width: 639px) { .board { --t: 34px; } .chip-logo img { inline-size: 16px; block-size: 16px; } }
 
 
-/* Security: one card, the claim on one side and three plain facts on the other. */
+/* Data security */
 .secure {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr));
@@ -597,9 +597,12 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 .secure__head { display: grid; align-content: space-between; gap: 24px; }
 .secure__head h2 { font-size: 26px; }
 :lang(ar) .secure__head h2 { font-size: 24px; }
+.secure__head p { margin-block-start: 8px; color: var(--muted); font-size: 14px; }
 .secure__items { display: contents; }
 .secure__items li { display: grid; align-content: start; gap: 4px; border-inline-start: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-.secure__items b { margin-block-start: 22px; color: var(--ink); font-weight: 500; }
+.secure__items h3 { margin-block-start: 22px; color: var(--ink); }
+.secure .link { justify-self: start; text-decoration: underline; text-underline-offset: .18em; }
+.secure__items .link { margin-block-start: 4px; }
 .badge-tile { display: grid; place-items: center; inline-size: 52px; block-size: 52px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--panel); box-shadow: inset 0 -2px 0 var(--panel-2), var(--shadow); color: var(--muted); }
 .link--quiet { color: var(--ink-2); font-size: 14px; }
 @media (max-width: 1023px) {
