@@ -1108,16 +1108,14 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 @keyframes dock-hop { 0%, 60%, 100% { translate: 0 0; } 25% { translate: 0 -22px; } 78% { translate: 0 -7px; } }
 @media (max-width: 639px) { .dock { --tile: 50px; margin-block-start: 34px; padding-block-end: 12px; } .dock__bar { gap: 10px; padding: 13px; border-radius: 24px; } .dock li { border-radius: 14px; } .dock::before { inset-block-start: calc((var(--tile) + 26px) / 2); } .dock::after { inset-block-start: calc(var(--tile) + 26px); } .download { padding-block-start: 12px; } }
 
-.hybrid__statement {
+.hybrid {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
   max-inline-size: 720px;
-  margin-inline: auto;
-  color: var(--ink);
-  font-size: clamp(19px, 2.4vw, 26px);
-  line-height: 1.55;
   text-align: center;
-  text-wrap: pretty;
 }
-:lang(ar) .hybrid__statement { line-height: 1.75; }
+.hybrid .lead { max-inline-size: 64ch; text-wrap: pretty; }
 
 @media (max-width: 639px) {
   [data-density="compact"] { --pad: 16px; }
