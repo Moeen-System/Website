@@ -149,18 +149,32 @@ const pages = {
 
 // ---- About: a letter standing in the meadow, then the record of what shipped ------------------------
 pages.about = (locale, { feed }) => {
-  const { t, L, h2 } = kit('about', locale);
+  const { t, L } = kit('about', locale);
   const entry = infoPages.about;
-  const parts = [
-    [t('المشكلة في أدوات العمل اليوم', 'The problem with work tools today'), t('كثير من العمل يبدأ برسالة أو اجتماع، ثم يتفرّق. القرار في محادثة، والملف في مجلد، والمهمة في أداة أخرى. ومن سينفّذ العمل يبحث عمّا اتفق عليه الفريق قبل أن يبدأ. ثم دخل الذكاء الاصطناعي من خارج ذلك كله: يجيب عن الأسئلة، لكنه لا يعرف ما يجري في الفريق، ولا يرى الفريق ما يفعله.', 'A lot of work starts in a message or a meeting, then scatters. The decision sits in a chat, the file in a folder, the task in another tool. Whoever does the work has to find out what was agreed before they can begin. Then AI arrived from outside all of it: it answers questions, yet it doesn’t know what is happening in the team, and the team can’t see what it does.')],
-    [t('ما نبنيه', 'What we’re building'), t('دير مساحة عمل يتشاركها الناس ووكلاء الذكاء الاصطناعي. تجتمع فيها المهام والمحادثات والاجتماعات والبريد والملفات، ويعمل الجميع على السجلات نفسها. ما تنجزه من الواجهة يمكنك أن تفوّضه إلى وكيل ضمن صلاحياتك، وما يحتاج إلى قرار ينتظر موافقة إنسان، ويبقى أثره في سجل التدقيق.', 'Deer is a workspace shared by people and AI agents. Tasks, chat, meetings, mail and files live together, and everyone works on the same records. What you do from the interface, you can delegate to an agent within your permissions. What needs a decision waits for a person, and its trace stays in the audit log.')],
-    [t('لماذا نبدأ بالعربية', 'Why we start with Arabic'), t('لأن الفريق الذي يعمل بالعربية يستحق أداة صُمّمت بلغته من البداية. نكتب كل شاشة بالعربية أولاً، ونبنيها من اليمين، ثم نتيحها بالإنجليزية لمن أرادها. ويعمل الفريق بلغتيه على المهام والمحادثات نفسها.', 'Because a team that works in Arabic deserves a tool designed in its language from the start. We write every screen in Arabic first and build it from the right, then offer it in English to anyone who prefers it. Both languages work on the same tasks and conversations.')],
+  const note = [
+    t(
+      'رسالتنا أن نصنع برمجيات عمل متقنة تبدأ بالعربية. في دير نجمع ما يحتاج إليه الفريق ليخطّط ويناقش ويتابع عمله في مساحة واحدة. نريد أن يفهم كل عضو ما اتّفق عليه الفريق، وما الذي يحتاج إلى قراره.',
+      'Our mission is to build well-made software for teams, starting with Arabic. Deer gives a team one place to plan, discuss and follow through on its work. We want everyone to know what the team has agreed and which decisions need their attention.',
+    ),
+    t(
+      'نعتني بطريقة بناء المنتج من أول قرار في التصميم إلى صيانته بعد الإطلاق. نسأل ما الذي تحلّه الميزة، وكيف تنسجم مع بقية المنتج، وما الذي يراه المستخدم إذا تعذّر حفظ عمله. نختبر هذه التفاصيل قبل إطلاق الميزة، ونعود إلى ما بنيناه لنصلح ما يظهر من مشكلات.',
+      'We care about how the product is built, from the first design decision through maintenance after release. We ask what a feature solves, how it fits with the rest of the product, and what someone sees if their work fails to save. We test those details before release and keep improving the parts we’ve already built.',
+    ),
+    t(
+      'تبدأ قرارات التصميم عندنا من العربية. نكتب بها الواجهة، ونرتّبها من اليمين إلى اليسار، ونختبر كيف يظهر اسم ملف بالإنجليزية داخل تعليق عربي. ويمكن لكل عضو اختيار العربية أو الإنجليزية، والعمل مع زملائه على المهام والمحادثات نفسها.',
+      'We design in Arabic from the start. We write the interface in Arabic, lay it out from right to left, and check how an English filename reads inside an Arabic comment. Each teammate can choose Arabic or English while working on the same tasks and conversations.',
+    ),
+    t(
+      'رؤيتنا أن يعمل الناس ووكلاء الذكاء الإصطناعي معًا في نظام واحد، وأن تبقى القرارات بيد من يتحمّل مسؤوليتها. لهذا بنينا دير كنظام هجين. يستخدم الوكيل الإجراءات نفسها التي يستخدمها الفريق، ضمن صلاحيات من فوّضه. ويعرض دير تفاصيل الإجراءات الحسّاسة قبل الموافقة عليها، ويبيّن سجل التدقيق ما نُفّذ ومن نفّذه.',
+      'Our vision is for people and AI agents to work together in one system, with decisions in the hands of the people responsible for them. That’s why we built Deer as a hybrid system. An agent uses the same actions as the team and works within the permissions of the person who asked. Deer shows the details of sensitive actions before approval, and the audit log shows what ran and who ran it.',
+    ),
   ];
   const record = feed?.commits ? contributionCalendar(feed, locale) : '';
   return `<div class="fp fp--about">
     <section class="letter"><img class="letter__bg" src="/assets/hero/meadow.webp" alt="" width="1536" height="1024"><div class="letter__fade" aria-hidden="true"></div>
       <header><span class="eyebrow">${L(entry.label)}</span><h1><span>${L(entry.title)}</span></h1></header>
-      <article class="letter__paper">${parts.map(([name, body], i) => `<section><h2><span dir="ltr">0${i + 1}</span>${name}</h2><p>${body}</p></section>`).join('')}
+      <article class="letter__paper">
+        ${note.map(text => `<p>${text}</p>`).join('')}
         <footer><span class="letter__sign" aria-hidden="true" lang="ar" dir="rtl">دير</span><b>${t('فريق دير', 'The Deer team')}</b><small dir="ltr">deerapp.co</small></footer></article></section>
     ${record ? `${seam('hatch')}${record}` : ''}
   </div>`;

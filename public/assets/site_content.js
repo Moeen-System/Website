@@ -88,8 +88,8 @@ export const infoPages = {
   },
   about: {
     path: '/company/about/', label: pair('من نحن', 'About us'),
-    title: pair('نبني دير ليعمل الفريق مع وكلاء الذكاء الاصطناعي.', 'We’re building Deer for teams and their agents.'),
-    lead: pair('دير مساحة عمل تبدأ بالعربية، وتجمع العمل اليومي وسياقه في مكان واحد.', 'Deer is an Arabic-first workspace that keeps everyday work and its context together.'),
+    title: pair('لماذا بنينا دير؟', 'Why we built Deer'),
+    lead: pair('رسالة دير في بناء برمجيات عمل متقنة تبدأ بالعربية، ورؤيتنا لنظام يعمل فيه الناس ووكلاء الذكاء الإصطناعي معًا.', 'Deer’s mission to build well-made software starting with Arabic, and our vision for people and AI agents working together.'),
     related: ['architecture', 'roadmap', 'blog'],
   },
   affiliate: {
