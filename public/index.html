@@ -364,31 +364,22 @@
     </div>
   </section>
 
-  <section class="section section--feedback" id="feedback" aria-labelledby="feedback-title" data-placeholder="proof">
-    <figure class="feedback">
-      <figcaption class="feedback__person">
-        <svg class="feedback__avatar" viewBox="0 0 176 184" aria-hidden="true" focusable="false">
-          <defs>
-            <pattern id="feedback-avatar-dots" width="3.8" height="3.8" patternUnits="userSpaceOnUse">
-              <circle cx="1.7" cy="1.7" r="1.15" fill="currentColor"/>
-            </pattern>
-          </defs>
-          <path d="M28 173v-19c2-20 14-33 36-40l6-3v-12c-8-5-15-20-17-34-2-23 8-46 31-50 24-4 42 9 45 32 2 21-5 43-17 52v12l8 3c22 8 30 22 32 39v20z" fill="url(#feedback-avatar-dots)"/>
-          <path d="M53 63c4-8 16-12 21-23 11 11 39 12 55 17m-62 51c8 8 25 12 45 0m-48 12c7 8 15 15 23 19l24-20" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
-        </svg>
-        <div class="feedback__identity">
-          <b data-i18n="feedback_client">ريم الحربي</b>
-          <span data-i18n="feedback_role">مسؤولة العمليات · عميلة افتراضية</span>
+  <section class="section section--feedback" id="feedback" aria-labelledby="feedback-title">
+    <div class="feedback">
+      <figure class="feedback__panel">
+        <figcaption class="feedback__person">
+          <span class="feedback__avatar" aria-hidden="true" data-i18n="feedback_initials">يب</span>
+          <div class="feedback__identity">
+            <b data-i18n="feedback_client">يزن البلة</b>
+            <span data-i18n="feedback_role">الرئيس التنفيذي لشركة Dark Quanta</span>
+          </div>
+        </figcaption>
+        <div class="feedback__copy">
+          <h2 data-i18n="feedback_title" id="feedback-title">آراء عملاء دير</h2>
+          <blockquote><p data-i18n="feedback_copy">«دير ساعد فريقي في إدارة مهامه بسهولة. والجميل أن كل ما احتجته كان في مكان واحد.»</p></blockquote>
         </div>
-      </figcaption>
-      <div class="feedback__copy">
-        <div class="feedback__heading">
-          <h2 data-i18n="feedback_title" id="feedback-title">آراء العملاء في دير</h2>
-          <span class="feedback__sample" data-i18n="feedback_sample">شهادة تجريبية</span>
-        </div>
-        <blockquote><p data-i18n="feedback_copy">«نطلب من AI تحويل نقاشاتنا إلى مهام، ثم نراجع العمل من المكان نفسه قبل إرسال أي شيء.»</p></blockquote>
-      </div>
-    </figure>
+      </figure>
+    </div>
   </section>
 
   <section class="section" id="workspace-tools" aria-labelledby="workspace-tools-title">

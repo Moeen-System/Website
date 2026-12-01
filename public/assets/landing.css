@@ -1011,68 +1011,68 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
   .principle:hover [data-motion="chart"] { transform: translateY(-7px); }
 }
 
-/* One square grid shares the page rails. The quote covers the cells it occupies. */
+/* One square grid shares the page rails. The portrait and quote share a merged area. */
 .section.section--feedback {
   --feedback-span: calc(var(--content) + 2 * var(--pad));
   --feedback-columns: 24;
-  --feedback-rows: 11;
   --feedback-cell: calc(var(--feedback-span) / var(--feedback-columns));
   --feedback-line: rgb(255 255 255 / .20);
   color: #fff;
   background: var(--brand);
   padding-block: 0;
 }
-.section--feedback::before {
-  border: 0;
-  background-image: linear-gradient(var(--feedback-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--feedback-line) 1px, transparent 1px);
-  background-size: var(--feedback-cell) var(--feedback-cell);
-  box-shadow: inset -1px -1px 0 var(--feedback-line);
-}
+.section--feedback::before { border: 0; }
 .feedback {
   position: relative;
   z-index: 1;
   inline-size: var(--feedback-span);
   margin-inline: auto;
+  padding-block: calc(var(--feedback-cell) * 2);
   display: grid;
   grid-template-columns: repeat(var(--feedback-columns), minmax(0, 1fr));
-  grid-template-rows: repeat(var(--feedback-rows), var(--feedback-cell));
+  background-image: repeating-linear-gradient(to bottom, var(--feedback-line) 0 1px, transparent 1px var(--feedback-cell)),
+    repeating-linear-gradient(to right, var(--feedback-line) 0 1px, transparent 1px var(--feedback-cell));
+  box-shadow: inset -1px -1px 0 var(--feedback-line);
+}
+.feedback__panel {
+  grid-column: 3 / -3;
+  min-block-size: calc(var(--feedback-cell) * 7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 54px);
+  padding: clamp(20px, 3vw, 42px);
+  background: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--feedback-line);
 }
 .feedback__person {
-  grid-column: 2 / 10;
-  grid-row: 3 / -2;
   display: grid;
   justify-items: center;
-  align-content: center;
-  gap: 8px;
-  padding-inline: 12px;
+  gap: 12px;
   text-align: center;
 }
-.feedback__avatar { inline-size: min(100%, 155px); display: block; }
+.feedback__avatar {
+  inline-size: min(100%, calc(var(--feedback-cell) * 2.8), 128px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--feedback-line);
+  font-size: 22px;
+}
 .feedback__identity { display: grid; gap: 2px; font-size: 13px; }
 .feedback__identity b { font-weight: 500; }
 .feedback__copy {
-  grid-column: 10 / -2;
-  grid-row: 3 / -2;
   display: grid;
-  align-content: center;
   gap: 14px;
-  margin-block-start: 1px;
-  margin-inline-start: 1px;
-  padding: clamp(12px, 3vw, 42px);
-  background: var(--brand);
 }
-/* The grid gradient draws each vertical rule from the physical left edge. */
-.feedback__copy:dir(rtl) { margin-inline: 0 1px; }
-.feedback__heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-[data-density="compact"] .feedback__heading h2 { font-size: 14px; }
-.feedback__sample { font-size: 12px; }
+[data-density="compact"] .feedback__copy h2 { font-size: 14px; }
 .feedback__copy blockquote p { max-inline-size: 40ch; font-size: clamp(18px, 2.25vw, 26px); line-height: 1.55; }
 @media (max-width: 719px) {
-  .section.section--feedback { --feedback-columns: 16; --feedback-rows: 17; }
-  .feedback__person { grid-column: 2 / -2; grid-row: 2 / 8; }
-  .feedback__avatar { max-inline-size: min(112px, calc(var(--feedback-cell) * 3.8)); }
-  .feedback__copy { grid-column: 2 / -2; grid-row: 8 / -2; }
+  .section.section--feedback { --feedback-columns: 16; }
+  .feedback__panel { grid-column: 2 / -2; grid-template-columns: minmax(0, 1fr); }
+  .feedback__avatar { inline-size: min(96px, calc(var(--feedback-cell) * 3.5)); }
+  .feedback__copy { justify-items: center; text-align: center; }
 }
 @media (max-width: 479px) {
   .section.section--feedback { --feedback-columns: 12; }

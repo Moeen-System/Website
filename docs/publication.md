@@ -2,7 +2,7 @@
 
 The website is published separately from Moeen-System/App. It uses the supplied Deer artwork, bilingual copy and the same color modes.
 
-Run `node scripts/build_site.mjs`. It uses the public `WAITLIST_API_URL` from the environment, whose origin is the App that serves the roadmap and changelog feeds, fills Arabic copy for the first static render and emits `dist/`. Render builds omit the fictional logo and testimonial sections and the standalone Thmanyah files used by the local preview. `WEB_PORT` is only for local preview.
+Run `node scripts/build_site.mjs`. It uses the public `WAITLIST_API_URL` from the environment, whose origin is the App that serves the roadmap and changelog feeds, fills Arabic copy for the first static render and emits `dist/`. Render builds omit the fictional logo section and the standalone Thmanyah files used by the local preview. The homepage publishes the owner's approved Dark Quanta testimonial in Arabic and English. `WEB_PORT` is only for local preview.
 
 Production reads the project owner's Thmanyah Sans webfont bundle from the Render secret file `thmanyah_webfonts.json`. Its three keys are `400`, `500` and `600 700`, each containing a base64-encoded WOFF2 face. The build combines the faces into one same-origin package that starts downloading in the head of the homepage, and product pages. The shared font stack prefers an installed Thmanyah Sans face, then the packaged font, then IBM Plex Sans Arabic. If the package finishes after an Arabic page has painted, the page keeps the font it started with. Keep the bundle out of Git. See the [Thmanyah font license](https://font.thmanyah.com/licenses).
 
