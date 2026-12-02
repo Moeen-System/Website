@@ -105,6 +105,8 @@ ${seoHead({ locale, path, ...meta, preview: cardFor(page, locale, context.feed) 
 ${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/comparison_page.css">' : ''}
 ${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
+<script src="/assets/deer_art.js" defer></script>
+<script src="/assets/living_art.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true">${symbols}</svg>
