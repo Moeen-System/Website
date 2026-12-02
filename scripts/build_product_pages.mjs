@@ -1,7 +1,7 @@
 import { comparisonPages } from '../public/assets/comparison_content.js';
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { copy, documentTitle, escape, hasStory, lifetimePrice, pageLead, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
+import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
 import { blogPosts, sitePages, upcomingModules } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
@@ -20,7 +20,7 @@ function structuredData(page, locale, { contactEmail, version }) {
   const entry = sitePages[page];
   const path = entry.path;
   const title = documentTitle(page, locale);
-  const description = pageLead(page, locale);
+  const description = pageDescription(page, locale);
   const post = blogPosts.includes(page);
   const image = entry.image && `${ORIGIN}/assets/shots2/${entry.image.shot}_${locale}_light.png`;
   const home = [copy(locale).brand, '/'];
@@ -66,7 +66,7 @@ function cardFor(page, locale, feed) {
   const section = cardSections[entry.path.split('/')[1]];
   return {
     title: entry.title?.[locale] ?? pageTitle(page, locale),
-    description: pageLead(page, locale),
+    description: pageDescription(page, locale),
     eyebrow: [copy(locale).brand, ...(section ? [section[locale]] : []), entry.label[locale]],
     visual: cardVisual(page, locale, feed),
     alt: entry.image?.alt[locale],
