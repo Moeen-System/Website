@@ -10,6 +10,7 @@ import { escape, lifetimePrice, plans } from '../public/assets/product_content.j
 import { localizeLinks } from '../public/assets/locale_paths.js';
 import { englishChrome, faqPage, htmlLanguage, lastModified, organization, seoHead, softwareApplication, webPage, website } from './seo.mjs';
 import { productFeatures } from './build_product_pages.mjs';
+import { draftPosts } from '../public/assets/site_content.js';
 import { writeCardList } from './link_previews.mjs';
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -99,6 +100,16 @@ const signup='https://app.deerapp.co/signup';
 await mkdir(root+'dist/waitlist',{recursive:true});
 await writeFile(root+'dist/waitlist/index.html',`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دير · Deer</title><meta name="robots" content="noindex"><link rel="canonical" href="${signup}"><meta http-equiv="refresh" content="0; url=${signup}"></head><body><a href="${signup}">جرّب دير · Try Deer</a></body></html>`);
 console.log('Built the Deer landing page in Arabic and English.');
+// The blog has no published posts yet. Addresses of the unpublished drafts, once live, open the blog
+// instead. Render keeps files from earlier deploys and skips redirect rules where a file exists, so
+// these pages replace them. A draft that is published later is built over its page below.
+for (const { path } of Object.values(draftPosts)) {
+  for (const [prefix, lang, dir, label] of [['', 'ar', 'rtl', 'مدوّنة دير'], ['/en', 'en', 'ltr', 'Deer blog']]) {
+    const blog = `${prefix}/blog/`;
+    await mkdir(root + 'dist' + prefix + path, { recursive: true });
+    await writeFile(root + 'dist' + prefix + path + 'index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${label}</title><meta name="robots" content="noindex"><link rel="canonical" href="${blog}"><meta http-equiv="refresh" content="0; url=${blog}"></head><body><a href="${blog}">${label}</a></body></html>`);
+  }
+}
 const product = await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail, version);
 const docs = await buildDocs(root, fontScript);
 const homeRoute = { path: '/', lastmod: lastModified(root, ['public/index.html', 'public/assets/landing_copy.js']) };
