@@ -1,9 +1,13 @@
-import { arabicWordmark } from '../public/assets/swash.js';
+import { ARABIC_WORDMARK, ENGLISH_WORDMARK } from './wordmark_paths.mjs';
 import { navigation, sitePages } from '../public/assets/site_content.js';
 import { escape, icon } from '../public/assets/product_content.js';
 
 export const label = (text, tag = 'span') => `<${tag} data-nav-en="${escape(text.en)}">${escape(text.ar)}</${tag}>`;
-export const textWordmark = () => `<span class="wordmark" data-nav-en="Deer">${arabicWordmark}</span>`;
+// The drawn wordmarks, not typed text: Arabic on Arabic pages, the English name on English ones.
+const drawn = (mark, language) => `<svg class="wordmark__${language}" viewBox="${mark.viewBox}" aria-hidden="true" focusable="false"><path d="${mark.path}" fill="currentColor"/></svg>`;
+export const textWordmark = () => `<span class="wordmark">${drawn(ARABIC_WORDMARK, 'ar')}${drawn(ENGLISH_WORDMARK, 'en')}</span>`;
+// The app icon: black in the light theme, white in the dark one.
+export const appIcon = size => `<img class="app-icon" width="${size}" height="${size}" src="/assets/brand/app_icon_black.svg" data-light="/assets/brand/app_icon_black.svg" data-dark="/assets/brand/app_icon_white.svg" alt="">`;
 export const aria = text => `aria-label="${escape(text.ar)}" data-nav-en-label="${escape(text.en)}"`;
 const current = (id, page) => id === page ? ' aria-current="page"' : '';
 // Pages on another address (the docs) carry both languages' links and open in a new tab.
@@ -83,8 +87,7 @@ export function buildNavigation(page = 'home') {
     <div class="wrap nav__bar">
       <a class="skip-link" href="#${page === 'home' ? 'top' : 'main'}">${label({ ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' })}</a>
       <a class="nav__logo" href="/" ${aria({ ar: 'دير، الصفحة الرئيسية', en: 'Deer home' })}>
-        <img width="17" height="22" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt="">
-        ${textWordmark()}
+        ${appIcon(28)}${textWordmark()}
       </a>
       <nav class="nav__menu" ${aria(controls)}>${navigation.map(navItem).join('')}</nav>
       <div class="nav__end">
