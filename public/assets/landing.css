@@ -212,7 +212,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .skip-link { position: absolute; inset-inline-start: 0; inset-block-start: 12px; z-index: 40; padding: 8px 12px; border-radius: 8px; background: var(--ink); color: var(--bg); opacity: 0; pointer-events: none; }
 .skip-link:focus { opacity: 1; pointer-events: auto; }
 
-.mega { position: absolute; inset-block-start: calc(100% + 8px); inset-inline: 0; pointer-events: none; }
+.mega { position: absolute; z-index: 2; inset-block-start: calc(100% + 8px); inset-inline: 0; pointer-events: none; }
 .mega__frame {
   position: relative; inline-size: 0; block-size: 0; margin-inline-start: calc((100% - var(--content)) / 2 + var(--x, 0px)); overflow: hidden;
   border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow-lg);
@@ -220,6 +220,9 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   transition: opacity .2s var(--ease), transform .25s var(--ease);
 }
 .mega.is-open .mega__frame { opacity: 1; transform: none; pointer-events: auto; }
+/* An invisible bridge from the menu item down to the open panel, as wide as the panel, so the pointer
+   can cross the gap without the menu closing. */
+.mega.is-open::before { content: ""; position: absolute; inset-block-end: 100%; inset-inline-start: calc((100% - var(--content)) / 2 + var(--x, 0px)); inline-size: var(--w, 0px); block-size: 22px; pointer-events: auto; }
 .mega.is-moving .mega__frame { transition: opacity .2s var(--ease), transform .25s var(--ease), width .32s var(--ease), height .32s var(--ease), margin .32s var(--ease); }
 .mega__view {
   position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 192px; padding: 5px;
