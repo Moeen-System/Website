@@ -409,3 +409,12 @@
 @media (max-width: 1023px) { .fp .fp-scene, .fp .review { grid-template-columns: minmax(0, 1fr); } .fp .views__frame { padding-inline: var(--pad); } }
 @media (max-width: 639px) { .product-page { --page-top: 32px; } .product-page h1, [data-density="compact"] .product-page h1, [data-density="compact"]:lang(ar) .product-page h1 { font-size: 27px; } .product-page h2, [data-density="compact"] .product-page h2, [data-density="compact"]:lang(ar) .product-page h2 { font-size: 20px; } .fp .review { gap: 20px; padding: 0; } }
 .fp .letters__pair blockquote { padding-inline-end: 56px; } .fp .cal__ev { padding-block: 5px; gap: 0; line-height: 1.35; } .fp .cal__ev--main svg { display: none; }
+
+/* The blog before its first post: one empty state over a living pattern. */
+.blog-soon { position: relative; display: grid; justify-items: center; gap: 14px; overflow: hidden; margin-block: 8px 24px; padding: clamp(56px, 10vw, 120px) 24px; border-radius: 24px; text-align: center; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
+.blog-soon > :not(canvas) { position: relative; }
+.blog-soon__art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: .55; mask-image: radial-gradient(70% 70% at 50% 100%, #000, transparent); }
+.blog-soon__tag { padding: 2px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 12.5px; box-shadow: inset 0 0 0 1px var(--line); }
+.blog-soon h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.3; }
+.blog-soon p { max-inline-size: 46ch; color: var(--muted); font-size: 15px; }
+.blog-soon .btn { margin-block-start: 6px; }

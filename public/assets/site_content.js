@@ -114,7 +114,15 @@ export const infoPages = {
     path: '/blog/', label: pair('المدوّنة', 'Blog'),
     title: pair('مدوّنة دير', 'Blog'),
     lead: pair('أفكار عن تنظيم عمل الفرق وتفويضه، من واقع ما نبنيه في دير.', 'Notes on organizing and delegating team work, drawn from what we’re building in Deer.'),
+    soon: true,
   },
+  // The docs live on their own address and open in a new tab.
+  docs: { path: '/docs/', url: pair('https://docs.deerapp.co/', 'https://docs.deerapp.co/en/'), label: pair('الدليل', 'Docs') },
+};
+
+// The blog opens soon. These drafts are kept here, unpublished, until the first posts are ready:
+// add a post's id to blogPosts and its entry back to infoPages to publish it.
+export const draftPosts = {
   conversations_post: {
     path: '/blog/from-conversation-to-task/', label: pair('من النقاش إلى مهمة واضحة للفريق', 'From a team discussion to a clear task'),
     topic: pair('تنظيم العمل', 'Ways of working'),
@@ -136,11 +144,8 @@ export const infoPages = {
     image: image('mod_meetings', 1200, 750, 'اجتماع تجريبي مع مهام متابعة', 'A demo meeting with follow-up tasks'),
     related: ['meetings', 'tasks'],
   },
-  // The docs live on their own address and open in a new tab.
-  docs: { path: '/docs/', url: pair('https://docs.deerapp.co/', 'https://docs.deerapp.co/en/'), label: pair('الدليل', 'Docs') },
 };
-
-export const blogPosts = ['conversations_post', 'approvals_post', 'meetings_post'];
+export const blogPosts = [];
 const primaryPages = {
   changelog: { path: '/changelog/', label: pair('سجل التحديثات', 'Changelog'), navLabel: pair('التحديثات', 'Changelog') },
   roadmap: { path: '/roadmap/', label: pair('خريطة الطريق', 'Roadmap'), navLabel: pair('البوصلة', 'Roadmap') },

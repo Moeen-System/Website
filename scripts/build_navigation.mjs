@@ -17,7 +17,8 @@ const target = entry => entry.url
 
 export function link(id, page, classes = '') {
   const entry = sitePages[id];
-  return `<a${classes ? ` class="${classes}"` : ''} ${target(entry)}${current(id, page)}>${label(entry.navLabel ?? entry.label)}</a>`;
+  const soon = entry.soon ? ` <small class="soon-tag" data-nav-en="Soon">قريباً</small>` : '';
+  return `<a${classes ? ` class="${classes}"` : ''} ${target(entry)}${current(id, page)}>${label(entry.navLabel ?? entry.label)}${soon}</a>`;
 }
 
 function illustration(drawing) {
@@ -27,7 +28,7 @@ function illustration(drawing) {
 function tile(id, drawing, page, { description = false, trailing = '' } = {}) {
   const entry = sitePages[id];
   return `<a class="tile" ${target(entry)}${current(id, page)}>
-    ${illustration(drawing)}<span class="tile__text">${label(entry.label, 'strong')}${description && entry.teaser ? label(entry.teaser, 'small') : ''}</span>${id === 'ai_moeen' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}${trailing}
+    ${illustration(drawing)}<span class="tile__text">${label(entry.label, 'strong')}${description && entry.teaser ? label(entry.teaser, 'small') : ''}</span>${id === 'ai_moeen' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}${entry.soon ? `<span class="tile__tag tile__tag--soon">${label({ ar: 'قريباً', en: 'Soon' })}</span>` : ''}${trailing}
   </a>`;
 }
 
@@ -43,7 +44,7 @@ function featureTile(id, page) {
 }
 
 export function upcomingList(group, illustrated = false) {
-  const soon = { ar: 'قريبًا', en: 'Coming soon' };
+  const soon = { ar: 'قريباً', en: 'Coming soon' };
   return `<ul class="upcoming-list${illustrated ? ' upcoming-list--illustrated' : ''}">${group.upcoming.map(([name, drawing]) => `
     <li>${illustrated ? illustration(drawing) : ''}<span class="upcoming-list__text">${label(name)}${label(soon, 'small')}</span></li>`).join('')}</ul>`;
 }

@@ -290,7 +290,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .section { position: relative; padding-block: calc(var(--seam) + 104px) 104px; }
 @media (max-width: 639px) { .section { padding-block: calc(var(--seam) + 64px) 64px; } }
 
-/* Hero: the words on the page, then the product standing in the meadow. */
+/* Hero: the words on the page, then the product standing on a field of moving work (deer_art.js, dither_waves). */
 .hero { position: relative; padding-block: 84px 0; overflow: hidden; }
 .hero .wrap { z-index: 2; }
 .hero__text { display: grid; justify-items: center; gap: 22px; max-inline-size: 840px; margin-inline: auto; text-align: center; }
@@ -1284,3 +1284,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   object-fit: contain;
   border-radius: 8px;
 }
+
+/* Pages that are not open yet carry a quiet Soon tag. */
+.tile__tag--soon, [data-theme="dark"] .tile__tag--soon { background: var(--sunken); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.soon-tag { margin-inline-start: 6px; padding: 0 6px; border-radius: 5px; color: var(--muted); font-size: 10.5px; box-shadow: inset 0 0 0 1px var(--line); }
