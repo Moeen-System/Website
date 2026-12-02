@@ -1,6 +1,10 @@
 // The landing page's English copy, keyed by the data-i18n names in public/index.html.
 // Arabic is the static HTML. The browser swaps these in, and the build pre-renders /en/.
 export const EN = {
+  arc_a: "Ask. Review. Approve.", arc_b: "How AI works in Deer, in three steps.",
+  arc1: "Ask", arc1s: "Ask in your own words, the way you would write to a teammate.",
+  arc2: "Review", arc2s: "AI works through the same actions you use, and everything it creates carries its mark.",
+  arc3: "Approve", arc3s: "Anything that leaves the workspace waits for your approval before it runs.",
   sys_kicker: "The platform at a glance", sys_title: "Why Deer?",
   p1: "One system for people and agents.", p1s: "Your team and AI work on the same records within their permissions.",
   p2: "Your everyday tools in one place.", p2s: "Plan tasks and keep chat, meetings, and mail alongside your team’s files.",
