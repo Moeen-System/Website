@@ -1230,3 +1230,57 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 [data-theme="light"] .step3--light { box-shadow: inset 0 0 0 1px #e5e5e5; }
 @media (max-width: 899px) { .steps3 { grid-template-columns: 1fr; } .step3 { min-block-size: 420px; } }
 @media (max-width: 640px) { .hero__art { block-size: 46%; } }
+
+/* Platform tour: each chapter shows the real product on a brand ground, cropped at one corner. */
+.work-stage {
+  position: relative;
+  margin: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 16 / 10;
+  padding-block-start: clamp(28px, 5%, 56px);
+  padding-inline-start: clamp(28px, 6%, 64px);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.work-stage--dark { background: #0c0c0d; box-shadow: none; }
+.work-stage--blue { background: #266DF0; box-shadow: none; }
+.work-stage__art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: .5; mask-image: linear-gradient(to bottom, #000, transparent 75%); }
+.work-stage img {
+  position: relative;
+  display: block;
+  inline-size: 128%;
+  min-inline-size: 0;
+  max-inline-size: none;
+  block-size: auto;
+  border-radius: 12px 0 0 0;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 60px -20px rgb(0 0 0 / .35);
+}
+.work-stage img:dir(rtl) { border-radius: 0 12px 0 0; }
+[data-theme="dark"] .work-stage img { box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 24px 60px -20px rgb(0 0 0 / .7); }
+@media (max-width: 640px) { .work-stage { border-radius: 14px; } .work-stage img { inline-size: 170%; } }
+/* Detail illustrations sit whole in one tile size, so each card reads the same. */
+.work-chapter__details .work-detail figure,
+.work-chapter__details .work-detail figure:has(> img[data-shot^="mod_"]) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  margin: 12px 0 0;
+  aspect-ratio: 16 / 10;
+  padding: clamp(12px, 6%, 24px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--sunken);
+}
+.work-chapter__details .work-detail img,
+.work-chapter__details .work-detail img[data-shot^="mod_"] {
+  position: static;
+  transform: none;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  object-fit: contain;
+  border-radius: 8px;
+}
