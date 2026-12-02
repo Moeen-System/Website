@@ -1180,7 +1180,9 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .site-footer__base { border-block-start: 1px solid var(--line); padding-block-start: 20px; font-size: 13px; color: var(--muted); }
 .site-footer__base > div { column-gap: 16px; }
 .site-footer__base .footer-socials { gap: 4px; }
-.footer-socials button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; background: transparent; color: var(--muted); }
+.footer-socials a { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 8px; color: var(--muted); text-decoration: none; transition: color .2s, background-color .2s; }
+.footer-socials a:hover { color: var(--ink); background: var(--sunken); text-decoration: none; }
+.footer-socials a:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .footer-socials svg, .footer-github { width: 18px; height: 18px; fill: currentColor; }
 .footer-github { background: currentColor; mask: url(/assets/logos/github.svg) center / contain no-repeat; }
 .footer-legal { color: var(--muted); font-size: 12px; margin-block-start: 10px; }
@@ -1207,7 +1209,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   .site-footer__columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 18px; }
   .footer-group:has(.upcoming-list) { grid-column: 1 / -1; }
   .footer-group .upcoming-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 18px; }
-  .footer-group a, .footer-socials button { padding-block: 4px; }
+  .footer-group a { padding-block: 4px; }
 }
 @media (min-width: 1200px) {
   .nav__logo { flex: none; white-space: nowrap; }

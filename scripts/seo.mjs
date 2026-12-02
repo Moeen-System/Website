@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { ORIGIN, localePath, localeUrl } from '../public/assets/locale_paths.js';
 import { escape } from '../public/assets/product_content.js';
 import { previewCard } from './link_previews.mjs';
+import { SOCIAL_PROFILES, X_HANDLE } from '../public/assets/social_links.js';
 
 export const SITE_NAME = 'دير · Deer';
 const CARD = {
@@ -62,6 +63,7 @@ export function seoHead({ locale, path, title, description, type = 'website', im
     image && !drawn ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
     `<meta property="og:image:alt" content="${escape(alt)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:site" content="${X_HANDLE}">`,
     `<meta name="twitter:title" content="${escape(title)}">`,
     `<meta name="twitter:description" content="${escape(description)}">`,
     `<meta name="twitter:image" content="${picture}">`,
@@ -96,7 +98,7 @@ export function organization(email) {
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email, availableLanguage: ['Arabic', 'English'] }],
     areaServed,
     knowsLanguage: ['ar', 'en'],
-    sameAs: ['https://github.com/Moeen-System'],
+    sameAs: SOCIAL_PROFILES.map(profile => profile.url),
   };
 }
 
