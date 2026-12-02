@@ -41,7 +41,7 @@ const cardSections = {
   company: { ar: 'الشركة', en: 'Company' }, blog: { ar: 'المدوّنة', en: 'Blog' },
 };
 const cardShots = { mcp: 'assets/app_shots/arch_mcp_{locale}_dark.webp', skills: 'assets/shots2/workspace_skills_{locale}_dark.png' };
-const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card' };
+const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card', status: 'check' };
 const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents / 100).toFixed(2)}`;
 
 function cardVisual(page, locale, feed) {
@@ -105,6 +105,8 @@ ${seoHead({ locale, path, ...meta, preview: cardFor(page, locale, context.feed) 
 ${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/comparison_page.css">' : ''}
 ${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
+<script type="module" src="/assets/status_pill.js"></script>
+${page === 'status' ? '<link rel="stylesheet" href="/assets/status_page.css">\n<script type="module" src="/assets/status_client.js"></script>' : ''}
 <script src="/assets/deer_art.js" defer></script>
 <script src="/assets/living_art.js" defer></script>
 </head>

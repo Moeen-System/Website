@@ -150,6 +150,10 @@ const primaryPages = {
   changelog: { path: '/changelog/', label: pair('سجل التحديثات', 'Changelog'), navLabel: pair('التحديثات', 'Changelog') },
   roadmap: { path: '/roadmap/', label: pair('خريطة الطريق', 'Roadmap'), navLabel: pair('البوصلة', 'Roadmap') },
   pricing: { path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing') },
+  status: {
+    path: '/status/', label: pair('حالة النظام', 'System status'), title: pair('حالة أنظمة دير', 'Deer system status'),
+    lead: pair('حالة كل خدمة في دير الآن، وسجلها خلال آخر 24 ساعة و7 أيام و30 يوماً و90 يوماً.', 'The state of every Deer service right now, and its record over the last 24 hours, 7, 30 and 90 days.'),
+  },
 };
 
 export const sitePages = { ...primaryPages, ...infoPages, ...comparisonPages };
