@@ -263,6 +263,15 @@ function storySection(part, locale) {
 }
 
 function blog(locale) {
+  const ar = locale === 'ar';
+  if (!blogPosts.length) return `${pageHead('blog', locale)}${seam('hatch')}
+    <section class="blog-soon">
+      <canvas class="blog-soon__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas>
+      <span class="blog-soon__tag">${ar ? 'قريباً' : 'Soon'}</span>
+      <h2>${ar ? 'لا توجد مقالات بعد.' : 'No posts yet.'}</h2>
+      <p>${ar ? 'نكتب الآن أول المقالات. وإلى أن تُنشر، تجد في سجل التحديثات كل ما يُضاف إلى دير.' : 'We are writing the first posts. Until they are out, the changelog lists everything new in Deer.'}</p>
+      <a class="btn btn--ghost" href="${sitePages.changelog.path}">${ar ? 'سجل التحديثات' : 'Changelog'}${icon('arrow', 'i i--xs flip')}</a>
+    </section>`;
   return `${pageHead('blog', locale)}${seam('hatch')}
     <ul class="posts" role="list">${blogPosts.map(id => infoPages[id]).map(entry => `<li><a href="${entry.path}">
       <small>${localized(entry.topic, locale)}</small><div><h2>${localized(entry.label, locale)}</h2><p>${localized(entry.lead, locale)}</p></div>${icon('arrow', 'i i--sm flip')}

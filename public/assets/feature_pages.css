@@ -324,3 +324,7 @@ button.mk[aria-pressed="false"] { background-size: 0 100%; color: var(--dim); te
 @media (max-width: 1023px) { .fp .kb-col:nth-child(odd) { border-inline-start: 0; } .fp .kb-col:nth-child(n + 3) { border-block-start: 1px solid var(--line); } }
 [data-theme="dark"] .directory__grid img[src*="github"] { filter: invert(1); }
 @media (max-width: 639px) { .fp .kb-col { min-block-size: 0; } }
+
+/* Centered heroes rise out of the dither field, as the home page does. */
+.fp-hero--center { position: relative; isolation: isolate; padding-block-end: clamp(72px, 9vw, 120px); }
+.fp-hero__art { position: absolute; z-index: -1; inset-block-end: 0; inset-inline-start: calc(50% - 50vw); inline-size: 100vw; block-size: clamp(96px, 11vw, 150px); opacity: .7; mask-image: linear-gradient(to top, #000 30%, transparent); pointer-events: none; }

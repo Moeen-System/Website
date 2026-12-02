@@ -1,6 +1,10 @@
 // The landing page's English copy, keyed by the data-i18n names in public/index.html.
 // Arabic is the static HTML. The browser swaps these in, and the build pre-renders /en/.
 export const EN = {
+  arc_a: "Ask. Review. Approve.", arc_b: "How AI works in Deer, in three steps.",
+  arc1: "Ask", arc1s: "Ask in your own words, the way you would write to a teammate.",
+  arc2: "Review", arc2s: "AI works through the same actions you use, and everything it creates carries its mark.",
+  arc3: "Approve", arc3s: "Anything that leaves the workspace waits for your approval before it runs.",
   sys_kicker: "The platform at a glance", sys_title: "Why Deer?",
   p1: "One system for people and agents.", p1s: "Your team and AI work on the same records within their permissions.",
   p2: "Your everyday tools in one place.", p2s: "Plan tasks and keep chat, meetings, and mail alongside your team’s files.",
@@ -25,7 +29,7 @@ export const EN = {
   work_detail_alt_3_0: "A written request in the AI composer",
   work_detail_copy_3_0: "Describe what you need, and include the due date or owner when it matters.",
   work_detail_title_3_0: "Ask in Arabic or English",
-  work_main_alt_3: "The task list and a private AI reply showing a newly created task",
+  work_main_alt_3: "The task list beside the AI panel, ready for a request",
   work_summary_3: "Start a private conversation with an agent, or mention it in a channel when the team should see the request.",
   work_title_3: "Delegate from the conversation you’re in.",
   work_detail_alt_2_1: "A team card with its members and tasks",
@@ -34,7 +38,7 @@ export const EN = {
   work_detail_alt_2_0: "A task moving between work statuses",
   work_detail_copy_2_0: "Keep the follow-ups visible on the team’s board.",
   work_detail_title_2_0: "Track the action items",
-  work_main_alt_2: "One meeting branching into three follow-up tasks",
+  work_main_alt_2: "The upcoming meetings in Deer, grouped by day",
   work_summary_2: "Set the time and attendees, then turn decisions into tasks the team can follow.",
   work_title_2: "Give every meeting a clear follow-up.",
   work_detail_alt_1_1: "An email connected to a task creation action",

@@ -158,8 +158,9 @@
 .pr-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 var(--bleed) var(--flush); border-block: 1px solid var(--line); }
 .pr-plan { position: relative; display: grid; grid-template-rows: auto auto auto auto auto 1fr; align-content: start; min-inline-size: 0; padding: 22px var(--pad) 28px; }
 .pr-plan + .pr-plan { border-inline-start: 1px solid var(--line); }
-.pr-plan--plus { --tint: var(--brand); --wash: var(--brand-soft); } .pr-plan--pro { --tint: #7f22fe; --wash: #f3edff; } [data-theme="dark"] .pr-plan--pro { --tint: #a685ff; --wash: #221538; }
-.pr-plan--plus, .pr-plan--pro { background: linear-gradient(180deg, var(--wash), transparent 62%); }
+/* Brand: one ground, blue once. Plus is drawn in ink, Pro carries the brand blue, and no plan glows. */
+.pr-plan--plus { --tint: var(--ink); --on-tint: var(--bg); } .pr-plan--pro { --tint: #266DF0; --on-tint: #fff; }
+.pr-plan--pro { background: var(--sunken); }
 .pr-plan--plus::before, .pr-plan--pro::before { content: ""; position: absolute; inset-block-start: -1px; inset-inline: 0; block-size: 2px; background: var(--tint); }
 .pr-plan__art { inline-size: auto; block-size: 76px; margin-block-end: 14px; justify-self: start; object-fit: contain; }
 .pr-plan > header { display: flex; align-items: center; gap: 8px; }
@@ -171,7 +172,7 @@
 .pr-plan__cost small { display: block; min-block-size: 18px; margin-block-start: 2px; color: var(--muted); font-size: 12px; }
 .fp .pr-btn { inline-size: 100%; justify-self: stretch; padding-inline: 12px; border-color: var(--line-2); background: var(--panel); color: var(--ink); }
 .fp .pr-btn:hover { background: var(--panel-2); }
-.fp .pr-plan--plus .pr-btn, .fp .pr-plan--pro .pr-btn { border-color: transparent; background: var(--tint); color: #fff; } [data-theme="dark"] .fp .pr-plan--pro .pr-btn { color: #160b2b; }
+.fp .pr-plan--plus .pr-btn, .fp .pr-plan--pro .pr-btn { border-color: transparent; background: var(--tint); color: var(--on-tint); }
 .fp .pr-plan--plus .pr-btn:hover, .fp .pr-plan--pro .pr-btn:hover { background: color-mix(in srgb, var(--tint) 88%, #000); }
 .pr-plan__list { margin-block-start: 18px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
 .pr-plan__list > p { margin-block-end: 8px; color: var(--ink); font-size: 13px; font-weight: 500; }
@@ -222,7 +223,7 @@
 .calc__price input { inline-size: 52px; border: 0; background: none; color: var(--ink); font: inherit; text-align: end; appearance: textfield; outline: 0; } .calc__price:focus-within { border-color: var(--brand); }
 .calc:not([data-currency="USD"]) [data-calc-unit] { order: 1; margin-inline-start: 3px; }
 .calc__price input::-webkit-inner-spin-button { appearance: none; }
-.calc__result { display: grid; align-content: start; gap: 22px; border-inline-start: 1px solid var(--line); background: linear-gradient(180deg, transparent, var(--brand-soft)); }
+.calc__result { display: grid; align-content: start; gap: 22px; border-inline-start: 1px solid var(--line); background: var(--sunken); }
 .calc__seats { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: baseline; color: var(--muted); font-size: 13px; }
 .calc__seats output { color: var(--ink); font-size: 15px; font-weight: 500; }
 .calc input[type="range"] { --at: 9.09%; grid-column: 1 / -1; inline-size: 100%; block-size: 20px; margin: 0; appearance: none; background: none; cursor: pointer; }
@@ -296,12 +297,12 @@
   .share__art { block-size: 220px; } .share__art img { max-block-size: 180px; }
 }
 
-/* ---- About: a letter in the meadow ------------------------------------------------------------- */
+/* ---- About: a letter over the living dither field ------------------------------------------------------------- */
 .letter { --meadow-height: 620px; position: relative; isolation: isolate; margin-block: calc(-1 * var(--page-top)) var(--flush); padding-block: var(--page-top) 72px; }
 .letter__bg, .letter__fade { position: absolute; z-index: -1; inset-block-end: 0; inset-inline-start: calc(50% - 50vw); inline-size: 100vw; max-inline-size: none; }
-.letter__bg { block-size: var(--meadow-height); object-fit: cover; object-position: center bottom; }
+.letter__bg { display: block; block-size: var(--meadow-height); opacity: .8; }
 .letter__fade { block-size: calc(var(--meadow-height) + 2px); background: linear-gradient(to bottom, var(--bg) 4%, color-mix(in srgb, var(--bg) 0%, transparent) 78%); }
-/* The full-width meadow covers the page rails. Draw their continuation above the photo. */
+/* The full-width art covers the page rails. Draw their continuation above it. */
 .letter::after {
   content: "";
   position: absolute;
@@ -312,7 +313,6 @@
   border-inline: 1px solid var(--line);
   pointer-events: none;
 }
-[data-theme="dark"] .letter__bg { filter: brightness(.5) saturate(1.1); }
 .letter > header { display: grid; justify-items: center; gap: 14px; text-align: center; } .letter > header .eyebrow { justify-self: center; }
 .letter > header h1 { max-inline-size: 620px; }
 .letter__paper { inline-size: min(100%, 620px); margin: 28px auto 0; padding: clamp(24px, 5vw, 40px) clamp(22px, 6.5vw, 64px); border: 1px solid var(--media-edge); border-radius: 6px; background: var(--panel); }
@@ -409,3 +409,12 @@
 @media (max-width: 1023px) { .fp .fp-scene, .fp .review { grid-template-columns: minmax(0, 1fr); } .fp .views__frame { padding-inline: var(--pad); } }
 @media (max-width: 639px) { .product-page { --page-top: 32px; } .product-page h1, [data-density="compact"] .product-page h1, [data-density="compact"]:lang(ar) .product-page h1 { font-size: 27px; } .product-page h2, [data-density="compact"] .product-page h2, [data-density="compact"]:lang(ar) .product-page h2 { font-size: 20px; } .fp .review { gap: 20px; padding: 0; } }
 .fp .letters__pair blockquote { padding-inline-end: 56px; } .fp .cal__ev { padding-block: 5px; gap: 0; line-height: 1.35; } .fp .cal__ev--main svg { display: none; }
+
+/* The blog before its first post: one empty state over a living pattern. */
+.blog-soon { position: relative; display: grid; justify-items: center; gap: 14px; overflow: hidden; margin-block: 8px 24px; padding: clamp(56px, 10vw, 120px) 24px; border-radius: 24px; text-align: center; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
+.blog-soon > :not(canvas) { position: relative; }
+.blog-soon__art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: .55; mask-image: radial-gradient(70% 70% at 50% 100%, #000, transparent); }
+.blog-soon__tag { padding: 2px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 12.5px; box-shadow: inset 0 0 0 1px var(--line); }
+.blog-soon h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.3; }
+.blog-soon p { max-inline-size: 46ch; color: var(--muted); font-size: 15px; }
+.blog-soon .btn { margin-block-start: 6px; }

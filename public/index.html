@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="/assets/landing.css">
 <script src="/assets/prefs.js"></script>
 <script type="module" src="/assets/landing.js"></script>
+<script src="/assets/deer_art.js" defer></script>
+<script src="/assets/living_art.js" defer></script>
 </head>
 <body>
 <!-- Rounded glyphs from the Deer app icon vocabulary. -->
@@ -53,7 +55,7 @@
 
 <main id="top">
   <section class="section hero">
-    <img class="hero__bg" src="/assets/hero/meadow.webp" alt="" width="1536" height="1024" fetchpriority="high">
+    <canvas class="hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>
     <div class="hero__fade" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero__text">
@@ -158,7 +160,7 @@
       <article class="work-chapter" id="work-planning">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_0">لوحة تُظهر ما ينتظر الفريق.</h3><p data-i18n="work_summary_0">رتّب العمل بحسب حالته، واعرض ما يخصّ فريقًا أو مسؤولًا أو أولوية بعينها.</p></header>
-          <figure class="work-chapter__visual work-chapter__visual--capture"><img width="1784" height="1240" data-shot="showcase_board" src="/assets/shots2/showcase_board_ar_light.png" alt="لوحة المهام في دير بأعمدة تعرض مراحل العمل" data-i18n-alt="work_main_alt_0" loading="lazy"></figure>
+          <figure class="work-stage work-stage--sunken"><canvas class="work-stage__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_tasks_board" src="/assets/shots2/stage_tasks_board_ar_light.png" alt="لوحة المهام في دير بأعمدة تعرض مراحل العمل" data-i18n-alt="work_main_alt_0" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
@@ -176,7 +178,7 @@
       <article class="work-chapter" id="work-conversations">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_1">لكل نقاش مكان.</h3><p data-i18n="work_summary_1">ثبّت ما يحتاج الفريق إلى الرجوع إليه في القناة، وناقش الأمور الفردية في الرسائل المباشرة.</p></header>
-          <figure class="work-chapter__visual work-chapter__visual--capture"><img width="1784" height="920" data-shot="showcase_chat" src="/assets/shots2/showcase_chat_ar_light.png" alt="محادثة فريق في إحدى قنوات دير" data-i18n-alt="work_main_alt_1" loading="lazy"></figure>
+          <figure class="work-stage work-stage--dark"><canvas class="work-stage__art" data-deer-art="flow_field" data-art-theme="dark" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_chat" src="/assets/shots2/stage_chat_ar_light.png" alt="محادثة فريق في إحدى قنوات دير" data-i18n-alt="work_main_alt_1" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
@@ -194,7 +196,7 @@
       <article class="work-chapter" id="work-meetings">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_2">تابع قرارات كل اجتماع مع الفريق.</h3><p data-i18n="work_summary_2">حدّد الموعد والمشاركين، ثم حوّل ما اتفقتم عليه إلى مهام يمكن للفريق متابعتها.</p></header>
-          <figure class="work-chapter__visual"><img width="1200" height="750" data-shot="mod_meetings" src="/assets/shots2/mod_meetings_ar_light.png" alt="اجتماع تتفرّع منه ثلاث مهام متابعة" data-i18n-alt="work_main_alt_2" loading="lazy"></figure>
+          <figure class="work-stage work-stage--sunken"><canvas class="work-stage__art" data-deer-art="dot_sphere" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_meetings" src="/assets/shots2/stage_meetings_ar_light.png" alt="الاجتماعات القادمة في دير مرتّبةً حسب اليوم" data-i18n-alt="work_main_alt_2" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
@@ -212,7 +214,7 @@
       <article class="work-chapter" id="work-agents">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_3">فوّض العمل من داخل محادثاتك.</h3><p data-i18n="work_summary_3">ابدأ محادثة خاصة مع أحد الوكلاء، أو اذكره في القناة ليطّلع الفريق على الطلب.</p></header>
-          <figure class="work-chapter__visual work-chapter__visual--isometric"><img width="1200" height="750" data-shot="mod_ai" src="/assets/shots2/mod_ai_ar_light.png" alt="قائمة المهام وإلى جانبها رد من AI يعرض مهمة جديدة" data-i18n-alt="work_main_alt_3" loading="lazy"></figure>
+          <figure class="work-stage work-stage--blue"><canvas class="work-stage__art" data-deer-art="dither_waves" data-art-theme="blue" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_tasks_ai" src="/assets/shots2/stage_tasks_ai_ar_light.png" alt="قائمة المهام وإلى جانبها لوحة AI جاهزة لاستقبال الطلب" data-i18n-alt="work_main_alt_3" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
@@ -272,6 +274,33 @@
     </div>
   </section>
 
+  <section class="section" id="ask-review-approve" aria-labelledby="steps-title">
+    <div class="wrap">
+      <header class="head head--center reveal">
+        <h2 id="steps-title"><span data-i18n="arc_a">اطلب، راجع، وافق.</span> <span class="dim" data-i18n="arc_b">كيف يعمل AI في دير، في ثلاث خطوات.</span></h2>
+      </header>
+      <ol class="steps3">
+        <li class="step3 step3--blue reveal">
+          <canvas data-deer-art="dither_waves" data-art-theme="blue" data-manual data-transparent aria-hidden="true"></canvas>
+          <span class="step3__n">01</span>
+          <h3 data-i18n="arc1">اطلب</h3>
+          <p data-i18n="arc1s">اطلب ما تحتاج بكلماتك، كما تكتبه لزميل في الفريق.</p>
+        </li>
+        <li class="step3 step3--light reveal">
+          <canvas data-deer-art="tile_wave" data-art-theme="light" data-manual data-transparent aria-hidden="true"></canvas>
+          <span class="step3__n">02</span>
+          <h3 data-i18n="arc2">راجع</h3>
+          <p data-i18n="arc2s">يعمل AI بالإجراءات نفسها التي تستخدمها، وكل ما ينشئه يحمل علامته.</p>
+        </li>
+        <li class="step3 step3--dark reveal">
+          <canvas data-deer-art="dot_sphere" data-art-theme="dark" data-manual data-transparent aria-hidden="true"></canvas>
+          <span class="step3__n">03</span>
+          <h3 data-i18n="arc3">وافق</h3>
+          <p data-i18n="arc3s">ما يخرج من مساحة العمل ينتظر موافقتك قبل تنفيذه.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
   <section class="section section--dark" id="system-foundation" aria-labelledby="system-foundation-title">
     <div class="arc" aria-hidden="true"></div>
     <div class="wrap">
@@ -520,6 +549,7 @@
     <div class="seam" data-seam="hatch" aria-hidden="true"></div>
     <div class="wrap">
       <div class="cta reveal">
+        <canvas class="cta__art" data-deer-art="flow_field" data-art-theme="dark" data-manual data-transparent aria-hidden="true"></canvas>
         <h2><span data-i18n="cta_a">دير متاح الآن لفريقك.</span> <span class="dim" data-i18n="cta_b">أنشئ حسابك، وجهّز مساحة عملك في دقائق.</span></h2>
         <div class="btn-row">
           <a class="btn btn--light btn--lg" href="https://app.deerapp.co/signup"><span data-i18n="cta">جرّب دير</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>
