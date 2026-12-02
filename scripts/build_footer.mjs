@@ -1,6 +1,7 @@
 import { comparisonPages } from '../public/assets/comparison_content.js';
 import { navigation } from '../public/assets/site_content.js';
 import { appIcon, aria, label, link, textWordmark, upcomingList } from './build_navigation.mjs';
+import { STATUS_OVERALL, statusFeedUrl } from '../public/assets/status_content.js';
 
 const text = (ar, en) => ({ ar, en });
 // Each assistant opens with the question ready. Gemini's link can't carry one, so it is copied.
@@ -12,6 +13,12 @@ const assistants = [['chatgpt', 'ChatGPT', 'https://chatgpt.com/?q='], ['claude'
 const assistant = ([id, name, base]) => `<a class="ask-ai__link" href="${base ? base + encodeURIComponent(question.ar) : 'https://gemini.google.com/app'}"${base ? ` data-href-en="${base + encodeURIComponent(question.en)}"` : ` data-ask-copy="${question.ar}" data-ask-copy-en="${question.en}"`} target="_blank" rel="noopener noreferrer" ${aria(text(base ? `اسأل ${name} عن دير` : `انسخ السؤال وافتح ${name}`, base ? `Ask ${name} about Deer` : `Copy the question and open ${name}`))} title="${name}"><img src="/assets/logos/${id}.svg" alt="" width="17" height="17" data-mono="${id}"></a>`;
 const more = (href, title) => `<a href="${href}">${label(title)}</a>`;
 const group = (title, items) => `<div class="footer-group">${label(title, 'h3')}${items}</div>`;
+
+// The live system status link. It starts neutral; status_pill.js reads the App's feed and names the state.
+function statusPill() {
+  const origin = new URL(process.env.WAITLIST_API_URL).origin;
+  return `<a class="status-pill" href="/status/" data-status-pill data-feed="${statusFeedUrl(origin)}"><span class="status-dot" aria-hidden="true"></span><span data-status-text>${label(STATUS_OVERALL.loading)}</span></a>`;
+}
 
 export function buildFooter(page = 'home') {
   const groups = navigation.filter(item => typeof item === 'object' && item.id !== 'resources');
@@ -45,7 +52,7 @@ export function buildFooter(page = 'home') {
       ${group(text('المقارنات', 'Compare'), Object.keys(comparisonPages).map(id => link(id, page)).join(''))}
     </nav>
     <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('https://app.deerapp.co/signup', text('إنشاء حساب', 'Create account'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))}</div>
-    <div class="footer-socials">${socials.map(([name, mark]) => `<button type="button" disabled aria-label="${name}" title="${name}">${mark}</button>`).join('')}</div></div>
+    <div class="site-footer__end">${statusPill()}<div class="footer-socials">${socials.map(([name, mark]) => `<button type="button" disabled aria-label="${name}" title="${name}">${mark}</button>`).join('')}</div></div></div>
     <p class="footer-legal">${label(text('أسماء المنتجات وشعاراتها علامات تجارية لمالكيها.', 'Product names and logos are trademarks of their owners.'))}</p>
     <p class="footer-word" aria-hidden="true" lang="ar" dir="rtl"><span></span></p></div></footer>`;
 }

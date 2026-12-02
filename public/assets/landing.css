@@ -1288,3 +1288,15 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 /* Pages that are not open yet carry a quiet Soon tag. */
 .tile__tag--soon, [data-theme="dark"] .tile__tag--soon { background: var(--sunken); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 .soon-tag { margin-inline-start: 6px; padding: 0 6px; border-radius: 5px; color: var(--muted); font-size: 10.5px; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* System status: one dot colour per state, shared by the footer link and the status page. */
+:root { --status-ok: #16a34a; --status-warn: #d97706; --status-down: #dc2626; }
+[data-theme="dark"] { --status-ok: #22c55e; --status-warn: #fbbf24; --status-down: #f87171; }
+.status-dot { display: inline-block; flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--line-2, #d4d4d8); }
+[data-state="operational"] > .status-dot, [data-state="operational"] > * > .status-dot, .status-dot[data-state="operational"] { background: var(--status-ok); }
+[data-state="degraded"] > .status-dot, [data-state="degraded"] > * > .status-dot, .status-dot[data-state="degraded"] { background: var(--status-warn); }
+[data-state="outage"] > .status-dot, [data-state="outage"] > * > .status-dot, .status-dot[data-state="outage"] { background: var(--status-down); }
+.site-footer__base .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); }
+.site-footer__base .status-pill:hover { background: var(--sunken); text-decoration: none; }
+.site-footer__base .site-footer__end { display: flex; align-items: center; gap: 12px; }
+.site-footer__base .site-footer__end .footer-socials { display: flex; align-items: center; gap: 4px; }
