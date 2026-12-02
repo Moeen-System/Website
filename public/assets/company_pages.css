@@ -418,3 +418,29 @@
 .blog-soon h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.3; }
 .blog-soon p { max-inline-size: 46ch; color: var(--muted); font-size: 15px; }
 .blog-soon .btn { margin-block-start: 6px; }
+
+/* Privacy policy and terms (legal_page.js): a sticky contents list beside one readable column. */
+.legal { display: grid; gap: 36px; padding-block: 16px 72px; }
+.legal__head { display: grid; justify-items: start; gap: 12px; max-inline-size: 720px; }
+.legal__date { color: var(--muted); font-size: 13.5px; }
+.legal__intro { color: var(--ink-2, var(--ink)); font-size: 17px; line-height: 1.75; }
+.legal__body { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; align-items: start; }
+.legal__toc { position: sticky; inset-block-start: calc(var(--nav) + 24px); display: grid; gap: 10px; padding-block-start: 4px; }
+.legal__toc p { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.legal__toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+.legal__toc a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--muted); font-size: 13.5px; text-decoration: none; }
+.legal__toc a:hover { background: var(--sunken); color: var(--ink); }
+.legal__text { display: grid; gap: 34px; }
+.legal__section { display: grid; gap: 12px; scroll-margin-block-start: calc(var(--nav) + 24px); }
+.legal__section h2 { font-size: 19px; font-weight: 500; }
+.legal__section p, .legal__section li { color: var(--ink-2, var(--ink)); font-size: 15.5px; line-height: 1.8; }
+:lang(ar) .legal__section p, :lang(ar) .legal__section li { line-height: 1.95; }
+.legal__section ul { display: grid; gap: 8px; margin: 0; padding-inline-start: 20px; list-style: disc; }
+.legal__section li::marker { color: var(--muted); }
+.legal__section b { font-weight: 500; color: var(--ink); }
+.legal__section a, .legal__other a { color: var(--brand); text-underline-offset: 3px; }
+.legal__other { padding-block-start: 20px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+@media (max-width: 899px) {
+  .legal__body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .legal__toc { position: static; padding: 16px; border-radius: 14px; background: var(--sunken); }
+}

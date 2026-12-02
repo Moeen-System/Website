@@ -8,6 +8,7 @@ import { featurePage, featurePageIds } from './feature_pages.js';
 import { workspacePage, workspacePageIds } from './workspace_pages.js';
 import { architecturePage } from './architecture_page.js';
 import { statusPage } from './status_page.js';
+import { legalPage } from './legal_page.js';
 import { companyPage, companyPageIds, pricingPage } from './company_pages.js';
 import { comparisonPages } from './comparison_content.js';
 import { comparisonPage } from './comparison_page.js';
@@ -313,6 +314,7 @@ export function renderContent(page, locale, { feed, origin, status, activity, ca
     : page === 'roadmap' ? roadmap(locale, feed, status)
     : page === 'changelog' ? changelog(locale, feed, origin, activity, captureNames)
     : page === 'status' ? statusPage(locale, origin)
+    : page === 'privacy' || page === 'terms' ? legalPage(page, locale, contactEmail)
     : Object.hasOwn(comparisonPages, page) ? comparisonPage(page, locale, plans)
     : information(page, locale, feed, contactEmail);
   return locale === 'ar' ? swashHeaders(html) : html;
