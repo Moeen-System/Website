@@ -50,6 +50,10 @@ The site follows the App's brand folder: one ground, blue once, no glows, and ph
 
 The platform tour shows the App's brand captures (`brand/screens/<locale>_<theme>/`), copied as `public/assets/shots2/stage_<name>_<locale>_<theme>.png`.
 
+## System status
+
+`/status/` shows the App's live status feed (`GET /api/public/status`, see the App's `docs/system_status.md`): the overall state, each service in four groups, its uptime and its history over 24 hours, 7, 30 and 90 days. `status_page.js` renders the groups and services at build time with no state; `status_client.js` fills them in the browser and refreshes every minute. Every page's footer carries a status link (`status_pill.js`) that names the overall state once the feed answers and stays the neutral "System status" if it can't. The feed comes from the App origin in `WAITLIST_API_URL`, which the site's CSP already allows. Labels for every group, service and state live in `status_content.js`; add a service there when the App adds one.
+
 Use the rounded glyphs registered in the App repository’s `packages/ui/src/components/icon.tsx` for website controls and feature icons. The static pages embed those shapes as SVG.
 
 
