@@ -1,4 +1,4 @@
-import { copy, documentTitle, pageLead, renderContent, validFeed } from './product_content.js';
+import { copy, documentTitle, pageDescription, renderContent, validFeed } from './product_content.js';
 import { initNavigation } from './navigation.js';
 import { localizeLinks } from './locale_paths.js';
 import { initContributionCalendar, showLatestContributions } from './contribution_calendar.js';
@@ -77,7 +77,7 @@ function applyLanguage(rebuild = true) {
   const text = copy(locale);
   root.lang = locale;
   root.dir = locale === 'ar' ? 'rtl' : 'ltr';
-  const description = pageLead(page, locale);
+  const description = pageDescription(page, locale);
   document.title = documentTitle(page, locale);
   document.querySelector('meta[name="description"]').content = description;
   for (const node of document.querySelectorAll('[data-page-text]')) node.textContent = text[node.dataset.pageText];

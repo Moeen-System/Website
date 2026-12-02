@@ -130,6 +130,7 @@ function siteSections(locale) {
   }
   sections.push([locale === 'ar' ? 'الأسعار وخريطة الطريق' : 'Pricing and roadmap', ['pricing', 'roadmap']]);
   if (blogPosts.length) sections.push([locale === 'ar' ? 'المدوّنة' : 'Blog posts', blogPosts]);
+  sections.push([locale === 'ar' ? 'الحالة والخصوصية والشروط' : 'Status, privacy and terms', ['status', 'privacy', 'terms']]);
   return sections.map(([title, ids]) => `## ${title}\n\n${ids.map(id => pageLink(id, locale)).join('\n')}`).join('\n\n');
 }
 

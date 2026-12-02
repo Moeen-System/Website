@@ -47,6 +47,7 @@ export const infoPages = {
     related: ['tasks', 'integrations'],
   },
   architecture: {
+    seo: { title: pair('بنية دير الهجينة: صلاحيات واحدة للفريق وAI', 'Deer hybrid architecture: one set of rules for people and AI') },
     path: '/product/architecture/', label: pair('بنية دير الهجينة', 'Hybrid architecture'), teaser: pair('إجراءات وصلاحيات مشتركة للفريق ووكلاء الذكاء الاصطناعي', 'Shared actions and permissions'),
     title: pair('في دير، الإجراءات نفسها للفريق ووكلاء الذكاء الاصطناعي.', 'People and agents work through the same actions.'),
     lead: pair('يعمل الفريق والوكلاء على السجلات نفسها. ويمر كل إجراء بالصلاحيات والموافقات نفسها بحسب من ينفّذه وما يطلبه.', 'People and agents work on the same records. Each action follows the applicable permissions and approvals for the requester and the operation.'),
@@ -99,6 +100,7 @@ export const infoPages = {
     related: ['about', 'pricing'],
   },
   support: {
+    seo: { title: pair('دعم دير: مساعدة في مساحة عملك', 'Deer support: help with your workspace') },
     path: '/company/support/', label: pair('الدعم', 'Support'),
     title: pair('الدعم في دير', 'Support'),
     lead: pair('اعثر على المساعدة التي تحتاج إليها للبدء أو العودة إلى مساحة عملك.', 'Find help getting started or getting back to your workspace.'),
@@ -111,6 +113,7 @@ export const infoPages = {
     related: ['about', 'roadmap'],
   },
   blog: {
+    seo: { title: pair('مدوّنة دير: تنظيم عمل الفرق وتفويضه', 'Deer blog: organizing and delegating team work') },
     path: '/blog/', label: pair('المدوّنة', 'Blog'),
     title: pair('مدوّنة دير', 'Blog'),
     lead: pair('أفكار عن تنظيم عمل الفرق وتفويضه، من واقع ما نبنيه في دير.', 'Notes on organizing and delegating team work, drawn from what we’re building in Deer.'),
@@ -148,8 +151,24 @@ export const draftPosts = {
 export const blogPosts = [];
 const primaryPages = {
   changelog: { path: '/changelog/', label: pair('سجل التحديثات', 'Changelog'), navLabel: pair('التحديثات', 'Changelog') },
-  roadmap: { path: '/roadmap/', label: pair('خريطة الطريق', 'Roadmap'), navLabel: pair('البوصلة', 'Roadmap') },
-  pricing: { path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing') },
+  roadmap: {
+    path: '/roadmap/', label: pair('خريطة الطريق', 'Roadmap'), navLabel: pair('البوصلة', 'Roadmap'),
+    seo: { title: pair('خريطة طريق دير: ما نبنيه الآن وما سيأتي', 'Deer roadmap: what we are building and what comes next'), description: pair('تابع ما نعمل عليه في دير: الميزات قيد التطوير، وما خططنا له، وما سيأتي لاحقاً، وما أطلقناه.', 'Follow what we are building in Deer: features in progress, what is planned next, what comes later and what has shipped.') },
+  },
+  pricing: {
+    path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing'),
+    seo: { title: pair('أسعار دير: الخطة المجانية وبلس وبرو', 'Deer pricing: Free, Plus and Pro plans'), description: pair('قارن خطط دير المجانية وبلس وبرو، وسعر المقعد في كل خطة وما تتضمنه، وعرض الاشتراك مدى الحياة.', 'Compare Deer’s Free, Plus and Pro plans, the seat price and what each plan includes, and the one-time Lifetime offer.') },
+  },
+  privacy: {
+    path: '/privacy/', label: pair('سياسة الخصوصية', 'Privacy policy'), title: pair('سياسة الخصوصية', 'Privacy policy'),
+    lead: pair('كيف يجمع دير بياناتك ويستخدمها ويحميها، ومزوّدو الخدمات الذين نعتمد عليهم، وحقوقك وخياراتك.', 'How Deer collects, uses and protects your data, the service providers we rely on, and your rights and choices.'),
+    seo: { title: pair('سياسة الخصوصية في دير', 'Deer privacy policy') },
+  },
+  terms: {
+    path: '/terms/', label: pair('الشروط والأحكام', 'Terms and conditions'), title: pair('الشروط والأحكام', 'Terms and conditions'),
+    lead: pair('الشروط التي تنظّم استخدام دير: الحساب ومساحات العمل والمحتوى وAI والاستخدام المقبول والخطط والقانون الحاكم.', 'The terms for using Deer: your account, workspaces, content, AI, acceptable use, plans and governing law.'),
+    seo: { title: pair('الشروط والأحكام لاستخدام دير', 'Deer terms and conditions') },
+  },
   status: {
     path: '/status/', label: pair('حالة النظام', 'System status'), title: pair('حالة أنظمة دير', 'Deer system status'),
     lead: pair('حالة كل خدمة في دير الآن، وسجلها خلال آخر 24 ساعة و7 أيام و30 يوماً و90 يوماً.', 'The state of every Deer service right now, and its record over the last 24 hours, 7, 30 and 90 days.'),

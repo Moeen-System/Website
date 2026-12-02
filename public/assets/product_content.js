@@ -8,6 +8,7 @@ import { featurePage, featurePageIds } from './feature_pages.js';
 import { workspacePage, workspacePageIds } from './workspace_pages.js';
 import { architecturePage } from './architecture_page.js';
 import { statusPage } from './status_page.js';
+import { legalPage } from './legal_page.js';
 import { companyPage, companyPageIds, pricingPage } from './company_pages.js';
 import { comparisonPages } from './comparison_content.js';
 import { comparisonPage } from './comparison_page.js';
@@ -56,11 +57,14 @@ export const copy = locale => strings[locale];
 export const pageTitle = (page, locale) => sitePages[page].title?.[locale] ?? sitePages[page].label[locale];
 // The browser and search result title. Product pages lead with their name and short
 // description (Tasks: Status, owner, and due date) instead of the page headline.
+// A page can give search results its own title and description (`seo`) without changing the page.
 export const documentTitle = (page, locale) => {
-  const { label, teaser } = sitePages[page];
+  const { label, teaser, seo } = sitePages[page];
+  if (seo?.title) return `${seo.title[locale]} | ${strings[locale].brand}`;
   return `${teaser ? `${label[locale]}: ${teaser[locale]}` : pageTitle(page, locale)} | ${strings[locale].brand}`;
 };
 export const pageLead = (page, locale) => sitePages[page].lead?.[locale] ?? copy(locale)[page + 'Lead'] ?? '';
+export const pageDescription = (page, locale) => sitePages[page].seo?.description?.[locale] ?? pageLead(page, locale);
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -313,6 +317,7 @@ export function renderContent(page, locale, { feed, origin, status, activity, ca
     : page === 'roadmap' ? roadmap(locale, feed, status)
     : page === 'changelog' ? changelog(locale, feed, origin, activity, captureNames)
     : page === 'status' ? statusPage(locale, origin)
+    : page === 'privacy' || page === 'terms' ? legalPage(page, locale, contactEmail)
     : Object.hasOwn(comparisonPages, page) ? comparisonPage(page, locale, plans)
     : information(page, locale, feed, contactEmail);
   return locale === 'ar' ? swashHeaders(html) : html;

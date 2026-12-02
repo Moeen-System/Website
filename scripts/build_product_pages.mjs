@@ -1,7 +1,7 @@
 import { comparisonPages } from '../public/assets/comparison_content.js';
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { copy, documentTitle, escape, hasStory, lifetimePrice, pageLead, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
+import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
 import { blogPosts, sitePages, upcomingModules } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
@@ -20,7 +20,7 @@ function structuredData(page, locale, { contactEmail, version }) {
   const entry = sitePages[page];
   const path = entry.path;
   const title = documentTitle(page, locale);
-  const description = pageLead(page, locale);
+  const description = pageDescription(page, locale);
   const post = blogPosts.includes(page);
   const image = entry.image && `${ORIGIN}/assets/shots2/${entry.image.shot}_${locale}_light.png`;
   const home = [copy(locale).brand, '/'];
@@ -41,7 +41,7 @@ const cardSections = {
   company: { ar: 'الشركة', en: 'Company' }, blog: { ar: 'المدوّنة', en: 'Blog' },
 };
 const cardShots = { mcp: 'assets/app_shots/arch_mcp_{locale}_dark.webp', skills: 'assets/shots2/workspace_skills_{locale}_dark.png' };
-const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card', status: 'check' };
+const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card', status: 'check', privacy: 'lock', terms: 'docs' };
 const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents / 100).toFixed(2)}`;
 
 function cardVisual(page, locale, feed) {
@@ -66,7 +66,7 @@ function cardFor(page, locale, feed) {
   const section = cardSections[entry.path.split('/')[1]];
   return {
     title: entry.title?.[locale] ?? pageTitle(page, locale),
-    description: pageLead(page, locale),
+    description: pageDescription(page, locale),
     eyebrow: [copy(locale).brand, ...(section ? [section[locale]] : []), entry.label[locale]],
     visual: cardVisual(page, locale, feed),
     alt: entry.image?.alt[locale],
@@ -106,6 +106,7 @@ ${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/c
 ${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
 <script type="module" src="/assets/status_pill.js"></script>
+<script type="module" src="/assets/smooth_details.js"></script>
 ${page === 'status' ? '<link rel="stylesheet" href="/assets/status_page.css">\n<script type="module" src="/assets/status_client.js"></script>' : ''}
 <script src="/assets/deer_art.js" defer></script>
 <script src="/assets/living_art.js" defer></script>

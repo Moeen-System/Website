@@ -19,8 +19,10 @@ export function initNavigation() {
   const hoverable = matchMedia('(hover: hover) and (pointer: fine)');
   const desktop = matchMedia('(min-width: 1200px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = null;
+  let current = null, openedBy = null;
   let closeTimer, openTimer;
+  // Time to cross from a menu item to its panel before the menu closes.
+  const GRACE = 260;
 
   function sizeMenu(trigger) {
     const bar = nav.querySelector('.nav__bar').getBoundingClientRect(), box = trigger.getBoundingClientRect();
@@ -29,10 +31,12 @@ export function initNavigation() {
     frame.style.width = `${view.offsetWidth}px`;
     frame.style.height = `${view.offsetHeight}px`;
     mega.style.setProperty('--x', `${Math.max(0, Math.min(start, bar.width - view.offsetWidth))}px`);
+    mega.style.setProperty('--w', `${view.offsetWidth}px`);
   }
 
-  function openMenu(trigger, focus = false) {
+  function openMenu(trigger, focus = false, via = 'click') {
     clearTimeout(closeTimer);
+    if (current !== trigger.dataset.mega) openedBy = via;
     const name = trigger.dataset.mega;
     const view = views[name];
     if (current !== name) {
@@ -55,6 +59,7 @@ export function initNavigation() {
     if (!current) return;
     const trigger = triggers.find(button => button.dataset.mega === current);
     current = null;
+    openedBy = null;
     mega.classList.remove('is-open', 'is-moving');
     for (const button of triggers) button.setAttribute('aria-expanded', 'false');
     for (const panel of Object.values(views)) panel.inert = true;
@@ -70,8 +75,11 @@ export function initNavigation() {
 
   for (const trigger of triggers) {
     trigger.addEventListener('click', event => {
-      if (current === trigger.dataset.mega) closeMenu();
-      else openMenu(trigger, event.detail === 0);
+      if (current === trigger.dataset.mega) {
+        // With a mouse, hovering already opened this menu: the click keeps it open instead of closing it.
+        if (openedBy === 'hover') { openedBy = 'click'; clearTimeout(closeTimer); return; }
+        closeMenu();
+      } else openMenu(trigger, event.detail === 0);
     });
     trigger.addEventListener('keydown', event => {
       if (event.key !== 'ArrowDown') return;
@@ -81,16 +89,16 @@ export function initNavigation() {
     trigger.addEventListener('mouseenter', () => {
       if (!hoverable.matches) return;
       clearTimeout(openTimer);
-      openTimer = setTimeout(() => openMenu(trigger), current ? 0 : 100);
+      openTimer = setTimeout(() => openMenu(trigger, false, 'hover'), current ? 0 : 100);
     });
     trigger.addEventListener('mouseleave', () => {
       clearTimeout(openTimer);
-      if (hoverable.matches) closeTimer = setTimeout(closeMenu, 160);
+      if (hoverable.matches && openedBy !== 'click') closeTimer = setTimeout(closeMenu, GRACE);
     });
   }
 
   mega.addEventListener('mouseenter', () => clearTimeout(closeTimer));
-  mega.addEventListener('mouseleave', () => { if (hoverable.matches) closeTimer = setTimeout(closeMenu, 160); });
+  mega.addEventListener('mouseleave', () => { if (hoverable.matches && openedBy !== 'click') closeTimer = setTimeout(closeMenu, GRACE); });
   document.addEventListener('click', event => {
     if (!event.target.closest('.mega, [data-mega]')) closeMenu();
     if (!event.target.closest('.sheet, .nav__toggle')) setSheet(false);

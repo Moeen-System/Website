@@ -2,6 +2,7 @@ import { comparisonPages } from '../public/assets/comparison_content.js';
 import { navigation } from '../public/assets/site_content.js';
 import { appIcon, aria, label, link, textWordmark, upcomingList } from './build_navigation.mjs';
 import { STATUS_OVERALL, statusFeedUrl } from '../public/assets/status_content.js';
+import { SOCIAL_PROFILES } from '../public/assets/social_links.js';
 
 const text = (ar, en) => ({ ar, en });
 // Each assistant opens with the question ready. Gemini's link can't carry one, so it is copied.
@@ -33,12 +34,7 @@ export function buildFooter(page = 'home') {
     ['/#security', text('الأمان', 'Security')], ['/#download', text('التنزيل', 'Download')], ['/#faq', text('الأسئلة الشائعة', 'FAQ')],
     ['https://github.com/Moeen-System/Downloads/releases', text('نسخ التطبيق', 'App releases')],
   ].map(([url, title]) => more(url, title)).join('');
-  // Keep these controls inactive until the official profile URLs are provided.
-  const socials = [
-    ['GitHub', '<span class="footer-github" aria-hidden="true"></span>'],
-    ['X', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-7.4L5.3 22H2.1l8.2-9.4L2 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.8L7.4 4H5.5l12.3 16Z"/></svg>'],
-    ['LinkedIn', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3ZM6.5 7.6a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19 19h-3v-5.4c0-1.3-.5-2-1.6-2-1.1 0-1.9.8-1.9 2.3V19h-3V9h2.9v1.4C13 9.3 14 8.8 15.4 8.8c2.3 0 3.6 1.4 3.6 4.4V19Z"/></svg>'],
-  ];
+  const socials = SOCIAL_PROFILES.map(({ name, url, mark }) => `<a href="${url}" target="_blank" rel="noopener me" aria-label="${name}" title="${name}">${mark}</a>`).join('');
   return `<footer class="footer site-footer"><div class="wrap">
     <div class="site-footer__top">
       <a class="site-footer__brand" href="/" ${aria(text('دير، الصفحة الرئيسية', 'Deer home'))}>${appIcon(32)}${textWordmark()}</a>
@@ -51,8 +47,8 @@ export function buildFooter(page = 'home') {
       ${groups.filter(item => item.id === 'company').map(menuColumn).join('')}
       ${group(text('المقارنات', 'Compare'), Object.keys(comparisonPages).map(id => link(id, page)).join(''))}
     </nav>
-    <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('https://app.deerapp.co/signup', text('إنشاء حساب', 'Create account'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))}</div>
-    <div class="site-footer__end">${statusPill()}<div class="footer-socials">${socials.map(([name, mark]) => `<button type="button" disabled aria-label="${name}" title="${name}">${mark}</button>`).join('')}</div></div></div>
+    <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('https://app.deerapp.co/signup', text('إنشاء حساب', 'Create account'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))} ${link('privacy', page)} ${link('terms', page)}</div>
+    <div class="site-footer__end">${statusPill()}<div class="footer-socials">${socials}</div></div></div>
     <p class="footer-legal">${label(text('أسماء المنتجات وشعاراتها علامات تجارية لمالكيها.', 'Product names and logos are trademarks of their owners.'))}</p>
     <p class="footer-word" aria-hidden="true" lang="ar" dir="rtl"><span></span></p></div></footer>`;
 }
