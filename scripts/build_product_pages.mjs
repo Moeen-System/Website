@@ -106,6 +106,7 @@ ${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/c
 ${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
 <script type="module" src="/assets/status_pill.js"></script>
+<script type="module" src="/assets/smooth_details.js"></script>
 ${page === 'status' ? '<link rel="stylesheet" href="/assets/status_page.css">\n<script type="module" src="/assets/status_client.js"></script>' : ''}
 <script src="/assets/deer_art.js" defer></script>
 <script src="/assets/living_art.js" defer></script>
