@@ -147,7 +147,7 @@ const pages = {
   },
 };
 
-// ---- About: a letter standing in the meadow, then the record of what shipped ------------------------
+// ---- About: a letter over the living dither field, then the record of what shipped ------------------------
 pages.about = (locale, { feed }) => {
   const { t, L } = kit('about', locale);
   const entry = infoPages.about;
@@ -171,7 +171,7 @@ pages.about = (locale, { feed }) => {
   ];
   const record = feed?.commits ? contributionCalendar(feed, locale) : '';
   return `<div class="fp fp--about">
-    <section class="letter"><img class="letter__bg" src="/assets/hero/meadow.webp" alt="" width="1536" height="1024"><div class="letter__fade" aria-hidden="true"></div>
+    <section class="letter"><canvas class="letter__bg" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas><div class="letter__fade" aria-hidden="true"></div>
       <header><span class="eyebrow">${L(entry.label)}</span><h1><span>${L(entry.title)}</span></h1></header>
       <article class="letter__paper">
         ${note.map(text => `<p>${text}</p>`).join('')}

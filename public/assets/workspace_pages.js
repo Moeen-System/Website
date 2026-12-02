@@ -36,7 +36,7 @@ export function layout(locale, theme = 'light') {
       <h1>${L(infoPages[page].title)}</h1>
       <p class="lp-lead">${L(infoPages[page].lead)}</p>
       <div class="lp-actions">${cta()}<a class="btn btn--ghost btn--lg" href="https://app.deerapp.co/">${t('تسجيل الدخول', 'Sign in')}</a></div>
-      <figure class="lp-frame">${shot(image, alt, true)}</figure>
+      <figure class="lp-frame lp-frame--stage"><canvas class="lp-frame__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas>${shot(image, alt, true)}</figure>
     </header>`;
   const text = (title, body) => `<div class="lp-text"><h2>${title}</h2><p>${body}</p></div>`;
   // A crop: the capture sits inside a soft panel and runs off its far edge.

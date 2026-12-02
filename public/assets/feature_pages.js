@@ -101,7 +101,7 @@ const pages = {
       [t('خطة برو', 'The Pro plan'), `${L(blocks[2]?.items?.[1]?.body)} <a href="/pricing/">${t('قارن الخطط', 'Compare plans')}</a>`],
     ];
     return `<div class="fp fp--ai">
-      <header class="fp-hero fp-hero--center">${h1}${cta}</header>
+      <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>
       <section class="markup" data-markup aria-label="${t('طلب مكتوب والمهمة التي نتجت عنه', 'A written request and the task it became')}">
         <div class="markup__thread">
           <p class="markup__place">${ic('hash')}${t('المنتج', 'product')}</p>
@@ -174,7 +174,7 @@ const pages = {
     const { t, L, cta, h1, items, title, blocks, h2 } = kit('knowledge_base', locale);
     const types = ['PDF', 'DOCX', 'XLSX', 'CSV', 'TXT', 'JSON', 'MD'];
     return `<div class="fp fp--kb">
-      <header class="fp-hero fp-hero--center">${h1}${cta}</header>
+      <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>
       <div class="reading">
         <div class="reading__q">${avatar('a', 'sm')}<p>${L(blocks[0]?.quote)}</p></div>
         <article class="reading__paper">
@@ -237,7 +237,7 @@ const pages = {
     ];
     const filters = [['all', t('الكل', 'All')], ['mail', t('البريد', 'Mail')], ['calendar', t('التقويم', 'Calendar')], ['meetings', t('الاجتماعات', 'Meetings')], ['files', t('الملفات', 'Files')], ['work', t('أدوات العمل', 'Work tools')]];
     return `<div class="fp fp--int">
-      <header class="fp-hero fp-hero--center">${h1}${cta}</header>
+      <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>
       <div class="sky" aria-hidden="true">
         <span class="sky__ring sky__ring--1"></span><span class="sky__ring sky__ring--2"></span>
         <span class="sky__core"><img class="theme-img" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt=""></span>
