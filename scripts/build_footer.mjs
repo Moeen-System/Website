@@ -47,7 +47,7 @@ export function buildFooter(page = 'home') {
       ${groups.filter(item => item.id === 'company').map(menuColumn).join('')}
       ${group(text('المقارنات', 'Compare'), Object.keys(comparisonPages).map(id => link(id, page)).join(''))}
     </nav>
-    <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('https://app.deerapp.co/signup', text('إنشاء حساب', 'Create account'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))} ${link('privacy', page)} ${link('terms', page)}</div>
+    <div class="site-footer__base"><div>${label(text('© 2026 دير', '© 2026 Deer'))} ${more('https://app.deerapp.co/signup', text('إنشاء حساب', 'Create account'))} ${more('https://app.deerapp.co/', text('تسجيل الدخول', 'Sign in'))} ${link('privacy', page)} ${link('terms', page)} ${link('refund', page)}</div>
     <div class="site-footer__end">${statusPill()}<div class="footer-socials">${socials}</div></div></div>
     <p class="footer-legal">${label(text('أسماء المنتجات وشعاراتها علامات تجارية لمالكيها.', 'Product names and logos are trademarks of their owners.'))}</p>
     <p class="footer-word" aria-hidden="true" lang="ar" dir="rtl"><span></span></p></div></footer>`;

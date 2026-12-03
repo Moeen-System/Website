@@ -169,6 +169,11 @@ const primaryPages = {
     lead: pair('الشروط التي تنظّم استخدام دير: الحساب ومساحات العمل والمحتوى وAI والاستخدام المقبول والخطط والقانون الحاكم.', 'The terms for using Deer: your account, workspaces, content, AI, acceptable use, plans and governing law.'),
     seo: { title: pair('الشروط والأحكام لاستخدام دير', 'Deer terms and conditions') },
   },
+  refund: {
+    path: '/refund/', label: pair('سياسة الاسترداد', 'Refund policy'), title: pair('سياسة الاسترداد', 'Refund policy'),
+    lead: pair('متى تستطيع استرداد ما دفعته لدير في خطتي بلس وبرو والاشتراك مدى الحياة، وكيف تطلبه.', 'When you can get a refund for Deer’s Plus, Pro and Lifetime plans, and how to ask for one.'),
+    seo: { title: pair('سياسة الاسترداد في دير', 'Deer refund policy') },
+  },
   status: {
     path: '/status/', label: pair('حالة النظام', 'System status'), title: pair('حالة أنظمة دير', 'Deer system status'),
     lead: pair('حالة كل خدمة في دير الآن، وسجلها خلال آخر 24 ساعة و7 أيام و30 يوماً و90 يوماً.', 'The state of every Deer service right now, and its record over the last 24 hours, 7, 30 and 90 days.'),

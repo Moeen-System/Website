@@ -126,3 +126,43 @@ export const TERMS = {
     ] },
   ],
 };
+
+export const REFUND = {
+  intro: pair(
+    'توضح هذه السياسة متى يمكنك استرداد ما دفعته لدير، وكيف تطلب ذلك. وتسري على خطتي بلس وبرو وعرض الاشتراك مدى الحياة.',
+    'This policy explains when you can get back what you paid for Deer and how to ask. It covers the Plus and Pro plans and the Lifetime offer.',
+  ),
+  sections: [
+    { id: 'free', title: pair('الخطة المجانية', 'The Free plan'), text: [
+      pair('الخطة المجانية لا تتطلب دفعًا، فلا يوجد ما يُسترد. ننصحك بتجربة دير عليها قبل الاشتراك في خطة مدفوعة.', 'The Free plan needs no payment, so there is nothing to refund. We suggest trying Deer on it before you subscribe to a paid plan.'),
+    ] },
+    { id: 'first', title: pair('أول 14 يومًا', 'The first 14 days'), text: [
+      pair('إذا لم يناسبك دير خلال 14 يومًا من أول دفعة لخطة بلس أو برو، نردّ لك المبلغ كاملًا، شهريًا كان الاشتراك أو سنويًا، دون أن نسألك عن السبب.', 'If Deer isn’t right for you within 14 days of your first Plus or Pro payment, we refund it in full, monthly or annual, with no questions asked.'),
+    ] },
+    { id: 'monthly', title: pair('الاشتراك الشهري', 'Monthly plans'), text: [
+      pair('يمكنك إلغاء الاشتراك الشهري متى شئت، ويبقى فعّالًا حتى نهاية الشهر المدفوع ثم لا يتجدد. ولا نردّ قيمة الجزء المتبقي من الشهر.', 'You can cancel a monthly plan at any time. It stays active until the end of the paid month and then doesn’t renew. We don’t refund the rest of the month.'),
+    ] },
+    { id: 'annual', title: pair('الاشتراك السنوي', 'Annual plans'), text: [
+      pair('بعد أول 14 يومًا، إذا ألغيت اشتراكًا سنويًا نردّ لك قيمة الأشهر الكاملة المتبقية بالسعر الشهري المكافئ. ويبقى الاشتراك فعّالًا حتى نهاية الشهر الجاري.', 'After the first 14 days, if you cancel an annual plan we refund the full months left at the equivalent monthly rate. The plan stays active until the end of the current month.'),
+      pair('إذا خفّضت عدد المقاعد خلال السنة، يسري العدد الجديد من التجديد التالي.', 'If you remove seats during the year, the new seat count applies from the next renewal.'),
+    ] },
+    { id: 'lifetime', title: pair('الاشتراك مدى الحياة', 'Lifetime'), text: [
+      pair('نردّ قيمة الاشتراك مدى الحياة كاملة إذا طلبت ذلك خلال 30 يومًا من الدفع. وبعد ذلك لا يُسترد.', 'We refund the Lifetime offer in full if you ask within 30 days of payment. After that it is not refundable.'),
+    ] },
+    { id: 'exceptions', title: pair('حالات نردّ فيها المبلغ دائمًا', 'When we always refund'), list: [
+      pair('إذا حُصّل منك مبلغ بالخطأ أو تكرر التحصيل.', 'You were charged by mistake or charged twice.'),
+      pair('إذا تجدّد اشتراكك بعد أن ألغيته.', 'Your plan renewed after you canceled it.'),
+      pair('إذا توقفت الخدمة عن العمل لمدة طويلة بسبب خلل من جهتنا.', 'The service was down for a long period because of a fault on our side.'),
+    ] },
+    { id: 'not_covered', title: pair('ما لا يُسترد', 'What isn’t refunded'), list: [
+      pair('الحسابات التي أوقفناها لمخالفة <a href="/terms/">الشروط والأحكام</a>.', 'Accounts we suspended for breaking the <a href="/terms/">terms and conditions</a>.'),
+      pair('الرسوم التي يفرضها مصرفك أو مزوّد الدفع على التحويل أو فرق العملة.', 'Fees your bank or payment provider charges for transfers or currency conversion.'),
+    ] },
+    { id: 'how', title: pair('كيف تطلب الاسترداد', 'How to ask for a refund'), text: [
+      pair('راسلنا من البريد المسجّل في حسابك، واذكر اسم مساحة العمل وتاريخ الدفع. نردّ عليك خلال يومي عمل، ونعيد المبلغ إلى وسيلة الدفع نفسها خلال 10 أيام عمل من الموافقة. وقد يتأخر ظهوره في حسابك بحسب مصرفك.', 'Email us from the address on your account with the workspace name and payment date. We reply within two business days and return the money to the same payment method within 10 business days of approval. Your bank may take longer to show it.'),
+    ] },
+    { id: 'changes', title: pair('تحديث هذه السياسة', 'Changes to this policy'), text: [
+      pair('إذا غيّرنا هذه السياسة نحدّث التاريخ أعلى الصفحة. وتسري على كل دفعة السياسة التي كانت قائمة وقت الدفع.', 'If we change this policy we update the date at the top. Each payment follows the policy in place when it was made.'),
+    ] },
+  ],
+};
