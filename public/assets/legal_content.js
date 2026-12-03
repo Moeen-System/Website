@@ -4,7 +4,7 @@
 // Text is trusted, authored HTML: links point at site paths, which localizeLinks moves to /en/.
 const pair = (ar, en) => ({ ar, en });
 
-export const LEGAL_UPDATED = pair('2 ديسمبر 2026', 'December 2, 2026');
+export const LEGAL_UPDATED = pair('3 ديسمبر 2026', 'December 3, 2026');
 
 export const PRIVACY = {
   intro: pair(
