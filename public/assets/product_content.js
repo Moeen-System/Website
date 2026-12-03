@@ -317,7 +317,7 @@ export function renderContent(page, locale, { feed, origin, status, activity, ca
     : page === 'roadmap' ? roadmap(locale, feed, status)
     : page === 'changelog' ? changelog(locale, feed, origin, activity, captureNames)
     : page === 'status' ? statusPage(locale, origin)
-    : page === 'privacy' || page === 'terms' ? legalPage(page, locale, contactEmail)
+    : ['privacy', 'terms', 'refund'].includes(page) ? legalPage(page, locale, contactEmail)
     : Object.hasOwn(comparisonPages, page) ? comparisonPage(page, locale, plans)
     : information(page, locale, feed, contactEmail);
   return locale === 'ar' ? swashHeaders(html) : html;
