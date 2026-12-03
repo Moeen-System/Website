@@ -143,7 +143,8 @@ export const REFUND = {
       pair('يمكنك إلغاء الاشتراك الشهري متى شئت، ويبقى فعّالًا حتى نهاية الشهر المدفوع ثم لا يتجدد. ولا نردّ قيمة الجزء المتبقي من الشهر.', 'You can cancel a monthly plan at any time. It stays active until the end of the paid month and then doesn’t renew. We don’t refund the rest of the month.'),
     ] },
     { id: 'annual', title: pair('الاشتراك السنوي', 'Annual plans'), text: [
-      pair('بعد أول 14 يومًا، إذا ألغيت اشتراكًا سنويًا نردّ لك قيمة الأشهر الكاملة المتبقية بالسعر الشهري المكافئ. ويبقى الاشتراك فعّالًا حتى نهاية الشهر الجاري.', 'After the first 14 days, if you cancel an annual plan we refund the full months left at the equivalent monthly rate. The plan stays active until the end of the current month.'),
+      pair('بعد أول 14 يومًا من الدفع، لا يُسترد الاشتراك السنوي. ويمكنك إلغاء التجديد متى شئت، فيبقى الاشتراك فعّالًا حتى نهاية السنة المدفوعة ثم لا يتجدد.', 'After the first 14 days from payment, annual plans are not refundable. You can turn off renewal at any time, and the plan stays active until the end of the paid year.'),
+      pair('نرسل إليك تذكيرًا قبل التجديد السنوي بسبعة أيام على الأقل.', 'We remind you by email at least seven days before an annual renewal.'),
       pair('إذا خفّضت عدد المقاعد خلال السنة، يسري العدد الجديد من التجديد التالي.', 'If you remove seats during the year, the new seat count applies from the next renewal.'),
     ] },
     { id: 'lifetime', title: pair('الاشتراك مدى الحياة', 'Lifetime'), text: [
