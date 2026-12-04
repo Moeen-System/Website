@@ -1,9 +1,9 @@
 import { copy, documentTitle, pageDescription, renderContent, validFeed } from './product_content.js';
 import { initNavigation } from './navigation.js';
 import { localizeLinks } from './locale_paths.js';
-import { initContributionCalendar, showLatestContributions } from './contribution_calendar.js';
+import { contributionCalendar, initContributionCalendar, showLatestContributions } from './contribution_calendar.js';
 import { initFeaturePage, mountFeaturePage } from './feature_pages.js';
-import { applyPricingCurrency, initCompanyPage } from './company_pages.js';
+import { applyPricingCurrency, initCompanyPage, refreshSeatPickers } from './company_pages.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, detectPricingCurrency } from './pricing_currency.js';
 
 const root = document.documentElement;
@@ -51,6 +51,7 @@ function applyTheme() {
 function applyCadence() {
   for (const input of content.querySelectorAll('input[name="cadence"]')) input.checked = input.value === cadence;
   for (const price of content.querySelectorAll('[data-rate]')) price.hidden = price.dataset.rate !== cadence;
+  if (page === 'pricing') refreshSeatPickers(content);
 }
 
 function openLinkedRelease() {
@@ -157,6 +158,27 @@ if (page === 'roadmap') {
   void refreshRoadmap();
   setInterval(refreshRoadmap, 60_000);
   document.addEventListener('visibilitychange', refreshRoadmap);
+}
+
+// About and Changelog show the App's contribution record. The build copy is a starting point; the App serves the current one.
+if (page === 'about' || page === 'changelog') {
+  const valid = feed => Number.isSafeInteger(feed?.releases?.count) && typeof feed.releases.latest === 'string'
+    && (feed.commits === undefined || Number.isSafeInteger(feed.commits.merged) && Array.isArray(feed.commits.days)
+      && feed.commits.days.every(day => Array.isArray(day) && /^\d{4}-\d{2}-\d{2}$/.test(day[0]) && Number.isSafeInteger(day[1])));
+  void fetch(context.origin + '/activity.json', { credentials: 'omit', signal: AbortSignal.timeout(8000) })
+    .then(response => response.ok ? response.json() : null)
+    .then(feed => {
+      if (!valid(feed)) return;
+      const current = page === 'about' ? context.feed : context.activity;
+      const next = { releases: feed.releases, commits: feed.commits ?? current?.commits };
+      if (!next.commits || JSON.stringify(next) === JSON.stringify({ releases: current?.releases, commits: current?.commits })) return;
+      if (page === 'about') context.feed = next; else context.activity = next;
+      const section = content.querySelector('section.ship');
+      if (!section) return;
+      section.outerHTML = contributionCalendar(next, locale);
+      showLatestContributions(content);
+    })
+    .catch(() => {});
 }
 
 initFeaturePage(content);

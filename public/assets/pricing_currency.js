@@ -18,6 +18,8 @@ export function wholePrice(usdCents, currency) {
 }
 
 export function formatPrice(usdCents, currency) {
+  // USD is the billed currency, so it keeps cents ($7.50). Other currencies are rounded display estimates.
+  if (currency === 'USD') return formatUsdPrice(usdCents);
   const amount = wholePrice(usdCents, currency).toLocaleString('en-US');
   const { unit } = CURRENCY_OPTIONS[currency];
   return currency === 'USD' ? unit + amount : amount + '\u00a0' + unit;

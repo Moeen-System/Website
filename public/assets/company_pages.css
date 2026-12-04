@@ -174,6 +174,19 @@
 .fp .pr-btn:hover { background: var(--panel-2); }
 .fp .pr-plan--plus .pr-btn, .fp .pr-plan--pro .pr-btn { border-color: transparent; background: var(--tint); color: var(--on-tint); }
 .fp .pr-plan--plus .pr-btn:hover, .fp .pr-plan--pro .pr-btn:hover { background: color-mix(in srgb, var(--tint) 88%, #000); }
+.pr-buy { display: grid; gap: 10px; }
+.pr-seats { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 32px; color: var(--muted); font-size: 12.5px; }
+.pr-seats--fixed b { color: var(--ink); font-weight: 500; }
+.pr-seats__stepper { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); }
+.pr-seats__stepper button { display: grid; padding: 0; border: 0; background: transparent; cursor: pointer; place-items: center; inline-size: 30px; block-size: 30px; color: var(--ink-2); }
+.pr-seats__stepper button:hover { color: var(--ink); background: var(--panel-2); }
+.pr-seats__stepper button:first-child { border-start-start-radius: 7px; border-end-start-radius: 7px; }
+.pr-seats__stepper button:last-child { border-start-end-radius: 7px; border-end-end-radius: 7px; }
+.pr-seats__stepper input { inline-size: 48px; block-size: 30px; border: 0; border-inline: 1px solid var(--line-2); background: transparent; color: var(--ink); font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.pr-seats__stepper input::-webkit-inner-spin-button, .pr-seats__stepper input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.pr-seats__stepper input:focus-visible { outline: 2px solid var(--tint, var(--ink)); outline-offset: -2px; }
+.pr-buy__total { min-block-size: 20px; color: var(--muted); font-size: 12.5px; }
+.pr-buy__total b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .pr-plan__list { margin-block-start: 18px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
 .pr-plan__list > p { margin-block-end: 8px; color: var(--ink); font-size: 13px; font-weight: 500; }
 .pr-plan__list ul { display: grid; gap: 7px; font-size: 13px; color: var(--ink-2); }

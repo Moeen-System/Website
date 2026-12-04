@@ -149,8 +149,8 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     readdir(root + 'public/assets/changelog_captures/'),
   ]);
   // The architecture page also uses the bolt, shield, audit, language, desktop, mail, docs and globe glyphs.
-  const common = [...landing.matchAll(/<symbol id="i-(?:moon|sun|arrow|check|plus|chev|menu|bolt|shield|audit|lang|desktop|mail|docs|globe)"[\s\S]*?<\/symbol>/g)].map(([symbol]) => symbol);
-  if (common.length !== 15) throw new Error('Missing product page icons in the landing sprite');
+  const common = [...landing.matchAll(/<symbol id="i-(?:moon|sun|arrow|check|plus|minus|chev|menu|bolt|shield|audit|lang|desktop|mail|docs|globe)"[\s\S]*?<\/symbol>/g)].map(([symbol]) => symbol);
+  if (common.length !== 16) throw new Error('Missing product page icons in the landing sprite');
   const symbols = common.join('') + productIcons;
   // About and Changelog share the App contribution record.
   const releases = changelog && { count: changelog.releases.length, latest: changelog.releases[0].version };
