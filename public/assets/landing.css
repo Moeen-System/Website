@@ -191,7 +191,16 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 .app-icon { display: block; flex: none; border-radius: 22%; }
 .nav__logo .app-icon { block-size: 28px; inline-size: 28px; }
 .wordmark { display: inline-flex; align-items: center; }
-.wordmark svg { display: block; flex: none; }
+.wordmark svg { display: block; flex: none; overflow: visible; }
+/* The docs hero fills its outlined wordmark from the right on hover. Here it runs backwards:
+   the filled name in the navigation and footer gives way to its outline from the left. */
+.wordmark__outline { fill: none; clip-path: inset(0 100% 0 0); }
+.wordmark__fill, .wordmark__outline { transition: clip-path .8s var(--ease); }
+@media (hover: hover) {
+  .nav__logo:hover .wordmark__fill, .site-footer__brand:hover .wordmark__fill { clip-path: inset(0 0 0 100%); }
+  .nav__logo:hover .wordmark__outline, .site-footer__brand:hover .wordmark__outline { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) { .wordmark__fill, .wordmark__outline { transition-duration: .01s; } }
 .wordmark__ar { block-size: 22px; inline-size: 54.6px; }
 .wordmark__en { block-size: 15px; inline-size: 43.6px; }
 html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: none; }
