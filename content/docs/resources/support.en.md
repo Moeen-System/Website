@@ -12,6 +12,7 @@ Most answers are in these docs. When they are not, the Deer team is one email aw
 - **Read the [FAQ](/docs/resources/faq/)** for plans, AI, approvals, devices and your data.
 - **Check the [changelog](/changelog/)** to see whether a recent release changed what you are looking at.
 - **Check the [roadmap](/roadmap/)** before asking for a feature. It may already be planned.
+- **Check the [status page](/status/)** if something stops working. It shows whether each Deer service is up now and over the last 90 days.
 
 Inside Deer, the **Help** button at the bottom of the sidebar opens **Help and shortcuts**.
 

@@ -57,6 +57,8 @@ The invited person opens the link in their email.
 
 An invitation can only be accepted by the account that owns the invited address. Accepting it from the email link also confirms that address. If the link has expired or was cancelled, Deer says so, and an owner or admin needs to send a new invitation.
 
+When the person joins, Deer emails them a welcome to the workspace and lets the owner know by email who joined.
+
 ## Cancel a pending invitation {#cancel-an-invitation}
 
 Open **Members & teams**, find the address under **Pending invitations** and select **Cancel invitation**. The link stops working and the seat is free again. Only the owner can cancel an invitation for an admin.
