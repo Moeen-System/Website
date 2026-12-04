@@ -136,6 +136,7 @@ await writeFile(root+'dist/404.html',`<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <script src="/assets/prefs.js"></script>
 <link rel="stylesheet" href="/assets/arabic_font.css">
+${fontScript}
 <link rel="stylesheet" href="/assets/landing.css">
 <link rel="stylesheet" href="/assets/not_found.css">
 <script type="module" src="/assets/not_found.js"></script>
