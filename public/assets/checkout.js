@@ -1,0 +1,156 @@
+// deerapp.co/checkout/: the payment page. Paddle opens checkout only on a domain it approved, and
+// deerapp.co is approved, so the App sends people here with the transaction it created
+// (?_ptxn=txn_...). The page reads the public Paddle client token from the App, opens Paddle's
+// inline checkout and sends the person back to the App afterwards. The plan changes when Paddle's
+// signed notification reaches the App, not from anything this page does.
+const APP = 'https://app.deerapp.co';
+const DESKTOP = 'moeen://open';
+
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+const locale = query.get('lang') === 'en' || (query.get('lang') !== 'ar' && root.lang === 'en') ? 'en' : 'ar';
+root.lang = locale;
+root.dir = locale === 'ar' ? 'rtl' : 'ltr';
+root.classList.remove('i18n-pending');
+const t = (ar, en) => (locale === 'ar' ? ar : en);
+
+const transactionId = query.get('_ptxn') ?? '';
+const valid = /^txn_[a-z0-9]{26}$/.test(transactionId) && query.getAll('_ptxn').length === 1;
+const fromDesktop = query.get('from') === 'desktop';
+const cardUpdate = query.get('purpose') === 'payment_method';
+const billing = APP + '/settings/billing';
+const back = fromDesktop ? DESKTOP : billing;
+
+const $ = selector => document.querySelector(selector);
+const title = $('[data-title]'), note = $('[data-note]'), status = $('[data-status]'), summary = $('[data-summary]');
+const frame = $('[data-frame]'), done = $('[data-done]'), backLink = $('[data-back]');
+
+const words = {
+  brand: ['دير', 'Deer'],
+  paddle: ['تعالج Paddle مدفوعاتك بأمان.', 'Payments are processed securely by Paddle.'],
+  pricing: ['الأسعار', 'Pricing'],
+  terms: ['الشروط والأحكام', 'Terms and conditions'],
+  refund: ['سياسة الاسترداد', 'Refund policy'],
+  privacy: ['سياسة الخصوصية', 'Privacy policy'],
+};
+for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(...words[node.dataset.t]);
+if (locale === 'en') for (const link of document.querySelectorAll('.checkout__foot a, [data-home]')) link.href = '/en' + new URL(link.href).pathname;
+document.title = (cardUpdate ? t('تغيير طريقة الدفع', 'Change payment method') : t('الدفع', 'Checkout')) + t(' · دير', ' · Deer');
+title.textContent = cardUpdate ? t('تغيير طريقة الدفع', 'Change payment method') : t('الدفع', 'Checkout');
+backLink.href = back;
+backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : t('العودة إلى الفوترة', 'Back to billing');
+
+const fail = () => {
+  status.textContent = t('تعذّر فتح صفحة الدفع. افتح رابط الدفع مجددًا من إعدادات الفوترة في دير.', 'Could not open checkout. Open the payment link again from Billing settings in Deer.');
+  status.dataset.tone = 'warning';
+  frame.hidden = true;
+};
+
+const money = (amount, currency) => new Intl.NumberFormat(locale === 'ar' ? 'ar' : 'en', { style: 'currency', currency }).format(amount);
+const row = (label, value) => {
+  const wrap = document.createElement('div');
+  const dt = document.createElement('dt'), dd = document.createElement('dd'), bdi = document.createElement('bdi');
+  dt.textContent = label; bdi.textContent = value; dd.append(bdi); wrap.append(dt, dd);
+  return wrap;
+};
+
+function showSummary(data) {
+  if (cardUpdate || !data?.totals) return;
+  const { totals, currency_code: currency, items = [], recurring_totals: recurring } = data;
+  const seats = items.reduce((total, item) => total + item.quantity, 0);
+  const cycle = items[0]?.billing_cycle;
+  const rows = [
+    ...(items[0] ? [row(t('الخطة', 'Plan'), items[0].product.name)] : []),
+    row(t('المقاعد', 'Seats'), new Intl.NumberFormat(locale).format(seats)),
+    row(t('المجموع الفرعي', 'Subtotal'), money(totals.subtotal, currency)),
+    ...(totals.discount > 0 ? [row(t('الخصم', 'Discount'), money(totals.discount, currency))] : []),
+    row(t('الضريبة', 'Tax'), money(totals.tax, currency)),
+    ...(totals.credit > 0 ? [row(t('الرصيد المستخدم', 'Applied credit'), money(totals.credit, currency))] : []),
+    row(t('المبلغ المستحق الآن', 'Due now'), money(totals.balance, currency)),
+    ...(recurring && cycle ? [row(cycle.interval === 'year' ? t('عند التجديد السنوي', 'Annual renewal') : t('عند التجديد الشهري', 'Monthly renewal'), money(recurring.total, currency))] : []),
+  ];
+  summary.replaceChildren(...rows);
+  summary.hidden = false;
+}
+
+function finish(data) {
+  frame.hidden = true;
+  summary.hidden = true;
+  backLink.hidden = true;
+  status.hidden = true;
+  title.textContent = cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : t('شكرًا لاشتراكك', 'Thank you for subscribing');
+  const destination = fromDesktop ? DESKTOP : cardUpdate ? billing : billing + '?checkout=complete';
+  const text = document.createElement('p');
+  text.textContent = cardUpdate
+    ? t('حفظنا بطاقتك الجديدة، وتُستخدم في الدفعات القادمة.', 'Your new card is saved and will be used for future payments.')
+    : t('وصلتنا دفعتك. سنرسل الإيصال إلى بريدك، وتُفعَّل الخطة في مساحة العمل خلال لحظات.', 'We received your payment. Your receipt is on its way to your email, and the plan turns on in your workspace in a few moments.');
+  const button = document.createElement('a');
+  button.className = 'checkout__button';
+  button.href = destination;
+  button.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Return to the Deer app') : cardUpdate ? t('العودة إلى الفوترة', 'Back to billing') : t('فتح مساحة العمل', 'Open your workspace');
+  const hint = document.createElement('small');
+  hint.textContent = fromDesktop
+    ? t('يمكنك إغلاق هذه النافذة بعد العودة إلى التطبيق.', 'You can close this window once you are back in the app.')
+    : t('سننقلك إلى دير تلقائيًا بعد لحظات.', 'Taking you back to Deer in a few seconds.');
+  done.replaceChildren(text, button, hint);
+  done.hidden = false;
+  showSummary(data);
+  // Browsers block a custom scheme without a click, so the desktop return is never automatic.
+  if (!fromDesktop) setTimeout(() => location.assign(destination), 8000);
+}
+
+function loadPaddle() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+    script.async = true;
+    script.onload = () => (window.Paddle ? resolve(window.Paddle) : reject(new Error('Paddle did not initialize')));
+    script.onerror = () => reject(new Error('Paddle did not load'));
+    document.head.append(script);
+  });
+}
+
+async function start() {
+  if (!valid) return fail();
+  if (cardUpdate) {
+    note.textContent = t('أدخل البطاقة الجديدة. لن نخصم أي مبلغ الآن، وتُستخدم البطاقة في الدفعات القادمة.', 'Enter your new card. Nothing is charged now; future payments use this card.');
+    note.hidden = false;
+  }
+  let completed = false;
+  const timeout = setTimeout(() => { if (!frame.dataset.loaded) fail(); }, 20000);
+  try {
+    const response = await fetch(APP + '/api/paddle/checkout', { credentials: 'omit', cache: 'no-store' });
+    if (!response.ok) throw new Error('Checkout settings unavailable');
+    const config = await response.json();
+    if (!['sandbox', 'production'].includes(config.environment) || typeof config.token !== 'string') throw new Error('Invalid settings');
+    const Paddle = await loadPaddle();
+    if (config.environment === 'sandbox') Paddle.Environment.set('sandbox');
+    frame.hidden = false;
+    // Initialize opens the transaction named by ?_ptxn= in this page's address.
+    Paddle.Initialize({
+      token: config.token,
+      checkout: { settings: {
+        displayMode: 'inline', frameTarget: 'paddle_checkout_frame', frameInitialHeight: '450', framePadding: false,
+        frameStyle: 'width: 100%; min-width: 286px; border: none; background-color: transparent;',
+        locale, theme: root.dataset.theme === 'dark' ? 'dark' : 'light', showAddDiscounts: false,
+      } },
+      eventCallback(event) {
+        if (completed) return;
+        if (['checkout.loaded', 'checkout.updated', 'checkout.items.updated'].includes(event.name)) {
+          frame.dataset.loaded = 'true';
+          clearTimeout(timeout);
+          status.hidden = true;
+          showSummary(event.data);
+        } else if (event.name === 'checkout.completed') {
+          completed = true;
+          finish(event.data);
+        } else if (event.name === 'checkout.error' && !frame.dataset.loaded) fail();
+      },
+    });
+  } catch {
+    clearTimeout(timeout);
+    fail();
+  }
+}
+
+start();
