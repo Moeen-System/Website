@@ -11,10 +11,10 @@ Every workspace has its own plan. Prices are in US dollars per seat per month, b
 | Plan | Billed monthly | Billed yearly | Seats | Includes |
 | --- | --- | --- | --- | --- |
 | **Free** | $0 | $0 | Up to 3 | Teams, tasks, chat, meetings, mail, files and integrations. |
-| **Plus** | $5 per seat/month | $4 per seat/month ($48 per seat a year) | As many as you buy | Everything in Free, plus private group support 7 days a week. |
-| **Pro** {{badge:Pro}} | $8 per seat/month | $7 per seat/month ($84 per seat a year) | As many as you buy | Everything in Plus, plus AI, the knowledge base and feature requests. |
+| **Plus** | $7.50 per seat/month | $6 per seat/month ($72 per seat a year) | As many as you buy | Everything in Free, plus private group support 7 days a week. |
+| **Pro** {{badge:Pro}} | $12 per seat/month | $10.50 per seat/month ($126 per seat a year) | As many as you buy | Everything in Plus, plus AI, the knowledge base and feature requests. |
 
-Yearly billing multiplies the yearly monthly rate by 12 and by the number of seats. For example, three Pro seats cost $252 a year, or $24 each month with monthly billing.
+Yearly billing multiplies the yearly monthly rate by 12 and by the number of seats. For example, three Pro seats cost $378 a year, or $36 each month with monthly billing.
 
 The [pricing page](/pricing/) also lists a one-time Lifetime plan. To ask about it, write to team@deerapp.co.
 
