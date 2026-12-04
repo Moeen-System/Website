@@ -102,7 +102,7 @@ node scripts/docs_status.mjs ../Moeen
 
 It fetches the App's `main`, lists the pull requests merged since the last docs update, marks the ones with user-facing source changes and names the docs pages each one affects. When three user-facing pull requests have merged, or the oldest has waited seven days, it says it is time to ask the owner.
 
-The App's `AGENTS.md` tells coding agents to run it after merging a user-facing change and to ask the owner once, "Update the Docs now?", when that threshold is reached. When the owner says "update the Docs" (or "حدّث الدليل"), agents follow the App's `update_docs` skill:
+Agents do not run it after every change. The docs are refreshed with the rest of Deer's visuals and content when the owner says "update visuals and content" (or "حدّث المرئيات والمحتوى"), following the App's `update_visuals_and_content` skill, and agents suggest that refresh at good milestones such as a new module or a minor release. When the owner says "update the Docs" (or "حدّث الدليل") on its own, agents follow the App's `update_docs` skill:
 
 1. Run the status script and read each listed pull request's changes on the App's `main`.
 2. Update every affected page in both languages, add pages for new features to `navigation.json`, and remove or relabel pages for features that were removed. Check the glossary, keyboard shortcuts, FAQ, actions reference and MCP tools pages too.
