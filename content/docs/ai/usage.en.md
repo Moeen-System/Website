@@ -1,26 +1,28 @@
 ---
 title: Usage and limits
-description: See which plans include AI, how usage is counted, what happens at the monthly limit and how your workspace data is handled.
+description: See which plans include AI, how AI credits are counted, what happens when they run out and how your workspace data is handled.
 nav: Usage and limits
 ---
 
-AI usage is measured in tokens and shared by the whole workspace. This page explains what each plan includes, where to see your usage, what workspace owners and admins can control, and what happens when the limit is reached.
+AI usage is measured in AI credits and shared by the whole workspace. This page explains what each plan includes, where to see your usage, what workspace owners and admins can control, and what happens when the credits run out.
 
 ## AI on each plan {#plans}
 
-| Plan | AI and AI agents | Knowledge base | Monthly AI tokens |
+| Plan | AI and AI agents | Knowledge base | Monthly AI credits |
 | --- | --- | --- | --- |
 | **Free** | Not included | Not included | None |
 | **Plus** | Not included | Not included | None |
-| **Pro** | Included | Included | 50,000 per workspace by default |
+| **Pro** | Included | Included | 200 per seat |
 
-The 50,000 tokens are an allowance for the whole workspace each month, not for each seat. Deer can set a different allowance for a workspace.
+The credits of every seat are pooled, so the whole team shares them. A Pro workspace with 5 seats has 1,000 credits a month, and one person can use more than 200 when others use less. Credits do not carry over to the next month. Adding seats adds credits right away.
 
 On Free or Plus, opening AI shows **AI is available on Pro** with a **View plans** button. Every other part of the workspace keeps working, including **Files**. For prices and seats, see [Billing](/docs/admin/billing/).
 
 ## How usage is counted {#how-usage-is-counted}
 
-A token is a small piece of text, often part of a word. AI models read tokens in and write tokens out, and both count.
+One AI credit is one US cent of AI model cost. A typical request uses about 1 to 3 credits. A long request that reads many records or large files uses more.
+
+Credits are worked out from tokens. A token is a small piece of text, often part of a word. AI models read tokens in and write tokens out. Writing costs more than reading: 1 credit covers about 20,000 tokens read or 4,000 tokens written.
 
 - **What counts.** The input and output tokens that the AI model provider reports for every AI request in your workspace, from every member and every agent.
 - **One request, several calls.** A single request can take several model calls: reading records, taking actions, and a final check of the answer before it is published. Each call counts.
@@ -39,9 +41,10 @@ Open **Settings** and choose **AI control and usage**. Every member can see this
 | **Output tokens** | Tokens AI wrote this month. |
 | **Model requests** | Calls made to the AI model. |
 | **AI runs** | Requests people made to AI or an agent. |
-| **Effective monthly token limit** | The limit that applies now, or **Unlimited**. |
+| **AI credits used this month** | Credits used so far out of the workspace's monthly credits, with a bar. |
+| **Effective monthly token limit** | An optional extra limit set by your admins or by Deer, or **Unlimited**. |
 
-A warning appears when usage reaches the alert threshold: **Usage reached this workspace's alert threshold.** At the limit it reads **The workspace reached its monthly token limit.**
+When the credits run out, the page shows **This month’s AI credits are used up. They renew on the 1st of next month, or add seats to get more.** If your admins set a token limit, a warning appears when usage reaches the alert threshold: **Usage reached this workspace's alert threshold.** At that limit it reads **The workspace reached its monthly token limit.**
 
 Deer checks Pro eligibility when you use AI. If the workspace moves to Free, requests and indexing pause until it returns to Pro. See [What happens if a payment is missed](/docs/admin/billing/#missed-payments).
 
@@ -50,8 +53,8 @@ Deer checks Pro eligibility when you use AI. If the workspace moves to Free, req
 Workspace owners and admins can change these settings in **AI control and usage**.
 
 :::steps
-#### Set a token limit
-Under **Workspace controls**, enter a **Monthly token limit (0 for no limit)**. If Deer also sets a limit for your workspace, the lower of the two applies. Entering 0 removes only your workspace's own limit.
+#### Set a token limit (optional)
+The plan's AI credits always apply. To keep usage lower, enter a **Monthly token limit (0 for no limit)** under **Workspace controls**. If Deer also sets a limit for your workspace, the lower of the two applies. Entering 0 removes only your workspace's own limit.
 
 #### Set the alert
 Enter an **Alert threshold (%)**. It starts at 80%.
@@ -68,14 +71,14 @@ Select **Save controls**.
 
 ## What happens at the limit {#at-the-limit}
 
-When the workspace reaches its monthly token limit:
+When the workspace uses all of this month's AI credits, or reaches a token limit:
 
-- **New requests are refused.** AI shows **This workspace reached its monthly AI token limit. Contact a workspace admin to review it.**
+- **New requests are refused.** AI shows **This workspace has used this month’s AI credits. They renew on the first of next month, or add seats to get more.** For a token limit, it shows **This workspace reached its monthly AI token limit. Contact a workspace admin to review it.**
 - **Your messages still arrive.** If you mention AI or an agent in a channel or direct message, the message is posted for everyone, but AI does not reply and you see a notice.
 - **Running requests stop.** A request already in progress stops at its next step. Anything it finished stays done.
 - **Indexing waits.** New and changed documents queue up and are indexed once AI is available again.
 
-AI becomes available again at the start of the next UTC month, or as soon as the limit is raised. A workspace admin can raise or remove the workspace's own limit. If the limit you reached is the one Deer set, [contact support](/docs/resources/support/).
+AI becomes available again at the start of the next UTC month, as soon as seats are added, or as soon as a token limit is raised. A workspace admin can raise or remove the workspace's own limit. If the limit you reached is the one Deer set, [contact support](/docs/resources/support/).
 
 > [!NOTE]
 > The limit relies on the usage the provider reports after each call, so a request that is already running can finish a step that takes the workspace slightly past the limit.

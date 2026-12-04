@@ -117,8 +117,8 @@ Files is available on every plan. Your workspace plan sets the upload and storag
 | Plan | Maximum file size | Workspace storage |
 | --- | --- | --- |
 | Free | 10 MB | 100 MB |
-| Plus | 25 MB | 10 GB |
-| Pro | 50 MB | 50 GB |
+| Plus | 25 MB | 5 GB per seat |
+| Pro | 50 MB | 10 GB per seat |
 
 If the workspace reaches its storage limit, you can permanently delete unneeded files from Trash to make room. See [Plans and billing](/docs/admin/billing/#file-storage).
 

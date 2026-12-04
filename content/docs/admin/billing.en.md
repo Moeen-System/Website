@@ -11,28 +11,28 @@ Every workspace has its own plan. Prices are in US dollars per seat per month, b
 | Plan | Billed monthly | Billed yearly | Seats | Includes |
 | --- | --- | --- | --- | --- |
 | **Free** | $0 | $0 | Up to 3 | Teams, tasks, chat, meetings, mail, files and integrations. |
-| **Plus** | $5 per seat/month | $4 per seat/month ($48 per seat a year) | As many as you buy | Everything in Free, plus private group support 7 days a week. |
-| **Pro** {{badge:Pro}} | $8 per seat/month | $7 per seat/month ($84 per seat a year) | As many as you buy | Everything in Plus, plus AI, the knowledge base and feature requests. |
+| **Plus** | $7.50 per seat/month | $6 per seat/month ($72 per seat a year) | As many as you buy | Everything in Free, plus private group support 7 days a week. |
+| **Pro** {{badge:Pro}} | $12 per seat/month | $10.50 per seat/month ($126 per seat a year) | As many as you buy | Everything in Plus, plus AI, the knowledge base and feature requests. |
 
-Yearly billing multiplies the yearly monthly rate by 12 and by the number of seats. For example, three Pro seats cost $252 a year, or $24 each month with monthly billing.
+Yearly billing multiplies the yearly monthly rate by 12 and by the number of seats. For example, three Pro seats cost $378 a year, or $36 each month with monthly billing.
 
 The [pricing page](/pricing/) also lists a one-time Lifetime plan. To ask about it, write to team@deerapp.co.
 
-### AI tokens {#ai-tokens}
+### AI credits {#ai-tokens}
 
-AI and the knowledge base need the Pro plan. Each Pro workspace has a monthly AI token limit, 50,000 tokens by default. Usage resets at the start of each calendar month (UTC).
+AI and the knowledge base need the Pro plan. Pro includes 200 AI credits per seat each month, shared by the whole workspace. One credit is one US cent of AI model cost, and a typical request uses about 1 to 3 credits. Credits renew at the start of each calendar month (UTC) and do not carry over. Adding seats adds credits.
 
-Owners and admins can set a lower monthly limit, choose an alert threshold or pause AI for the workspace in **Settings**, then **AI control and usage**. See [Usage](/docs/ai/usage/).
+Owners and admins can also set a lower monthly token limit, choose an alert threshold or pause AI for the workspace in **Settings**, then **AI control and usage**. See [Usage](/docs/ai/usage/).
 
 ### File storage {#file-storage}
 
 | Plan | Maximum file size | Workspace storage |
 | --- | --- | --- |
 | Free | 10 MB | 100 MB |
-| Plus | 25 MB | 10 GB |
-| Pro | 50 MB | 50 GB |
+| Plus | 25 MB | 5 GB per seat |
+| Pro | 50 MB | 10 GB per seat |
 
-The file size limit applies to each upload and to all attachments in one chat message combined. Task comment attachments retain a separate 10 MB total limit. If your workspace moves to a plan with less storage, your files stay and new uploads stop when you reach the new limit.
+Paid storage grows with your seats: a Pro workspace with 5 seats can hold 50 GB. Free workspaces have 100 MB in total. The file size limit applies to each upload and to all attachments in one chat message combined. Task comment attachments retain a separate 10 MB total limit. If your workspace moves to a plan with less storage, your files stay and new uploads stop when you reach the new limit.
 
 Owners and admins of Plus and Pro workspaces can [move public channels from Pumble](/docs/admin/move_from_pumble/). Indexing files for AI requires Pro.
 

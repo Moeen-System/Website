@@ -97,8 +97,8 @@ export function validFeed(page, data) {
 export const lifetimePrice = 500_000;
 export const plans = [
   { id: 'free', title: { ar: 'مجانية', en: 'Free' }, monthly: 0, annual: 0, seats: 3 },
-  { id: 'plus', title: { ar: 'بلس', en: 'Plus' }, monthly: 500, annual: 400 },
-  { id: 'pro', title: { ar: 'برو', en: 'Pro' }, monthly: 800, annual: 700 },
+  { id: 'plus', title: { ar: 'بلس', en: 'Plus' }, monthly: 750, annual: 600 },
+  { id: 'pro', title: { ar: 'برو', en: 'Pro' }, monthly: 1200, annual: 1050 },
 ];
 
 export const pricingQuestions = {
