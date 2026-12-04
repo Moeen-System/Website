@@ -24,10 +24,11 @@ function statusPill() {
 export function buildFooter(page = 'home') {
   const groups = navigation.filter(item => typeof item === 'object' && item.id !== 'resources');
   const resources = ['changelog', 'roadmap', 'blog', 'pricing', 'docs'];
-  const menuLinks = (tiles, tail) => [...tiles.map(([id]) => id), ...(tail ? [tail] : [])].map(id => link(id, page)).join('');
+  // The featured page of a menu (Deer's hybrid architecture) stands out in its column.
+  const menuLinks = (tiles, tail, featured) => [...tiles.map(([id]) => id), ...(tail ? [tail] : [])].map(id => link(id, page, id === featured ? 'footer-featured' : '')).join('');
   const menuColumn = item => {
     if (item.sections) return item.sections.map((section, index) =>
-      group(index === 0 ? item.label : section.label, menuLinks(section.tiles, index === 0 ? item.featured : item.bottom[0]))).join('');
+      group(index === 0 ? item.label : section.label, menuLinks(section.tiles, index === 0 ? item.featured : item.bottom[0], item.featured))).join('');
     return group(item.label, item.upcoming ? upcomingList(item) : menuLinks(item.tiles));
   };
   const extras = [

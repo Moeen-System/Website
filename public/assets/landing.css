@@ -1192,6 +1192,14 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .footer-group a, .site-footer__base a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
 .footer-group a:hover, .site-footer__base a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-group a.footer-featured {
+  display: inline-flex; align-items: center; gap: 7px; margin-block-start: 4px; padding: 4px 12px 4px 10px; white-space: nowrap;
+  border-radius: 999px; color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent);
+  font-weight: 500; transition: background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.footer-group a.footer-featured::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+.footer-group a.footer-featured:hover { text-decoration: none; background: color-mix(in srgb, var(--brand) 16%, var(--brand-soft)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent); }
+[data-theme="dark"] .footer-group a.footer-featured { color: #8db4ff; }
 .footer-group .upcoming-list { align-self: stretch; color: var(--muted); display: grid; gap: 9px; }
 .site-footer__base { border-block-start: 1px solid var(--line); padding-block-start: 20px; font-size: 13px; color: var(--muted); }
 .site-footer__base > div { column-gap: 16px; }
