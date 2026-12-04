@@ -1,0 +1,24 @@
+/* deerapp.co/checkout/: one calm card around Paddle's inline checkout. */
+body { margin: 0; background: var(--sunken); color: var(--ink); }
+.checkout { display: grid; gap: 24px; inline-size: min(100% - 32px, 560px); margin-inline: auto; padding-block: 32px 48px; }
+.checkout__head { display: flex; align-items: center; }
+.checkout__brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; }
+.checkout__card { display: grid; gap: 16px; padding: 28px; border-radius: 16px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.checkout__card h1 { margin: 0; font-size: 24px; font-weight: 500; }
+.checkout__note, .checkout__status { margin: 0; color: var(--ink-2); font-size: 14px; }
+.checkout__status[data-tone="warning"] { padding: 12px 14px; border-radius: 10px; background: var(--panel-2); color: var(--ink); }
+.checkout__summary { display: grid; gap: 6px; margin: 0; font-size: 14px; }
+.checkout__summary div { display: flex; justify-content: space-between; gap: 12px; }
+.checkout__summary dt { color: var(--muted); }
+.checkout__summary dd { margin: 0; }
+.checkout__done { display: grid; justify-items: start; gap: 14px; font-size: 14px; }
+.checkout__done p { margin: 0; }
+.checkout__done small { color: var(--muted); font-size: 12.5px; }
+.checkout__button { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 500; text-decoration: none; }
+.checkout__button:focus-visible, .checkout a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.checkout__back { justify-self: start; color: var(--ink-2); font-size: 14px; text-underline-offset: 4px; }
+.checkout__foot { display: grid; gap: 8px; color: var(--muted); font-size: 12.5px; }
+.checkout__foot p { margin: 0; }
+.checkout__foot nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.checkout__foot a { color: inherit; text-underline-offset: 3px; }
+.checkout [hidden] { display: none !important; }
