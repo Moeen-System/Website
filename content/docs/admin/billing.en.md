@@ -57,6 +57,8 @@ Open **Settings**, then **Subscription & billing**. Under **Workspace subscripti
 - **Current plan**, with **Manage plan** to compare plans.
 - **Seats used**, as members out of your seat limit, and the number of pending invitations.
 - **Billing cycle total**, the cost of one billing period before tax.
+- **Workspace storage**, the space your plan gives for your seats.
+- **Monthly AI credits** on Pro, the credits each seat adds, shared by the team and renewed on the 1st of each month.
 
 If the workspace has more members and invitations than seats, a notice says the seat limit is reached.
 

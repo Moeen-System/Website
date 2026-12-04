@@ -198,7 +198,6 @@ export const upcomingModules = [
   pair('المستندات', 'Documents'),
   pair('الجداول', 'Spreadsheets'),
   pair('العروض', 'Presentations'),
-  pair('العملاء', 'CRM'),
   pair('الهندسة', 'Engineering'),
   pair('الأتمتة', 'Automations'),
 ];

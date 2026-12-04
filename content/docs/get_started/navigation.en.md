@@ -13,10 +13,12 @@ The sidebar lists everything you can open. From top to bottom:
 - **The workspace menu**, with the workspace name and logo.
 - **Search or run…**, which opens the [command palette](#command-palette).
 - **Home**, **Actions** and **Teams**.
-- **Work**: **Meetings**, **Mail**, **Tasks**, **Files**, **People**, **Skills** and **Integrations**.
+- **Work**: **Meetings**, **Mail**, **Tasks**, **Files**, **People**, **CRM**, **Skills** and **Integrations**.
 - **Channels** and **Chats**: your channels, direct messages and **AI**.
 - **Teams**: the teams you belong to. This section starts collapsed.
 - At the bottom: the Deer version badge, **Upgrade** on the Free plan, **Settings**, and your name.
+
+A module with several pages opens in place in the sidebar. **CRM**, for example, unfolds to show **Deals**, **Companies**, **People**, your own tables and the views you pinned. The module you are in unfolds by itself, and you can open or fold any other.
 
 You see only the modules your role allows, so two members may see different lists. **Actions** and **Mail** show a count of unread items.
 
@@ -85,7 +87,13 @@ The interface and its direction change immediately. The theme can be **Light**, 
 
 ### Interface colors {#interface-colors}
 
-In **Settings**, open **Appearance & language**, then **Interface colors**. Under **My colors**, follow the workspace defaults or set your own primary button color and optionally apply it to the sidebar. Owners and admins can set **Workspace defaults** for people who follow them.
+In **Settings**, open **Appearance & language**, then **Interface colors**. Under **My colors**, follow the workspace defaults or choose your own. Pick an **Accent color** from the round swatches, **Deer default** or a **Custom color**, and turn on **Tint the sidebar** to give the sidebar a light touch of it. A small preview shows the result. Owners and admins can set **Workspace defaults** for people who follow them, and choose the workspace colors when they create a workspace.
+
+## Undo {#undo}
+
+Press <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> on Windows) to undo your last change anywhere in Deer, such as editing a record, sending a message, archiving a CRM record or changing your name. A pill at the bottom of the window says what was undone. Press <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> to bring it back.
+
+In a text field that has text, the shortcut undoes typing instead. Undo covers your own changes, not work done by AI, MCP or automations. Deleting something that cannot come back asks you to confirm first, because it cannot be undone.
 
 ## Notifications {#notifications}
 

@@ -19,6 +19,8 @@ These work on any page, unless a dialog is open.
 | <kbd>⌘</kbd> <kbd>\</kbd> | Hide or show the sidebar. |
 | <kbd>Shift</kbd> <kbd>/</kbd> | Open **Help and shortcuts**. This one does not work while you are typing in a field. |
 | <kbd>Esc</kbd> | Close the side panel, a menu or a dialog. |
+| <kbd>⌘</kbd> <kbd>Z</kbd> | Undo your last change. See [Undo](/docs/get_started/navigation/#undo). |
+| <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | Redo the change you undid. <kbd>Ctrl</kbd> <kbd>Y</kbd> also works on Windows. |
 
 ### Change a shortcut {#change-a-shortcut}
 

@@ -72,8 +72,8 @@ const dollarsAr = cents => {
 };
 
 const SUMMARY = {
-  en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, teams, meetings, mail, files and people live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
-  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والفرق والاجتماعات والبريد والملفات، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
+  en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, teams, meetings, mail, files, CRM and people live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
+  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والفرق والاجتماعات والبريد والملفات والعملاء، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
 };
 
 const HYBRID = {
@@ -100,6 +100,7 @@ function facts(locale, { email, version }) {
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
     'Languages: Arabic (full right-to-left interface) and English',
     `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} billed yearly`).join('; ')}; a one-time Lifetime offer of $${dollars(lifetimePrice)}. Prices are in USD before tax (${localeUrl('/pricing/', 'en')})`,
+    'Plan limits: Pro includes 200 AI credits per seat each month, shared by the workspace; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro',
     'Data: the beta is hosted in Frankfurt; a choice of storage region is planned',
     `Contact: ${email}`,
   ];
@@ -110,6 +111,7 @@ function facts(locale, { email, version }) {
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
     `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} مع الفوترة السنوية`).join('؛ ')}؛ وعرض مدى الحياة بدفعة واحدة قدرها ${dollarsAr(lifetimePrice)}. الأسعار بالدولار الأمريكي قبل الضريبة (${localeUrl('/pricing/', 'ar')})`,
+    'حدود الخطط: تتضمن برو 200 رصيد AI لكل مقعد شهرياً، تتشاركها مساحة العمل؛ والتخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو',
     'البيانات: تُستضاف النسخة التجريبية في فرانكفورت، واختيار منطقة التخزين مخطّط له',
     `التواصل: ${email}`,
   ];

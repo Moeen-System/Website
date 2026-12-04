@@ -36,6 +36,7 @@
         "mail",
         "files",
         "people",
+        "crm",
         "reminders"
       ],
       "description": {

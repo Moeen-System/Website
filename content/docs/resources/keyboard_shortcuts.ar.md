@@ -19,6 +19,8 @@ nav: اختصارات لوحة المفاتيح
 | <kbd>⌘</kbd> <kbd>\</kbd> | يخفي الشريط الجانبي أو يظهره. |
 | <kbd>Shift</kbd> <kbd>/</kbd> | يفتح **المساعدة والاختصارات**. ولا يعمل وأنت تكتب في خانة. |
 | <kbd>Esc</kbd> | يغلق اللوحة الجانبية أو القائمة أو نافذة الحوار. |
+| <kbd>⌘</kbd> <kbd>Z</kbd> | يتراجع عن آخر تغيير أجريته. اقرأ [التراجع](/docs/get_started/navigation/#undo). |
+| <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | يعيد التغيير الذي تراجعت عنه. ويعمل <kbd>Ctrl</kbd> <kbd>Y</kbd> أيضاً في Windows. |
 
 ### غيّر اختصاراً {#change-a-shortcut}
 
