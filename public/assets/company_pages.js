@@ -232,6 +232,25 @@ function savings(tools, seats, rates) {
   return { now, plan, deer, save: Math.max(0, now - deer), share: now ? Math.min(100, Math.round((deer / now) * 100)) : 0 };
 }
 
+const DEFAULT_SEATS = 5, MAX_SEATS = 1000;
+const checkoutHref = (plan, cadence, seats) => `https://app.deerapp.co/settings/plans?plan=${plan}&cadence=${cadence}&seats=${seats}`;
+
+/** Recalculates each paid plan's total and checkout link from its seat count and the selected billing period. */
+export function refreshSeatPickers(content) {
+  const cadence = content.querySelector('input[name="cadence"]:checked')?.value === 'monthly' ? 'monthly' : 'annual';
+  const currency = content.querySelector('[data-pricing-currency]')?.value ?? DEFAULT_CURRENCY;
+  for (const picker of content.querySelectorAll('[data-seat-picker]')) {
+    const input = picker.querySelector('[data-seat-count]');
+    const seats = Math.min(MAX_SEATS, Math.max(1, Math.floor(input.valueAsNumber) || 1));
+    for (const total of picker.querySelectorAll('[data-rate] [data-usd-cents]')) {
+      const id = total.closest('[data-rate]').dataset.rate;
+      total.dataset.usdCents = String(Number(picker.dataset[id]) * seats * (id === 'annual' ? 12 : 1));
+      total.textContent = formatPrice(Number(total.dataset.usdCents), currency);
+    }
+    picker.querySelector('[data-seat-checkout]').href = checkoutHref(picker.dataset.seatPicker, cadence, seats);
+  }
+}
+
 export function pricingPage(locale, { plans, lifetimePrice, questions, text, title, lead, label, contactEmail = defaultTeamEmail }) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => pair[locale];
@@ -257,6 +276,23 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, `${privateSupport}${supportChannels}`]],
     pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), ['AI', text.knowledge, featureRequestLink]],
   };
+  // Paid plans choose a seat count here and continue to Plans in the app, which opens Paddle checkout for that quote.
+  const buy = (plan) => !plan.monthly ? `<div class="pr-buy">
+      <p class="pr-seats pr-seats--fixed"><span>${t('المقاعد', 'Seats')}</span><b>${t('حتى 3', 'Up to 3')}</b></p>
+      <p class="pr-buy__total">${t('مجانية دائمًا', 'Free forever')}</p>
+      ${cta}
+    </div>` : `<div class="pr-buy" data-seat-picker="${plan.id}" data-annual="${plan.annual}" data-monthly="${plan.monthly}">
+      <div class="pr-seats">
+        <label for="seats-${plan.id}">${t('المقاعد', 'Seats')}</label>
+        <span class="pr-seats__stepper" dir="ltr">
+          <button type="button" data-seat-step="-1" aria-label="${t('مقعد أقل', 'One seat fewer')}"><svg class="i i--xs" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <input id="seats-${plan.id}" type="number" inputmode="numeric" min="1" max="${MAX_SEATS}" value="${DEFAULT_SEATS}" data-seat-count>
+          <button type="button" data-seat-step="1" aria-label="${t('مقعد إضافي', 'One more seat')}"><svg class="i i--xs" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </span>
+      </div>
+      <p class="pr-buy__total" aria-live="polite">${['annual', 'monthly'].map((id) => `<span data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><b>${money(plan[id] * DEFAULT_SEATS * (id === 'annual' ? 12 : 1))}</b> ${id === 'annual' ? t('سنويًا قبل الضريبة', 'a year, before tax') : t('شهريًا قبل الضريبة', 'a month, before tax')}</span>`).join('')}</p>
+      <a class="btn pr-btn" data-seat-checkout href="${checkoutHref(plan.id, 'annual', DEFAULT_SEATS)}">${t('متابعة إلى الدفع', 'Continue to payment')}</a>
+    </div>`;
   const save = (plan) => Math.round((1 - plan.annual / plan.monthly) * 100);
   const yes = `<span class="pr-yes">${check}</span><span class="page-sr">${t('مشمول', 'Included')}</span>`;
   const no = `<span class="pr-no" aria-hidden="true"></span><span class="page-sr">${t('غير مشمول', 'Not included')}</span>`;
@@ -287,7 +323,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
       <header><h2>${L(plan.title)}</h2>${plan.id === 'pro' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}</header>
       <p class="pr-plan__for">${about[plan.id]}</p>
       <div class="pr-plan__cost">${['annual', 'monthly'].map((id) => `<div data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><p><strong>${money(plan[id])}</strong><span>${plan.monthly ? text.perSeat : ''}</span></p><small>${plan.monthly ? (id === 'annual' ? text.annualNote(money(plan.annual * 12)) : text.monthlyNote) : text.freeNote}</small></div>`).join('')}</div>
-      ${cta}
+      ${buy(plan)}
       <div class="pr-plan__list">${intro ? `<p>${intro}</p>` : ''}<ul>${list.map((item) => `<li>${check}<span>${item}</span></li>`).join('')}</ul></div>
       ${plan.monthly ? modules : ''}
     </article>`; }).join('')}
@@ -392,6 +428,7 @@ export function applyPricingCurrency(content, currency) {
     input.value = calculatorAmount(Number(input.dataset.calcCents), currency);
   }
   updateSavings(calc);
+  refreshSeatPickers(content);
 }
 
 function updateEditedPrice(input, currency) {
@@ -417,10 +454,23 @@ export function initCompanyPage(content) {
     if (copy) { void copyText(copy, copy.dataset.copy); return; }
     const topic = target.closest('[data-help-topic]');
     if (topic) { showTopic(topic.closest('[data-help]'), topic.dataset.helpTopic); return; }
+    const step = target.closest('[data-seat-step]');
+    if (step) {
+      const input = step.closest('[data-seat-picker]').querySelector('[data-seat-count]');
+      input.value = String(Math.min(MAX_SEATS, Math.max(1, (Math.floor(input.valueAsNumber) || 1) + Number(step.dataset.seatStep))));
+      refreshSeatPickers(content);
+    }
+  });
+  content.addEventListener('change', (event) => {
+    const input = event.target.closest('[data-seat-count]');
+    if (!input) return;
+    input.value = String(Math.min(MAX_SEATS, Math.max(1, Math.floor(input.valueAsNumber) || 1)));
+    refreshSeatPickers(content);
   });
 
   content.addEventListener('input', (event) => {
     const { target } = event;
+    if (target.matches('[data-seat-count]')) { refreshSeatPickers(content); return; }
     if (target.matches('[data-help-search]')) {
       const help = target.closest('[data-help]'), query = fold(target.value.trim());
       const topics = [...help.querySelectorAll('[data-help-topic]')];

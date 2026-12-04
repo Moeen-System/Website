@@ -3,7 +3,7 @@ import { initNavigation } from './navigation.js';
 import { localizeLinks } from './locale_paths.js';
 import { initContributionCalendar, showLatestContributions } from './contribution_calendar.js';
 import { initFeaturePage, mountFeaturePage } from './feature_pages.js';
-import { applyPricingCurrency, initCompanyPage } from './company_pages.js';
+import { applyPricingCurrency, initCompanyPage, refreshSeatPickers } from './company_pages.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, detectPricingCurrency } from './pricing_currency.js';
 
 const root = document.documentElement;
@@ -51,6 +51,7 @@ function applyTheme() {
 function applyCadence() {
   for (const input of content.querySelectorAll('input[name="cadence"]')) input.checked = input.value === cadence;
   for (const price of content.querySelectorAll('[data-rate]')) price.hidden = price.dataset.rate !== cadence;
+  if (page === 'pricing') refreshSeatPickers(content);
 }
 
 function openLinkedRelease() {
