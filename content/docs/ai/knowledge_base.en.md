@@ -19,7 +19,7 @@ On Pro, Deer indexes two kinds of files:
 
 Deer looks for new and changed files every 30 seconds and indexes them in the background. When a file changes, it is indexed again. When a file is deleted, its passages leave the index.
 
-Indexing does not count toward your workspace's monthly AI tokens.
+Indexing does not use your workspace's monthly AI credits.
 
 ### Formats {#formats}
 

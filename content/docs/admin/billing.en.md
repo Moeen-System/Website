@@ -18,21 +18,21 @@ Yearly billing multiplies the yearly monthly rate by 12 and by the number of sea
 
 The [pricing page](/pricing/) also lists a one-time Lifetime plan. To ask about it, write to team@deerapp.co.
 
-### AI tokens {#ai-tokens}
+### AI credits {#ai-tokens}
 
-AI and the knowledge base need the Pro plan. Each Pro workspace has a monthly AI token limit, 50,000 tokens by default. Usage resets at the start of each calendar month (UTC).
+AI and the knowledge base need the Pro plan. Pro includes 200 AI credits per seat each month, shared by the whole workspace. One credit is one US cent of AI model cost, and a typical request uses about 1 to 3 credits. Credits renew at the start of each calendar month (UTC) and do not carry over. Adding seats adds credits.
 
-Owners and admins can set a lower monthly limit, choose an alert threshold or pause AI for the workspace in **Settings**, then **AI control and usage**. See [Usage](/docs/ai/usage/).
+Owners and admins can also set a lower monthly token limit, choose an alert threshold or pause AI for the workspace in **Settings**, then **AI control and usage**. See [Usage](/docs/ai/usage/).
 
 ### File storage {#file-storage}
 
 | Plan | Maximum file size | Workspace storage |
 | --- | --- | --- |
 | Free | 10 MB | 100 MB |
-| Plus | 25 MB | 10 GB |
-| Pro | 50 MB | 50 GB |
+| Plus | 25 MB | 5 GB per seat |
+| Pro | 50 MB | 10 GB per seat |
 
-The file size limit applies to each upload and to all attachments in one chat message combined. Task comment attachments retain a separate 10 MB total limit. If your workspace moves to a plan with less storage, your files stay and new uploads stop when you reach the new limit.
+Paid storage grows with your seats: a Pro workspace with 5 seats can hold 50 GB. Free workspaces have 100 MB in total. The file size limit applies to each upload and to all attachments in one chat message combined. Task comment attachments retain a separate 10 MB total limit. If your workspace moves to a plan with less storage, your files stay and new uploads stop when you reach the new limit.
 
 Owners and admins of Plus and Pro workspaces can [move public channels from Pumble](/docs/admin/move_from_pumble/). Indexing files for AI requires Pro.
 

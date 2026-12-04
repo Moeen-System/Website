@@ -274,7 +274,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
   const includes = {
     free: [null, [text.freeSeats(3), ...base]],
     plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, `${privateSupport}${supportChannels}`]],
-    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), ['AI', text.knowledge, featureRequestLink]],
+    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t('AI مع 200 رصيد لكل مقعد شهريًا', 'AI with 200 credits per seat/month'), text.knowledge, featureRequestLink]],
   };
   // Paid plans choose a seat count here and continue to Plans in the app, which opens Paddle checkout for that quote.
   const buy = (plan) => !plan.monthly ? `<div class="pr-buy">
@@ -300,7 +300,8 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
   const table = [
     [t('الفريق', 'Team'), [[t('المقاعد', 'Seats'), plans.map((plan) => (plan.seats ? text.freeSeats(plan.seats) : text.paidSeats))], [t('الفرق', 'Teams'), every]]],
     [t('العمل', 'Work'), [[t('المهام', 'Tasks'), every], [t('المحادثات', 'Chat'), every], [t('الاجتماعات', 'Meetings'), every], [t('البريد', 'Email'), every], [t('الملفات', 'Files'), every], [t('التكاملات', 'Integrations'), every]]],
-    [t('الذكاء الاصطناعي', 'AI'), [['AI', pro], [text.knowledge, pro]]],
+    [t('التخزين', 'Storage'), [[t('تخزين مساحة العمل', 'Workspace storage'), plans.map(plan => ({ free: t('100 م.ب', '100 MB'), plus: t('5 غ.ب لكل مقعد', '5 GB per seat'), pro: t('10 غ.ب لكل مقعد', '10 GB per seat') })[plan.id])], [t('حجم الملف', 'File size'), plans.map(plan => ({ free: t('حتى 10 م.ب', 'Up to 10 MB'), plus: t('حتى 25 م.ب', 'Up to 25 MB'), pro: t('حتى 50 م.ب', 'Up to 50 MB') })[plan.id])]]],
+    [t('الذكاء الاصطناعي', 'AI'), [['AI', pro], [t('رصيد AI الشهري', 'Monthly AI credits'), plans.map(plan => plan.id === 'pro' ? t('200 لكل مقعد', '200 per seat') : no)], [text.knowledge, pro]]],
     [t('الدعم', 'Support'), [[privateSupport, plans.map(plan => plan.id === 'free' ? no : yes)], [featureRequest, pro]]],
   ];
   const paid = plans.filter((plan) => plan.monthly);
