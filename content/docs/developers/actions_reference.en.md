@@ -142,6 +142,30 @@ Using AI needs a plan that includes AI.
 | `data.restore_file` | Restores an item from trash with everything deleted alongside it. | Write | Members |
 | `data.purge_file` | Deletes an item from trash for good. | Destructive | Members |
 
+## CRM {#crm}
+
+Rules marked in the table are owner choices with these defaults. See [Feature rules](/docs/admin/roles_and_permissions/#feature-rules).
+
+| Action | What it does | Risk | Who |
+| --- | --- | --- | --- |
+| `crm.schema` | Lists tables, their columns with ids, types and options, and saved views. | Read | Members |
+| `crm.query` | Finds records in a table with search, filters and sorts. | Read | Members |
+| `crm.get_record` | Reads one record with its notes, linked tasks and activity. | Read | Members |
+| `crm.create_record` | Creates a person, company, deal or a record in a table the workspace created. Refuses a duplicate email or domain. | Write | Members |
+| `crm.update_record` | Changes values on a record. Only the given fields change. | Write | Members. Others' records follow the **Edit records others added** rule. |
+| `crm.archive_record` | Hides a record from views and keeps its values. | Destructive | **Archive records** rule: Members |
+| `crm.restore_record` | Returns an archived record to views. | Write | Members |
+| `crm.add_note` | Adds a note to a record. | Write | Members |
+| `crm.delete_note` | Deletes a note you wrote. | Destructive | Members |
+| `crm.link_task` | Links an existing task to a record, or unlinks it. | Write | Members |
+| `crm.save_attribute` | Adds a column to a table, or renames it and edits its options. | Write | **Tables and columns** rule: Admins |
+| `crm.archive_attribute` | Hides a custom column. Stored values are kept. | Destructive | **Tables and columns** rule: Admins |
+| `crm.save_object` | Creates a table, or renames it. | Write | **Tables and columns** rule: Admins |
+| `crm.archive_object` | Hides a table the workspace created, with its rows. Data is kept. | Destructive | **Tables and columns** rule: Admins |
+| `crm.import_records` | Imports rows into a table, skipping or updating duplicates. | Write | **Import data** rule: Members |
+| `crm.save_view` | Saves a view's filters, sorts and layout, personal or shared. | Write | Members |
+| `crm.delete_view` | Deletes a saved view. | Write | Members |
+
 ## People {#people}
 
 | Action | What it does | Risk | Who |
@@ -199,6 +223,7 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.cancel_invitation` | Cancels a pending invitation. | Write | Admins |
 | `settings.remove_member` | Removes a member and their private data. Only the owner can remove admins. | Destructive | Admins |
 | `settings.set_permission` | Changes a role or member permission for a module. | Write | Admins |
+| `settings.set_rule` | Changes a feature rule. Only the owner can. | Write | Owner |
 | `settings.security_update` | Requires two-step verification for every member, or stops requiring it. | Write | Admins |
 | `settings.region_update` | Saves the time zone, week start, Hijri dates and numerals. | Write | Admins |
 | `settings.currency_get` | Reads the price display currency. | Read | Members |
@@ -206,6 +231,9 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.billing_get` | Reads the plan, seats and pricing. | Read | Members |
 | `settings.billing_update` | Saves billing details. | Write | Admins |
 | `settings.billing_checkout` | Checks a subscription quote and payment availability. | External | Admins |
+| `settings.billing_invoices` | Lists subscription invoices, the payment method and the next payment date. People only, not AI or MCP. | Read | Admins |
+| `settings.billing_invoice` | Opens the PDF of a subscription invoice. People only. | Read | Admins |
+| `settings.billing_payment_method` | Opens a secure page to change the card. Nothing is charged. People only. | External | Admins |
 | `settings.usage_get` | Reads AI usage and limits. | Read | Members |
 | `settings.export_workspace` | Downloads an archive of workspace data. Recorded in the audit log. | Read | Owner |
 | `settings.delete_workspace` | Permanently deletes the workspace and all its data. | Destructive | Owner |

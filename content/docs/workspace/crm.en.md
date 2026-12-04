@@ -111,7 +111,9 @@ Controls you are not allowed to use are hidden. See [Feature rules](/docs/admin/
 
 ## AI and MCP {#ai-and-mcp}
 
-AI {{badge:Pro}} and connected MCP clients use the same CRM actions as people, with the same permission checks. They can look up records, add and update them, add notes and link tasks. Records and changes made by AI carry the **Added by AI** mark and appear in the audit log. Archiving by AI or MCP waits for a person's approval. See [Approvals](/docs/ai/approvals/) and [MCP tools](/docs/connect/mcp_tools/).
+AI {{badge:Pro}} uses the same CRM actions as people, with the same permission checks. It can look up records, add and update them, add notes, link tasks and import rows. Records and changes made by AI carry the **Added by AI** mark and appear in the audit log. Archiving by AI waits for a person's approval. See [Approvals](/docs/ai/approvals/).
+
+The MCP server does not offer CRM tools yet. Today it covers tasks only; see [MCP tools](/docs/connect/mcp_tools/).
 
 ## Related pages {#related}
 
