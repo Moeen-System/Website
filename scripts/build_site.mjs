@@ -95,6 +95,62 @@ if(production){
   const previewFontFiles=/,\n    url\(\/assets\/fonts\/thmanyahsans-[A-Za-z]+\.woff2\) format\("woff2"\)/g;
   await writeFile(root+'dist/assets/arabic_font.css',styles.replace(previewFontFiles,''));
 }
+// Render serves dist/404.html for any address that matches no file or route, with a 404 status.
+const sprite=[...landing.matchAll(/<symbol id="i-(?:moon|sun|arrow|check|plus|minus|chev|menu|lang|desktop|mail|docs|globe)"[\s\S]*?<\/symbol>/g)].map(([symbol])=>symbol).join('');
+const notFoundBody=(locale)=>{
+  const ar=locale==='ar';
+  const text=ar
+    ?{title:'هذه الصفحة غير موجودة',body:'ربما تغيّر الرابط أو لم يعد موجودًا. هذه بعض الأماكن التي قد تبحث عنها.',home:'الصفحة الرئيسية',app:'افتح دير',pricing:'الأسعار',docs:'الدليل',changelog:'سجل التحديثات',status:'حالة الخدمة',contact:'الدعم'}
+    :{title:'This page does not exist',body:'The link may have changed or the page was removed. Here are some places you might be looking for.',home:'Home',app:'Open Deer',pricing:'Pricing',docs:'Docs',changelog:'Changelog',status:'Status',contact:'Support'};
+  const base=ar?'':'/en';
+  return `<div class="not-found__card" data-locale="${locale}"${ar?'':' hidden'}>
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <img class="not-found__mark" src="/favicon.svg?v=deer" alt="" width="44" height="44">
+    <h1>${text.title}</h1>
+    <p>${text.body}</p>
+    <p class="not-found__path" data-path></p>
+    <div class="btn-row">
+      <a class="btn btn--solid btn--lg" href="${base}/"><span>${text.home}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>
+      <a class="btn btn--ghost btn--lg" href="https://app.deerapp.co/">${text.app}</a>
+    </div>
+    <ul class="not-found__links">
+      <li><a href="${base}/pricing/">${text.pricing}</a></li>
+      <li><a href="https://docs.deerapp.co${ar?'/':'/en/'}">${text.docs}</a></li>
+      <li><a href="${base}/changelog/">${text.changelog}</a></li>
+      <li><a href="${base}/status/">${text.status}</a></li>
+      <li><a href="${base}/company/support/">${text.contact}</a></li>
+    </ul>
+  </div>`;
+};
+await writeFile(root+'dist/404.html',`<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الصفحة غير موجودة · دير</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
+<link rel="apple-touch-icon" href="/apple_touch_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<script src="/assets/prefs.js"></script>
+<link rel="stylesheet" href="/assets/arabic_font.css">
+<link rel="stylesheet" href="/assets/landing.css">
+<link rel="stylesheet" href="/assets/not_found.css">
+<script type="module" src="/assets/not_found.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">${sprite}</svg>
+${buildNavigation('not_found')}
+<main id="main" class="not-found" tabindex="-1">
+  ${notFoundBody('ar')}
+  ${notFoundBody('en')}
+</main>
+${buildFooter('not_found')}
+</body>
+</html>
+`);
 // The waitlist has closed. Shared /waitlist/ links open the App's sign-up instead.
 const signup='https://app.deerapp.co/signup';
 await mkdir(root+'dist/waitlist',{recursive:true});
