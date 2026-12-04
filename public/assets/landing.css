@@ -453,91 +453,119 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   gap: 16px 24px;
   margin-block-end: clamp(20px, 3vw, 32px);
 }
-.platform-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1px;
-  padding-block: 1px;
-  background: var(--line);
+/* Bento: five cards, two wide on top and three below. Each holds a small, readable piece of the
+   app drawn in HTML so it stays sharp, follows the theme and switches language with the page. */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.bento__card {
+  --bento-gutter: clamp(18px, 2.4vw, 26px);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr; grid-column: span 2; min-inline-size: 0; min-block-size: 330px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--sunken);
 }
-.platform-tile {
-  --tile-gutter: clamp(16px, 3vw, 32px);
-  --art-height: clamp(200px, 22vw, 265px);
-  display: grid;
-  grid-template-rows: auto 1fr;
-  grid-column: span 5;
-  min-inline-size: 0;
-  background: var(--bg);
+.bento__card--tasks, .bento__card--chat { grid-column: span 3; min-block-size: 360px; }
+/* Dotted arcs from the top corner and a light dusting of points, as in the brand's line art. */
+.bento__card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url(/assets/bento_arcs.svg) right -60px top -60px / 340px no-repeat;
+  opacity: .55;
 }
-.platform-tile--tasks, .platform-tile--audit { grid-column: span 7; }
-.platform-tile > header { padding: 22px var(--tile-gutter) 0; }
-.platform-tile h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-[data-density="compact"] .platform-tile h3 { font-size: 16px; }
-.platform-tile p { max-inline-size: 42ch; margin-block-start: 6px; color: var(--muted); }
-.platform-tile__art {
-  position: relative;
-  align-self: end;
-  block-size: var(--art-height);
-  min-inline-size: 0;
-  overflow: hidden;
+:dir(rtl) .bento__card::before { background-position: left -60px top -60px; transform: scaleX(-1); }
+[data-theme="dark"] .bento__card::before { filter: invert(1); opacity: .28; }
+.bento__head { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: var(--bento-gutter) var(--bento-gutter) 18px; }
+.bento__head h3 { max-inline-size: 24ch; font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+.bento__head h3 b { color: var(--ink); font-weight: 500; }
+.bento__go {
+  flex: none; display: grid; place-items: center; inline-size: 30px; block-size: 30px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink-2); box-shadow: var(--shadow);
+  transition: transform .25s var(--ease), border-color .2s var(--ease);
 }
-.platform-tile__art--tasks {
-  background: radial-gradient(ellipse at 65% 60%, var(--brand-soft), transparent 70%);
+.bento__go .i { transform: rotate(-45deg); }
+:dir(rtl) .bento__go .i { transform: scaleX(-1) rotate(-45deg); }
+.bento__card:hover .bento__go { transform: translate(2px, -2px); border-color: var(--line-2); }
+:dir(rtl) .bento__card:hover .bento__go { transform: translate(-2px, -2px); }
+.bento__stage { position: relative; min-block-size: 0; }
+
+/* A small app window, anchored to the bottom and cut off by the card edge. */
+.mock {
+  position: absolute; inset-block: 0 -8px; inset-inline: var(--bento-gutter); overflow: hidden;
+  border: 1px solid var(--line); border-radius: 12px 12px 0 0; border-block-end: 0; background: var(--bg);
+  box-shadow: var(--shadow-lg); font-size: 12px; color: var(--ink-2);
+  transition: transform .5s var(--ease);
 }
-:dir(rtl) .platform-tile__art--tasks {
-  background: radial-gradient(ellipse at 35% 60%, var(--brand-soft), transparent 70%);
+.bento__card:hover .mock { transform: translateY(-6px); }
+.mock--board { inset-inline-end: calc(-1 * var(--bento-gutter)); }
+.mock__bar { display: flex; align-items: center; gap: 5px; padding: 9px 12px; border-block-end: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+.mock__bar i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--line-2); }
+.mock__bar span { margin-inline-start: 6px; }
+.mock__face {
+  flex: none; display: grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%;
+  background: hsl(var(--hue) 70% 92%); color: hsl(var(--hue) 45% 32%); font-size: 10.5px; font-weight: 600;
 }
-.platform-tile__board {
-  position: absolute;
-  inset-block-start: 24px;
-  inset-inline-start: var(--tile-gutter);
-  inline-size: 79%;
-  border-radius: 10px;
-  opacity: .46;
-  mask-image: radial-gradient(ellipse at 15% 5%, #000 16%, transparent 75%);
+[data-theme="dark"] .mock__face { background: hsl(var(--hue) 35% 22%); color: hsl(var(--hue) 70% 80%); }
+.mock__face--ai { background: var(--ink); }
+.mock__face--ai img { inline-size: 13px; block-size: 13px; }
+[data-theme="dark"] .mock__face--ai { background: #fff; } [data-theme="dark"] .mock__face--ai img { filter: invert(1); }
+.mock time { color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+.mock__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+.mock__col { display: grid; align-content: start; gap: 8px; }
+.mock__col-title { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; }
+.mock__col-title em { font-style: normal; color: var(--dim); }
+.mock__dot { inline-size: 8px; block-size: 8px; border-radius: 50%; border: 1.5px solid var(--dim); }
+.mock__dot--doing { border-color: #e7a33e; border-inline-end-color: transparent; }
+.mock__dot--done { border-color: #22a06b; background: #22a06b; }
+.mock__task { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+.mock__task small { grid-column: 1 / -1; color: var(--dim); font: 10.5px var(--mono); }
+.mock__task span:not(.mock__face) { color: var(--ink); line-height: 1.4; }
+.mock__task .mock__face { inline-size: 18px; block-size: 18px; font-size: 9px; align-self: end; }
+.mock__task--lit { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent); }
+.mock__task--done span:not(.mock__face) { color: var(--muted); }
+
+.mock--chat { padding-block-end: 8px; }
+.mock__msg { display: flex; gap: 10px; padding: 10px 14px 4px; }
+.mock__msg p { line-height: 1.55; color: var(--ink); }
+.mock__who { display: flex; align-items: baseline; gap: 8px; }
+.mock__who b { font-weight: 600; }
+.mock__chip { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 6px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); color: var(--ink); }
+.mock__chip small { color: var(--dim); font: 10.5px var(--mono); }
+
+.mock__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-block-end: 1px solid var(--line); }
+.mock__row div { display: grid; gap: 2px; min-inline-size: 0; }
+.mock__row b { font-weight: 600; color: var(--ink); }
+.mock__row span:not(.mock__face) { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.mock__row--lit { background: var(--brand-soft); }
+.mock__action { display: flex; align-items: center; gap: 6px; margin: 8px 12px; padding: 6px 10px; inline-size: fit-content; border-radius: 7px; background: var(--ink); color: var(--bg); font-weight: 500; }
+
+.mock__event { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-block-end: 1px dashed var(--line); }
+.mock__event p { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.mock__event b { color: var(--ink); font-weight: 600; }
+
+/* The integrations card: Deer at the centre of the tools it works with, fading at the edges. */
+.bento__stage--apps { display: grid; place-items: center; padding-block-end: 18px; }
+.apps {
+  display: grid; grid-template-columns: repeat(5, 46px); gap: 12px; direction: ltr;
+  mask-image: radial-gradient(ellipse 60% 70% at center, #000 45%, transparent 100%);
 }
-:dir(rtl) .platform-tile__board {
-  mask-image: radial-gradient(ellipse at 85% 5%, #000 16%, transparent 75%);
+.apps span { display: grid; place-items: center; inline-size: 46px; block-size: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow); transition: transform .4s var(--ease); }
+.apps img { inline-size: 22px; block-size: 22px; }
+[data-theme="dark"] .apps [data-mono] { filter: invert(1); }
+.apps .apps__empty { background: transparent; box-shadow: none; border-style: dashed; }
+.apps .apps__deer { background: var(--ink); border-color: var(--ink); }
+.apps .apps__deer img { inline-size: 18px; block-size: 24px; }
+[data-theme="dark"] .apps .apps__deer { background: #fff; } [data-theme="dark"] .apps .apps__deer img { filter: invert(1); }
+.bento__card:hover .apps span:not(.apps__deer):not(.apps__empty) { transform: scale(.94); }
+.bento__card:hover .apps .apps__deer { transform: scale(1.08); }
+
+@media (prefers-reduced-motion: reduce) { .mock, .apps span, .bento__go { transition: none; } .bento__card:hover .mock { transform: none; } }
+@media (max-width: 960px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento__card, .bento__card--tasks, .bento__card--chat { grid-column: span 1; min-block-size: 320px; }
+  .bento__card--tasks { grid-column: 1 / -1; }
 }
-.platform-tile__progress {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block-start: 50%;
-  inline-size: min(96%, 480px);
-  transform: translateY(-43%);
-}
-.platform-tile__art--flow {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at center, var(--sunken), transparent 73%);
-}
-.platform-tile__art--flow img { inline-size: min(100%, 440px); max-block-size: 100%; object-fit: contain; }
-.platform-tile__art--audit {
-  background: radial-gradient(ellipse at center, var(--sunken), transparent 74%);
-}
-.platform-tile__log {
-  --log-fade: to right;
-  position: absolute;
-  inset-block: clamp(24px, 4vw, 48px) 0;
-  inset-inline: var(--tile-gutter);
-  overflow: hidden;
-  border-radius: 10px;
-  mask-image: linear-gradient(#000 52%, transparent 95%),
-    linear-gradient(var(--log-fade), #000 78%, transparent 100%);
-  mask-composite: intersect;
-}
-:dir(rtl) .platform-tile__log { --log-fade: to left; }
-.platform-tile__log img { inline-size: 100%; transform: translateY(-56%); }
-@media (max-width: 760px) {
-  .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .platform-tile { grid-column: span 1; }
-}
-@media (max-width: 560px) {
-  .platform-grid { grid-template-columns: minmax(0, 1fr); }
-  .platform-tile { --art-height: clamp(170px, 53vw, 230px); }
-  .platform-tile__art--audit { block-size: clamp(144px, 46vw, 195px); }
-  .platform-tile__log { inset-block-start: 24px; }
-  .platform-tile__log img { inline-size: 120%; max-inline-size: none; }
+@media (max-width: 600px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento__card, .bento__card--tasks { grid-column: auto; min-block-size: 300px; }
+  .mock__cols { grid-template-columns: repeat(3, 150px); }
 }
 
 /* Compact versions of the app's isometric scenes. */
