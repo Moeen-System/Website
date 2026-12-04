@@ -41,7 +41,7 @@ services:
         value: strict-origin-when-cross-origin
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://app.deerapp.co; connect-src 'self' https://app.deerapp.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self' https://cdn.paddle.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://app.deerapp.co https://*.paddle.com; connect-src 'self' https://app.deerapp.co https://*.paddle.com; frame-src https://buy.paddle.com https://sandbox-buy.paddle.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
       - path: /*
         name: Cache-Control
         value: no-cache
