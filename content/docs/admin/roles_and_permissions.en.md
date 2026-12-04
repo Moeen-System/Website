@@ -94,6 +94,24 @@ Some limits always apply:
 
 The same check runs everywhere: the sidebar, pages, search, the AI, MCP clients and the server itself. Hiding a module removes it from the sidebar and blocks its pages, and the server refuses its actions even if someone tries them directly. Taking away a person's Chat access also ends any call they are in.
 
+## Feature rules {#feature-rules}
+
+Module access decides whether someone can open a module and edit in it. Feature rules go further: they are the owner's decisions inside each module, such as who deletes, who exports, who changes structure and whether messages can be edited after sending. Find them at the bottom of **Settings**, **Roles & permissions**, under **Feature rules**. Only the workspace owner changes them. Everyone else sees **Only the workspace owner changes these rules.**
+
+| Module | Rule | Default |
+| --- | --- | --- |
+| Chat | **Edit messages after sending** | On. Edited messages are marked as edited. |
+| Chat | **Delete other people's messages** | Admins and owner |
+| Chat | **Delete messages** | Everyone, including guests |
+| Tasks | **Delete tasks** | Members, admins and owner |
+| CRM | **Archive records** | Members, admins and owner |
+| CRM | **Edit records others added** | Members, admins and owner |
+| CRM | **Tables and columns** | Admins and owner |
+| CRM | **Import data** | Members, admins and owner |
+| CRM | **Export data** | Members, admins and owner |
+
+A rule names the least senior role allowed. Higher roles are always allowed too. The rules apply to the interface, AI and MCP alike, and Deer hides the controls a person is not allowed to use.
+
 ## AI, agents and MCP {#ai-and-mcp}
 
 AI, AI agents, MCP clients and automations never act on their own authority. Each one acts on behalf of a person, and its access is the overlap of two things: what that person may do, and what the AI or client was granted. A non-human actor can never do more than the person it acts for.
