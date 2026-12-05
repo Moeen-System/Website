@@ -462,7 +462,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   display: grid; grid-template-rows: auto 1fr; grid-column: span 2; min-inline-size: 0; min-block-size: 330px;
   border: 1px solid var(--line); border-radius: 16px; background: var(--sunken);
 }
-.bento__card--tasks, .bento__card--chat { grid-column: span 3; min-block-size: 360px; }
+.bento__card--wide { grid-column: span 3; min-block-size: 360px; }
 /* Dotted arcs from the top corner and a light dusting of points, as in the brand's line art. */
 .bento__card::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -472,7 +472,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 :dir(rtl) .bento__card::before { background-position: left -60px top -60px; transform: scaleX(-1); }
 [data-theme="dark"] .bento__card::before { filter: invert(1); opacity: .28; }
 .bento__head { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: var(--bento-gutter) var(--bento-gutter) 18px; }
-.bento__head h3 { max-inline-size: 24ch; font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+.bento__head h3 { max-inline-size: 34ch; font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--muted); }
 .bento__head h3 b { color: var(--ink); font-weight: 500; }
 .bento__go {
   flex: none; display: grid; place-items: center; inline-size: 30px; block-size: 30px;
@@ -492,8 +492,6 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   box-shadow: var(--shadow-lg); font-size: 12px; color: var(--ink-2);
   transition: transform .5s var(--ease);
 }
-.bento__card:hover .mock { transform: translateY(-6px); }
-.mock--board { inset-inline-end: calc(-1 * var(--bento-gutter)); }
 .mock__bar { display: flex; align-items: center; gap: 5px; padding: 9px 12px; border-block-end: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
 .mock__bar i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--line-2); }
 .mock__bar span { margin-inline-start: 6px; }
@@ -502,70 +500,136 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   background: hsl(var(--hue) 70% 92%); color: hsl(var(--hue) 45% 32%); font-size: 10.5px; font-weight: 600;
 }
 [data-theme="dark"] .mock__face { background: hsl(var(--hue) 35% 22%); color: hsl(var(--hue) 70% 80%); }
-.mock__face--ai { background: var(--ink); }
-.mock__face--ai img { inline-size: 13px; block-size: 13px; }
-[data-theme="dark"] .mock__face--ai { background: #fff; } [data-theme="dark"] .mock__face--ai img { filter: invert(1); }
-.mock time { color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; }
-
-.mock__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; }
-.mock__col { display: grid; align-content: start; gap: 8px; }
-.mock__col-title { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; }
-.mock__col-title em { font-style: normal; color: var(--dim); }
-.mock__dot { inline-size: 8px; block-size: 8px; border-radius: 50%; border: 1.5px solid var(--dim); }
-.mock__dot--doing { border-color: #e7a33e; border-inline-end-color: transparent; }
-.mock__dot--done { border-color: #22a06b; background: #22a06b; }
-.mock__task { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
-.mock__task small { grid-column: 1 / -1; color: var(--dim); font: 10.5px var(--mono); }
-.mock__task span:not(.mock__face) { color: var(--ink); line-height: 1.4; }
-.mock__task .mock__face { inline-size: 18px; block-size: 18px; font-size: 9px; align-self: end; }
-.mock__task--lit { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent); }
-.mock__task--done span:not(.mock__face) { color: var(--muted); }
-
-.mock--chat { padding-block-end: 8px; }
-.mock__msg { display: flex; gap: 10px; padding: 10px 14px 4px; }
-.mock__msg p { line-height: 1.55; color: var(--ink); }
-.mock__who { display: flex; align-items: baseline; gap: 8px; }
-.mock__who b { font-weight: 600; }
-.mock__chip { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 6px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); color: var(--ink); }
-.mock__chip small { color: var(--dim); font: 10.5px var(--mono); }
-
-.mock__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-block-end: 1px solid var(--line); }
-.mock__row div { display: grid; gap: 2px; min-inline-size: 0; }
-.mock__row b { font-weight: 600; color: var(--ink); }
-.mock__row span:not(.mock__face) { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
-.mock__row--lit { background: var(--brand-soft); }
-.mock__action { display: flex; align-items: center; gap: 6px; margin: 8px 12px; padding: 6px 10px; inline-size: fit-content; border-radius: 7px; background: var(--ink); color: var(--bg); font-weight: 500; }
-
-.mock__event { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-block-end: 1px dashed var(--line); }
-.mock__event p { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
-.mock__event b { color: var(--ink); font-weight: 600; }
-
-/* The integrations card: Deer at the centre of the tools it works with, fading at the edges. */
-.bento__stage--apps { display: grid; place-items: center; padding-block-end: 18px; }
-.apps {
-  display: grid; grid-template-columns: repeat(5, 46px); gap: 12px; direction: ltr;
-  mask-image: radial-gradient(ellipse 60% 70% at center, #000 45%, transparent 100%);
+.mock__dot { flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; border: 1.5px solid var(--dim); }
+.bento kbd {
+  display: inline-grid; place-items: center; min-inline-size: 22px; padding: 1px 6px; direction: ltr;
+  border: 1px solid var(--line-2); border-block-end-width: 2px; border-radius: 6px; background: var(--bg);
+  color: var(--ink); font: 500 12px/1.5 var(--mono);
 }
-.apps span { display: grid; place-items: center; inline-size: 46px; block-size: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow); transition: transform .4s var(--ease); }
-.apps img { inline-size: 22px; block-size: 22px; }
-[data-theme="dark"] .apps [data-mono] { filter: invert(1); }
-.apps .apps__empty { background: transparent; box-shadow: none; border-style: dashed; }
-.apps .apps__deer { background: var(--ink); border-color: var(--ink); }
-.apps .apps__deer img { inline-size: 18px; block-size: 24px; }
-[data-theme="dark"] .apps .apps__deer { background: #fff; } [data-theme="dark"] .apps .apps__deer img { filter: invert(1); }
-.bento__card:hover .apps span:not(.apps__deer):not(.apps__empty) { transform: scale(.94); }
-.bento__card:hover .apps .apps__deer { transform: scale(1.08); }
+[data-theme="dark"] .bento img[data-mono] { filter: invert(1); }
 
-@media (prefers-reduced-motion: reduce) { .mock, .apps span, .bento__go { transition: none; } .bento__card:hover .mock { transform: none; } }
+/* MCP: the connections list, with an approval request floating over it. */
+.mock--mcp { inset-inline-end: 22%; }
+.mcp__row { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 10px; padding: 11px 12px; border-block-end: 1px solid var(--line); }
+.mcp__row b { color: var(--ink); font-weight: 600; }
+.mcp__logo { display: grid; place-items: center; inline-size: 26px; block-size: 26px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); }
+.mcp__logo img { inline-size: 15px; block-size: 15px; }
+.mcp__scope { justify-self: start; padding: 2px 8px; border-radius: 999px; background: var(--sunken); color: var(--muted); font-size: 11px; }
+.mcp__live { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
+.mcp__live::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: #22a06b; }
+.mcp__add { display: flex; align-items: center; gap: 8px; margin: 10px 12px; padding: 9px 10px; border: 1px dashed var(--line-2); border-radius: 8px; color: var(--muted); }
+.mcp__ask {
+  position: absolute; inset-block-end: 14px; inset-inline-end: 14px; inline-size: min(390px, calc(100% - 28px));
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow-lg);
+  font-size: 12px; transition: transform .5s var(--ease);
+}
+.mcp__ask p { display: grid; min-inline-size: 0; gap: 2px; color: var(--ink-2); line-height: 1.4; }
+.mcp__ask p b { font-weight: 600; color: var(--ink); }
+.mcp__ask small { color: var(--dim); font-size: 10.5px; }
+.mcp__btn { padding: 5px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink-2); font-weight: 500; transition: background .3s var(--ease), color .3s var(--ease); }
+.mcp__btn--ok { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.bento__card--mcp:hover .mock { transform: translateY(-4px); }
+.bento__card--mcp:hover .mcp__ask { transform: translateY(-10px); }
+.bento__card--mcp:hover .mcp__btn--ok { border-color: var(--brand); background: var(--brand); color: #fff; }
+
+/* Teams: three team cards dealt like a hand, straightened on hover. */
+.teams { position: absolute; inset: 0 var(--bento-gutter) -10px; display: flex; justify-content: center; align-items: end; }
+.team {
+  flex: none; display: grid; align-content: start; gap: 8px; inline-size: min(168px, calc((100% - 24px) / 3)); block-size: 228px; margin-inline: -4px;
+  padding: 14px; border: 1px solid var(--line); border-radius: 14px 14px 0 0; border-block-end: 0;
+  background: var(--bg); box-shadow: var(--shadow-lg); font-size: 11.5px; color: var(--muted);
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); transition: transform .55s var(--ease);
+}
+.team:nth-child(1) { --r: -4deg; --y: 10px; }
+.team:nth-child(2) { z-index: 1; }
+.team:nth-child(3) { --r: 4deg; --y: 10px; }
+:dir(rtl) .team:nth-child(1) { --r: 4deg; } :dir(rtl) .team:nth-child(3) { --r: -4deg; }
+.bento__card--teams:hover .team { --r: 0deg; --y: 0px; margin-inline: 4px; }
+.bento__card--teams:hover .team:nth-child(2) { --y: -8px; }
+.team { transition-property: transform, margin; }
+.team__icon { display: grid; place-items: center; inline-size: 30px; block-size: 30px; border-radius: 9px; background: hsl(var(--hue) 75% 93%); color: hsl(var(--hue) 55% 38%); }
+[data-theme="dark"] .team__icon { background: hsl(var(--hue) 35% 20%); color: hsl(var(--hue) 70% 75%); }
+.team b { color: var(--ink); font-size: 14px; font-weight: 600; }
+.team code { justify-self: start; padding: 1px 6px; border-radius: 5px; background: var(--sunken); color: var(--ink-2); font: 10.5px var(--mono); }
+.team__meta { display: flex; align-items: center; gap: 6px; }
+.team__meta--private { color: var(--ink-2); }
+.team__faces { display: flex; margin-block-start: 4px; }
+.team__faces .mock__face { margin-inline-end: -6px; border: 2px solid var(--bg); inline-size: 24px; block-size: 24px; }
+
+/* Ctrl K: the command bar mid search. */
+.palette {
+  position: absolute; inset: 0 var(--bento-gutter) -8px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 12px 12px 0 0; border-block-end: 0; background: var(--bg);
+  box-shadow: var(--shadow-lg); font-size: 12px; transition: transform .5s var(--ease);
+}
+.palette p { display: flex; align-items: center; gap: 8px; }
+.palette__input { padding: 12px 14px; border-block-end: 1px solid var(--line); color: var(--ink); font-size: 13px; }
+.palette__input i { inline-size: 1.5px; block-size: 15px; margin-inline-start: -6px; background: var(--brand); animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.palette__group { padding: 10px 14px 4px; color: var(--dim); font-size: 10.5px; }
+.palette__item { margin-inline: 6px; padding: 7px 8px; border-radius: 7px; color: var(--ink-2); transition: background .3s var(--ease); }
+.palette__item span { flex: 1; }
+.palette__item small { color: var(--dim); font: 10.5px var(--mono); }
+.palette__item kbd { min-inline-size: 18px; padding: 0 4px; font-size: 10.5px; }
+.palette__item--lit { background: var(--brand-soft); color: var(--ink); }
+.bento__card--palette:hover .palette { transform: translateY(-6px); }
+
+/* Ctrl Z: hovering the card plays the undo, the deleted task comes back. */
+.undo { position: absolute; inset: 0 var(--bento-gutter) 22px; display: grid; align-content: center; justify-items: center; gap: 16px; }
+.undo__list { inline-size: 100%; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow); }
+.undo__row {
+  display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid transparent; border-radius: 9px; color: var(--ink); font-size: 12px;
+  transition: background .45s var(--ease), border-color .45s var(--ease), color .45s var(--ease), opacity .45s var(--ease);
+}
+.undo__row + .undo__row { border-block-start-color: var(--line); border-radius: 0; }
+.undo__row small { color: var(--dim); font: 10.5px var(--mono); }
+.undo__row--gone { border: 1px dashed var(--line-2) !important; border-radius: 9px !important; color: var(--dim); text-decoration: line-through; opacity: .75; }
+.bento__card--undo:hover .undo__row--gone { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)) !important; border-style: solid !important; background: var(--brand-soft); color: var(--ink); text-decoration: none; opacity: 1; }
+.undo__pill {
+  display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 8px; border-radius: 999px;
+  background: var(--ink); color: color-mix(in srgb, var(--bg) 70%, transparent); font-size: 12px; box-shadow: var(--shadow-lg);
+  transition: transform .5s var(--ease);
+}
+:dir(rtl) .undo__pill { padding: 7px 8px 7px 14px; }
+.undo__pill b { color: var(--bg); font-weight: 600; }
+.undo__pill kbd { border-color: transparent; background: color-mix(in srgb, var(--bg) 16%, transparent); color: var(--bg); font-size: 10.5px; }
+.bento__card--undo:hover .undo__pill { transform: translateY(-6px); }
+
+/* The owner decides: a few of the rules from Roles and permissions. */
+.rules {
+  position: absolute; inset: 0 var(--bento-gutter) -8px; overflow: hidden; padding: 4px 0;
+  border: 1px solid var(--line); border-radius: 12px 12px 0 0; border-block-end: 0; background: var(--bg);
+  box-shadow: var(--shadow-lg); font-size: 12px; transition: transform .5s var(--ease);
+}
+.rules__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-block-end: 1px solid var(--line); color: var(--ink-2); }
+.rules__row em { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 7px; font-style: normal; color: var(--ink); white-space: nowrap; }
+.rules__row em::after { content: ""; inline-size: 5px; block-size: 5px; border: solid var(--dim); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.rules__switch { position: relative; flex: none; inline-size: 30px; block-size: 18px; border-radius: 999px; background: var(--line-2); transition: background .35s var(--ease); }
+.rules__switch::after { content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; inline-size: 14px; block-size: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .35s var(--ease); }
+:dir(rtl) .rules__switch::after { --dir: -1; }
+.bento__card--rules:hover .rules { transform: translateY(-6px); }
+.bento__card--rules:hover .rules__switch { background: var(--brand); }
+.bento__card--rules:hover .rules__switch::after { transform: translateX(calc(12px * var(--dir, 1))); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mock, .mcp__ask, .team, .palette, .undo__row, .undo__pill, .rules, .rules__switch, .rules__switch::after, .bento__go { transition: none; }
+  .palette__input i { animation: none; }
+}
 @media (max-width: 960px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento__card, .bento__card--tasks, .bento__card--chat { grid-column: span 1; min-block-size: 320px; }
-  .bento__card--tasks { grid-column: 1 / -1; }
+  .bento__card, .bento__card--wide { grid-column: span 1; min-block-size: 320px; }
+  .bento__card--wide { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
-  .bento__card, .bento__card--tasks { grid-column: auto; min-block-size: 300px; }
-  .mock__cols { grid-template-columns: repeat(3, 150px); }
+  .bento__card, .bento__card--wide { grid-column: auto; min-block-size: 300px; }
+  .mock--mcp { inset-inline-end: var(--bento-gutter); }
+  .bento__card--wide { min-block-size: 340px; }
+  .mcp__ask { inline-size: auto; inset-inline-start: 14px; }
+  .mcp__ask small { display: none; }
+  .team { inline-size: 150px; }
+  .team:nth-child(3) { display: none; }
 }
 
 /* Compact versions of the app's isometric scenes. */
