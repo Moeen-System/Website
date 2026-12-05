@@ -393,12 +393,14 @@ function markdownExport(page, locale) {
 // The docs host serves its own copy of the files its pages load, taken from the built site
 // (dist/), so production font handling carries over. Screenshots are copied as used.
 const SHARED = ['assets/docs.css', 'assets/screenshot_edges.css', 'assets/docs.js', 'assets/prefs.js', 'assets/arabic_font.css', 'assets/brand',
-  'assets/fonts', 'assets/thmanyah_web.js', 'assets/thmanyah_web.pack', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'apple_touch_icon.png'];
+  'assets/fonts', 'assets/thmanyah_web.js', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'apple_touch_icon.png'];
 async function copyAssets(root, out, order) {
   const shots = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].shots.map(shot => `assets/shots2/${shot}_${locale}_dark.png`))));
   // The IndexNow key file proves the docs host too (scripts/indexnow.mjs).
+  const listing = await readdir(root + 'dist/assets').catch(() => []);
+  const packs = listing.filter(name => /^thmanyah_web\.[0-9a-f]{12}\.pack$/.test(name)).map(name => 'assets/' + name);
   const keys = (await readdir(root + 'dist')).filter(name => /^[0-9a-f]{32}\.txt$/.test(name));
-  await Promise.all([...SHARED, ...keys, ...shots].map(async file => {
+  await Promise.all([...SHARED, ...packs, ...keys, ...shots].map(async file => {
     if (await exists(root + 'dist/' + file)) await cp(root + 'dist/' + file, `${out}/${file}`, { recursive: true });
   }));
 }

@@ -191,7 +191,16 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 .app-icon { display: block; flex: none; border-radius: 22%; }
 .nav__logo .app-icon { block-size: 28px; inline-size: 28px; }
 .wordmark { display: inline-flex; align-items: center; }
-.wordmark svg { display: block; flex: none; }
+.wordmark svg { display: block; flex: none; overflow: visible; }
+/* The docs hero fills its outlined wordmark from the right on hover. Here it runs backwards:
+   the filled name in the navigation and footer gives way to its outline from the left. */
+.wordmark__outline { fill: none; clip-path: inset(0 100% 0 0); }
+.wordmark__fill, .wordmark__outline { transition: clip-path .8s var(--ease); }
+@media (hover: hover) {
+  .nav__logo:hover .wordmark__fill, .site-footer__brand:hover .wordmark__fill { clip-path: inset(0 0 0 100%); }
+  .nav__logo:hover .wordmark__outline, .site-footer__brand:hover .wordmark__outline { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) { .wordmark__fill, .wordmark__outline { transition-duration: .01s; } }
 .wordmark__ar { block-size: 22px; inline-size: 54.6px; }
 .wordmark__en { block-size: 15px; inline-size: 43.6px; }
 html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: none; }
@@ -444,91 +453,65 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   gap: 16px 24px;
   margin-block-end: clamp(20px, 3vw, 32px);
 }
-.platform-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1px;
-  padding-block: 1px;
-  background: var(--line);
+/* Bento: five cards, two wide on top and three below. Each holds a small, readable piece of the
+   app drawn in HTML so it stays sharp, follows the theme and switches language with the page. */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.bento__card {
+  --bento-gutter: clamp(18px, 2.4vw, 26px);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr; grid-column: span 2; min-inline-size: 0; min-block-size: 330px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--sunken);
 }
-.platform-tile {
-  --tile-gutter: clamp(16px, 3vw, 32px);
-  --art-height: clamp(200px, 22vw, 265px);
-  display: grid;
-  grid-template-rows: auto 1fr;
-  grid-column: span 5;
-  min-inline-size: 0;
-  background: var(--bg);
+.bento__card--wide { grid-column: span 3; min-block-size: 360px; }
+/* Dotted arcs from the top corner and a light dusting of points, as in the brand's line art. */
+.bento__card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url(/assets/bento_arcs.svg) right -60px top -60px / 340px no-repeat;
+  opacity: .55;
 }
-.platform-tile--tasks, .platform-tile--audit { grid-column: span 7; }
-.platform-tile > header { padding: 22px var(--tile-gutter) 0; }
-.platform-tile h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-[data-density="compact"] .platform-tile h3 { font-size: 16px; }
-.platform-tile p { max-inline-size: 42ch; margin-block-start: 6px; color: var(--muted); }
-.platform-tile__art {
-  position: relative;
-  align-self: end;
-  block-size: var(--art-height);
-  min-inline-size: 0;
-  overflow: hidden;
+:dir(rtl) .bento__card::before { background-position: left -60px top -60px; transform: scaleX(-1); }
+[data-theme="dark"] .bento__card::before { filter: invert(1); opacity: .28; }
+.bento__head { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: var(--bento-gutter) var(--bento-gutter) 18px; }
+.bento__head h3 { max-inline-size: 34ch; font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+.bento__head h3 b { color: var(--ink); font-weight: 500; }
+.bento__go {
+  flex: none; display: grid; place-items: center; inline-size: 30px; block-size: 30px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink-2); box-shadow: var(--shadow);
+  transition: transform .25s var(--ease), border-color .2s var(--ease);
 }
-.platform-tile__art--tasks {
-  background: radial-gradient(ellipse at 65% 60%, var(--brand-soft), transparent 70%);
+.bento__go .i { transform: rotate(-45deg); }
+:dir(rtl) .bento__go .i { transform: scaleX(-1) rotate(-45deg); }
+.bento__card:hover .bento__go { transform: translate(2px, -2px); border-color: var(--line-2); }
+:dir(rtl) .bento__card:hover .bento__go { transform: translate(-2px, -2px); }
+.bento__stage { position: relative; min-block-size: 0; }
+
+/* A real screenshot of the app, framed like a window, anchored to the bottom and cut off by the
+   card edge. Each image keeps its own scale (--w) so the text stays readable, and the start side,
+   where the content begins, is always the side that shows. */
+.shot {
+  position: absolute; inset-block: 0 -8px; inset-inline: var(--bento-gutter); overflow: hidden;
+  display: flex; justify-content: flex-start; align-items: flex-start;
+  border: 1px solid var(--line); border-radius: 12px 12px 0 0; border-block-end: 0; background: var(--bg);
+  box-shadow: var(--shadow-lg); transition: transform .5s var(--ease);
 }
-:dir(rtl) .platform-tile__art--tasks {
-  background: radial-gradient(ellipse at 35% 60%, var(--brand-soft), transparent 70%);
+.shot--end { align-items: flex-end; }
+.shot--fit { inset-inline-end: auto; inline-size: min(var(--w), calc(100% - 2 * var(--bento-gutter))); }
+.shot img { flex: none; display: block; inline-size: max(var(--w), 100%); max-inline-size: none; block-size: auto; }
+.bento__card:hover .shot { transform: translateY(-6px); }
+.bento kbd {
+  display: inline-grid; place-items: center; min-inline-size: 22px; padding: 1px 6px; direction: ltr;
+  border: 1px solid var(--line-2); border-block-end-width: 2px; border-radius: 6px; background: var(--bg);
+  color: var(--ink); font: 500 12px/1.5 var(--mono);
 }
-.platform-tile__board {
-  position: absolute;
-  inset-block-start: 24px;
-  inset-inline-start: var(--tile-gutter);
-  inline-size: 79%;
-  border-radius: 10px;
-  opacity: .46;
-  mask-image: radial-gradient(ellipse at 15% 5%, #000 16%, transparent 75%);
+@media (prefers-reduced-motion: reduce) { .shot, .bento__go { transition: none; } .bento__card:hover .shot { transform: none; } }
+@media (max-width: 960px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento__card, .bento__card--wide { grid-column: span 1; min-block-size: 320px; }
+  .bento__card--wide { grid-column: 1 / -1; }
 }
-:dir(rtl) .platform-tile__board {
-  mask-image: radial-gradient(ellipse at 85% 5%, #000 16%, transparent 75%);
-}
-.platform-tile__progress {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block-start: 50%;
-  inline-size: min(96%, 480px);
-  transform: translateY(-43%);
-}
-.platform-tile__art--flow {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at center, var(--sunken), transparent 73%);
-}
-.platform-tile__art--flow img { inline-size: min(100%, 440px); max-block-size: 100%; object-fit: contain; }
-.platform-tile__art--audit {
-  background: radial-gradient(ellipse at center, var(--sunken), transparent 74%);
-}
-.platform-tile__log {
-  --log-fade: to right;
-  position: absolute;
-  inset-block: clamp(24px, 4vw, 48px) 0;
-  inset-inline: var(--tile-gutter);
-  overflow: hidden;
-  border-radius: 10px;
-  mask-image: linear-gradient(#000 52%, transparent 95%),
-    linear-gradient(var(--log-fade), #000 78%, transparent 100%);
-  mask-composite: intersect;
-}
-:dir(rtl) .platform-tile__log { --log-fade: to left; }
-.platform-tile__log img { inline-size: 100%; transform: translateY(-56%); }
-@media (max-width: 760px) {
-  .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .platform-tile { grid-column: span 1; }
-}
-@media (max-width: 560px) {
-  .platform-grid { grid-template-columns: minmax(0, 1fr); }
-  .platform-tile { --art-height: clamp(170px, 53vw, 230px); }
-  .platform-tile__art--audit { block-size: clamp(144px, 46vw, 195px); }
-  .platform-tile__log { inset-block-start: 24px; }
-  .platform-tile__log img { inline-size: 120%; max-inline-size: none; }
+@media (max-width: 600px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento__card, .bento__card--wide { grid-column: auto; min-block-size: 320px; }
 }
 
 /* Compact versions of the app's isometric scenes. */
@@ -1012,19 +995,31 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   .work-detail + .work-detail { border-inline-start: 0; border-block-start: 1px solid var(--line); }
 }
 
-/* Motion is inside each principle graphic. The art frame and its text stay in place. */
-.principle__art [data-motion] {
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  transition: transform .55s var(--ease), opacity .45s var(--ease);
-}
+/* Each principle graphic has its own hover, tied to what it says. The frame and text stay put.
+   Globe: a lens under the pointer (landing.js). Rings: a sweep clears open issues.
+   Chart: the line redraws release by release. Log: dotted steps turn solid in turn. */
+.principle__art [data-sweep] { opacity: 0; transform-box: view-box; transform-origin: 50% 50%; }
+.principle__art [data-ping] { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.principle__art [data-bug] > circle:first-child { transform-box: fill-box; transform-origin: center; transition: transform .3s var(--ease), opacity .3s var(--ease); }
+.principle__art [data-globe] circle { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease), fill-opacity .35s var(--ease); }
+.principle__art [data-log] line { transition: stroke-dasharray .5s var(--ease) calc(var(--i) * 60ms), stroke-opacity .5s var(--ease) calc(var(--i) * 60ms); }
+.principle__art [data-log] circle { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .35s var(--ease) calc(var(--i) * 60ms + 200ms); }
+.principle__art [data-node] { transform-box: fill-box; transform-origin: center; }
+@keyframes principle-sweep { from { opacity: 1; transform: rotate(0deg); } 90% { opacity: 1; } to { opacity: 0; transform: rotate(360deg); } }
+@keyframes principle-clear { 0% { transform: scale(1); } 40% { transform: scale(1.8); } 100% { transform: scale(0); opacity: 0; } }
+@keyframes principle-ping { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(4); } }
+@keyframes principle-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes principle-land { from { transform: scale(0); } 70% { transform: scale(1.4); } to { transform: scale(1); } }
+@keyframes principle-fill { from { opacity: 0; } to { opacity: 1; } }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .principle:hover [data-motion="globe"] { transform: rotate(-12deg); }
-  .principle:hover [data-motion="orbit"] { transform: rotate(30deg); }
-  .principle:hover [data-motion="ring"] { transform: scale(.92); opacity: .65; }
-  .principle:hover [data-motion="log"]:nth-child(odd) { transform: translateX(14px); opacity: .68; }
-  .principle:hover [data-motion="log"]:nth-child(even) { transform: translateX(-12px); }
-  .principle:hover [data-motion="chart"] { transform: translateY(-7px); }
+  .principle:hover [data-sweep] { animation: principle-sweep 1.8s linear forwards; }
+  .principle:hover [data-bug] > circle:first-child { animation: principle-clear .45s var(--ease) var(--at) forwards; }
+  .principle:hover [data-ping] { animation: principle-ping .7s var(--ease) var(--at) forwards; }
+  .principle:hover [data-route] { stroke-dasharray: 1; animation: principle-draw 1.1s var(--ease) both; }
+  .principle:hover [data-node] { animation: principle-land .35s var(--ease) calc(.15s + var(--i) * .14s) both; }
+  .principle:hover [data-area] { animation: principle-fill .5s var(--ease) .9s both; }
+  .principle:hover [data-log] line { stroke-dasharray: 400 0; stroke-opacity: 1; }
+  .principle:hover [data-log] circle { transform: scale(1); }
 }
 
 /* One square grid shares the page rails. The portrait and quote share a merged area. */
@@ -1052,7 +1047,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 }
 .feedback__panel {
   grid-column: 3 / -3;
-  min-block-size: calc(var(--feedback-cell) * 7);
+  min-block-size: calc(var(--feedback-cell) * 7 + 1px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
   align-items: center;
@@ -1060,6 +1055,10 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   padding: clamp(20px, 3vw, 42px);
   background: var(--brand);
   box-shadow: inset 0 0 0 1px var(--feedback-line);
+  /* The grid draws each line just after a cell boundary, so the panel reaches 1px further right
+     and down to put its own edge on those lines instead of beside them. */
+  margin-right: -1px;
+  margin-bottom: -1px;
 }
 .feedback__person {
   display: grid;
@@ -1176,6 +1175,14 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .footer-group a, .site-footer__base a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
 .footer-group a:hover, .site-footer__base a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-group a.footer-featured {
+  display: inline-flex; align-items: center; gap: 7px; margin-block-start: 4px; padding: 4px 12px 4px 10px; white-space: nowrap;
+  border-radius: 999px; color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent);
+  font-weight: 500; transition: background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.footer-group a.footer-featured::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+.footer-group a.footer-featured:hover { text-decoration: none; background: color-mix(in srgb, var(--brand) 16%, var(--brand-soft)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent); }
+[data-theme="dark"] .footer-group a.footer-featured { color: #8db4ff; }
 .footer-group .upcoming-list { align-self: stretch; color: var(--muted); display: grid; gap: 9px; }
 .site-footer__base { border-block-start: 1px solid var(--line); padding-block-start: 20px; font-size: 13px; color: var(--muted); }
 .site-footer__base > div { column-gap: 16px; }

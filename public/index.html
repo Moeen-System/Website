@@ -325,51 +325,57 @@
     <div class="seam" data-seam="dots" aria-hidden="true"></div>
     <div class="wrap">
       <header class="platform-head reveal">
-        <h2 id="platform-title" data-i18n="platform_title">كيف ينتقل العمل بين أدوات دير</h2>
+        <h2 id="platform-title" data-i18n="platform_title">تفاصيل داخل دير توفّر وقت فريقك</h2>
         <a class="btn btn--solid btn--lg" href="https://app.deerapp.co/signup">
           <span data-i18n="cta">جرّب دير</span>
           <span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span>
         </a>
       </header>
-      <div class="platform-grid reveal">
-        <article class="platform-tile platform-tile--tasks">
-          <header>
-            <h3><a class="link" href="#work-planning"><span data-i18n="platform_tasks">ما الذي بقي قبل الإطلاق؟</span><svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
-            <p data-i18n="platform_tasks_copy">تابع مراجعة قائمة الإطلاق على اللوحة لتعرف ما اكتمل وما يزال قيد التنفيذ.</p>
+      <div class="bento reveal">
+        <article class="bento__card bento__card--wide bento__card--mcp">
+          <header class="bento__head">
+            <h3><b>MCP</b> <span data-i18n="bt_mcp_b">يربط Claude وChatGPT وغيرهما بدير، بالصلاحية التي تختارها لكل اتصال</span></h3>
+            <a class="bento__go" href="/docs/connect/mcp/" aria-label="دليل MCP" data-i18n-label="bt_mcp_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
-          <figure class="platform-tile__art platform-tile__art--tasks">
-            <img class="platform-tile__board" width="1520" height="920" data-shot="board" src="/assets/shots2/board_ar_light.png" alt="" loading="lazy">
-            <img class="platform-tile__progress" width="1200" height="750" data-shot="mod_tasks" src="/assets/shots2/mod_tasks_ar_light.png" alt="مهمة في ثلاث مراحل على لوحة دير" data-i18n-alt="work_detail_alt_0_0" loading="lazy">
-          </figure>
+          <div class="bento__stage">
+            <div class="shot" style="--w:600px"><img width="660" height="258" data-shot="bento_mcp" src="/assets/shots2/bento_mcp_ar_light.png" alt="اتصالات MCP في إعدادات دير، ولكل اتصال صلاحياته" data-i18n-alt="bt_mcp_alt" loading="lazy"></div>
+          </div>
         </article>
-        <article class="platform-tile platform-tile--chat">
-          <header>
-            <h3><a class="link" href="#work-conversations"><span data-i18n="platform_chat">تكليف واضح من حديث الفريق</span><svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
-            <p data-i18n="platform_chat_copy">يتولّى عمر المراجعة في القناة. يسجّل AI المهمة ويُسندها إليه.</p>
+        <article class="bento__card bento__card--wide bento__card--teams">
+          <header class="bento__head">
+            <h3><b data-i18n="bt_teams_a">الفرق</b> <span data-i18n="bt_teams_b">لكل فريق رمز مهامه وأعضاؤه وقناته</span></h3>
+            <a class="bento__go" href="/docs/admin/members_and_teams/" aria-label="دليل الأعضاء والفرق" data-i18n-label="bt_teams_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
-          <figure class="platform-tile__art platform-tile__art--flow">
-            <img width="1200" height="750" data-shot="mod_chat" src="/assets/shots2/mod_chat_ar_light.png" alt="نقاش في قناة المنتج يتضمّن ردًا من AI" data-i18n-alt="work_detail_alt_1_0" loading="lazy">
-          </figure>
+          <div class="bento__stage">
+            <div class="shot shot--fit" style="--w:400px"><img width="392" height="429" data-shot="bento_teams" src="/assets/shots2/bento_teams_ar_light.png" alt="صفحة فريق في دير برمز المهام والأعضاء والقناة" data-i18n-alt="bt_teams_alt" loading="lazy"></div>
+          </div>
         </article>
-        <article class="platform-tile platform-tile--mail">
-          <header>
-            <h3><span data-i18n="platform_mail">تابع عرض الاشتراك</span> <em class="pill" data-i18n="preview">معاينة</em></h3>
-            <p data-i18n="platform_mail_copy">أبقِ الملاحظات وملف العرض في الرسالة، وسجّل الرد المطلوب مهمةً مستقلة.</p>
+        <article class="bento__card bento__card--palette">
+          <header class="bento__head">
+            <h3><b><kbd>Ctrl</kbd> <kbd>K</kbd></b> <span data-i18n="bt_k_b">للبحث والانتقال وتنفيذ أي إجراء من لوحة المفاتيح</span></h3>
+            <a class="bento__go" href="/docs/resources/keyboard_shortcuts/" aria-label="اختصارات لوحة المفاتيح" data-i18n-label="bt_keys_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
-          <figure class="platform-tile__art platform-tile__art--flow">
-            <img width="1200" height="750" data-shot="mod_mail" src="/assets/shots2/mod_mail_ar_light.png" alt="رسالة بريد يتصل بها إجراء إنشاء مهمة" data-i18n-alt="work_detail_alt_1_1" loading="lazy">
-          </figure>
+          <div class="bento__stage">
+            <div class="shot" style="--w:490px"><img width="574" height="460" data-shot="bento_palette" src="/assets/shots2/bento_palette_ar_light.png" alt="لوحة البحث والإجراءات في دير" data-i18n-alt="bt_k_alt" loading="lazy"></div>
+          </div>
         </article>
-        <article class="platform-tile platform-tile--audit">
-          <header>
-            <h3><a class="link" href="#security"><span data-i18n="platform_audit">اعرف من غيّر اللوحة</span><svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
-            <p data-i18n="platform_audit_copy">إذا تبدّل المسؤول عن مهمة أو تغيّرت حالتها، يبيّن السجل ما تغيّر ومن غيّره.</p>
+        <article class="bento__card bento__card--undo">
+          <header class="bento__head">
+            <h3><b><kbd>Ctrl</kbd> <kbd>Z</kbd></b> <span data-i18n="bt_z_b">يتراجع عن آخر تغيير، في أي مكان داخل دير</span></h3>
+            <a class="bento__go" href="/docs/get_started/navigation/#undo" aria-label="التراجع عن التغييرات" data-i18n-label="bt_undo_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
-          <figure class="platform-tile__art platform-tile__art--audit">
-            <div class="platform-tile__log">
-              <img width="1520" height="960" data-shot="audit" src="/assets/shots2/audit_ar_light.png" alt="سجل التدقيق في دير" data-i18n-alt="audit_alt" loading="lazy">
-            </div>
-          </figure>
+          <div class="bento__stage">
+            <div class="shot shot--end" style="--w:360px"><img width="501" height="360" data-shot="bento_undo" src="/assets/shots2/bento_undo_ar_light.png" alt="قائمة المهام في دير وأسفلها شريط التراجع بعد حذف مهمة" data-i18n-alt="bt_z_alt" loading="lazy"></div>
+          </div>
+        </article>
+        <article class="bento__card bento__card--rules">
+          <header class="bento__head">
+            <h3><b data-i18n="bt_rules_a">المالك يقرّر</b> <span data-i18n="bt_rules_b">من يحذف، ومن يصدّر، ومن يعدّل عمل غيره</span></h3>
+            <a class="bento__go" href="/docs/admin/roles_and_permissions/" aria-label="الأدوار والصلاحيات" data-i18n-label="bt_rules_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </header>
+          <div class="bento__stage">
+            <div class="shot" style="--w:440px"><img width="515" height="416" data-shot="bento_rules" src="/assets/shots2/bento_rules_ar_light.png" alt="قواعد الميزات في إعدادات الأدوار والصلاحيات" data-i18n-alt="bt_rules_alt" loading="lazy"></div>
+          </div>
         </article>
       </div>
     </div>
@@ -514,12 +520,12 @@
       <span class="eyebrow" data-i18n="dl_label">سطح المكتب والويب</span>
       <h2 data-i18n="desktop_title" id="download-title">نزّل دير.</h2>
       <p class="lead" data-i18n="desktop_intro">متاح لأجهزة macOS وWindows، وفي المتصفح.</p>
-      <a class="btn btn--solid btn--lg" data-dl="mac" href="https://github.com/Moeen-System/Downloads/releases" data-i18n="dl_mac_cta">نزّل نسخة macOS</a>
-      <a class="btn btn--solid btn--lg" data-dl="win" href="https://github.com/Moeen-System/Downloads/releases" data-i18n="dl_win_cta" hidden>نزّل نسخة Windows</a>
+      <a class="btn btn--solid btn--lg" data-dl="mac" href="https://app.deerapp.co/download/mac" data-i18n="dl_mac_cta">نزّل نسخة macOS</a>
+      <a class="btn btn--solid btn--lg" data-dl="win" href="https://app.deerapp.co/download/windows" data-i18n="dl_win_cta" hidden>نزّل نسخة Windows</a>
       <a class="btn btn--solid btn--lg" data-dl="web" href="https://app.deerapp.co/" data-i18n="dl_web_cta" hidden>افتح دير في المتصفح</a>
       <p class="download__also">
-        <a data-dl-also="mac" href="https://github.com/Moeen-System/Downloads/releases" data-i18n="dl_mac" hidden>macOS لأجهزة Apple silicon</a>
-        <a data-dl-also="win" href="https://github.com/Moeen-System/Downloads/releases" data-i18n="dl_win">Windows 64 بت</a>
+        <a data-dl-also="mac" href="https://app.deerapp.co/download/mac" data-i18n="dl_mac" hidden>macOS لأجهزة Apple silicon</a>
+        <a data-dl-also="win" href="https://app.deerapp.co/download/windows" data-i18n="dl_win">Windows 64 بت</a>
         <a data-dl-also="web" href="https://app.deerapp.co/" data-i18n="dl_web_cta">افتح دير في المتصفح</a>
       </p>
       <div class="dock" data-dock aria-hidden="true">

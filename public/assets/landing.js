@@ -253,5 +253,29 @@ for (const image of document.querySelectorAll('[data-principle-art]')) {
     graphic.setAttribute('aria-hidden', 'true');
     graphic.setAttribute('focusable', 'false');
     image.replaceWith(graphic);
+    if (graphic.querySelector('[data-globe]')) lens(graphic);
   }).catch(() => {});
+}
+
+// The globe's hover: dots near the pointer grow and brighten, as if seen through a lens.
+function lens(graphic) {
+  if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+  const card = graphic.closest('.principle') ?? graphic;
+  const dots = [...graphic.querySelectorAll('[data-globe] circle')].map(dot => ({ dot, x: +dot.getAttribute('cx'), y: +dot.getAttribute('cy'), base: +dot.getAttribute('fill-opacity') }));
+  let frame = 0, point = null;
+  const paint = () => {
+    frame = 0;
+    for (const { dot, x, y, base } of dots) {
+      const near = point ? Math.exp(-((x - point.x) ** 2 + (y - point.y) ** 2) / (2 * 34 ** 2)) : 0;
+      dot.style.transform = near > .02 ? `scale(${(1 + near * 2.2).toFixed(2)})` : '';
+      dot.style.fillOpacity = near > .02 ? String(Math.min(1, base + near * .8)) : '';
+    }
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(paint); };
+  card.addEventListener('pointermove', event => {
+    const box = graphic.getBoundingClientRect(), view = graphic.viewBox.baseVal;
+    point = { x: view.x + ((event.clientX - box.left) / box.width) * view.width, y: view.y + ((event.clientY - box.top) / box.height) * view.height };
+    queue();
+  });
+  card.addEventListener('pointerleave', () => { point = null; queue(); });
 }
