@@ -1,3 +1,5 @@
+import { isoPose } from './iso/iso_motion.js';
+
 const ui = {
   ar: { language: 'Switch to English', dark: 'التبديل إلى المظهر الداكن', light: 'التبديل إلى المظهر الفاتح' },
   en: { language: 'التبديل إلى العربية', dark: 'Switch to dark theme', light: 'Switch to light theme' },
@@ -130,6 +132,38 @@ export function initNavigation() {
     });
   }
 
+  // A menu scene turns to face the reader while its tile is hovered or focused, as in the app.
+  function turnOnHover(svg) {
+    const scene = svg.dataset.isoIllustration, group = svg.querySelector(':scope > g');
+    const tile = svg.closest('.tile');
+    if (!scene || !group || !tile) return;
+    const [x, y, width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
+    tile.isoMotion?.abort();
+    tile.isoMotion = new AbortController();
+    const { signal } = tile.isoMotion;
+    let k = 0, frame = 0;
+    const paint = value => {
+      const pose = isoPose(scene, value, { x, y, width, height });
+      if (pose) { group.innerHTML = pose.markup; group.setAttribute('transform', pose.transform); }
+    };
+    const go = to => {
+      cancelAnimationFrame(frame);
+      if (still.matches) return;
+      const from = k, start = performance.now(), span = 650 * Math.abs(to - from);
+      const step = now => {
+        const t = span ? Math.min(1, (now - start) / span) : 1;
+        k = from + (to - from) * (1 - (1 - t) ** 4);
+        paint(k);
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    tile.addEventListener('pointerenter', () => go(1), { signal });
+    tile.addEventListener('pointerleave', () => { if (!tile.matches(':focus-visible')) go(0); }, { signal });
+    tile.addEventListener('focus', () => go(1), { signal });
+    tile.addEventListener('blur', () => go(0), { signal });
+  }
+
   const assets = new Map();
   const art = [...mega.querySelectorAll('img[data-light]')].map(image => ({ image, slot: image.parentElement }));
   let artTheme;
@@ -154,6 +188,7 @@ export function initNavigation() {
           svg.setAttribute('focusable', 'false');
         }
         slot.replaceChildren(svg ?? image);
+        if (svg) turnOnHover(svg);
       });
     }
   }
