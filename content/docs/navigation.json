@@ -34,14 +34,16 @@
         "chat",
         "meetings",
         "mail",
+        "docs",
         "files",
         "people",
         "crm",
+        "engineering",
         "reminders"
       ],
       "description": {
-        "ar": "المهام والمحادثات والاجتماعات والبريد والملفات، وكيف يرتبط بعضها ببعض.",
-        "en": "Tasks, chat, meetings, mail and files, and how they connect."
+        "ar": "المهام والمحادثات والاجتماعات والبريد والمستندات والملفات، وكيف يرتبط بعضها ببعض.",
+        "en": "Tasks, chat, meetings, mail, docs and files, and how they connect."
       }
     },
     {
