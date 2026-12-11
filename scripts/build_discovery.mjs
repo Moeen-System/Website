@@ -72,8 +72,8 @@ const dollarsAr = cents => {
 };
 
 const SUMMARY = {
-  en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, teams, meetings, mail, files, CRM and people live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
-  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والفرق والاجتماعات والبريد والملفات والعملاء، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
+  en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, teams, meetings, mail, docs, files, CRM, human resources and engineering live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
+  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والفرق والاجتماعات والبريد والمستندات والملفات والعملاء والموارد البشرية والهندسة، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
 };
 
 const HYBRID = {

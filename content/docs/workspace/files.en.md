@@ -51,8 +51,10 @@ Open **All files**, a folder or a team's **Files** tab. Everything you upload ta
 In **All files**, outside any folder, choose **Private** or **Workspace** from **Upload visibility**. It starts on **Private**.
 
 #### Upload
-Select **Upload files** and pick one or more files, or drag files onto the page or onto a specific folder.
+Select **Upload files** and pick one or more files, or drag files onto the page or onto a specific folder. To upload a whole folder with its subfolders, select **Upload folder** or drag the folder in.
 :::
+
+A folder keeps its structure as it is. If a folder with the same name already exists in that place, the upload adds to it. While a folder or large files upload, a spinner shows how many files are in.
 
 Files accepts any file type. It keeps the file exactly as you uploaded it and returns the same file when you download it.
 
@@ -120,7 +122,9 @@ Files is available on every plan. Your workspace plan sets the upload and storag
 | Plus | 25 MB | 5 GB per seat |
 | Pro | 50 MB | 10 GB per seat |
 
-If the workspace reaches its storage limit, you can permanently delete unneeded files from Trash to make room. See [Plans and billing](/docs/admin/billing/#file-storage).
+**Settings**, **Storage** shows how much of the plan's storage is used and how much you uploaded. Owners and admins also see usage **By member** and **By kind**, and the **Largest files** with a way to delete them. Storage shows **Storage is almost full.** at 80 percent. When it is full, new uploads stop until you delete files or get more space.
+
+If the workspace reaches its storage limit, you can permanently delete unneeded files from Trash to make room. Deleted files count until they are deleted for good. See [Plans and billing](/docs/admin/billing/#file-storage).
 
 Using files in AI answers through the [knowledge base](/docs/ai/knowledge_base/) requires Pro. AI can read only the files you can open.
 

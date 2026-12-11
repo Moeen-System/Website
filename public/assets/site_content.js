@@ -193,13 +193,17 @@ const upcomingUseCases = [
   [pair('المشتريات', 'Procurement'), 'approvals'],
 ];
 
-export const upcomingModules = [
-  ...upcomingUseCases.map(([name]) => name),
-  pair('المستندات', 'Documents'),
+// Modules that are not in the App yet. Documents, Engineering and the
+// Human resources pages shipped in 0.54.0-beta.1.
+export const plannedModules = [
   pair('الجداول', 'Spreadsheets'),
   pair('العروض', 'Presentations'),
-  pair('الهندسة', 'Engineering'),
   pair('الأتمتة', 'Automations'),
+];
+
+export const upcomingModules = [
+  ...upcomingUseCases.map(([name]) => name).filter(name => name.en !== 'Human resources'),
+  ...plannedModules,
 ];
 
 export const navigation = [

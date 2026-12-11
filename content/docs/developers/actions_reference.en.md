@@ -40,6 +40,15 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 | `tasks.purge` | Deletes a task from trash for good. | Destructive | Members |
 | `tasks.save_view` | Saves a personal task view. | Write | Everyone |
 | `tasks.delete_view` | Removes a saved task view. | Write | Everyone |
+| `tasks.add_subtask` | Adds a subtask. | Write | Members |
+| `tasks.remove_subtask` | Removes a subtask. | Write | Members |
+| `tasks.log_time` | Logs time on a task. | Write | **Time tracking** rule: Members |
+| `tasks.delete_time` | Deletes a time entry. Others' entries follow the **Edit other people's time** rule. | Write | Members |
+| `tasks.start_timer` | Starts your timer on a task. | Write | **Time tracking** rule: Members |
+| `tasks.stop_timer` | Stops your timer and logs the time. | Write | Members |
+| `tasks.save_template` | Saves a task as a workspace template. | Write | **Task templates** rule: Members |
+| `tasks.delete_template` | Deletes a template. Its creator, admins and the owner only. | Write | Members |
+| `tasks.list_templates` | Lists the templates you can see. | Read | Everyone |
 
 ## Teams {#teams}
 
@@ -80,6 +89,10 @@ Teams keep the `projects` id for compatibility.
 | `chat.reminder_update` | Edits a reminder. | Write | Members |
 | `chat.reminder_snooze` | Snoozes a reminder. | Write | Members |
 | `chat.reminder_cancel` | Cancels a reminder. | Write | Members |
+| `chat.routine_create` | Schedules a recurring request that AI runs for you. AI proposals always need your approval. | Write | **AI routines** rule: Members |
+| `chat.memory_save` | Saves a note for AI to remember in your private conversations. | Write | **AI memory** rule |
+| `chat.memory_list` | Lists your AI memory notes. | Read | Everyone |
+| `chat.memory_delete` | Deletes one of your AI memory notes. | Write | Members |
 
 ## AI and AI agents {#ai}
 
@@ -111,17 +124,52 @@ Using AI needs a plan that includes AI.
 | `meetings.join_call` | Prepares your connection to a channel call. | External | Everyone |
 | `meetings.call_presence` | Saves your call connection status. | Write | Everyone |
 | `meetings.leave_call` | Leaves a call. | Write | Everyone |
+| `meetings.save_booking_link` | Creates or edits a booking link that people outside the workspace can use. | External | **Booking links** rule: Members. Team links: Admins |
+| `meetings.delete_booking_link` | Deletes a booking link. Its maker or an admin. | Write | Members |
+| `meetings.restore_booking_link` | Restores a deleted booking link. | Write | Members |
+| `meetings.cancel_booking` | Cancels a booked meeting and emails the guest. The host, the link's maker or an admin. | Destructive | Members |
 
 ## Mail {#mail}
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
 | `mail.sync` | Refreshes mail from your connected account. | Read | Members |
+| `mail.read_message` | Loads a message's body and attachments when you open it. | Read | Members |
 | `mail.refresh_message` | Fetches the original content of a message. | Read | Members |
+| `mail.search` | Searches your whole Gmail or Outlook mailbox. | Read | Members |
 | `mail.list_attachments` | Lists a message's attachments. | Read | Members |
 | `mail.download_attachment` | Downloads an attachment from your mail. | Read | Members |
 | `mail.update` | Marks, stars or moves a message in your mail account. | External | Members |
-| `mail.send` | Sends a message or saves a draft from your connected account. | External | Members |
+| `mail.send` | Sends a message, schedules it for later, or saves a draft from your connected account. | External | Members |
+| `mail.set_scheduled` | Changes the time of a scheduled message or cancels it. | Write | Members |
+| `mail.snooze` | Snoozes a conversation until a time. Gmail and Outlook are not changed. | Write | Members |
+| `mail.set_sender_focus` | Moves a sender to Focus or Other, for you only. | Write | Members |
+| `mail.unsubscribe` | Unsubscribes from a mailing list through the sender's own link or address. | External | Members |
+
+## Docs {#docs}
+
+Each doc also checks your role on it: reader, commenter, editor or owner. See [Docs](/docs/workspace/docs/).
+
+| Action | What it does | Risk | Who |
+| --- | --- | --- | --- |
+| `docs.list` | Lists the docs you can open, with search. | Read | Everyone |
+| `docs.get` | Reads a doc's title, Markdown text, place and your role. | Read | Everyone |
+| `docs.versions` | Lists a doc's saved versions. | Read | Everyone |
+| `docs.version` | Reads one saved version. | Read | Everyone |
+| `docs.comments` | Lists a doc's comments and replies. | Read | Everyone |
+| `docs.activity` | Lists who created, moved, shared and commented on a doc. | Read | Everyone |
+| `docs.presence` | Marks you as present in a doc and lists who else is. | Read | Everyone |
+| `docs.create` | Creates a doc or a page inside a doc. | Write | Members. The workspace home follows the **Publish to the workspace home** rule. |
+| `docs.update` | Edits a doc's title, icon or text, with a revision check. | Write | Members |
+| `docs.move` | Moves a doc and its pages. The owner only. | Write | Members |
+| `docs.share` | Changes a doc's audience role and individual roles. The owner only. | Write | Members |
+| `docs.archive` | Archives a doc and its pages. Others' docs follow the **Archive other people's docs** rule. | Destructive | Members |
+| `docs.restore` | Restores an archived doc. | Write | Members |
+| `docs.delete` | Deletes an archived doc for good, with its versions and comments. | Destructive | **Delete docs for good** rule: Members |
+| `docs.restore_version` | Brings back an earlier version. | Write | Members |
+| `docs.pin`, `docs.unpin` | Pins or unpins a doc in your sidebar. | Write | Everyone |
+| `docs.comment` | Adds a comment or a reply. Needs commenter access. | Write | Everyone |
+| `docs.edit_comment`, `docs.resolve_comment`, `docs.delete_comment`, `docs.restore_comment` | Edits, resolves, deletes or restores a comment. | Write | Everyone |
 
 ## Files {#files}
 
@@ -165,16 +213,45 @@ Rules marked in the table are owner choices with these defaults. See [Feature ru
 | `crm.import_records` | Imports rows into a table, skipping or updating duplicates. | Write | **Import data** rule: Members |
 | `crm.save_view` | Saves a view's filters, sorts and layout, personal or shared. | Write | Members |
 | `crm.delete_view` | Deletes a saved view. | Write | Members |
+| `crm.capture_from_mail` | Adds the people and companies your team emails. Also runs after each mail sync. | Write | **Contacts from email** rule: Off |
+| `crm.discard_mail_contacts` | Archives records a capture added that nobody changed. | Write | Members |
+| `crm.set_mail_sharing` | Turns contacts from your own mail on or off. | Write | Members |
+| `crm.share_email`, `crm.unshare_email` | Shows one of your emails on a record to the team, or stops sharing it. | Write | Members |
 
 ## People {#people}
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
 | `hr.request_leave` | Submits a leave request for review. | Write | Members |
-| `hr.decide_leave` | Approves or rejects a pending leave request. A current manager or a People editor only. | Write | Members |
-| `hr.save_employee` | Saves employment details for a member. | Write | Admins |
+| `hr.cancel_leave` | Cancels your pending leave request. | Write | Members |
+| `hr.decide_leave` | Approves or rejects a pending leave request. The direct manager, or the **Decide leave outside own team** rule. | Write | Members |
+| `hr.reopen_leave` | Returns a decided request to pending. | Write | Members |
+| `hr.save_employee` | Saves employment details for a member. | Write | **Edit employee records** rule: Admins |
+| `hr.save_compensation` | Saves a person's standing monthly pay. | Write | **See salaries** rule: Admins |
+| `hr.create_payroll_run` | Creates a month's payroll run from standing pay. | Write | **Prepare payroll** rule: Admins |
+| `hr.update_payslip` | Changes the amounts or note on a payslip. | Write | **Prepare payroll** rule: Admins |
+| `hr.set_payroll_status` | Sends a run for review, approves it, returns it to draft or marks it paid. Marking paid has no undo. | Write | **Prepare payroll** and **Approve and pay payroll** rules |
+| `hr.delete_payroll_run` | Deletes a draft payroll run. | Destructive | **Prepare payroll** rule: Admins |
 | `hr.save_payroll` | Saves payroll amounts for a period. | Write | Admins |
 | `hr.read_payroll` | Reads or exports payroll for a period. Recorded in the audit log. | Read | Admins |
+| `hr.save_job`, `hr.set_job_status`, `hr.remove_job` | Creates, edits, publishes, pauses, closes or removes a job. | Write | **Manage job openings** rule: Admins |
+| `hr.add_candidate`, `hr.move_candidate`, `hr.remove_candidate` | Adds, moves or removes a candidate. | Write | **Move candidates between stages** rule: Members |
+| `hr.schedule_interview`, `hr.set_interview_status` | Schedules an interview, or marks it done or cancelled. | Write | Members |
+| `hr.add_scorecard`, `hr.remove_scorecard` | Adds or removes your scorecard. | Write | Members |
+
+## Engineering {#engineering}
+
+Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/workspace/engineering/).
+
+| Action | What it does | Risk | Who |
+| --- | --- | --- | --- |
+| `engineering.connect_source` | Connects your GitHub or GitLab account as the workspace source. | External | **Connect GitHub or GitLab** rule: Admins |
+| `engineering.disconnect_source` | Disconnects the Git provider. | Write | **Connect GitHub or GitLab** rule: Admins |
+| `engineering.sync` | Reads repositories, pull requests and pipelines from the provider. | Read | Members |
+| `engineering.merge_pull` | Merges a pull request on the provider. | External | **Merge pull requests** rule: Members |
+| `engineering.close_pull`, `engineering.reopen_pull` | Closes or reopens a pull request on the provider. | Write | Members |
+| `engineering.link_task` | Links a pull request to a task. | Write | Members |
+| `engineering.rerun_pipeline`, `engineering.cancel_pipeline` | Re-runs or cancels a pipeline on the provider. | Write | **Run and cancel pipelines** rule: Members |
 
 ## Profile and notifications {#profile}
 
@@ -203,6 +280,10 @@ Rules marked in the table are owner choices with these defaults. See [Feature ru
 | `integrations.confirm_connection` | Verifies a new app connection is yours. | Write | Members |
 | `integrations.tools` | Lists a connected app's tools. | Read | Members |
 | `integrations.run_tool` | Queues an app tool run with your account. | External | Members |
+| `integrations.disconnect` | Disconnects one of your accounts and removes the mail and calendar copies Deer saved. | Destructive | Members |
+| `integrations.request` | Asks the Deer team to add an app or system. | Write | **Request an integration** rule: Members |
+| `integrations.withdraw_request` | Withdraws your request while it is new. | Write | Members |
+| `integrations.list_requests` | Lists integration requests. Owners and admins see all of them. | Read | Members |
 
 ## MCP {#mcp}
 
@@ -210,7 +291,7 @@ Admins hold MCP access unless the owner restricts it.
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `mcp.create_client` | Creates an MCP connection under your identity, with task read or read and write access. | Write | Admins |
+| `mcp.create_client` | Creates an MCP connection under your identity, with task read or read and write access, and optional docs access. | Write | Admins |
 | `mcp.set_client_status` | Revokes an MCP connection and its token immediately. | Destructive | Admins |
 | `mcp.resolve_approval` | Approves or rejects a client's request. The connection owner only. | Write | Admins |
 
@@ -224,6 +305,9 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.remove_member` | Removes a member and their private data. Only the owner can remove admins. | Destructive | Admins |
 | `settings.set_permission` | Changes a role or member permission for a module. | Write | Admins |
 | `settings.set_rule` | Changes a feature rule. Only the owner can. | Write | Owner |
+| `settings.set_module` | Turns a module on or off. Its content is kept. | Write | Admins |
+| `settings.set_page` | Shows or hides a page inside a module. | Write | Admins |
+| `settings.storage_get` | Reads storage usage. Owners and admins also see it by member, by kind and the largest files. | Read | Members |
 | `settings.security_update` | Requires two-step verification for every member, or stops requiring it. | Write | Admins |
 | `settings.region_update` | Saves the time zone, week start, Hijri dates and numerals. | Write | Admins |
 | `settings.currency_get` | Reads the price display currency. | Read | Members |
@@ -252,7 +336,9 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.accept_invitation` | Accepts an invitation sent to your email. | Write | Your account |
 | `inbox.read_invitations` | Marks your invitations read. | Write | Your account |
 | `profiles.finish_onboarding` | Records that account setup is complete. | Write | Your account |
-| `settings.delete_account` | Deletes your account and private data in every workspace. | Destructive | Your account |
+| `settings.account_deletion_options` | Lists the workspaces you own and who can take each one over. | Read | Your account |
+| `settings.delete_account` | Ends your sessions and deletes your account and private data in every workspace after 30 days. Each workspace you own is deleted or handed to another member. | Destructive | Your account |
+| `settings.cancel_account_deletion` | Keeps your account during the 30 days. | Write | Your account |
 
 ## Public {#public}
 
@@ -262,6 +348,6 @@ Admins hold MCP access unless the owner restricts it.
 
 :::cards
 - [The hybrid model](/docs/developers/hybrid_model/) Actors, permissions, risk and approvals.
-- [MCP tools](/docs/connect/mcp_tools/) The task actions available to MCP clients.
+- [MCP tools](/docs/connect/mcp_tools/) The task and docs actions available to MCP clients.
 - [Roles and permissions](/docs/admin/roles_and_permissions/) Change who can run what.
 :::

@@ -13,6 +13,8 @@ Actions shows changes to work you can open:
 - Changes other people make to tasks and teams you can see: a new task, an edit, a status change, a new assignee, a comment, a completed subtask or a deletion.
 - Work that AI or an MCP client did on your behalf. These entries carry the AI or MCP mark, so you can always tell them apart from a person's work.
 - Updates to meetings on your calendar, including meetings from a connected calendar.
+- Changes to docs you can open: a new doc, an edit, a move, a share, an archive or a comment.
+- Leave requests and decisions that concern you, and reminders you set.
 - Invitations to join another workspace, sent to your email address.
 
 Your own changes do not appear. Chat messages, mentions and replies stay in [Chat](/docs/workspace/chat/).
@@ -27,14 +29,16 @@ Select the record header to open the record and mark the whole group read. Selec
 
 ## Filter the feed {#filter}
 
-Use the tabs at the top of the page:
+Use the tabs at the top of the page. Actions opens on **For you**.
 
 | Tab | What it shows |
 | --- | --- |
+| **For you** | What is waiting on you: unread updates, approvals you can decide, and unread conversations in your Mail **Focus** inbox. Opening an email here takes you to Mail and marks it read, which you can undo. |
 | **All** | Everything in Actions. |
 | **Unread** | Only what you have not read, with a count. |
 | **Tasks** | Updates about tasks and teams. |
 | **Meetings** | Updates about meetings. |
+| **Docs** | Updates about docs. |
 | **Approvals** | Pending AI and MCP requests you can decide. |
 | **Workspace invitations** | Invitations to join other workspaces, with a count. |
 
@@ -42,6 +46,7 @@ Use the tabs at the top of the page:
 
 - Hover a group or an entry and select **Mark as read**.
 - Select **Mark all read** to clear everything at once.
+- Use the keyboard: <kbd>J</kbd> and <kbd>K</kbd> move through the list, <kbd>Enter</kbd> opens the selected item and <kbd>E</kbd> marks it done.
 
 Read state is saved to your account in this workspace, so it follows you to the desktop app and other browsers.
 

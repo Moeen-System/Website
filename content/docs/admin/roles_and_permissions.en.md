@@ -32,6 +32,7 @@ Each module grants one of four levels: **Admin**, **Read & write**, **Read** or 
 | Files | Admin | Admin | Read & write | Read |
 | Directory | Admin | Admin | Read & write | Read |
 | People | Admin | Admin | Read | Hidden |
+| Engineering | Admin | Admin | Read & write | Hidden |
 | Skills | Admin | Admin | Read & write | Hidden |
 | Integrations | Admin | Admin | Read & write | Hidden |
 | MCP | Admin | Admin | Hidden | Hidden |
@@ -42,6 +43,18 @@ Members only read **People** by default because it holds sensitive employment re
 
 > [!NOTE]
 > Your own preferences, such as **My account**, **Security & sign-in**, **Appearance & language** and **Notifications**, are personal settings. Every role can change their own. Members and guests can also view **Plans** and **AI control and usage**.
+
+Docs follows the same pattern without its own row: members read and write, and guests read only the docs shared with them. See [Docs](/docs/workspace/docs/#share).
+
+## Modules and pages {#modules-and-access}
+
+**Settings**, **Modules & access** lets owners and admins shape the workspace for the team:
+
+- Turn on the modules the team needs and turn off the rest. A module that is off leaves the sidebar, and its content is kept until you turn it back on.
+- Hide individual pages inside a module.
+- Choose who sees each module, with the same access levels as above.
+
+A module that Deer itself has paused shows **Turned off by Deer**.
 
 ## What only the owner can do {#owner-controls}
 
@@ -109,6 +122,28 @@ Module access decides whether someone can open a module and edit in it. Feature 
 | CRM | **Tables and columns** | Admins and owner |
 | CRM | **Import data** | Members, admins and owner |
 | CRM | **Export data** | Members, admins and owner |
+| Tasks | **Time tracking** | On |
+| Tasks | **Edit other people's time** | Admins and owner |
+| Tasks | **Export time** | Members, admins and owner |
+| Tasks | **Task templates** | Members, admins and owner |
+| Meetings | **Booking links** | Members, admins and owner |
+| Meetings | **Team booking links** | Admins and owner |
+| Chat | **AI memory** | On |
+| Chat | **AI routines** | Members, admins and owner |
+| Docs | **Publish to the workspace home** | Members, admins and owner |
+| Docs | **Archive other people's docs** | Admins and owner |
+| Docs | **Delete docs for good** | Members, admins and owner |
+| Docs | **Download docs** | Members, admins and owner |
+| CRM | **Contacts from email** | Off |
+| Integrations | **Request an integration** | Members, admins and owner |
+| People | **Edit employee records**, **See salaries**, **Prepare payroll**, **Decide leave outside own team**, **Manage job openings**, **See expected salaries of candidates**, **Export people data** | Admins and owner |
+| People | **Approve and pay payroll** | Owner |
+| People | **A second person approves payroll** | On |
+| People | **Move candidates between stages** | Members, admins and owner |
+| Engineering | **Connect GitHub or GitLab and configure repositories**, **Deploy to production** | Admins and owner |
+| Engineering | **Merge pull requests**, **Run and cancel pipelines**, **Deploy to staging and previews** | Members, admins and owner |
+| Engineering | **Authors merge their own pull requests** | On |
+| Engineering | **Merge without meeting requirements** | Owner |
 
 A rule names the least senior role allowed. Higher roles are always allowed too. The rules apply to the interface, AI and MCP alike, and Deer hides the controls a person is not allowed to use.
 

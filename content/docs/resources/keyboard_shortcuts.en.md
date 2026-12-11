@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-description: Every keyboard shortcut Deer supports today, and how to change the four global ones.
+description: Every keyboard shortcut Deer supports today, including two-key shortcuts to move between modules, and how to change the four global ones.
 nav: Keyboard shortcuts
 ---
 
@@ -38,6 +38,53 @@ Select **Save shortcuts** in Settings, or **Save** in **Help and shortcuts**. **
 Your shortcuts are saved to your account and apply in every Deer window, including the desktop app.
 
 A shortcut must use <kbd>⌘</kbd> or <kbd>Alt</kbd> with another key, or be a function key from <kbd>F1</kbd> to <kbd>F12</kbd>. Each shortcut must be different. Deer does not accept common editing, window and browser shortcuts, such as <kbd>⌘</kbd> with <kbd>C</kbd>, <kbd>V</kbd>, <kbd>X</kbd>, <kbd>A</kbd>, <kbd>Z</kbd>, <kbd>Q</kbd>, <kbd>W</kbd>, <kbd>R</kbd>, <kbd>L</kbd>, <kbd>T</kbd> or <kbd>N</kbd>.
+
+## Go to a page or start something {#key-sequences}
+
+Press two keys one after the other, not together: <kbd>G</kbd> then a letter goes to a module, and <kbd>N</kbd> then a letter starts something new. These keys match by position, so they also work with an Arabic keyboard layout. They do not fire while you type in a field, in a dialog or in a menu. Press <kbd>Esc</kbd> to leave a text box first. After you press <kbd>G</kbd> or <kbd>N</kbd>, Deer shows the letters you can press next.
+
+| Keys | Goes to |
+| --- | --- |
+| <kbd>G</kbd> <kbd>H</kbd> | Home |
+| <kbd>G</kbd> <kbd>I</kbd> | Actions |
+| <kbd>G</kbd> <kbd>C</kbd> | Chat |
+| <kbd>G</kbd> <kbd>M</kbd> | Mail |
+| <kbd>G</kbd> <kbd>T</kbd> | Tasks |
+| <kbd>G</kbd> <kbd>P</kbd> | Teams |
+| <kbd>G</kbd> <kbd>R</kbd> | Meetings |
+| <kbd>G</kbd> <kbd>D</kbd> | Files |
+| <kbd>G</kbd> <kbd>U</kbd> | CRM |
+| <kbd>G</kbd> <kbd>E</kbd> | People |
+| <kbd>G</kbd> <kbd>A</kbd> | AI agents |
+| <kbd>G</kbd> <kbd>S</kbd> | Settings |
+
+| Keys | Starts |
+| --- | --- |
+| <kbd>N</kbd> <kbd>T</kbd> | **Create task** |
+| <kbd>N</kbd> <kbd>M</kbd> | **Send email** |
+| <kbd>N</kbd> <kbd>C</kbd> | **Create channel** |
+| <kbd>N</kbd> <kbd>P</kbd> | **Create team** |
+| <kbd>N</kbd> <kbd>R</kbd> | **Schedule meeting** |
+
+You see only the modules and actions you are allowed to use. <kbd>/</kbd> opens search, except in Mail, where it searches your mail.
+
+## Item lists {#lists}
+
+In [Actions](/docs/workspace/actions/), <kbd>J</kbd> and <kbd>K</kbd> move through the list, <kbd>Enter</kbd> opens the selected item and <kbd>E</kbd> marks it done.
+
+## Mail {#mail}
+
+| Shortcut | What it does |
+| --- | --- |
+| <kbd>J</kbd> / <kbd>K</kbd> | Next or previous conversation. |
+| <kbd>E</kbd> | Archive. |
+| <kbd>#</kbd> | Move to trash. |
+| <kbd>S</kbd> | Star. |
+| <kbd>U</kbd> | Mark as unread. |
+| <kbd>R</kbd> / <kbd>A</kbd> / <kbd>F</kbd> | Reply, reply all, forward. |
+| <kbd>C</kbd> | Compose. |
+| <kbd>X</kbd> | Select conversation. |
+| <kbd>/</kbd> | Search mail. |
 
 ## Command palette {#command-palette}
 
@@ -101,4 +148,4 @@ Directions follow the interface: in Arabic, the side of the sidebar that grows i
 The desktop app uses the same shortcuts. On macOS, closing the window hides Deer, and <kbd>⌘</kbd> <kbd>Q</kbd> quits it fully. See [Desktop app](/docs/get_started/desktop_app/).
 
 > [!NOTE]
-> Deer does not yet have single-key shortcuts for moving between modules or changing a task's status. Use the command palette for both.
+> Deer does not yet have a shortcut for changing a task's status. Use the task panel or the command palette.
