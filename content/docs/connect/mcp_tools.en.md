@@ -10,7 +10,7 @@ Each MCP tool is a Deer action, and the tool name is the action id, for example 
 
 `tools/list` returns only the tools the connection may use right now. A tool appears when both of these allow it:
 
-- the connection's scope: `tasks:read` or `tasks:write`, and
+- the connection's scope: `tasks:read` or `tasks:write`, and `docs:read` or `docs:write` when the connection has Docs access, and
 - the current permissions of the person who created the connection.
 
 Each tool also carries standard MCP annotations: `readOnlyHint` is `true` for `tasks.list`, `destructiveHint` is `true` for `tasks.delete`, and `openWorldHint` is `false` for all of them because they only touch your workspace.
@@ -29,6 +29,22 @@ Each tool also carries standard MCP annotations: `readOnlyHint` is `true` for `t
 | `tasks.delete` | Moves a task to trash. | `tasks:write` | Destructive | Always |
 
 A connection with **Read** access sees `tasks.list` only. **Read & write** includes all eight.
+
+### Docs tools {#docs-tools}
+
+These appear when the connection has **Docs access**. Each tool works only on docs the connection's owner can open, with their role on each doc.
+
+| Tool | What it does | Scope | Risk | Approval |
+| --- | --- | --- | --- | --- |
+| `docs.list` | Lists docs you can open, newest edit first. Filter by `location` (`personal`, `project`, `workspace`, `shared` or `all`), `project`, `parent` or `search`. | `docs:read` | Read | No |
+| `docs.get` | Reads one doc: title, full Markdown text, where it lives, its pages and your role. | `docs:read` | Read | No |
+| `docs.versions` | Lists a doc's saved versions, newest first, without their text. | `docs:read` | Read | No |
+| `docs.version` | Reads the title and Markdown text of one version. | `docs:read` | Read | No |
+| `docs.comments` | Lists a doc's comments and replies, with the passage each one is about. | `docs:read` | Read | No |
+| `docs.comment` | Adds a comment, or a reply when `parent` is a comment id. `quote` is the passage it is about. Needs commenter access. | `docs:read` | Write | No |
+| `docs.create` | Creates a doc from Markdown `body` in a `location`, or a page inside `parent`. | `docs:write` | Write | No |
+| `docs.update` | Changes a doc's title, emoji or Markdown body. `body` replaces the whole text, so read the doc first. Pass `base`, the revision you read, to refuse the change if someone saved in between. | `docs:write` | Write | No |
+| `docs.restore_version` | Returns a doc to a saved version. The current text stays in history. | `docs:write` | Write | No |
 
 ## Identifiers {#identifiers}
 
