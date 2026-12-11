@@ -50,7 +50,7 @@ Deer is in a cloud beta. Your work is saved in the cloud and shared with your wo
 | **Integrations** | Connect the apps your team already uses. |
 | **MCP** | Let external AI clients work in Deer with permissions you set. |
 
-Some areas are not available yet. Automations, documents, spreadsheets, presentations and finance are on the [roadmap](/roadmap/) {{badge:Soon}}. Native apps for iOS and Android are also planned {{badge:Soon}}. A [desktop app](/docs/get_started/desktop_app/) for macOS and Windows is available now.
+Some areas are not available yet. Automations, spreadsheets, presentations and finance are on the [roadmap](/roadmap/) {{badge:Soon}}. On a phone, open Deer in the browser and add it to your Home Screen; native apps for iOS and Android are planned {{badge:Soon}}. A [desktop app](/docs/get_started/desktop_app/) for macOS and Windows is available now.
 
 > [!NOTE]
 > AI and the knowledge base need the Pro plan. Everything else in the table is available on every plan. See [Pricing](/pricing/).
