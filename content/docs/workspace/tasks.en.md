@@ -20,7 +20,7 @@ Select **Tasks** in the sidebar. The toolbar at the top holds everything that ch
 
 ## Choose a view {#views}
 
-The view switcher has four views. All of them show the same tasks, after your scope, search and filters.
+The view switcher has four views, and a fifth, **Time**, while time tracking is on. All of them show the same tasks, after your scope, search and filters.
 
 | View | What it shows |
 | --- | --- |
@@ -28,6 +28,7 @@ The view switcher has four views. All of them show the same tasks, after your sc
 | **Board** | One column per status. Drag a card to another column to change its status. |
 | **Calendar** | A month grid of tasks by due date. Overdue tasks are marked **Overdue**, and a counter shows how many tasks have no due date. Select a day number to create a task due that day. |
 | **Trash** | Deleted tasks, which you can restore or delete forever. |
+| **Time** | The time logged on tasks this week. Shown while time tracking is on. See [Track time](#track-time). |
 
 Tasks move through five statuses in this order: **Backlog**, **To do**, **In progress**, **In review** and **Done**.
 
@@ -43,6 +44,10 @@ Only **Title** is required. Leave **Team** empty to create a standalone task.
 #### Create it
 Deer gives the task its key. A new task starts in **To do** with **Medium** priority unless you choose otherwise.
 :::
+
+To start from a saved template instead, open the menu beside **New task** and choose **New task from template**. See [Task templates](#templates).
+
+You can also turn a chat message or an email into a task. In chat, choose **Turn into task** on the message. In Mail, choose **To task** above an open message. The task's panel shows the message under **Source**, and the message lists the tasks made from it, so each one links to the other.
 
 ### Task fields {#task-fields}
 
@@ -74,7 +79,43 @@ Change any property directly in the panel. Each change is saved as soon as you c
 - **Blocked by**. Choose up to 20 tasks this task waits for. A task cannot wait on itself, directly or through a chain. In the list, a lock marks a task that is **Waiting on other tasks**.
 - **Labels**. Type a label in **New label** and select **Add**.
 
-If a task has subtasks, the panel shows **Subtasks** with a progress bar. Tick a subtask to complete it.
+The panel shows **Subtasks** with a progress bar. Tick a subtask to complete it, type in **Add a subtask** to add one, or remove one you no longer need.
+
+A task made from a chat message or an email shows it under **Source**. Select it to open the original message.
+
+## Track time {#track-time}
+
+When time tracking is on, the task panel has a **Time** section.
+
+- **Log** time you already spent. Enter a **Duration** between 1 minute and 24 hours, such as `45m`, `1:30` or `1h 30m`, and an optional **Note**. Arabic units and digits work too.
+- **Start timer** while you work, then **Stop and log** when you finish, or **Discard** the timer. You can run one timer at a time. To start another, stop the one running on the other task first.
+- Mark an entry **Billable** or **Non-billable**, and delete an entry you logged by mistake with **Delete entry**.
+
+The **Time** view in the view switcher shows a week of logged time. Move between weeks with **Previous week**, **This week** and **Next week**, switch between **My time** and **Everyone**, and group the week **By day** or **By team**. **Export CSV** downloads the entries.
+
+Owners decide how this works in [Roles and permissions](/docs/admin/roles_and_permissions/):
+
+| Rule | Default | What it decides |
+| --- | --- | --- |
+| **Time tracking** | On | Whether members can log time and run timers. When it is off, the panel shows **Time tracking is off**. |
+| **Edit other people's time** | Admins | Who can edit or delete time that someone else logged. Everyone can edit their own. |
+| **Export time** | Members | Who can download logged time as a CSV file for invoicing. |
+
+You see time logged on tasks you can open. Team totals follow the task's current team.
+
+## Task templates {#templates}
+
+A template keeps a task's title, description, priority, labels, assignees, team, repeat and subtasks, so you can start the same kind of task again in one click.
+
+:::steps
+#### Save a task as a template
+Open the task, open **More** and choose **Save as template**.
+
+#### Start a task from it
+Open the menu beside **New task** and choose **New task from template**, then pick the template. The new task gets the template's subtasks and labels, and a due date if the template sets one.
+:::
+
+The **Task templates** rule decides who can save templates for the workspace. Members can by default. The person who saved a template, and owners and admins, can delete it. A template saved with a team is visible only to people who can open that team.
 
 ## Comments and activity {#comments}
 
@@ -125,6 +166,15 @@ AI and MCP clients use the same task actions you do, with the same permission ch
 | `tasks.assign` | Assigns a task to one or more people, or nobody. | Write | Yes |
 | `tasks.add_comment` | Adds a comment and shares it in linked channels. | Write | Yes |
 | `tasks.set_subtask` | Completes or reopens a subtask. | Write | Yes |
+| `tasks.add_subtask` | Adds a subtask. | Write | No |
+| `tasks.remove_subtask` | Removes a subtask. | Write | No |
+| `tasks.log_time` | Logs time on a task. | Write | No |
+| `tasks.delete_time` | Deletes a time entry. | Write | No |
+| `tasks.start_timer` | Starts your timer on a task. | Write | No |
+| `tasks.stop_timer` | Stops your timer and logs the time. | Write | No |
+| `tasks.save_template` | Saves a task as a template. | Write | No |
+| `tasks.delete_template` | Deletes a template. | Write | No |
+| `tasks.list_templates` | Lists the templates you can see. | Read | No |
 | `tasks.delete` | Moves a task to trash for 30 days. | Destructive | Yes, with approval |
 | `tasks.restore` | Restores a task from trash. | Write | No |
 | `tasks.purge` | Deletes a task from trash forever. | Destructive | No |

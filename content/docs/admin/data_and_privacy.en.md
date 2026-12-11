@@ -83,23 +83,25 @@ Removing a member ends their membership and erases, in this workspace only: thei
 ### Delete your account {#delete-your-account}
 
 :::steps
-#### Handle workspaces you own
-You cannot delete an account that still owns a workspace. Delete each workspace you own first. Settings does not have a control to transfer ownership. If you need help handing a workspace to someone else, write to team@deerapp.co.
-
 #### Open My account
 Open **Settings**, then **My account**. Under **Irreversible actions**, find **Delete account** and select **Delete my account**.
 
 #### Read the scope and continue
 Read what will be erased, then select **Continue**.
 
+#### Choose for each workspace you own
+Under **Workspaces you own**, choose for each one whether it is deleted now with all its data, which also ends its subscription, or whether to **Transfer ownership** to another member, who becomes the **New owner**. A workspace where no other member can take over can only be deleted.
+
 #### Confirm
 Type your email address exactly as shown. If you sign in with a password, enter your **Current password**. If you sign in with Google, GitHub or Microsoft, sign in again first: Deer accepts the deletion only within five minutes of a fresh sign-in. Select **Delete permanently**.
 :::
 
+Your web and desktop sessions end at once, and your account and private data are deleted after 30 days. If you change your mind, sign in before then and choose **Keep my account**. After 30 days the account cannot be restored.
+
 Deleting your account:
 
 - Erases your private data in every workspace you belong to, and in workspaces you left earlier.
-- Signs you out on the web and in the desktop app, and revokes your app connections.
+- Signs you out on the web and in the desktop app, and revokes your app connections. Original mail and files at the provider are not deleted.
 - Keeps shared messages and files for your colleagues, with an anonymous former member as their author instead of your name.
 - Removes your reactions, your invitations and your audit events.
 
@@ -109,7 +111,9 @@ If you have not joined or created a workspace yet, you can also delete your acco
 
 Only the owner can delete a workspace. Open **Settings**, then **General**. Under **Irreversible actions**, select **Delete workspace**, read the scope, select **Continue**, type the workspace name exactly and select **Delete permanently**.
 
-Deleting a workspace erases every record in it: tasks, teams, channels, messages and reactions, uploaded files, memberships, invitations, app connections and the audit log. Deer disconnects every member from calls first. Member accounts and their other workspaces are not affected.
+Deleting a workspace erases every record in it: tasks, teams, channels, messages and reactions, uploaded files, memberships, invitations, app connections and the audit log, and ends its subscription. Deer disconnects every member from calls first. Member accounts and their other workspaces are not affected.
+
+If the only workspace you belong to is deleted, Deer tells you when you next sign in, and lets you create a new workspace or sign out.
 
 ## What deletion does not reach {#what-deletion-does-not-reach}
 

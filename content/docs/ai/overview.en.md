@@ -22,7 +22,7 @@ You can reach AI from several places. Each one starts a request with you as the 
 | **Ask AI** in a message's menu | Sends that message's text to your private AI conversation as a new request. |
 | An AI agent | Opens a conversation with an agent you or a teammate set up. See [AI agents](/docs/ai/agents/). |
 
-A private AI conversation is visible only to you. You can keep several conversations, and each one keeps its own history.
+A private AI conversation is visible only to you. You can keep several conversations, and each one keeps its own history. If your last conversation had no message for 15 minutes, **AI** starts a new one, and the earlier conversation stays in your chat list.
 
 ### Mention AI in a conversation {#mention-ai}
 
@@ -39,13 +39,28 @@ AI works only through Deer's own actions, the same ones people use. Every action
 | Tasks | Find tasks, create a task, change its status, assign it, comment on it. |
 | Teams | Look up a team, create one, update its members or details. |
 | Chat | Summarize a channel, send a message, create a channel, pin or react. |
-| Reminders | Create, list, edit, snooze or cancel your personal reminders. |
+| Reminders and routines | Create, list, edit, snooze or cancel your personal reminders and AI routines. |
+| Docs | Find and read docs, write a new doc, edit one or comment on it. |
 | Meetings | Check availability, schedule, reschedule or cancel a Deer meeting. |
 | Files | Find and read documents, create a text file, rename, move or share files. |
-| Skills | List skills and use one you ask for. |
+| Skills | Pick the skill that fits your request on its own, or use one you ask for. |
 | Workspace | Invite or remove members, update workspace details, if you are an admin. |
 
-When important details are missing, AI asks a short set of questions before it acts. A request such as "Make a meeting tomorrow" brings back questions about the time, length and who should attend, not an invented meeting. Answer in the same conversation and AI continues the request.
+When important details are missing, AI asks a short set of questions before it acts. A request such as "Make a meeting tomorrow" brings back questions about the time, length and who should attend, not an invented meeting. Answer in the same conversation and AI continues the request. In your private AI conversation, AI sometimes asks one question with two to four answers shown as buttons under its reply, so you can answer with a tap.
+
+## Routines {#routines}
+
+A routine is a request that AI runs for you on a schedule. Ask, for example, "every weekday at 8, summarize my overdue tasks", and approve the routine AI proposes. You can also choose **New AI routine** from the command palette.
+
+At each time, the request appears in your AI conversation marked **Scheduled routine**, AI answers it as if you had asked, and the reply notifies you. Changes still wait for your approval as usual. Manage routines like reminders: list them, change the time, snooze or cancel. Only you can change a routine's request.
+
+Each run uses the workspace's AI credits. Without an AI plan or credits, a run is skipped and the next one is kept. The **AI routines** rule in [Roles and permissions](/docs/admin/roles_and_permissions/) sets who may schedule them, and a person's routines stop when the rule no longer allows them. Routines need Deer's cloud service, and the demo does not run them.
+
+## Memory {#memory}
+
+Ask AI to remember something, such as "remember that I prefer short answers", and it keeps a note. AI uses your notes only in your private AI conversations, never in shared channels, and nobody else can see them.
+
+Review, add or delete your notes in **Settings**, **My account**, under **AI memory**. The workspace owner can turn the **AI memory** rule off. AI then stops saving and using notes, and you can still delete yours. Knowledge for the whole team belongs in the [knowledge base](/docs/ai/knowledge_base/).
 
 Meetings that AI schedules are Deer meetings. AI does not send calendar invitations to outside calendars or create meeting links.
 

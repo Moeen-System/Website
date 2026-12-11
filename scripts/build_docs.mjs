@@ -13,7 +13,7 @@ const LOCALES = ['ar', 'en'];
 const sectionIcons = { spark: 'rocket', grid: 'grid', bot: 'agents', plug: 'integrations', shield: 'shield', code: 'code', book: 'book' };
 const pageIcons = {
   introduction: 'book', quickstart: 'rocket', core_concepts: 'layers', navigation: 'command', desktop_app: 'monitor',
-  home: 'home', actions: 'inbox', tasks: 'tasks', projects: 'board', chat: 'chat', meetings: 'meetings', mail: 'mail', files: 'folder', people: 'users', reminders: 'bell',
+  home: 'home', actions: 'inbox', tasks: 'tasks', projects: 'board', chat: 'chat', meetings: 'meetings', mail: 'mail', docs: 'docs', files: 'folder', people: 'hr', crm: 'users', engineering: 'code', reminders: 'bell',
   overview: 'agents', agents: 'agents', skills: 'zap', knowledge_base: 'database', approvals: 'shield', usage: 'target',
   integrations: 'integrations', mcp: 'mcp', mcp_tools: 'braces',
   members_and_teams: 'users', roles_and_permissions: 'key', audit_log: 'audit', billing: 'card', data_and_privacy: 'database', security: 'lock',

@@ -34,6 +34,9 @@ Enter a **Client name** you will recognise later, for example the app and the de
 #### Choose the task access
 Under **Task access**, choose **Read** to let the client list tasks, or **Read & write** to let it create, edit, assign, comment on and delete tasks too.
 
+#### Choose the docs access
+Under **Docs access**, keep **No access**, or choose **Read** or **Read & write**. The client reads and writes only the docs you can open.
+
 #### Create it
 Select **Create connection**. Deer shows the **Client configuration** with a new access token.
 
@@ -148,6 +151,14 @@ Deer answers each request with a single JSON response. Protocol details are in t
 | --- | --- |
 | **Read** | `tasks.list` |
 | **Read & write** | `tasks.list`, `tasks.create`, `tasks.update`, `tasks.set_status`, `tasks.assign`, `tasks.add_comment`, `tasks.set_subtask`, `tasks.delete` |
+
+| Docs access | Tools the client sees |
+| --- | --- |
+| **No access** | None |
+| **Read** | `docs.list`, `docs.get`, `docs.versions`, `docs.version`, `docs.comments`, `docs.comment` |
+| **Read & write** | The read tools, plus `docs.create`, `docs.update` and `docs.restore_version` |
+
+Adding a comment needs commenter access to the doc, and editing needs editor access. Moving, sharing and archiving docs are not available to MCP.
 
 The client sees only the tasks you can see, including private teams you belong to. If your own permission changes, the tool list changes with it. Tasks a client creates or edits show its mark, so everyone can tell the change came from MCP.
 

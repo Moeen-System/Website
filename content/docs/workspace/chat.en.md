@@ -62,6 +62,8 @@ Type `@` to open the list of **People, skills, apps and records**:
 - `#` and a name links a channel.
 - `@` and a task key, such as `@APP-148`, links that task.
 
+The list groups what it finds into sections: people, files, teams, channels and tasks. You can mention a folder, and browse files one folder at a time.
+
 ## Ask AI in a conversation {#mention-ai}
 
 {{badge:Pro}} Type `@AI` in any channel or direct message to bring AI into the conversation. To ask a shared AI agent instead, mention its handle. Reply to an AI message to continue with the same agent.
@@ -100,6 +102,8 @@ Open a message's **More** menu:
 
 Hover a message and select **Turn into task**. The task form opens with the message text as the title, so you can add a team, assignees and a due date before you create it. See [Tasks](/docs/workspace/tasks/#create-a-task).
 
+The new task shows the message under **Source**, and the message lists the tasks made from it, so you can move between them.
+
 ## Delivery and read state {#delivery-and-read-state}
 
 **Sending.** The message box clears at once. A message that is still on its way shows dimmed, with **Sending…** or **Queued, will send automatically** when you are offline. Queued messages wait on your device, in order, and send when the connection returns, while Deer is open on that workspace. If a message fails, it shows **Not sent** with **Retry** and **Discard unsent**. Signing out removes unsent messages from the device.
@@ -112,7 +116,7 @@ Hover a message and select **Turn into task**. The task form opens with the mess
 
 ## Start a huddle {#huddles}
 
-Select **Huddle** in a channel header to start a quick audio call. When a huddle is running, the channel shows **Huddle in progress** with a **Join** button. See [Meetings](/docs/workspace/meetings/).
+Select **Huddle** in a channel header to start a quick audio call. When a huddle is running, the channel shows **Huddle in progress** with a **Join** button. Once you join, the call moves into a small floating box that stays with you on every page. See [Calls](/docs/workspace/meetings/#calls).
 
 ## Messages moved from Pumble {#moved-messages}
 

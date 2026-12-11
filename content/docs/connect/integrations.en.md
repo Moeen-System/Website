@@ -23,10 +23,13 @@ Open **Integrations** to see the **App directory**. Search by app or category, f
 | Google Calendar | Calendars & meetings | Powers [Meetings](/docs/workspace/meetings/): calendar sync, scheduling and Google Meet links. |
 | Outlook Calendar | Calendars & meetings | Powers [Meetings](/docs/workspace/meetings/): calendar sync, scheduling and Microsoft Teams links. |
 | Zoom | Calendars & meetings | Creates Zoom links when you schedule a meeting in Meetings. |
-| GitHub, Google Drive, Google Sheets, Google Docs, OneDrive, Calendly, Cal.com, Google Meet, Apple Calendar, Yahoo Calendar | Development, files and calendars | Account connection and app tools only. No dedicated Deer screen uses these connections yet. |
+| GitHub, GitLab | Development | Powers [Engineering](/docs/workspace/engineering/): repositories, pull requests and pipelines. |
+| Google Drive, Google Sheets, Google Docs, OneDrive, Calendly, Cal.com, Google Meet, Apple Calendar, Yahoo Calendar | Files and calendars | Account connection and app tools only. No dedicated Deer screen uses these connections yet. |
 
 > [!NOTE]
 > An app being listed does not mean it can be connected in your workspace today. Each app panel checks availability first. If it shows **Account connections are currently unavailable for this app.**, that app cannot be connected yet.
+
+Can't find the app you use, or have your own system? Select **Request an integration**, choose the **Request type** and describe what Deer should do with it, then **Send request**. Your requests and their status appear under **Integration requests** on the same page, and you can **Withdraw request** while it is new. Owners and admins see every request in the workspace.
 
 Calendar files are a separate path. You can import an iCalendar (ICS) file exported from Apple Calendar, Yahoo Calendar, Cal.com or any other calendar in Meetings, without connecting an account.
 
@@ -95,10 +98,9 @@ Deer never retries a tool automatically after an uncertain result. This prevents
 
 ## Disconnect an app {#disconnect}
 
-A **Disconnect** control for cloud connections is not available yet {{badge:Soon}}. See the [roadmap](/roadmap/). Until then:
+Open the app's panel in Integrations. It lists your connected accounts, each with **Disconnect**. Deer stops accessing the account and removes the mail and calendar copies it saved from it. Your mail and calendar at the provider are not touched.
 
-- Your connections are removed when you leave or are removed from the workspace, when you delete your account, or when the workspace is deleted.
-- You can withdraw Deer's access at any time from the security or connected apps settings of your account at the app's provider. Deer then can no longer read from or write to that account.
+Your connections are also removed when you leave or are removed from the workspace, when you delete your account, or when the workspace is deleted. You can also withdraw Deer's access from the security or connected apps settings of your account at the app's provider.
 
 ## AI, MCP and integrations {#ai-and-mcp}
 
@@ -120,6 +122,10 @@ Everything on this page runs through these actions, with the same permission che
 | `integrations.confirm_connection` | Verifies that the new app connection belongs to you. | Write | `integrations:write` |
 | `integrations.tools` | Lists the tools of a connected app. | Read | `integrations:read` |
 | `integrations.run_tool` | Queues one app tool run with your connected account. | External | `integrations:write` |
+| `integrations.disconnect` | Disconnects one of your connected accounts and removes what Deer saved from it. | Destructive | `integrations:write` |
+| `integrations.request` | Asks the Deer team to add an app or system. | Write | `integrations:read` |
+| `integrations.withdraw_request` | Withdraws your request while it is new. | Write | `integrations:read` |
+| `integrations.list_requests` | Lists integration requests: all of them for owners and admins, your own for others. | Read | `integrations:read` |
 
 :::cards
 - [Mail](/docs/workspace/mail/) Read and send mail from a connected Gmail or Outlook account.

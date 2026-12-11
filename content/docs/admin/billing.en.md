@@ -32,6 +32,8 @@ Owners and admins can also set a lower monthly token limit, choose an alert thre
 | Plus | 25 MB | 5 GB per seat |
 | Pro | 50 MB | 10 GB per seat |
 
+See how much is used, by whom and in which files in **Settings**, **Storage**. See [Files](/docs/workspace/files/#storage-limits).
+
 Paid storage grows with your seats: a Pro workspace with 5 seats can hold 50 GB. Free workspaces have 100 MB in total. The file size limit applies to each upload and to all attachments in one chat message combined. Task comment attachments retain a separate 10 MB total limit. If your workspace moves to a plan with less storage, your files stay and new uploads stop when you reach the new limit.
 
 Owners and admins of Plus and Pro workspaces can [move public channels from Pumble](/docs/admin/move_from_pumble/). Indexing files for AI requires Pro.

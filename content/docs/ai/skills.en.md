@@ -62,7 +62,9 @@ Shared [AI agents](/docs/ai/agents/) can only carry shared skills. This keeps yo
 
 ## Use a skill with AI {#use-a-skill}
 
-There are two ways to put a skill to work.
+You do not have to pick a skill. AI sees the names and descriptions of the skills you can use, and loads the one that fits your request on its own, up to two per request. The reply cites the skill it used. A clear description helps AI pick the right skill.
+
+You can also choose a skill yourself in two ways.
 
 ### Attach it to an agent {#attach-to-an-agent}
 

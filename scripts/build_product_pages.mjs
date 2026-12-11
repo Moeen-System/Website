@@ -2,7 +2,7 @@ import { comparisonPages } from '../public/assets/comparison_content.js';
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
-import { blogPosts, sitePages, upcomingModules } from '../public/assets/site_content.js';
+import { blogPosts, plannedModules, sitePages } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
 import { article, englishChrome, faqPage, lastModified, noindex, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
@@ -54,7 +54,7 @@ function cardVisual(page, locale, feed) {
     value: plan.monthly ? price(plan.monthly) : (ar ? 'مجاناً' : 'Free'),
     note: plan.monthly ? (ar ? 'لكل مقعد شهرياً' : 'per seat / month') : (ar ? `حتى ${plan.seats} مقاعد` : `Up to ${plan.seats} seats`),
   })) };
-  if (page === 'roadmap') return { type: 'blocks', kind: 'upcoming', label: ar ? 'قريباً' : 'Coming soon', items: upcomingModules.slice(8, 14).map(name => ({ title: name[locale] })) };
+  if (page === 'roadmap') return { type: 'blocks', kind: 'upcoming', label: ar ? 'قريباً' : 'Coming soon', items: plannedModules.map(name => ({ title: name[locale] })) };
   if (page === 'changelog' && feed?.releases?.length) return { type: 'blocks', kind: 'releases', items: feed.releases.slice(0, 3).map(release => ({
     title: release.version, note: release.changes?.[0]?.title?.[locale] ?? '', value: release.date,
   })) };
