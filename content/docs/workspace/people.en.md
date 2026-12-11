@@ -1,6 +1,6 @@
 ---
 title: People
-description: Keep your profile current, find colleagues, maintain employment records, request and decide leave, and keep a monthly payroll register.
+description: Keep your profile current, and run HR in People: employee records, standing pay, time off, payroll runs with payslips, and recruitment.
 nav: People
 ---
 
@@ -9,7 +9,7 @@ nav: People
 Deer has two places for people:
 
 - **Your profile** is how colleagues see you across the workspace: your name, photo, bio and location. Every member has one.
-- **People** is the HR module in the sidebar. It holds the employee directory, leave requests and the payroll register.
+- **People** is the HR module in the sidebar. It holds employee records, pay, time off, payroll runs and recruitment.
 
 Profiles open from anywhere a person appears. People is a module with its own permissions, because employment records are sensitive.
 
@@ -52,113 +52,146 @@ Open someone's profile from a mention, from **View profile** on a chat message o
 
 On someone else's profile, **Send message** opens a direct message with them. See [Chat](/docs/workspace/chat/).
 
+A profile opens in a side sheet beside the page you are on, so you do not lose your place. It shows the person's status, role, team and current tasks.
+
 ## The People module {#people-module}
 
-People has three views: **Directory**, **Leave** and **Payroll**. **Request leave** is always at the top of the page.
+People has five pages, listed under it in the sidebar: **Overview**, **Employees**, **Time off**, **Payroll** and **Recruitment**. **Request leave** is always at the top. Employees are workspace members: invite someone in Settings and they appear here.
 
-### Who can open it {#who-can-open-it}
+### Who can do what {#who-can-open-it}
 
-Access follows workspace roles. Owners and admins can change these defaults per role or per member in [Roles and permissions](/docs/admin/roles_and_permissions/).
+Access to People follows workspace roles, and owners and admins can change it per role or per member in [Roles and permissions](/docs/admin/roles_and_permissions/). On top of that, these rules decide the sensitive parts:
 
-| Role | Default access to People |
-| --- | --- |
-| Owner | Full access, including payroll. |
-| Admin | Full access, including payroll. |
-| Member | Read the directory, request leave, decide requests from people they manage. |
-| Guest | No access. People does not appear in the sidebar. |
+| Rule | Default | What it decides |
+| --- | --- | --- |
+| **Edit employee records** | Admins | Who can edit department, manager, contract and documents. |
+| **See salaries** | Admins | Who can see other people's pay. Everyone always sees their own. |
+| **Prepare payroll** | Admins | Who can create a payroll run, change its amounts and send it for review. |
+| **Approve and pay payroll** | Owner | Who can approve a run and record it as paid. |
+| **A second person approves payroll** | On | Stops the person who prepared a run from approving it themselves. |
+| **Decide leave outside own team** | Admins | Who can decide leave for people they do not manage. A direct manager always decides for their team. |
+| **Manage job openings** | Admins | Who can open, edit and close jobs. |
+| **Move candidates between stages** | Members | Who can add, move and reject candidates. A job's hiring manager and recruiter always can. |
+| **See expected salaries of candidates** | Admins | Who can see the salary a candidate asks for. |
+| **Export people data** | Admins | Who can download the employee directory and payroll sheets. |
 
-## Employee directory {#employee-directory}
+Guests have no access to People by default.
 
-**Directory** lists every member of the workspace. Use **Find an employee…** to filter by name. The table shows each person's **Department**, **Manager**, **Location**, **Contract**, **Status**, **Start date** and **Leave balance**.
+## Overview {#overview-page}
 
-A leave balance is visible only to people who can edit employee records, to the employee and to their manager. Everyone else sees a dash.
+**Overview** collects what needs you today: **Needs your decision** for leave and payroll waiting on you, people **Out today**, probation periods that have ended, **Headcount**, **People by department**, **Contract types**, **Net payroll this month** if you can see pay, and the **Hiring funnel** with **Open jobs** and **Interviews this week**.
 
-If you can invite members, **Invite member** appears on this view. See [Members and teams](/docs/admin/members_and_teams/).
+## Employees {#employee-directory}
+
+**Employees** lists every member as a **Directory** or an **Org chart**. Use **Find an employee…** to filter by name. Select a person to open their record, with **Details**, **Pay**, **Time off**, **Documents** and **History**.
 
 ### Edit an employee record {#edit-an-employee-record}
 
-People with write access to People (owners and admins by default) see an edit button on each row, **Edit employee record**. It opens **Save employee record** with these fields:
+People who pass **Edit employee records** see **Edit all fields** on a record:
 
 | Field | Values |
 | --- | --- |
-| **Department** | Free text, up to 100 characters. |
-| **Location** | Free text, up to 100 characters. |
+| **Title**, **Department**, **Location**, **Grade** | Free text. |
 | **Manager** | Another workspace member. A person cannot manage themselves, and Deer rejects a manager chain that loops back. |
 | **Contract** | **Full-time**, **Part-time** or **Contractor**. |
 | **Status** | **Active**, **On leave** or **Probation**. |
 | **Start date** | A date. |
-| **Leave balance in days** | A whole number from 0 to 366. |
+| **Annual leave balance** | A whole number of days from 0 to 366. |
+| **Documents** | Employment contract, national ID, passport, residency permit or certificate, each with an expiry date. Expired documents are marked **Expired**. |
 
-The manager you set here decides that person's leave requests.
+The manager you set here decides that person's leave requests. **Export CSV** downloads the directory for people who pass **Export people data**.
 
-> [!IMPORTANT]
-> Deer does not update these fields for you. Approving leave does not change **Status** to **On leave** or reduce **Leave balance**. Update the record yourself.
+### Standing pay {#standing-pay}
 
-## Leave {#leave}
+**Pay** holds a person's monthly pay: base pay and allowances such as housing and transport, in the workspace currency. Choose **Add pay** or **Edit pay**. Standing pay fills every new payroll run, so you enter it once. The person sees their own pay, and others see it only when **See salaries** allows them. Everyone else sees **Pay is hidden from you**.
 
-**Leave** shows two counts at the top: **Awaiting your decision** and **Out today**. Below them are **Requests awaiting approval** and **History**.
+## Time off {#leave}
 
-You see your own requests and the requests you are allowed to decide. You do not see other people's requests.
+**Time off** shows **Requests**, **Balances** and the **Team calendar**.
 
 ### Request leave {#request-leave}
 
 :::steps
 #### Choose Request leave
-The button is at the top of every People view.
+The button is at the top of every People page.
 
 #### Fill in the request
-Pick a **Leave type**: **Annual**, **Sick**, **Unpaid** or **Hajj**. Set **From** and **To**, and add an optional **Note** of up to 500 characters.
+Pick a type: **Annual**, **Sick**, **Unpaid** or **Hajj**. Set the dates, and add an optional note of up to 500 characters.
 
 #### Submit
-The request is saved as **Pending** and appears for your manager and for People editors under **Requests awaiting approval**.
+The request is saved as pending and appears for your manager under **Requests awaiting approval**. You get a notice when it is decided.
 :::
 
-Deer counts every calendar day from **From** to **To**, including both ends and weekends. A request can be 1 to 366 days long, and it cannot overlap one of your requests that is pending or approved.
+Deer counts every calendar day from the first date to the last, including both ends and weekends. A request can be 1 to 366 days long, and it cannot overlap one of your requests that is pending or approved. You can **Cancel request** while it is pending.
 
 ### Decide a request {#decide-a-request}
 
-A request can be decided by the employee's assigned manager, or by anyone with write access to People. Nobody can decide their own request.
+A request is decided by the employee's direct manager, or by people who pass **Decide leave outside own team**. Nobody decides their own request. Choose **Approve** or **Reject**. The decision notifies the employee. A decided request can be reopened, which can be undone.
 
-Choose **Approve** or **Reject** on the request. The decision is final: a decided request moves to **History** with the status **Approved** or **Rejected** and cannot be decided again.
+**Balances** shows each person's annual leave taken and left. The **Team calendar** shows who is out over the coming days, with requests still awaiting approval shown faded.
 
 ## Payroll {#payroll}
 
-**Payroll** is a monthly register of amounts you enter. It is available only to owners and admins who also hold admin access to People. Others see **Payroll is available to owners and admins**.
+Payroll runs prepare each month's pay from standing pay, let a second person check it, and record the payment.
 
 :::steps
-#### Pick the month
-Set **Payroll month**.
+#### Create a run
+Choose **New payroll run** and pick the **Month** and **Pay date**. Deer fills a payslip for every person on payroll from their standing pay.
 
-#### Show the register
-Choose **Show payroll** to load that month's records. Choose **Hide payroll** to hide the amounts again.
+#### Adjust payslips
+Click any amount to change it, such as overtime, a bonus, social insurance, absence or a loan instalment, and add a **Note on the payslip** to explain why. Highlighted amounts differ from last month.
 
-#### Add or edit a record
-Choose **Add payroll record**, or the edit button on a row. Pick the **Employee**, a **Currency** (USD, SAR, JOD or AED), and enter **Base pay**, **Allowances** and **Deductions**.
+#### Send for review
+Choose **Send for review**. While **A second person approves payroll** is on, someone other than the preparer must approve it. **Back to draft** returns it for changes.
+
+#### Approve and mark as paid
+Choose **Approve run**, make the bank transfer, then choose **Mark as paid**. Deer records the payment and does not move money. Marking a run as paid cannot be undone.
 :::
 
-Deer calculates **Net pay** as base pay plus allowances minus deductions. Deductions cannot exceed base pay plus allowances. One person has one record per month, so saving again replaces it.
-
-**Export CSV** downloads the month's register with the employee, currency, base pay, allowances, deductions and net pay.
+A run moves through **Draft**, **In review**, **Approved** and **Paid**. A draft can be deleted with **Delete draft**. **Export CSV** downloads a run's payslips. Everyone can open **My payslips** to see their own.
 
 > [!WARNING]
-> Every view and export of payroll is recorded in the [audit log](/docs/admin/audit_log/) under your name. Amounts stay hidden until you choose **Show payroll**.
+> Payroll in Deer is a record. It does not pay anyone, calculate tax, or produce bank files. Every view and export of payroll is recorded in the [audit log](/docs/admin/audit_log/).
 
-Payroll in Deer is a record. It does not pay anyone, calculate tax or social insurance, or produce bank files or payslips.
+## Recruitment {#recruitment}
+
+**Recruitment** follows candidates from application to hire.
+
+- **Jobs.** Choose **New job**, set its hiring manager and recruiter, then **Publish job** to start taking candidates. A job is **Draft**, **Open**, **Paused** or **Closed**.
+- **Candidates.** **Add candidate** to a job with their source, such as a referral, LinkedIn, the careers page or an agency. Move them on the **Board** by dragging, or with **Change stage**: **Applied**, **Screening**, **Interview**, **Offer**, **Hired** or **Rejected**.
+- **Interviews.** **Schedule interview** as a phone screen, technical, on-site or final interview. Mark it **Done** or cancel it.
+- **Scorecards.** Each interviewer writes one with **Add my scorecard**, from **Strong yes** to **Strong no**.
+- **Hire.** When a candidate is hired, **Invite as member** adds them to the workspace with an employee record.
+
+## AI {#ai}
+
+Buttons such as **Review the run with AI**, **Rank candidates with AI** and **Summarize the candidate with AI** open your AI conversation with that request. AI works with your own permissions, so it never sees pay or expected salaries that the rules hide from you. MCP clients cannot reach People.
 
 ## Actions {#actions}
 
-Everything in People runs through actions, with a permission check and an audit record. See [Actions](/docs/workspace/actions/).
+Everything in People runs through actions, with a permission check and an audit record. Most can be undone with <kbd>⌘</kbd> <kbd>Z</kbd>. See [Actions](/docs/workspace/actions/).
 
 | Action | What it does | Risk |
 | --- | --- | --- |
 | `profiles.update` | Updates your name, photo, bio and location. | Write |
 | `hr.save_employee` | Adds or edits a member's employment details. | Write |
+| `hr.save_compensation` | Saves a person's standing monthly pay. | Write |
 | `hr.request_leave` | Submits a leave request for yourself. | Write |
+| `hr.cancel_leave` | Cancels your pending request. | Write |
 | `hr.decide_leave` | Approves or rejects a pending leave request. | Write |
+| `hr.reopen_leave` | Returns a decided request to pending. | Write |
+| `hr.create_payroll_run` | Creates a month's payroll run from standing pay. | Write |
+| `hr.update_payslip` | Changes the amounts or note on a payslip. | Write |
+| `hr.set_payroll_status` | Sends a run for review, approves it, returns it to draft or marks it paid. | Write |
+| `hr.delete_payroll_run` | Deletes a draft run. | Destructive |
 | `hr.save_payroll` | Saves the payroll amounts for one person and month. | Write |
-| `hr.read_payroll` | Loads or exports a month's payroll and audits it. | Read |
+| `hr.read_payroll` | Loads or exports payroll and audits it. | Read |
+| `hr.save_job`, `hr.set_job_status`, `hr.remove_job` | Creates, edits, publishes, pauses, closes or removes a job. | Write |
+| `hr.add_candidate`, `hr.move_candidate`, `hr.remove_candidate` | Adds a candidate, moves them between stages or removes them. | Write |
+| `hr.schedule_interview`, `hr.set_interview_status` | Schedules an interview and marks it done or cancelled. | Write |
+| `hr.add_scorecard`, `hr.remove_scorecard` | Adds or removes your scorecard. | Write |
 
 ## Limits in the current beta {#limits}
 
-- People actions are done by people in the interface. AI agents and MCP clients cannot be granted access to People records or payroll.
-- Leave balances, employee status and payroll amounts are entered by hand. Deer does not calculate entitlements or accruals.
+- Payroll does not calculate tax, social insurance or entitlements. Amounts start from standing pay and are adjusted by hand.
+- Leave balances and employee status are entered by hand. Approving leave does not change **Status** or reduce the balance, and Deer does not accrue leave over the year.
