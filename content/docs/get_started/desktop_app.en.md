@@ -12,6 +12,9 @@ The Deer desktop app opens the same workspace as the web app, in its own window.
 - **Stay signed in.** The app keeps you signed in until you sign out, end the session or reset your password. Your session is stored in the device's credential vault: Keychain on macOS, Credential Manager on Windows.
 - **Separate windows.** Choose **Popover peek** for the side panel and it opens in its own window that you can move anywhere.
 - **Refresh page** in the page header.
+- **Calls that float.** A call you join floats in a small box outside the Deer window, so it stays visible over other apps. Full screen opens in its own window. See [Calls](/docs/workspace/meetings/#calls).
+- **A window that fits.** Deer opens with a window that fills most of the screen height each time you start it.
+- **Reconnects by itself.** If Deer's server restarts while you work, the app shows Deer's own screen and reconnects on its own, instead of an error page.
 - **On macOS**, a **Transparent sidebar** with five looks (**Balanced**, **Clear**, **Focus**, **Warm**, **Cool**) and an **App icon color** for the Dock (**Black**, **White** or **Blue**). Find both in **Settings**, under **Appearance & language**.
 
 Deer asks for the microphone, camera or screen only when you turn one on, never at launch.

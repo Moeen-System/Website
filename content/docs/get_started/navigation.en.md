@@ -13,14 +13,16 @@ The sidebar lists everything you can open. From top to bottom:
 - **The workspace menu**, with the workspace name and logo.
 - **Search or run…**, which opens the [command palette](#command-palette).
 - **Home**, **Actions** and **Teams**.
-- **Work**: **Meetings**, **Mail**, **Tasks**, **Files**, **People**, **CRM**, **Skills** and **Integrations**.
+- **Work**: **Meetings**, **Mail**, **Tasks**, **Docs**, **Files**, **People**, **CRM**, **Engineering**, **Skills** and **Integrations**.
 - **Channels** and **Chats**: your channels, direct messages and **AI**.
 - **Teams**: the teams you belong to. This section starts collapsed.
 - At the bottom: the Deer version badge, **Upgrade** on the Free plan, **Settings**, and your name.
 
-A module with several pages opens in place in the sidebar. **CRM**, for example, unfolds to show **Deals**, **Companies**, **People**, your own tables and the views you pinned. The module you are in unfolds by itself, and you can open or fold any other.
+A module with several pages opens in place in the sidebar. **CRM**, for example, unfolds to show **Deals**, **Companies**, **People**, your own tables and the views you pinned, and **Docs** shows its places and the docs you pinned. The module you are in unfolds by itself, and you can open or fold any other.
 
-You see only the modules your role allows, so two members may see different lists. **Actions** and **Mail** show a count of unread items.
+You see only the modules your role allows and the workspace has turned on, so two members may see different lists. **Actions** and **Mail** show a red count of unread items, and the version badge is blue.
+
+To jump to a module from the keyboard, press <kbd>G</kbd> then its letter, such as <kbd>G</kbd> <kbd>T</kbd> for Tasks. See [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/#key-sequences).
 
 Hide or show the sidebar with <kbd>⌘</kbd> <kbd>\</kbd> (<kbd>Ctrl</kbd> <kbd>\</kbd> on Windows). Drag its edge to make it wider or narrower. On a narrow window, the sidebar opens over the page instead of beside it.
 
@@ -29,6 +31,7 @@ Hide or show the sidebar with <kbd>⌘</kbd> <kbd>\</kbd> (<kbd>Ctrl</kbd> <kbd>
 Select the workspace name to:
 
 - switch to another workspace you belong to,
+- create a **New workspace**,
 - **Invite members**,
 - open **Workspace settings**.
 
@@ -44,7 +47,8 @@ The palette groups its results:
 
 | Group | What you find |
 | --- | --- |
-| **Workspace members**, **Channels & conversations**, **Teams**, **Tasks**, **Messages** | Records that match what you type. |
+| **Workspace members**, **Channels & conversations**, **Teams**, **Tasks**, **Messages**, **Files**, **Email** | Records that match what you type. |
+| **Contacts** | People you exchange mail with. Choose one to **Write an email**, **Invite to a meeting** or **Show emails with them**. |
 | **Apps** | Your integrations. |
 | **Go to** | Every module you can open. |
 | **Actions** | Every action available to you. Destructive and external actions carry a badge. |
@@ -57,7 +61,7 @@ The **Actions** group is the same list that AI and MCP clients use, filtered by 
 
 ## Search {#search}
 
-The command palette searches across the workspace: members, channels and conversations, teams, tasks and messages. Pages with long lists, such as **Tasks** and **Files**, also have their own search field and filters for that page.
+The command palette searches across the workspace: members, channels and conversations, teams, tasks, messages, files and your email. <kbd>/</kbd> also opens it, except in Mail. Pages with long lists, such as **Tasks** and **Files**, also have their own search field and filters for that page.
 
 ## Page header {#page-header}
 

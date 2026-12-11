@@ -20,8 +20,13 @@ Deer uses one word for each idea, in both languages. This page lists the terms y
 | Meetings | الاجتماعات | Meetings, calendars and voice and video calls. |
 | Mail | البريد | Email from a connected account. |
 | Tasks | المهام | Work items in lists and boards. |
+| Docs | المستندات | Written work, such as proposals, specs and handbooks, kept in My docs, a team or the workspace home. |
 | Files | الملفات | Private, team and channel files and folders. |
-| People | الموارد البشرية | Employee records and leave. |
+| People | الموارد البشرية | Employee records, pay, time off, payroll and recruitment. |
+| Engineering | الهندسة | Pull requests, repositories and pipelines from a connected GitHub or GitLab account. |
+| Booking link | رابط الحجز | A link people outside Deer use to book time with you. |
+| AI routine | روتين AI | A request AI runs for you on a schedule. |
+| Payroll run | مسيّر الرواتب | One month's payslips, prepared, approved and recorded as paid. |
 | Integrations | التكاملات | Apps connected to the workspace. |
 | Settings | الإعدادات | Account, preferences, workspace and billing settings. |
 | Changelog | سجل التحديثات | What changed in each release. |
