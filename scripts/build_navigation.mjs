@@ -5,7 +5,10 @@ import { escape, icon } from '../public/assets/product_content.js';
 export const label = (text, tag = 'span') => `<${tag} data-nav-en="${escape(text.en)}">${escape(text.ar)}</${tag}>`;
 // The drawn wordmarks, not typed text: Arabic on Arabic pages, the English name on English ones.
 // Each carries a filled and an outlined copy for the hover in landing.css.
-const drawn = (mark, language) => `<svg class="wordmark__${language}" viewBox="${mark.viewBox}" aria-hidden="true" focusable="false"><path class="wordmark__fill" d="${mark.path}" fill="currentColor"/><path class="wordmark__outline" d="${mark.path}" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;
+// The outline sits under the fill. Its own fill paints the page background over the inner half of
+// the stroke (paint-order: stroke in landing.css), so the overlapping shapes inside the drawn name
+// never show as seams: only a clean edge around the letters remains.
+const drawn = (mark, language) => `<svg class="wordmark__${language}" viewBox="${mark.viewBox}" aria-hidden="true" focusable="false"><path class="wordmark__outline" d="${mark.path}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><path class="wordmark__fill" d="${mark.path}" fill="currentColor"/></svg>`;
 export const textWordmark = () => `<span class="wordmark">${drawn(ARABIC_WORDMARK, 'ar')}${drawn(ENGLISH_WORDMARK, 'en')}</span>`;
 // The app icon: black in the light theme, white in the dark one.
 export const appIcon = size => `<img class="app-icon" width="${size}" height="${size}" src="/assets/brand/app_icon_black.svg" data-light="/assets/brand/app_icon_black.svg" data-dark="/assets/brand/app_icon_white.svg" alt="">`;
