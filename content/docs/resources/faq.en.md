@@ -16,7 +16,7 @@ Everything you can do in the interface, AI and MCP clients can do through the sa
 
 ### Is Deer finished? {#is-it-finished}
 
-No. Deer is in a cloud beta. Your work is saved and shared with your workspace, and some areas are still on the way, such as automations, documents and finance. See [Releases](/docs/resources/releases/) and the [roadmap](/roadmap/).
+No. Deer is in a cloud beta. Your work is saved and shared with your workspace, and some areas are still on the way, such as automations, spreadsheets and finance. See [Releases](/docs/resources/releases/) and the [roadmap](/roadmap/).
 
 ## AI and approvals {#ai-and-approvals}
 
@@ -58,7 +58,9 @@ Yes, for macOS on Apple silicon and for 64-bit Windows. It adds system notificat
 
 ### Is there a mobile app? {#mobile-app}
 
-Not yet. Apps for iOS and Android are on the [roadmap](/roadmap/) {{badge:Soon}}. You can open [app.deerapp.co](https://app.deerapp.co) in a browser; on a narrow screen, the sidebar opens over the page.
+Not as a store app yet. Native apps for iOS and Android are on the [roadmap](/roadmap/) {{badge:Soon}}. Today, open [app.deerapp.co](https://app.deerapp.co) in your phone's browser. Deer fits the phone screen, with a tab bar for Home, Actions, Chat and Tasks, and tables shown as cards.
+
+To keep Deer on your phone, add it to your Home Screen. On iPhone and iPad, open the Share menu in Safari and choose **Add to Home Screen**. On Android, choose **Install app** or **Add to Home screen** from the browser menu. Then turn on [alerts on this device](/docs/workspace/reminders/#device-alerts) to hear about mentions, direct messages and approvals while Deer is closed.
 
 ### Can I connect Claude, Cursor or another AI client? {#mcp}
 

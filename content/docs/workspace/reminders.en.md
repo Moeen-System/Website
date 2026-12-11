@@ -103,7 +103,7 @@ Open **Settings**, then **Notifications**. Under **Message notifications** you c
 
 These choices are saved for your account in this workspace, so they follow you to other devices. You get no alert or sound for the conversation that is open in front of you, for your own messages or for muted conversations.
 
-Alerts work while Deer is running. Nothing reaches you after you quit the app completely.
+These alerts work while Deer is running. To hear about mentions, direct messages and approvals after you close Deer, turn on [alerts on this device](#device-alerts).
 
 ### Desktop notifications {#desktop-notifications}
 
@@ -116,6 +116,17 @@ In the [desktop app](/docs/get_started/desktop_app/), **Settings > Notifications
 Focus mode or system permissions can still hide an alert. Click an alert to open its conversation. Closing the window keeps Deer running, so alerts still arrive.
 
 System alerts are for messages from people. An AI reminder can play a short sound in the conversation.
+
+### Alerts on this device {#device-alerts}
+
+In a browser or on a phone, **Settings > Notifications** has **Alerts on this device**. They reach you even when Deer is closed: mentions, direct messages, approvals, tasks assigned to you, and meeting and booking updates.
+
+- **Send alerts here** turns them on for this browser or phone. Your browser asks for permission the first time.
+- On iPhone and iPad, add Deer to your Home Screen first, open it from its icon, then turn alerts on.
+- **Show sender and message preview** is off by default, so an alert only names the kind of update and the workspace.
+- **Send a test alert** checks that alerts arrive.
+
+Alerts follow your message settings and muted conversations. They belong to this device's sign-in and stop when you sign out.
 
 ## Sounds {#sounds}
 
