@@ -95,6 +95,15 @@ A relationship column links to another table. Turn on **Allow more than one reco
 
 Removing an option from a select column clears it from the records that use it. Archiving a table or a column you created hides it from records and views, and Deer keeps its data.
 
+## Contacts from email {#contacts-from-email}
+
+CRM can suggest people and companies from the mail your team exchanges. It is off by default. The workspace owner turns on **Contacts from email** in [Roles and permissions](/docs/admin/roles_and_permissions/#feature-rules).
+
+- When it is on, Deer adds the people your team writes to, and their companies, after each mail sync. Only names, addresses and message counts are shared. The emails themselves stay private to their owner.
+- Each member can turn **Add the people I email** off for their own mail. Turning it off removes their message counts and keeps the records.
+- On a record, **Your emails** lists your own mail with that person or company. **Only you see these until you share them.** Choose **Share with team** to show one email under **Shared emails**, and **Stop sharing** to take it back.
+- Records added from email that nobody has changed can be removed again with undo.
+
 ## Who can do what {#rules}
 
 CRM follows your role's access to the module. The workspace owner also sets these rules in **Settings**, **Roles & permissions**:
@@ -106,6 +115,7 @@ CRM follows your role's access to the module. The workspace owner also sets thes
 | **Tables and columns** | Admins and owner |
 | **Import data** | Members, admins and owner |
 | **Export data** | Members, admins and owner |
+| **Contacts from email** | Off |
 
 Controls you are not allowed to use are hidden. See [Feature rules](/docs/admin/roles_and_permissions/#feature-rules).
 
@@ -113,7 +123,7 @@ Controls you are not allowed to use are hidden. See [Feature rules](/docs/admin/
 
 AI {{badge:Pro}} uses the same CRM actions as people, with the same permission checks. It can look up records, add and update them, add notes, link tasks and import rows. Records and changes made by AI carry the **Added by AI** mark and appear in the audit log. Archiving by AI waits for a person's approval. See [Approvals](/docs/ai/approvals/).
 
-The MCP server does not offer CRM tools yet. Today it covers tasks only; see [MCP tools](/docs/connect/mcp_tools/).
+The MCP server does not offer CRM tools yet. Today it covers tasks and docs; see [MCP tools](/docs/connect/mcp_tools/).
 
 ## Related pages {#related}
 
