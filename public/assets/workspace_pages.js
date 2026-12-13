@@ -20,7 +20,7 @@ const SIZES = {
   crm_board: [1440, 900], crm_record: [1192, 900], crm_companies: [1192, 900],
   people_overview: [1440, 900], people_leave: [1192, 900], people_payroll: [1192, 900], people_recruit: [1192, 900],
   eng_overview: [1440, 900], eng_pulls: [1192, 900], eng_deploy: [1192, 900], eng_issues: [1192, 900],
-  docs_recent: [1440, 900], docs_page: [1192, 900], home_modules: [1440, 900],
+  docs_recent: [1440, 900], docs_page: [1192, 900],
   arch_approval: [376, 600], arch_mcp: [1192, 290], arch_audit: [1192, 900], arch_inbox: [1192, 500],
 };
 
