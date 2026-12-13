@@ -25,6 +25,10 @@ Deer uses one word for each idea, in both languages. This page lists the terms y
 | People | الموارد البشرية | Employee records, pay, time off, payroll and recruitment. |
 | Engineering | الهندسة | Pull requests, repositories and pipelines from a connected GitHub or GitLab account. |
 | Booking link | رابط الحجز | A link people outside Deer use to book time with you. |
+| Coding agent | وكيل برمجة | An agent such as Claude Code or Codex that you connect to Deer over MCP with full access, instead of Deer AI. |
+| Voice note | رسالة صوتية | A recorded audio message. AI reads its transcript. |
+| Issue | مشكلة | A GitHub or GitLab issue read into Engineering. |
+| Organization | منظمة | A GitHub organization or GitLab group whose repositories Engineering reads. |
 | AI routine | روتين AI | A request AI runs for you on a schedule. |
 | Payroll run | مسيّر الرواتب | One month's payslips, prepared, approved and recorded as paid. |
 | Integrations | التكاملات | Apps connected to the workspace. |

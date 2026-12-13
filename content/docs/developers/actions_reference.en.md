@@ -123,6 +123,7 @@ Using AI needs a plan that includes AI.
 | `meetings.call_presence` | Saves your call connection status. | Write | Everyone |
 | `meetings.leave_call` | Leaves a call. | Write | Everyone |
 | `meetings.save_booking_link` | Creates or edits a booking link that people outside the workspace can use. | External | **Booking links** rule: Members. Team links: Admins |
+| `meetings.update_booking` | Changes a booked meeting: time, length, guest details, note, and its meeting link or address. The host, the link's maker or an admin. | Write | Members |
 | `meetings.delete_booking_link` | Deletes a booking link. Its maker or an admin. | Write | Members |
 | `meetings.restore_booking_link` | Restores a deleted booking link. | Write | Members |
 | `meetings.cancel_booking` | Cancels a booked meeting and emails the guest. The host, the link's maker or an admin. | Destructive | Members |
@@ -245,10 +246,13 @@ Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/
 | --- | --- | --- | --- |
 | `engineering.connect_source` | Connects your GitHub or GitLab account as the workspace source. | External | **Connect GitHub or GitLab** rule: Admins |
 | `engineering.disconnect_source` | Disconnects the Git provider. | Write | **Connect GitHub or GitLab** rule: Admins |
-| `engineering.sync` | Reads repositories, pull requests and pipelines from the provider. | Read | Members |
+| `engineering.browse_source` | Lists your account, its organizations or groups, and an owner's repositories. | Read | **Connect GitHub or GitLab** rule: Admins |
+| `engineering.choose_repos` | Changes the organization and repositories Engineering reads. | Write | **Connect GitHub or GitLab** rule: Admins |
+| `engineering.sync` | Reads the chosen repositories with their pull requests, issues and pipelines. | Read | Members |
 | `engineering.merge_pull` | Merges a pull request on the provider. | External | **Merge pull requests** rule: Members |
 | `engineering.close_pull`, `engineering.reopen_pull` | Closes or reopens a pull request on the provider. | Write | Members |
 | `engineering.link_task` | Links a pull request to a task. | Write | Members |
+| `engineering.link_issue` | Links an issue to a task. | Write | Members |
 | `engineering.rerun_pipeline`, `engineering.cancel_pipeline` | Re-runs or cancels a pipeline on the provider. | Write | **Run and cancel pipelines** rule: Members |
 
 ## Profile and notifications {#profile}
@@ -289,7 +293,7 @@ Admins hold MCP access unless the owner restricts it.
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `mcp.create_client` | Creates an MCP connection under your identity, with task read or read and write access, and optional docs access. | Write | Admins |
+| `mcp.create_client` | Creates an MCP connection under your identity: full access to every action Deer AI may run, or task read or read and write access with optional docs access. | Write | Admins |
 | `mcp.set_client_status` | Revokes an MCP connection and its token immediately. | Destructive | Admins |
 | `mcp.resolve_approval` | Approves or rejects a client's request. The connection owner only. | Write | Admins |
 

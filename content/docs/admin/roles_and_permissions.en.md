@@ -130,6 +130,7 @@ Module access decides whether someone can open a module and edit in it. Feature 
 | Meetings | **Team booking links** | Admins and owner |
 | Chat | **AI memory** | On |
 | Chat | **AI routines** | Members, admins and owner |
+| Chat | **Workspace knowledge for AI** | On |
 | Docs | **Publish to the workspace home** | Members, admins and owner |
 | Docs | **Archive other people's docs** | Admins and owner |
 | Docs | **Delete docs for good** | Members, admins and owner |
