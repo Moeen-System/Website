@@ -7,44 +7,93 @@ export const infoPages = {
   tasks: {
     path: '/product/tasks/', label: pair('المهام', 'Tasks'), teaser: pair('حالة ومسؤول وموعد لكل مهمة', 'Status, owner, and due date'),
     title: pair('لكل مهمة مسؤول يعرفه الفريق.', 'Every task has an owner the team can see.'),
-    lead: pair('خطّط على اللوحة، وراجع المواعيد، وتابع ما تغيّر في المهمة من مكان واحد.', 'Plan on the board, check due dates, and follow what changed on each task.'),
+    lead: pair('خطّط على اللوحة، وسجّل وقتك، وتابع مشكلات GitHub وGitLab في القائمة نفسها مع مهام الفريق.', 'Plan on the board, track your time, and follow GitHub and GitLab issues in the same list as your team’s tasks.'),
     image: image('showcase_board', 1784, 1240, 'لوحة المهام في دير موزّعة حسب حالة العمل', 'Deer task board grouped by status'),
-    related: ['chat', 'teams'],
+    related: ['engineering', 'teams'],
   },
   chat: {
-    path: '/product/chat/', label: pair('المحادثات', 'Chat'), teaser: pair('قنوات ورسائل مباشرة', 'Channels and direct messages'),
+    path: '/product/chat/', label: pair('المحادثات', 'Chat'), teaser: pair('قنوات ورسائل مباشرة ومكالمات', 'Channels, direct messages and calls'),
     title: pair('ناقش العمل حيث يعمل الفريق.', 'Talk where the work happens.'),
-    lead: pair('اجمع الفريق في قناة، وتابع التفاصيل الفردية في الرسائل المباشرة.', 'Give the team a channel and use direct messages for individual conversations.'),
+    lead: pair('اجمع الفريق في قناة، وتابع التفاصيل في الرسائل المباشرة، وابدأ مكالمة صوت أو صورة من المحادثة نفسها.', 'Give the team a channel, use direct messages for one-to-one talk, and start a voice or video call from the same conversation.'),
     image: image('showcase_chat', 1784, 920, 'قناة فريق في دير', 'A team channel in Deer'),
     related: ['tasks', 'ai_moeen'],
   },
   teams: {
-    path: '/product/teams/', label: pair('المشاريع', 'Projects'), teaser: pair('أعضاء المشروع ومهامه ومستنداته وقناته', 'Members, tasks, docs, and a channel'),
+    path: '/product/projects/', label: pair('المشاريع', 'Projects'), teaser: pair('أعضاء المشروع ومهامه ومستنداته وقناته', 'Members, tasks, docs, and a channel'),
     title: pair('مكان واحد لكل مشروع.', 'Give each project a place to work.'),
     lead: pair('اجمع أعضاء المشروع وملخصه ومهامه ومستنداته وملفاته وقناته، ليعرف الجميع أين يجدون ما يحتاجون إليه.', 'Keep a project’s members, brief, tasks, docs, files, and channel together so everyone knows where to look.'),
     image: image('mod_teams', 1200, 750, 'رسم من واجهة دير يربط المشروع بأعضائه وقناته ومهامه', 'Deer interface composition connecting a project with its members, channel, and tasks'),
-    related: ['tasks', 'data'],
+    related: ['tasks', 'documents'],
   },
   data: {
-    path: '/product/storage/', label: pair('التخزين', 'Storage'), teaser: pair('ملفات ومجلدات بصلاحيات واضحة', 'Files, folders, and access controls'),
+    path: '/product/files/', label: pair('الملفات', 'Files'), teaser: pair('ملفات ومجلدات بصلاحيات واضحة', 'Files, folders, and access controls'),
     title: pair('احتفظ بملفات العمل بجانب الفريق.', 'Keep work files with the team.'),
-    lead: pair('رتّب الملفات في مجلدات، واعرضها من مساحة العمل، وحدّد من يستطيع الوصول إليها.', 'Organize files in folders, preview them in the workspace, and control who can open them.'),
+    lead: pair('ارفع ملفًا أو مجلدًا كاملًا، واعرضه من مساحة العمل، وحدّد من يستطيع فتحه.', 'Upload a file or a whole folder, preview it in the workspace, and control who can open it.'),
     image: image('ai_scene_library', 1324, 900, 'ملفات عمل منظّمة في مكتبة دير', 'Work files organized in the Deer library'),
     related: ['teams', 'knowledge_base'],
   },
   meetings: {
-    path: '/product/meetings/', label: pair('الاجتماعات', 'Meetings'), teaser: pair('جدولة ومهام للمتابعة', 'Scheduling and follow-ups'),
+    path: '/product/meetings/', label: pair('الاجتماعات', 'Meetings'), teaser: pair('التقويم وروابط الحجز والمتابعة', 'Calendar, booking links and follow-ups'),
     title: pair('لكل اجتماع ما يتبعه من خطوات.', 'Every meeting leads to a next step.'),
-    lead: pair('حدّد الموعد والمشاركين، ثم سجّل ما اتفقتم عليه في مهام واضحة المسؤولية.', 'Set a time and participants, then record decisions as tasks with clear owners.'),
+    lead: pair('حدّد الموعد والمشاركين، أو شارك رابط حجز يختار منه الآخرون وقتًا يناسبهم، ثم سجّل ما اتفقتم عليه في مهام واضحة المسؤولية.', 'Set a time and guests, or share a booking link where others pick a time that suits them, then record decisions as tasks with clear owners.'),
     image: image('mod_meetings', 1200, 750, 'اجتماع في دير تتفرّع منه مهام متابعة', 'A Deer meeting with linked follow-up tasks'),
     related: ['tasks', 'integrations'],
   },
   mail: {
-    path: '/product/mail/', label: pair('البريد', 'Mail'), teaser: pair('بريدك بجانب مهامك', 'Email alongside your tasks'),
+    path: '/product/mail/', label: pair('البريد', 'Mail'), teaser: pair('بريدك على شكل محادثات بجانب عملك', 'Your email as conversations, beside your work'),
     title: pair('تابع بريدك من دير.', 'Follow up on email in Deer.'),
-    lead: pair('اربط حسابك في Gmail أو Outlook واقرأ الرسائل والردود من «البريد» في دير.', 'Connect Gmail or Outlook and read messages and replies in Deer Mail.'),
+    lead: pair('اربط Gmail أو Outlook، واقرأ رسائلك محادثاتٍ مرتبة بين «المهم» و«أخرى»، وجدول الإرسال أو تراجع عنه.', 'Connect Gmail or Outlook, read your mail as conversations sorted into Focus and Other, and schedule or undo a send.'),
     image: image('mod_mail', 1200, 750, 'رسالة بريد يتصل بها إجراء إنشاء مهمة', 'An email connected to a follow-up task'),
     related: ['tasks', 'integrations'],
+  },
+  crm: {
+    seo: { title: pair('العملاء في دير: الأشخاص والشركات والصفقات', 'Deer CRM: people, companies and deals') },
+    path: '/product/crm/', label: pair('العملاء', 'CRM'), teaser: pair('الأشخاص والشركات والصفقات', 'People, companies and deals'),
+    title: pair('عملاؤك بجانب عمل فريقك.', 'Your customers, beside the work.'),
+    lead: pair('تابع الأشخاص والشركات والصفقات في لوحة أو جدول. مهام المتابعة مهام عادية في دير، وتبقى كل صفقة مع ملاحظاتها ونشاطها.', 'Track people, companies and deals on a board or a table. Follow-ups are ordinary Deer tasks, and every deal keeps its notes and activity.'),
+    related: ['mail', 'tasks'],
+    faq: [
+      [pair('ما الذي يحفظه قسم العملاء؟', 'What does CRM hold?'), pair('الأشخاص والشركات والصفقات، ولكل منها أعمدة يمكنك إضافتها، ومراحل للصفقات، وطرق عرض محفوظة.', 'People, companies and deals, each with columns you can add, deal stages and saved views.')],
+      [pair('هل أستطيع استيراد عملائي من أداة أخرى؟', 'Can I import my customers from another tool?'), pair('نعم. استورد ملف CSV أو Excel، وراجع الأعمدة، واختر ما يحدث للسجلات المكررة.', 'Yes. Import a CSV or Excel file, review the columns and choose what happens to duplicates.')],
+      [pair('هل يضيف دير جهات الاتصال من بريدي؟', 'Does Deer add contacts from my email?'), pair('يقترحها فقط إن فعّل المالك هذه الميزة، فهي متوقفة افتراضيًا.', 'It suggests them only if the owner turns this on. It is off by default.')],
+      [pair('هل يعمل AI على سجلات العملاء؟', 'Can AI work on CRM records?'), pair('نعم، ضمن صلاحياتك. ويظهر ما ينشئه أو يغيّره بعلامته في نشاط السجل.', 'Yes, within your permissions. What it creates or changes carries its mark in the record’s activity.')],
+    ],
+  },
+  people: {
+    seo: { title: pair('الموارد البشرية في دير: الموظفون والإجازات والرواتب والتوظيف', 'Deer People: employees, time off, payroll and hiring') },
+    path: '/product/people/', label: pair('الموارد البشرية', 'People'), teaser: pair('الإجازات والرواتب والتوظيف', 'Time off, payroll and hiring'),
+    title: pair('فريقك في مكان واحد، من التوظيف إلى الراتب.', 'Your team in one place, from hiring to payroll.'),
+    lead: pair('سجلات الموظفين والإجازات ودورات الرواتب والتوظيف في وحدة واحدة، وأعضاء مساحة العمل هم الموظفون أنفسهم.', 'Employee records, time off, payroll runs and recruitment in one module, where workspace members are the employees.'),
+    related: ['teams', 'meetings'],
+    faq: [
+      [pair('من يستطيع فتح الموارد البشرية؟', 'Who can open People?'), pair('يحدد المالك ذلك من الأدوار والصلاحيات. ويرى كل عضو سجله وطلبات إجازته.', 'The owner decides in Roles and permissions. Every member sees their own record and leave requests.')],
+      [pair('كيف تعمل الإجازات؟', 'How does time off work?'), pair('يطلب الموظف الإجازة، فتصل إلى من يقررها مع رصيده ومن سيغيب من القسم في الفترة نفسها.', 'An employee requests leave, and it reaches the person who decides with their balance and who else in the department is away.')],
+      [pair('هل يحسب دير الرواتب؟', 'Does Deer run payroll?'), pair('أنشئ دورة رواتب من الرواتب الثابتة، وعدّل القسائم، وأرسلها للمراجعة ثم اعتمدها وسجّلها مدفوعة. لا يحوّل دير الأموال بنفسه.', 'Create a run from standing pay, adjust payslips, send it for review, then approve it and mark it paid. Deer does not move money itself.')],
+    ],
+  },
+  engineering: {
+    seo: { title: pair('الهندسة في دير: طلبات الدمج والمشكلات وعمليات النشر', 'Deer Engineering: pull requests, issues and deployments') },
+    path: '/product/engineering/', label: pair('الهندسة', 'Engineering'), teaser: pair('طلبات الدمج والمشكلات وعمليات النشر', 'Pull requests, issues and deployments'),
+    title: pair('الشيفرة والنشر بجانب المهام.', 'Code and deployments, beside the tasks.'),
+    lead: pair('اربط GitHub أو GitLab، وتابع طلبات الدمج والمشكلات وعمليات النشر في دير. ترتبط المهمة بطلب الدمج، وتُغلق المشكلة حين تنتهي مهمتها.', 'Connect GitHub or GitLab and follow pull requests, issues and deployments in Deer. Tasks link to pull requests, and an issue closes when its task is done.'),
+    related: ['tasks', 'integrations'],
+    faq: [
+      [pair('ما المنصات المدعومة؟', 'Which providers are supported?'), pair('GitHub وGitLab. اختر حسابك أو منظمة، ثم المستودعات التي يقرأها دير.', 'GitHub and GitLab. Choose your account or an organization, then the repositories Deer reads.')],
+      [pair('هل أستطيع الدمج والنشر من دير؟', 'Can I merge and deploy from Deer?'), pair('نعم، بصلاحياتك على المنصة. وتبقى قواعد المراجعة والفحوص وحماية الفروع لدى GitHub أو GitLab كما هي.', 'Yes, with your access on the provider. GitHub or GitLab still enforces its own reviews, checks and branch protection.')],
+      [pair('كيف تظهر المشكلات في المهام؟', 'How do issues show up in Tasks?'), pair('تظهر مشكلات المستودعات في قائمة المهام. أغلقها أو أعد فتحها أو حوّلها إلى مهمة، وتُغلق المشكلة حين تنتهي المهمة المرتبطة بها.', 'Repository issues appear in the task list. Close, reopen or plan them as tasks, and an issue closes when its linked task is done.')],
+    ],
+  },
+  documents: {
+    seo: { title: pair('المستندات في دير: صفحات ومجلدات ومشاركة', 'Deer Docs: pages, folders and sharing') },
+    path: '/product/docs/', label: pair('المستندات', 'Docs'), teaser: pair('صفحات ومجلدات ومشاركة', 'Pages, folders and sharing'),
+    title: pair('اكتب مع فريقك، ورتّب ما كتبتموه.', 'Write with your team, and keep it in order.'),
+    lead: pair('لكل مستند مكان: مستنداتك، أو مستندات المشروع، أو صفحات مساحة العمل. أضف صفحات داخل المستند، وشاركه مع من تريد، وارجع إلى أي نسخة سابقة.', 'Every doc has a place: your docs, a project’s docs or workspace pages. Add pages inside a doc, share it with the people you choose, and go back to any earlier version.'),
+    related: ['teams', 'knowledge_base'],
+    faq: [
+      [pair('هل أستطيع نقل مستنداتي من Notion أو Google Docs؟', 'Can I bring my docs from Notion or Google Docs?'), pair('نعم. استورد ملفات Markdown أو HTML أو DOCX أو النص حتى 10 ميغابايت.', 'Yes. Import Markdown, HTML, DOCX or text files up to 10 MB.')],
+      [pair('من يرى المستند؟', 'Who can see a doc?'), pair('يحدده مكان المستند ومشاركته: مستنداتك لك وحدك حتى تشاركها، ومستندات المشروع لأعضائه.', 'Its place and its sharing: your docs are yours until you share them, and project docs are for the project’s members.')],
+      [pair('هل يحتفظ دير بالنسخ السابقة؟', 'Does Deer keep earlier versions?'), pair('نعم، حتى 500 نسخة لكل مستند، ويمكنك استعادة أي نسخة منها.', 'Yes, up to 500 versions of each doc, and you can restore any of them.')],
+    ],
   },
   architecture: {
     seo: { title: pair('بنية دير الهجينة: صلاحيات واحدة للفريق وAI', 'Deer hybrid architecture: one set of rules for people and AI') },
@@ -55,16 +104,28 @@ export const infoPages = {
     related: ['ai_moeen', 'mcp', 'knowledge_base'],
   },
   ai_moeen: {
-    path: '/ai/assistant/', label: pair('AI', 'AI'), teaser: pair('من طلب مكتوب إلى إجراء', 'From a written request to an action'),
+    path: '/ai/assistant/', label: pair('AI', 'AI'), teaser: pair('وكيل ينفّذ أي إجراء يحق لك', 'An agent that runs any action you can'),
     title: pair('اكتب طلبك كما تكتبه لزميلك.', 'Ask the way you’d ask a colleague.'),
-    lead: pair('ابدأ مع AI، أو أنشئ وكيلًا بتعليمات ومهارات تناسب عملك. يعمل الوكلاء على سجلات الفريق ضمن صلاحياتك.', 'Start with AI, or create an agent with instructions and skills for your work. Agents work on team records within your permissions.'),
+    lead: pair('AI وكيل ينفّذ أي إجراء يحق لك تنفيذه في دير، بالصلاحيات نفسها. ويختار المهارة المناسبة لطلبك، ويتوقف لموافقتك قبل أن يحذف شيئًا أو يرسله خارج مساحة العمل.', 'AI is an agent that can run any action you may run in Deer, with the same permissions. It picks the right skill for your request and stops for your approval before it deletes anything or sends it outside the workspace.'),
     image: image('ai_scene_response', 790, 352, 'ردّ تجريبي من AI يلخّص ما بقي قبل الإطلاق ويذكر المهمة التي أنشأها', 'A demo AI reply that summarizes what remains before launch and names the task it created'),
-    related: ['architecture', 'knowledge_base', 'skills'],
+    related: ['mac_agent', 'mcp', 'skills'],
+  },
+  mac_agent: {
+    seo: { title: pair('Claude Code أو Codex على جهاز Mac في دير', 'Claude Code or Codex on your Mac, in Deer') },
+    path: '/ai/mac/', label: pair('على جهاز Mac', 'On your Mac'), teaser: pair('Claude Code أو Codex يجيبان في دير', 'Claude Code or Codex answering in Deer'),
+    title: pair('اجعل Claude Code أو Codex يعمل في دير.', 'Let Claude Code or Codex work in Deer.'),
+    lead: pair('في تطبيق دير على Mac، اختر Claude Code أو Codex المثبت على جهازك ليجيب في محادثتك الخاصة مع AI. يعمل على جهازك بحسابك، ولا يستهلك أرصدة AI في دير.', 'In the Deer app for Mac, choose the Claude Code or Codex installed on your computer to answer your private AI conversation. It runs on your Mac with your own account and uses no Deer AI credits.'),
+    related: ['ai_moeen', 'mcp'],
+    faq: [
+      [pair('هل أحتاج إلى تطبيق سطح المكتب؟', 'Do I need the desktop app?'), pair('نعم، تطبيق دير على Mac مفتوحًا، وClaude Code أو Codex مثبتًا ومسجّلًا الدخول على الجهاز نفسه.', 'Yes. The Deer app for Mac must be open, with Claude Code or Codex installed and signed in on the same computer.')],
+      [pair('ماذا يستطيع الوكيل أن يفعل في دير؟', 'What can the agent do in Deer?'), pair('يصل إلى إجراءات دير نفسها بصلاحياتك، ويُسجَّل كل ما يفعله في سجل التدقيق باسم AI عبر MCP.', 'It reaches the same Deer actions with your permissions, and everything it does is recorded in the audit log as AI through MCP.')],
+      [pair('من يقرر من يستخدمه؟', 'Who decides who can use it?'), pair('المالك، من قاعدة في الأدوار والصلاحيات. وهي متاحة للأعضاء افتراضيًا.', 'The owner, with a rule in Roles and permissions. Members can use it by default.')],
+    ],
   },
   mcp: {
-    path: '/ai/mcp/', label: pair('MCP', 'MCP'), teaser: pair('أدوات المهام لوكلائك الخارجيين', 'Task tools for external agents'),
-    title: pair('اربط وكيلك الخارجي بأدوات دير.', 'Connect an external agent to Deer.'),
-    lead: pair('يتيح MCP للعملاء المتوافقين استخدام أدوات المهام في مساحة العمل ضمن النطاق الذي يحدّده المالك أو المشرف المخوّل.', 'MCP gives compatible clients access to workspace task tools within the scope set by an owner or authorized admin.'),
+    path: '/ai/mcp/', label: pair('MCP', 'MCP'), teaser: pair('اربط Claude Code أو Codex أو أي عميل MCP', 'Connect Claude Code, Codex or any MCP client'),
+    title: pair('اعمل في دير من وكيلك الخارجي.', 'Work in Deer from your own agent.'),
+    lead: pair('اربط Claude Code أو Codex أو أي عميل MCP بمساحة عملك، فيصل إلى إجراءات دير نفسها باسمك، وينتظر موافقتك قبل ما يحتاج إليها، ويظهر عمله في سجل التدقيق.', 'Connect Claude Code, Codex or any MCP client to your workspace. It reaches the same Deer actions as you, waits for your approval where one is needed, and its work appears in the audit log.'),
     related: ['architecture', 'integrations'],
   },
   knowledge_base: {
@@ -77,15 +138,15 @@ export const infoPages = {
   skills: {
     path: '/ai/skills/', label: pair('المهارات', 'Skills'), teaser: pair('تعليمات تستخدمها في أكثر من طلب', 'Instructions you can reuse'),
     title: pair('اكتب طريقة العمل مرة، واخترها متى احتجت.', 'Write the steps once.'),
-    lead: pair('احفظ خطوات العمل المتكرر في مهارة، واخترها عند إرسال طلب إلى AI.', 'Save the steps for recurring work as a skill and select it when you send a request to AI.'),
+    lead: pair('احفظ خطوات العمل المتكرر في مهارة. يختار AI المهارة المناسبة لطلبك، ويمكنك أن تختارها بنفسك.', 'Save the steps for recurring work as a skill. AI picks the right skill for your request, and you can still choose one yourself.'),
     related: ['ai_moeen', 'knowledge_base'],
   },
   integrations: {
-    path: '/ai/integrations/', label: pair('التكاملات', 'Integrations'), teaser: pair('اربط بريدك وتقويمك وأدوات اجتماعاتك', 'Connect mail, calendars, and meeting tools'),
+    path: '/ai/integrations/', label: pair('التكاملات', 'Integrations'), teaser: pair('البريد والتقويم وZoom وGitHub وGitLab', 'Mail, calendars, Zoom, GitHub and GitLab'),
     title: pair('أبقِ أدواتك مرتبطة بدير.', 'Keep your tools connected to Deer.'),
     lead: pair('استخدم دليل التكاملات لمعرفة ما يتيحه كل تطبيق، ثم اربط الحسابات التي يحتاج إليها فريقك.', 'Use the integrations directory to see what each app supports, then connect the accounts your team needs.'),
     image: image('integrations', 1440, 1120, 'معاينة دليل التكاملات في دير', 'Deer integrations directory in a demo workspace'),
-    related: ['mail', 'meetings', 'mcp'],
+    related: ['mail', 'engineering', 'mcp'],
   },
   about: {
     path: '/company/about/', label: pair('من نحن', 'About us'),
@@ -182,19 +243,20 @@ const primaryPages = {
 
 export const sitePages = { ...primaryPages, ...infoPages, ...comparisonPages };
 
-const upcomingUseCases = [
-  [pair('الموارد البشرية', 'Human resources'), 'people'],
+// Use cases. One that links to a page is available today; the rest are coming soon.
+const useCases = [
+  [pair('الموارد البشرية', 'Human resources'), 'people', 'people'],
+  [pair('المبيعات', 'Sales'), 'records', 'crm'],
+  [pair('تطوير المنتجات', 'Product development'), 'connections', 'engineering'],
   [pair('المالية', 'Finance'), 'audit'],
   [pair('العمليات', 'Operations'), 'workflow'],
-  [pair('المبيعات', 'Sales'), 'meetings'],
   [pair('التسويق', 'Marketing'), 'mail'],
   [pair('خدمة العملاء', 'Customer support'), 'chat'],
-  [pair('تطوير المنتجات', 'Product development'), 'tasks'],
   [pair('المشتريات', 'Procurement'), 'approvals'],
 ];
 
-// Modules that are not in the App yet. Documents, Engineering and the
-// Human resources pages shipped in 0.54.0-beta.1.
+// Modules that are not in the App yet. CRM shipped in 0.47.0-beta.1, and Docs, Engineering and
+// People in 0.54.0-beta.1.
 export const plannedModules = [
   pair('الجداول', 'Spreadsheets'),
   pair('العروض', 'Presentations'),
@@ -202,7 +264,7 @@ export const plannedModules = [
 ];
 
 export const upcomingModules = [
-  ...upcomingUseCases.map(([name]) => name).filter(name => name.en !== 'Human resources'),
+  ...useCases.filter(([, , page]) => !page).map(([name]) => name),
   ...plannedModules,
 ];
 
@@ -210,13 +272,15 @@ export const navigation = [
   { id: 'product', label: pair('المنتج', 'Product'),
     sections: [
       { label: pair('مساحة العمل', 'Workspace'),
-        tiles: [['tasks', 'tasks'], ['chat', 'chat'], ['teams', 'teams'], ['data', 'notes'], ['meetings', 'meetings'], ['mail', 'mail']] },
+        tiles: [['tasks', 'tasks'], ['chat', 'chat'], ['teams', 'workspace'], ['documents', 'docs'], ['data', 'notes'], ['meetings', 'meetings'], ['mail', 'mail']] },
+      { label: pair('الأعمال', 'Business'),
+        tiles: [['crm', 'records'], ['people', 'people'], ['engineering', 'connections']] },
       { label: pair('الذكاء الاصطناعي', 'AI'),
-        tiles: [['ai_moeen', 'ask'], ['mcp', 'workflow'], ['knowledge_base', 'search'], ['skills', 'skills']] },
+        tiles: [['ai_moeen', 'ask'], ['mac_agent', 'download'], ['mcp', 'workflow'], ['knowledge_base', 'search'], ['skills', 'skills']] },
     ],
     featured: 'architecture', bottom: ['integrations', 'workflow'] },
   { id: 'use_cases', label: pair('حالات الاستخدام', 'Use cases'),
-    upcoming: upcomingUseCases },
+    upcoming: useCases },
   { id: 'resources', label: pair('الموارد', 'Resources'),
     tiles: [['docs', 'notes'], ['changelog', 'audit'], ['blog', 'mail']] },
   'roadmap', 'pricing',

@@ -72,6 +72,39 @@ export function seoHead({ locale, path, title, description, type = 'website', im
   ].filter(Boolean).join('\n');
 }
 
+// ---- Icons ----------------------------------------------------------------------------
+
+// Bump ICON_VERSION whenever a favicon file changes, so browsers and Safari drop the cached icon.
+export const ICON_VERSION = 'deer_3';
+const v = '?v=' + ICON_VERSION;
+// Every page, redirect stubs included, carries the full set: SVG for modern browsers, PNG for Safari and
+// older browsers, the .ico some crawlers and readers request, the Apple touch icon and the manifest.
+export const iconLinks = [
+  `<link rel="icon" href="/favicon.ico${v}" sizes="48x48">`,
+  `<link rel="icon" type="image/svg+xml" href="/favicon.svg${v}">`,
+  `<link rel="icon" type="image/png" sizes="32x32" href="/favicon_32.png${v}">`,
+  `<link rel="icon" type="image/png" sizes="16x16" href="/favicon_16.png${v}">`,
+  `<link rel="apple-touch-icon" href="/apple_touch_icon.png${v}">`,
+  `<link rel="manifest" href="/site.webmanifest${v}">`,
+].join('\n');
+/** The browser bar colour: black on dark-only pages, otherwise light or black with the system theme. */
+export const themeColor = dark => (dark
+  ? '<meta name="theme-color" content="#000000">'
+  : '<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">');
+/** Fails the build when a built page lacks the current icon links. */
+export async function checkIcons(folders) {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const missing = [];
+  for (const folder of folders) {
+    for (const file of await readdir(folder, { recursive: true })) {
+      if (!file.endsWith('.html')) continue;
+      const html = await readFile(folder + file, 'utf8');
+      if (!html.includes(`/favicon.svg${v}`) || !html.includes(`/favicon_32.png${v}`) || !html.includes('rel="apple-touch-icon"')) missing.push(folder.split('/').at(-2) + '/' + file);
+    }
+  }
+  if (missing.length) throw Error(`Pages without the current favicon links: ${missing.join(', ')}`);
+}
+
 // Redirect stubs and other pages that should pass their signal on and stay out of results.
 export const noindex = '<meta name="robots" content="noindex, follow">';
 

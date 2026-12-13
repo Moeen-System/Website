@@ -34,7 +34,7 @@ function store(key, value) {
 function applyTheme() {
   root.dataset.theme = theme;
   renderNavigation(locale, theme);
-  document.querySelector('meta[name="theme-color"]').content = themeLock ? '#000000' : theme === 'dark' ? '#131313' : '#fafafa';
+  document.querySelector('meta[name="theme-color"]').content = themeLock ? '#000000' : theme === 'dark' ? '#000000' : '#fafafa';
   for (const image of document.querySelectorAll('img[data-shot]')) {
     const src = `/assets/shots2/${image.dataset.shot}_${image.dataset.locale ?? locale}_${theme}.png`;
     if (image.getAttribute('src') !== src) image.src = src;

@@ -88,3 +88,11 @@
 .lp-frame__art { position: absolute; z-index: -1; inset: 0; inline-size: 100%; block-size: 100%; opacity: .6; mask-image: linear-gradient(to bottom, #000, transparent 70%); }
 .lp-frame--stage .lp-img { border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 32px 80px -36px rgb(0 0 0 / .35); }
 [data-theme="dark"] .lp-frame--stage .lp-img { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 32px 80px -36px rgb(0 0 0 / .7); }
+
+/* A line drawing in place of a capture (On your Mac). */
+.lp-frame--art { display: grid; place-items: center; padding: clamp(20px, 4vw, 48px); border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+[data-theme="dark"] .lp-frame--art { background: #0a0a0a; }
+.lp-art { inline-size: min(100%, 720px); block-size: auto; }
+
+/* Questions on module pages reuse the landing page's .faq list. */
+.lp-faq .faq { max-inline-size: 760px; }

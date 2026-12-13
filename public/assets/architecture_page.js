@@ -168,7 +168,7 @@ export function architecturePage(locale) {
       <p class="arch-region">${icon('globe')}${t('تُحفظ كل مساحة عمل في منطقة واحدة: فرانكفورت حالياً، والسعودية والإمارات قيد الإعداد.', 'Each workspace is stored in one region: Frankfurt today, with Saudi Arabia and the UAE being prepared.')}</p>
     </section>
 
-    ${wide(t('اربط وكيلك الخارجي عبر MCP', 'Connect an external agent with MCP'), t('أضف عنوان دير إلى عميل يدعم MCP. يعمل كل اتصال باسم صاحبه، وتُسجَّل أفعاله في سجل التدقيق. يتيح MCP حالياً أدوات المهام.', 'Add the Deer endpoint to an MCP-capable client. Each connection acts as its owner and its actions are written to the audit log. MCP currently offers task tools.'), 'arch_mcp', t('عنوان خادم MCP وإعداد العميل', 'The MCP server endpoint and client configuration'), 'strip')}
+    ${wide(t('اربط وكيلك الخارجي عبر MCP', 'Connect an external agent with MCP'), t('أضف عنوان دير إلى عميل يدعم MCP، مثل Claude Code أو Codex. يعمل كل اتصال باسم صاحبه ضمن نطاقه، من قراءة المهام إلى الوصول الكامل لإجراءات دير، وتُسجَّل أفعاله في سجل التدقيق.', 'Add the Deer endpoint to an MCP-capable client such as Claude Code or Codex. Each connection acts as its owner within its scope, from reading tasks to full access to Deer actions, and its actions are written to the audit log.'), 'arch_mcp', t('عنوان خادم MCP وإعداد العميل', 'The MCP server endpoint and client configuration'), 'strip')}
 
     ${wide(t('سجل لكل محاولة', 'A record of every attempt'), t('يذكر سجل التدقيق من طلب ومن نفّذ وما الذي تغيّر، ومنها الطلبات التي رُفضت أو ما زالت تنتظر.', 'The audit log shows who asked, who ran it and what changed, including requests that were denied or are still waiting.'), 'arch_audit', t('سجل التدقيق في مساحة عمل تجريبية', 'The audit log in a demo workspace'))}
 

@@ -26,9 +26,10 @@
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #131313; --panel: #171717; --panel-2: #202020; --sunken: #171717;
+  /* True black, as in the App since 0.56: a black ground with slightly lighter panels. */
+  --bg: #000000; --panel: #0a0a0a; --panel-2: #1a1a1a; --sunken: #0a0a0a;
   --ink: #fafafa; --ink-2: #d4d4d4; --muted: #a3a3a3; --dim: #737373;
-  --line: #262626; --line-2: #404040; --plus: #525252;
+  --line: #212121; --line-2: #3a3a3a; --plus: #525252;
   --brand-soft: #16233b;
   --media-edge: var(--media-edge-dark);
   --shadow: 0 1px 2px rgb(0 0 0 / .4); --shadow-lg: 0 1px 2px rgb(0 0 0 / .5), 0 20px 48px rgb(0 0 0 / .5);
@@ -1146,6 +1147,12 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   font-size: 11px; font-weight: 500; line-height: 1.65; white-space: nowrap;
 }
 [data-theme="dark"] .upcoming-list small { background: #40300e; color: #ffda76; }
+/* A use case that is available today links to its page, with a green tag. */
+.upcoming-list__live > a { display: contents; color: inherit; text-decoration: none; }
+.upcoming-list--illustrated li.upcoming-list__live { color: var(--ink); cursor: pointer; border-radius: 8px; }
+.upcoming-list--illustrated li.upcoming-list__live:hover { background: var(--sunken); }
+.upcoming-list .upcoming-list__live small { background: #dcfce7; color: #166534; }
+[data-theme="dark"] .upcoming-list .upcoming-list__live small { background: #0f2e1a; color: #86efac; }
 .mega__view--use_cases { inline-size: 414px; }
 .upcoming-list--illustrated { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 8px; }
 .upcoming-list--illustrated li { display: flex; align-items: center; gap: 7px; min-block-size: 39px; padding: 3px 5px; color: var(--muted); font-size: 13px; cursor: default; }

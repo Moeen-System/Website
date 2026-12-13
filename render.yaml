@@ -52,6 +52,9 @@ services:
       - path: /*.md
         name: Content-Type
         value: text/markdown; charset=utf-8
+      - path: /*.webmanifest
+        name: Content-Type
+        value: application/manifest+json
 
   # docs.deerapp.co: the same build, publishing the docs output. See docs/docs_site.md.
   - type: web
@@ -85,3 +88,6 @@ services:
       - path: /*.md
         name: Content-Type
         value: text/markdown; charset=utf-8
+      - path: /*.webmanifest
+        name: Content-Type
+        value: application/manifest+json
