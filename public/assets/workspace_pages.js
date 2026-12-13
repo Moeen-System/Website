@@ -14,8 +14,8 @@ const SIZES = {
   chat_channel: [1440, 900], chat_ai: [1192, 330], chat_dm: [1192, 900],
   team_summary: [1440, 900], team_tasks: [1192, 900], teams_list: [1192, 300],
   storage_explorer: [1440, 900], storage_list: [1192, 900],
-  meetings_upcoming: [1440, 900], meetings_new: [512, 776],
-  mail_read: [1440, 900], mail_totask: [512, 374],
+  meetings_upcoming: [1440, 900], meetings_new: [512, 788],
+  mail_read: [1440, 900], mail_totask: [512, 438],
   arch_approval: [376, 600], arch_mcp: [1192, 290], arch_audit: [1192, 900], arch_inbox: [1192, 500],
 };
 
