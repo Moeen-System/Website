@@ -10,7 +10,7 @@ Each MCP tool is a Deer action, and the tool name is the action id, for example 
 
 `tools/list` returns only the tools the connection may use right now. A tool appears when both of these allow it:
 
-- the connection's scope: `tasks:read` or `tasks:write`, and `docs:read` or `docs:write` when the connection has Docs access, and
+- the connection's scope: `tasks:read` or `tasks:write`, and `docs:read` or `docs:write` when the connection has Docs access, or full access, which offers every action Deer AI may run, and
 - the current permissions of the person who created the connection.
 
 Each tool also carries standard MCP annotations: `readOnlyHint` is `true` for `tasks.list`, `destructiveHint` is `true` for `tasks.delete`, and `openWorldHint` is `false` for all of them because they only touch your workspace.

@@ -1,16 +1,16 @@
 ---
 title: MCP
-description: Connect an MCP client such as Claude Desktop or Cursor to your Deer workspace so it can read and work with your tasks, under your identity and permissions.
+description: Connect Claude Code, Codex, Claude Desktop, Cursor or another MCP client to your Deer workspace so it can work in Deer under your identity and permissions.
 nav: MCP
 ---
 
 ## What MCP is {#what-mcp-is}
 
-The Model Context Protocol (MCP) is an open standard that lets an AI client call tools in another product. Deer runs an MCP server for every workspace. When you connect a client to it, the client can list your tasks and, if you allow it, create and change them.
+The Model Context Protocol (MCP) is an open standard that lets an AI client call tools in another product. Deer runs an MCP server for every workspace. When you connect a client to it, the client can work with your tasks and docs, or with everything you can do in Deer if you give it full access.
 
 Every MCP tool is a Deer action. The client goes through the same permission check as the interface, its changes carry the client's mark, and each call is recorded in the [audit log](/docs/admin/audit_log/). Destructive requests stop until you approve them in Deer.
 
-A connection always acts as the person who created it. It can never do more than that person can do in the workspace, and it can do less: you choose the task access when you create it.
+A connection always acts as the person who created it. It can never do more than that person can do in the workspace, and it can do less: you choose its access when you create it.
 
 ## Before you start {#before-you-start}
 
@@ -18,6 +18,23 @@ A connection always acts as the person who created it. It can never do more than
 - **Task access.** You need permission to read tasks. To give a client **Read & write**, you need permission to change tasks yourself.
 - **A compatible client.** The client must support remote MCP servers over Streamable HTTP and let you set an `Authorization` header with a bearer token.
 - **A limit.** A workspace can have up to 30 active connections at a time.
+
+## Connect a coding agent {#coding-agent}
+
+To work in Deer from Claude Code, Codex or another agent, give it full access in one step:
+
+:::steps
+#### Open Connect a coding agent
+Choose **Connect a coding agent** from the title menu of the AI side sheet, or on the MCP settings page.
+
+#### Choose the agent
+Pick **Claude Code**, **Codex** or **Other MCP client**, and give the **Connection name** you will recognise later.
+
+#### Create the connection
+Select **Create connection**. Deer shows the setup for that agent once: a `claude mcp add` command for Claude Code, or a `codex mcp add` command and a `DEER_MCP_TOKEN` variable for Codex. Copy it into your terminal. **Save the access token now. It is shown once.**
+:::
+
+The agent reaches the same actions as Deer AI, as you and within your permissions. It waits for your approval in **Actions** before it sends, deletes, or changes settings or access, and the audit log labels its work as MCP. Revoke the connection at any time in MCP settings. Creating one needs MCP settings access, like any connection.
 
 ## Create a connection {#create-a-connection}
 
@@ -31,8 +48,8 @@ Select **New connection**.
 #### Name the client
 Enter a **Client name** you will recognise later, for example the app and the device: `Cursor - work laptop`. Up to 80 characters.
 
-#### Choose the task access
-Under **Task access**, choose **Read** to let the client list tasks, or **Read & write** to let it create, edit, assign, comment on and delete tasks too.
+#### Choose the access
+Under **Access**, choose **Full access** to let the client do anything you can do in Deer, within the same limits as Deer AI. Otherwise, under **Task access**, choose **Read** to let the client list tasks, or **Read & write** to let it create, edit, assign, comment on and delete tasks too.
 
 #### Choose the docs access
 Under **Docs access**, keep **No access**, or choose **Read** or **Read & write**. The client reads and writes only the docs you can open.
@@ -158,7 +175,9 @@ Deer answers each request with a single JSON response. Protocol details are in t
 | **Read** | `docs.list`, `docs.get`, `docs.versions`, `docs.version`, `docs.comments`, `docs.comment` |
 | **Read & write** | The read tools, plus `docs.create`, `docs.update` and `docs.restore_version` |
 
-Adding a comment needs commenter access to the doc, and editing needs editor access. Moving, sharing and archiving docs are not available to MCP.
+Adding a comment needs commenter access to the doc, and editing needs editor access. Moving, sharing and archiving docs are not available to a tasks and docs connection.
+
+A **Full access** connection sees every action Deer AI may run, with the same limits: it never changes passwords, sessions, billing or MCP connections, and anything that sends, deletes or changes settings or access waits for your approval.
 
 The client sees only the tasks you can see, including private projects you belong to. If your own permission changes, the tool list changes with it. Tasks a client creates or edits show its mark, so everyone can tell the change came from MCP.
 
