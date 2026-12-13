@@ -132,19 +132,18 @@ export function initNavigation() {
     });
   }
 
-  // A menu scene turns to face the reader while its tile is hovered or focused, as in the app.
-  function turnOnHover(svg) {
+  // A menu scene plays its own motion while its tile is hovered or focused, as in the app.
+  function playOnHover(svg) {
     const scene = svg.dataset.isoIllustration, group = svg.querySelector(':scope > g');
     const tile = svg.closest('.tile');
     if (!scene || !group || !tile) return;
-    const [x, y, width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
     tile.isoMotion?.abort();
     tile.isoMotion = new AbortController();
     const { signal } = tile.isoMotion;
     let k = 0, frame = 0;
     const paint = value => {
-      const pose = isoPose(scene, value, { x, y, width, height });
-      if (pose) { group.innerHTML = pose.markup; group.setAttribute('transform', pose.transform); }
+      const pose = isoPose(scene, value);
+      if (pose) group.innerHTML = pose.markup;
     };
     const go = to => {
       cancelAnimationFrame(frame);
@@ -188,7 +187,7 @@ export function initNavigation() {
           svg.setAttribute('focusable', 'false');
         }
         slot.replaceChildren(svg ?? image);
-        if (svg) turnOnHover(svg);
+        if (svg) playOnHover(svg);
       });
     }
   }
