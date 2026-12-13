@@ -15,6 +15,7 @@ The Deer desktop app opens the same workspace as the web app, in its own window.
 - **Calls that float.** A call you join floats in a small box outside the Deer window, so it stays visible over other apps. Full screen opens in its own window. See [Calls](/docs/workspace/meetings/#calls).
 - **A window that fits.** Deer opens with a window that fills most of the screen height each time you start it.
 - **Reconnects by itself.** If Deer's server restarts while you work, the app shows Deer's own screen and reconnects on its own, instead of an error page.
+- **A clean title bar on macOS.** The workspace button sits on the same row as the sidebar button, and the window buttons appear when you point at the end of that row.
 - **On macOS**, a **Transparent sidebar** with five looks (**Balanced**, **Clear**, **Focus**, **Warm**, **Cool**) and an **App icon color** for the Dock (**Black**, **White** or **Blue**). Find both in **Settings**, under **Appearance & language**.
 
 Deer asks for the microphone, camera or screen only when you turn one on, never at launch.

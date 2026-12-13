@@ -12,13 +12,13 @@ The sidebar lists everything you can open. From top to bottom:
 
 - **The workspace menu**, with the workspace name and logo.
 - **Search or run…**, which opens the [command palette](#command-palette).
-- **Home**, **Actions** and **Projects**.
+- **Home**, **Actions**, **Projects** and **AI**, which opens the [AI page](/docs/ai/overview/#open-ai).
 - **Work**: **Meetings**, **Mail**, **Tasks**, **Docs**, **Files**, **People**, **CRM**, **Engineering**, **Skills** and **Integrations**.
-- **Channels** and **Chats**: your channels, direct messages and **AI**.
+- **Chats**: your channels, direct messages and AI agents in one list.
 - **Projects**: the projects you belong to. This section starts collapsed.
 - At the bottom: the Deer version badge, **Upgrade** on the Free plan, **Settings**, and your name.
 
-A module with several pages opens in place in the sidebar. **CRM**, for example, unfolds to show **Deals**, **Companies**, **People**, your own tables and the views you pinned, and **Docs** shows its places and the docs you pinned. The module you are in unfolds by itself, and you can open or fold any other.
+A module with several pages stays one row that names the page you are on, such as **CRM · Companies**. Point at the row, or select its arrow, to open its pages in a flyout beside the sidebar: **CRM**, for example, lists **Deals**, **Companies**, **People**, your own tables and the views you pinned, and **Docs** lists its places and the docs you pinned. Choose a page to go there. Right-clicking the row offers the same pages. On a narrow window, the pages open under the row instead.
 
 You see only the modules your role allows and the workspace has turned on, so two members may see different lists. **Actions** and **Mail** show a red count of unread items, and the version badge is blue.
 
@@ -104,6 +104,14 @@ In a text field that has text, the shortcut undoes typing instead. Undo covers y
 - **Deer notifications** in the bell collects workspace access invitations, Deer updates, service notices and billing notices.
 - **Actions** in the sidebar shows task, project and meeting updates, workspace invitations and approval requests.
 - **Chat** shows messages, replies and mention indicators. Set message alerts in **Settings**, then **Notifications**. The desktop app can also show [system notices](/docs/get_started/desktop_app/#notifications).
+
+## On a phone {#on-a-phone}
+
+Deer works in a phone browser. On iPhone, choose **Add to Home Screen** in Safari's share menu, and Deer opens like an app, without browser bars.
+
+- A tab bar at the bottom holds **Home**, **Actions**, **Chat**, **Tasks** and **More**, which opens the sidebar. Unread counts show on the tabs.
+- Wide tables show each row as a card, and side panels in Mail and Files start closed.
+- To get alerts while Deer is closed, open **Settings**, then **Notifications**, and turn on **Alerts on this device**. Lock screens show only the kind of update and the workspace unless you turn on message previews. **Send a test alert** checks that they arrive. On iPhone, add Deer to the Home Screen first.
 
 ## Settings {#settings}
 
