@@ -16,13 +16,18 @@ export function productFeatures(locale) {
   return Object.values(sitePages).filter(entry => entry.teaser).map(entry => `${entry.label[locale]}: ${entry.teaser[locale]}`);
 }
 
+function previewShot(image, locale, theme) {
+  if (!image) return undefined;
+  return image.app ? `assets/app_shots/${image.app}_${locale}_${theme}.webp` : `assets/shots2/${image.shot}_${locale}_${theme}.png`;
+}
+
 function structuredData(page, locale, { contactEmail, version }) {
   const entry = sitePages[page];
   const path = entry.path;
   const title = documentTitle(page, locale);
   const description = pageDescription(page, locale);
   const post = blogPosts.includes(page);
-  const image = entry.image && `${ORIGIN}/assets/shots2/${entry.image.shot}_${locale}_light.png`;
+  const image = entry.image && `${ORIGIN}/${previewShot(entry.image, locale, 'light')}`;
   const home = [copy(locale).brand, '/'];
   const crumbs = post ? [home, [pageTitle('blog', locale), sitePages.blog.path], [pageTitle(page, locale), path]] : [home, [pageTitle(page, locale), path]];
   const graph = [organization(contactEmail), website(), ...webPage(locale, path, { title, description, type: pageTypes[page] ?? 'WebPage', crumbs, image })];
@@ -48,7 +53,7 @@ const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents 
 
 function cardVisual(page, locale, feed) {
   const entry = sitePages[page];
-  const shot = entry.image ? `assets/shots2/${entry.image.shot}_{locale}_dark.png` : cardShots[page];
+  const shot = previewShot(entry.image, locale, 'dark') ?? cardShots[page];
   if (shot) return { type: 'shot', src: 'public/' + shot.replace('{locale}', locale) };
   const ar = locale === 'ar';
   if (page === 'pricing') return { type: 'blocks', kind: 'plans', items: plans.map(plan => ({

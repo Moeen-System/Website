@@ -41,6 +41,9 @@ function render() {
     const src = `/assets/app_shots/${node.dataset.app}_${locale}_${theme}.webp`;
     if (!node.src.endsWith(src)) node.src = src;
   });
+  for (const source of document.querySelectorAll('source[data-mobile-app]')) {
+    source.srcset = `/assets/app_shots/${source.dataset.mobileApp}_${locale}_${theme}.webp`;
+  }
   renderNavigation(locale, theme);
   root.classList.remove('i18n-pending');
 }
@@ -156,35 +159,13 @@ if (!still.matches && 'IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach((node) => seen.observe(node));
 }
 
-// ---- Download: offer the visitor's own system first; the dock wakes as it scrolls in -----
+// ---- Download: offer the visitor’s own system first -----
 {
   const agent = navigator.userAgent;
   const system = /Android|iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? 'web' : /Windows/.test(agent) ? 'win' : /Macintosh/.test(agent) ? 'mac' : 'web';
   for (const button of document.querySelectorAll('[data-dl]')) button.hidden = button.dataset.dl !== system;
   for (const link of document.querySelectorAll('[data-dl-also]')) link.hidden = link.dataset.dlAlso === system;
-  const dock = document.querySelector('[data-dock]');
-  if (!still.matches && 'IntersectionObserver' in window) {
-    dock.classList.add('can-wake');
-    const wake = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { dock.classList.add('is-awake'); wake.disconnect(); } }, { threshold: 0.6 });
-    wake.observe(dock);
-  }
-}
 
-// ---- Integrations: now and then a logo glides to an empty tile ---------------------------
-const board = document.querySelector('[data-board]');
-if (board && !still.matches) {
-  const chips = [...board.querySelectorAll('.chip-logo')];
-  const COLS = 10, ROWS = 3;
-  let boardTimer;
-  const hop = () => {
-    const taken = new Set(chips.map((chip) => `${chip.style.getPropertyValue('--c')},${chip.style.getPropertyValue('--r')}`));
-    const free = [];
-    for (let c = 1; c <= COLS; c += 1) for (let r = 1; r <= ROWS; r += 1) if (!taken.has(`${c},${r}`)) free.push([c, r]);
-    const chip = chips[Math.floor(Math.random() * chips.length)];
-    const [c, r] = free[Math.floor(Math.random() * free.length)];
-    chip.style.setProperty('--c', c); chip.style.setProperty('--r', r);
-  };
-  new IntersectionObserver(([entry]) => { clearInterval(boardTimer); if (entry.isIntersecting) boardTimer = setInterval(hop, 2200); }, { threshold: 0.3 }).observe(board);
 }
 
 // ---- Principles: the arrows move the track one card at a time --------------------------

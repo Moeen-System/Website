@@ -10,6 +10,8 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 
 // Capture sizes in CSS pixels (the files are twice this).
 const SIZES = {
+  project_repos: [760, 468], booking_hours: [1060, 580],
+  task_issues: [1112, 568], weekly_time: [1112, 568], pull_body: [400, 540],
   tasks_list: [1440, 900], tasks_board: [1192, 900], tasks_calendar: [1192, 900], tasks_detail: [376, 900],
   chat_channel: [1440, 900], chat_ai: [1192, 330], chat_dm: [1192, 900],
   team_summary: [1440, 900], team_tasks: [1192, 900], teams_list: [1192, 300],
@@ -73,12 +75,12 @@ const pages = {
         ['tasks_board', t('لوحة المهام موزّعة على أعمدة الحالة', 'The task board, in columns by status'), t('اللوحة', 'Board'), t('انقل المهمة بين الحالات حين يبدأ العمل أو ينتهي.', 'Move a task between statuses as work starts or finishes.')],
         ['tasks_calendar', t('المهام على تقويم الشهر حسب موعد كل منها', 'Tasks on the month calendar by due date'), t('التقويم', 'Calendar'), t('اعرض المهام على أيام الشهر بحسب مواعيدها.', 'See tasks laid out on the month by due date.'), 'low'],
       ])}
-      ${split(t('مشكلات المستودعات في القائمة نفسها', 'Repository issues in the same list'), t('تظهر مشكلات GitHub وGitLab من المستودعات التي يقرأها دير بجانب مهام الفريق. أغلق المشكلة أو أعد فتحها، أو غيّر المكلّفين بها، أو حوّلها إلى مهمة. وحين تنتهي مهمة مرتبطة بمشكلة، تُغلق المشكلة أيضًا.', 'GitHub and GitLab issues from the repositories Deer reads appear beside your team’s tasks. Close or reopen an issue, change its assignees, or plan it as a task. When a task linked to an issue is done, the issue closes too.'), 'eng_issues', t('مشكلات المستودعات في دير مع المهام المرتبطة بها', 'Repository issues in Deer with their linked tasks'), '', true)}
+      ${split(t('مشكلات المستودعات في القائمة نفسها', 'Repository issues in the same list'), t('تظهر مشكلات GitHub وGitLab من المستودعات التي يقرأها دير بجانب مهام الفريق. أغلق المشكلة أو أعد فتحها، أو غيّر المكلّفين بها، أو حوّلها إلى مهمة. وعند تفعيل المزامنة، يؤدي إنهاء المهمة إلى إغلاق المشكلة المرتبطة بها.', 'GitHub and GitLab issues from the repositories Deer reads appear beside your team’s tasks. Close or reopen an issue, change its assignees, or plan it as a task. With issue sync enabled, finishing the linked task also closes the issue.'), 'task_issues', t('مشكلات المستودعات ومهام المشروع في قائمة المهام', 'Repository issues and project tasks side by side in the task list'), '', true)}
       ${split(t('كل ما يخص المهمة في لوحة واحدة', 'Everything about a task in one panel'), t('الحالة والمسؤولون والأولوية والفريق والموعد والتكرار وما يعيقها، وتحتها سجل المهمة والتعليقات. تفتح اللوحة بجانب القائمة فلا تفقد مكانك.', 'Status, assignees, priority, team, due date, repeat and blockers, with the task’s activity and comments below. The panel opens beside the list, so you keep your place.'), 'tasks_detail', t('لوحة تفاصيل مهمة مفتوحة بجانب القائمة', 'A task’s details panel open beside the list'), 'tall')}
+      ${split(t('راجع أين ذهب وقتك هذا الأسبوع', 'See where your week went'), t('شغّل المؤقت من المهمة أو أضف الوقت يدويًا. يجمع عرض الوقت السجلات بحسب المهمة والمشروع، بما فيها الوقت الذي سجّلته على مهمة فرعية.', 'Start a timer on a task or enter the time yourself. The Time view shows your entries with their tasks, subtasks and projects.'), 'weekly_time', t('سجل الوقت مع المهام والمشاريع والمدة', 'Time entries with task keys, projects and durations'))}
       ${list(t('وأيضاً', 'Also in Tasks'), [
         [t('مهامي', 'My tasks'), t('ما أُسند إليك وحدك.', 'Only what is assigned to you.')],
         [t('طرق عرض محفوظة', 'Saved views'), t('احفظ التصفية التي تعود إليها كل أسبوع.', 'Keep the filters you come back to each week.')],
-        [t('تسجيل الوقت', 'Time tracking'), t('سجّل وقتك أو شغّل المؤقت، وراجع أسبوعك كاملًا.', 'Log time or run a timer, and review your whole week.')],
         [t('القوالب', 'Templates'), t('ابدأ مهمة جديدة من قالب بمهامه الفرعية.', 'Start a task from a template with its subtasks.')],
         [t('من الرسالة إلى مهمة', 'From a message to a task'), t('حوّل رسالة محادثة أو بريد إلى مهمة، ويظهر الرابط في الجهتين.', 'Turn a chat message or email into a task, linked both ways.')],
         [t('التكرار وما يعيقها', 'Repeat and blockers'), t('مهمة تعود في موعد ثابت، أو تنتظر ما قبلها.', 'A task that comes back on a schedule, or waits for another.')],
@@ -111,6 +113,7 @@ const pages = {
       ${hero('teams', 'team_summary', t('صفحة مشروع إطلاق التطبيق: الخصائص والملخص والنشاط', 'The Customer App Launch project page: properties, brief and activity'))}
       ${split(t('عمل المشروع في تبويب واحد', 'The project’s work in one tab'), t('لكل مشروع مهامه وأعضاؤه ومستنداته وملفاته وقناته في صفحته. تبدأ أرقام مهامه برمز المشروع، مثل APP-145.', 'Each project keeps its tasks, members, docs, files and channel on its page. Its task numbers start with the project key, like APP-145.'), 'team_tasks', t('تبويب المهام في صفحة مشروع', 'The Tasks tab on a project page'))}
       ${wide(t('كل المشاريع في جدول واحد', 'Every project in one table'), t('الحالة والأعضاء وما اكتمل من المهام لكل مشروع.', 'Status, members and completed tasks for each project.'), 'teams_list', t('قائمة المشاريع في مساحة عمل تجريبية', 'The projects list in a demo workspace'), 'strip')}
+      ${split(t('اربط المشروع بمستودعاته', 'Connect the project to its repositories'), t('اختر المستودعات في ملخّص المشروع. إذا كانت مشكلات المستودعات مفعّلة ولديك صلاحية فتح الهندسة، فستجد مشكلاتها في عرض المهام الخاص بالمشروع.', 'Select repositories in the project summary. With repository issues enabled and access to Engineering, you can see their issues in the project’s task view.'), 'project_repos', t('مستودعان مرتبطان بمشروع إطلاق تطبيق العملاء', 'Two repositories linked to the Customer App Launch project'))}
       ${list(t('وأيضاً', 'Also in Projects'), [
         [t('الملخص', 'Brief'), t('ما يتولّاه المشروع، لمن ينضم إليه.', 'What the project covers, for whoever joins.')],
         [t('قناة مرتبطة', 'Linked channel'), t('قناة تتبع أعضاء المشروع.', 'A channel that follows the project’s members.')],
@@ -145,7 +148,7 @@ const pages = {
     const { t, hero, split, list, end } = layout(locale);
     return `<div class="lp">
       ${hero('meetings', 'meetings_upcoming', t('الاجتماعات المقبلة في مساحة عمل تجريبية', 'Upcoming meetings in a demo workspace'))}
-      ${split(t('روابط الحجز', 'Booking links'), t('شارك رابطًا يختار منه أي شخص خارج مساحة العمل وقتًا يناسبه من أوقات فراغك، دون حساب في دير. ويظهر الاجتماع المحجوز في اجتماعاتك.', 'Share a link where anyone outside the workspace picks a time from your free hours, without a Deer account. The booked meeting appears in your meetings.'), 'meetings_booking', t('روابط الحجز وساعات العمل في الاجتماعات', 'Booking links and working hours in Meetings'), '', true)}
+      ${split(t('روابط الحجز', 'Booking links'), t('شارك رابطًا يختار منه أي شخص خارج مساحة العمل وقتًا يناسبه من أوقات فراغك، دون حساب في دير. ويظهر الاجتماع المحجوز في اجتماعاتك.', 'Share a link where anyone outside the workspace picks a time from your free hours, without a Deer account. The booked meeting appears in your meetings.'), 'booking_hours', t('روابط الحجز ومواعيد الضيوف وساعات العمل', 'Booking links, guest bookings and working hours'), '', true)}
       ${split(t('جدولة في نموذج واحد', 'Schedule in one form'), t('العنوان والضيوف والموعد، وهل يكون عن بُعد أو حضورياً. والضيف زميل في مساحة العمل أو عنوان بريد.', 'Title, guests and time, and whether it is remote or in person. A guest can be a teammate or an email address.'), 'meetings_new', t('نموذج جدولة اجتماع', 'The schedule meeting form'), 'tall')}
       ${list(t('وأيضاً', 'Also in Meetings'), [
         [t('الانضمام من دير', 'Join from Deer'), t('ادخل الاجتماع من القائمة.', 'Join the meeting from the list.')],
@@ -153,7 +156,7 @@ const pages = {
         [t('التقويم المتصل', 'Connected calendar'), t('Google Calendar أو Outlook.', 'Google Calendar or Outlook.')],
         ['Zoom', t('يحتاج إلى حساب Zoom متصل.', 'Needs a connected Zoom account.')],
         [t('المنطقة الزمنية', 'Time zones'), t('المواعيد بتوقيت مساحة العمل.', 'Times in the workspace’s time zone.')],
-        [t('التحديثات', 'Updates'), t('تغيير الموعد يصلك في «الإجراءات».', 'Schedule changes reach you in Actions.')],
+        [t('تعديل الحجز', 'Reschedule a booking'), t('يستطيع الضيف تغيير موعده أو إلغاء الحجز من الرابط الخاص به.', 'Guests can reschedule or cancel with their personal booking link.')],
       ])}
       ${end(t('نظّم اجتماعات فريقك في دير.', 'Run your team’s meetings in Deer.'))}
     </div>`;
@@ -223,7 +226,7 @@ const pages = {
       ${hero('engineering', 'eng_overview', t('نظرة عامة على الهندسة: طلبات الدمج وعمليات النشر في مساحة عمل تجريبية', 'The Engineering overview: pull requests and deployments in a demo workspace'))}
       ${wide(t('عمليات النشر', 'Deployments'), t('بيئات كل مستودع وما نُشر فيها. انشر نسخة أو تراجع عنها من دير، وتنتظر عمليات النشر التي تحتاج إلى موافقة قرارك.', 'Each repository’s environments and what is deployed there. Deploy or roll back from Deer, and deployments that need approval wait for you.'), 'eng_deploy', t('صفحة عمليات النشر مع البيئات والسجل', 'The Deployments page with environments and history'))}
       ${split(t('المشكلات والمهام معًا', 'Issues and tasks together'), t('حوّل المشكلة إلى مهمة أو اربطها بمهمة موجودة، فتظهر الشيفرة في المهمة والمهمة في المشكلة.', 'Create a task from an issue or link an existing one, so the task shows its code and the issue shows its task.'), 'eng_issues', t('قائمة المشكلات مع المهام المرتبطة', 'The issues list with linked tasks'), '', true)}
-      ${split(t('طلبات الدمج', 'Pull requests'), t('ما ينتظر مراجعتك، وحالة الفحوص، وMarkdown منسّق في الوصف. ادمج الطلب أو أغلقه من دير، أو اطلب من AI أن يشرحه.', 'What waits for your review, check status, and formatted Markdown descriptions. Merge or close from Deer, or ask AI to explain the change.'), 'eng_pulls', t('قائمة طلبات الدمج في الهندسة', 'The pull request list in Engineering'))}
+      ${split(t('طلبات الدمج', 'Pull requests'), t('ما ينتظر مراجعتك، وحالة الفحوص، وMarkdown منسّق في الوصف. ادمج الطلب أو أغلقه من دير، أو اطلب من AI أن يشرحه.', 'What waits for your review, check status, and formatted Markdown descriptions. Merge or close from Deer, or ask AI to explain the change.'), 'pull_body', t('وصف طلب الدمج بقائمة المراجعة والصور', 'A pull request description with a checklist and images'), 'tall')}
       ${list(t('وأيضاً', 'Also in Engineering'), [
         ['GitHub · GitLab', t('حسابك أو منظمة، والمستودعات التي تختارها.', 'Your account or an organization, and the repositories you choose.')],
         [t('مسارات التشغيل', 'Pipelines'), t('ما فشل ومتى، في كل مستودع.', 'What failed and when, in each repository.')],

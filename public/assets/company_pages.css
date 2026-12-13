@@ -457,3 +457,10 @@
   .legal__body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .legal__toc { position: static; padding: 16px; border-radius: 14px; background: var(--sunken); }
 }
+
+.plan-change { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 72px); }
+.plan-change p { color: var(--muted); max-inline-size: 48ch; margin-block: 14px; }
+.plan-change a { color: var(--ink); text-underline-offset: 3px; }
+.plan-change figure { display: grid; place-items: center; background: var(--sunken); padding: clamp(16px, 3vw, 32px); margin: 0; border-radius: 16px; }
+.plan-change img { width: 100%; height: auto; border-radius: 10px; }
+@media (max-width: 680px) { .plan-change { grid-template-columns: 1fr; } }

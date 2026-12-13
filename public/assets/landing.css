@@ -555,21 +555,21 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 
 /* Integrations: a field of tiles; the real logos sit on some and move now and then. */
 .integrations .head { margin-block-end: 48px; }
-.board { --t: 56px; position: relative; display: grid; grid-template-columns: repeat(10, var(--t)); grid-auto-rows: var(--t); justify-content: center; margin-inline: auto; inline-size: max-content;
-  -webkit-mask-image: linear-gradient(to left, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to left, transparent, #000 8%, #000 92%, transparent); }
-.integrations .eyebrow { gap: 6px; }
-.slot { margin: 1px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--panel) 60%, transparent); }
-.chip-logo {
-  position: absolute; inset-block-start: calc((var(--r) - 1) * var(--t)); inset-inline-start: calc((var(--c) - 1) * var(--t)); display: grid; place-items: center;
-  inline-size: calc(var(--t) - 2px); block-size: calc(var(--t) - 2px); margin: 1px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 6px 14px rgb(0 0 0 / .08);
-  transition: inset-inline-start .8s var(--ease-io), inset-block-start .8s var(--ease-io), transform .25s var(--ease);
+.integration-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.integration-routes a { display: grid; align-content: start; gap: 6px; color: var(--ink); text-decoration: none; }
+.integration-routes figure { aspect-ratio: 3 / 2; overflow: hidden; margin: 0 0 10px; padding: 16px 0 0 16px; background: var(--sunken); border: 1px solid var(--line); border-radius: 12px; }
+.integration-routes figure:dir(rtl) { padding: 16px 16px 0 0; }
+.integration-routes img { width: 115%; max-width: none; height: auto; border-radius: 6px; }
+.integration-routes small { justify-self: start; font-size: 12px; color: var(--muted); }
+.integration-routes strong { font-size: 20px; font-weight: 550; }
+.integration-routes a:hover strong, .work-links a:hover { text-decoration: underline; }
+.integrations > .btn { display: flex; width: fit-content; margin: 30px auto 0; }
+.work-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.work-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--ink); font-size: 13px; font-weight: 550; }
+@media (max-width: 600px) {
+  .integration-routes { grid-template-columns: 1fr; gap: 28px; }
+  .stage__window:has([data-mobile-app]) { max-width: 355px; max-height: 460px; margin-inline: auto; border: 1px solid var(--line); border-bottom: 0; }
 }
-.chip-logo img { inline-size: 24px; block-size: 24px; object-fit: contain; }
-.chip-logo:hover { transform: translateY(-2px); }
-[data-theme="dark"] .chip-logo { border-color: #2a2a2a; box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 8px 18px rgb(0 0 0 / .4); }
-@media (max-width: 639px) { .board { --t: 34px; } .chip-logo img { inline-size: 16px; block-size: 16px; } }
-
 
 /* Data security */
 .secure {
@@ -815,7 +815,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 [data-density="compact"] .section--principles { padding-block: 88px; }
 [data-density="compact"] .principles__head h2 { font-size: 32px; } [data-density="compact"]:lang(ar) .principles__head h2 { font-size: 28px; }
 [data-density="compact"] .principles__head { margin-block-end: 48px; } [data-density="compact"] .principle__art { margin-block: 20px 28px; max-inline-size: 300px; }
-[data-density="compact"] .board { --t: 48px; }
+
 [data-density="compact"] .cta { padding: 72px 24px; }
 [data-density="compact"] .faq summary { padding-block: 14px; }
 [data-density="compact"] .cell { padding: 22px 20px 26px; }
@@ -1095,8 +1095,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   .section.section--feedback { --feedback-columns: 12; }
 }
 
-/* Download: one button for the visitor's system, above a dock where Deer is the lit app and
-   the tools it brings together are only outlines. Guides run from the dock to the rails. */
+/* Download options and desktop and phone previews. */
 .download { display: grid; justify-items: center; gap: 10px; padding-block-start: 28px; text-align: center; }
 .download .eyebrow { justify-self: center; margin-block-end: 4px; }
 .section .download h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.25; letter-spacing: -.035em; }
@@ -1104,26 +1103,11 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .download > .btn { margin-block-start: 12px; } .download > .btn[hidden] { display: none; }
 .download__also { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 13px; }
 .download__also a { color: var(--muted); text-decoration: none; transition: color .2s; } .download__also a:hover { color: var(--ink); } .download__also a[hidden] { display: none; }
-.dock { --tile: 68px; position: relative; isolation: isolate; inline-size: calc(100% + 2 * var(--pad)); margin-block-start: 44px; padding-block-end: 20px; display: grid; justify-items: center; }
-.dock::before, .dock::after { content: ""; position: absolute; z-index: -2; }
-.dock::before { inset-block-start: calc((var(--tile) + 36px) / 2); inset-inline: calc(50% - 50vw); block-size: 1px; background: repeating-linear-gradient(to right, var(--line-2) 0 5px, transparent 5px 10px); -webkit-mask: linear-gradient(to right, transparent, #000 18% 82%, transparent); mask: linear-gradient(to right, transparent, #000 18% 82%, transparent); }
-.section:has(> .download) { overflow: clip; }
-.dock::after { inset-block: calc(var(--tile) + 36px) -200px; inset-inline-start: 50%; inline-size: 1px; background: repeating-linear-gradient(to bottom, var(--line-2) 0 5px, transparent 5px 10px); }
-.dock__bar { position: relative; display: flex; gap: 18px; padding: 18px; border-radius: 30px; background: color-mix(in srgb, var(--panel) 84%, transparent); box-shadow: 0 0 0 1px var(--line), 0 0 0 5px color-mix(in srgb, var(--bg) 60%, transparent), 0 0 0 6px color-mix(in srgb, var(--line) 60%, transparent), 0 18px 40px rgb(0 0 0 / .05); backdrop-filter: blur(14px); }
-.dock__bar::before { content: ""; position: absolute; z-index: -1; inset: -34px 22% -40px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 42%, transparent), transparent); filter: blur(14px); opacity: .55; }
-.dock li { display: grid; place-items: center; inline-size: var(--tile); block-size: var(--tile); border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .05); color: var(--dim); }
-.dock li .i { inline-size: 56%; block-size: 56%; stroke-width: .9; stroke-dasharray: 1.7 1.5; }
-.dock .dock__app { background: linear-gradient(#3f8cff, var(--brand) 55%, #1554cf); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 0 1px #1554cf, 0 10px 22px rgb(38 109 240 / .35); }
-.dock__app img { inline-size: 58%; }
-[data-theme="dark"] .dock li:not(.dock__app) { background: var(--panel-2); }
-@media (prefers-reduced-motion: no-preference) {
-  .can-wake .dock__app { filter: saturate(0) brightness(1.1); opacity: .5; } .can-wake .dock__bar::before { opacity: 0; }
-  .is-awake .dock__app { filter: none; opacity: 1; animation: dock-hop .9s var(--ease) .1s; transition: filter .5s var(--ease), opacity .5s var(--ease); }
-  .is-awake .dock__bar::before { opacity: .55; transition: opacity 1.2s var(--ease) .2s; }
-  .dock li { transition: translate .25s var(--ease); } .dock li:hover { translate: 0 -6px; }
-}
-@keyframes dock-hop { 0%, 60%, 100% { translate: 0 0; } 25% { translate: 0 -22px; } 78% { translate: 0 -7px; } }
-@media (max-width: 639px) { .dock { --tile: 50px; margin-block-start: 34px; padding-block-end: 12px; } .dock__bar { gap: 10px; padding: 13px; border-radius: 24px; } .dock li { border-radius: 14px; } .dock::before { inset-block-start: calc((var(--tile) + 26px) / 2); } .dock::after { inset-block-start: calc(var(--tile) + 26px); } .download { padding-block-start: 12px; } }
+.device-pair { position: relative; inline-size: min(100%, 900px); aspect-ratio: 2.2; isolation: isolate; overflow: hidden; margin: 32px 0 0; padding: clamp(18px, 4vw, 44px); background: var(--sunken); border-radius: 20px; border: 1px solid var(--line); }
+.device-pair img { display: block; height: auto; border: 1px solid var(--line); box-shadow: 0 8px 32px rgb(0 0 0 / .12); }
+.device-pair__desktop { width: 89%; border-radius: 10px; }
+.device-pair__phone { position: absolute; inset-inline-end: 3%; inset-block-start: 16%; width: 23%; border-radius: clamp(8px, 1.5vw, 15px); }
+@media (max-width: 600px) { .device-pair { aspect-ratio: 1.65; } .device-pair__phone { width: 28%; } }
 
 .hybrid {
   display: grid;

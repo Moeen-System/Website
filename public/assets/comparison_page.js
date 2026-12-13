@@ -1,4 +1,5 @@
 import { comparisonPages } from './comparison_content.js';
+import { capture } from './workspace_pages.js';
 import { formatUsdPrice } from './pricing_currency.js';
 
 export function comparisonPage(page, locale, plans) {
@@ -7,6 +8,12 @@ export function comparisonPage(page, locale, plans) {
   const deer = t('دير', 'Deer');
   const nameMarkup = `<bdi>${name}</bdi>`;
   const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
+  const [image, product, caption] = {
+    slack: ['chat_channel', 'chat', t('المحادثات والمكالمات في دير', 'Chat and calls in Deer')],
+    pumble: ['team_summary', 'projects', t('قناة المشروع وأعضاؤه ومهامه', 'A project’s channel, members and tasks')],
+    linear: ['task_issues', 'tasks', t('مشكلات المستودعات في قائمة المهام', 'Repository issues in the task list')],
+    notion: ['docs_page', 'docs', t('مستند من مجلد المشروع', 'A doc from a project folder')],
+  }[page];
   const prices = [
     ...plans.map(({ id, title, annual, seats }) => ({
       name: id === 'free' ? t('دير المجانية', 'Deer Free') : `${deer} ${title[locale]}`, rate: annual, pro: id === 'pro',
@@ -39,6 +46,8 @@ export function comparisonPage(page, locale, plans) {
 
     <section class="comparison__features" aria-labelledby="comparison-features">
       <h2 id="comparison-features" data-plain>${t('كيف يختلف العمل في دير؟', 'How work differs in Deer')}</h2>
+      <figure class="comparison__capture">${capture(image, caption, locale)}
+        <figcaption><a href="/product/${product}/">${caption}${arrow}</a></figcaption></figure>
       ${differences.map(({ topic, deer: ours, other }) => `<section class="comparison__feature">
         <h3>${topic[locale]}</h3>
         <dl>
