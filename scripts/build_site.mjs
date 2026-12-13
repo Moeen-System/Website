@@ -105,7 +105,7 @@ const notFoundBody=(locale)=>{
   const base=ar?'':'/en';
   return `<div class="not-found__card" data-locale="${locale}"${ar?'':' hidden'}>
     <p class="not-found__code" aria-hidden="true">404</p>
-    <img class="not-found__mark" src="/favicon.svg?v=deer" alt="" width="44" height="44">
+    <img class="not-found__mark" src="/favicon.svg?v=deer_2" alt="" width="44" height="44">
     <h1>${text.title}</h1>
     <p>${text.body}</p>
     <p class="not-found__path" data-path></p>
@@ -129,7 +129,7 @@ await writeFile(root+'dist/404.html',`<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الصفحة غير موجودة · دير</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer_2">
 <link rel="apple-touch-icon" href="/apple_touch_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
