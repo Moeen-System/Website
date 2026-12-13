@@ -123,6 +123,8 @@ export const pageStories = {
         rows: [
           [{ code: 'tasks:read' }, pair('عرض المهام التي يسمح بها الاتصال.', 'List tasks the connection is permitted to read.')],
           [{ code: 'tasks:write' }, pair('إنشاء المهام أو تعديلها ضمن نطاق الاتصال. يحتاج الحذف إلى موافقة داخل دير.', 'Create or update tasks within the connection’s scope. Deletion requires approval in Deer.')],
+          [{ code: 'docs:read · docs:write', verb: 'both' }, pair('قراءة المستندات التي تستطيع فتحها، أو كتابتها أيضًا.', 'Read the docs you can open, or write them too.')],
+          [{ code: 'full', verb: 'full' }, pair('وصول كامل: كل ما تستطيعه في دير، ضمن حدود AI نفسها، مع انتظار موافقتك قبل الإرسال أو الحذف أو تغيير الإعدادات. هذا ما يستخدمه «ربط وكيل برمجة» لـ Claude Code وCodex.', 'Full access: anything you can do in Deer, within the same limits as AI, waiting for your approval before sending, deleting or changing settings. Connect a coding agent uses this for Claude Code and Codex.')],
         ],
       },
       block('steps', pair('أعدّ الاتصال من مساحة عملك', 'Set up a workspace connection'), [

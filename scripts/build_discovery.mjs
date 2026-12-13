@@ -72,8 +72,8 @@ const dollarsAr = cents => {
 };
 
 const SUMMARY = {
-  en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, teams, meetings, mail, docs, files, CRM, human resources and engineering live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
-  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والفرق والاجتماعات والبريد والمستندات والملفات والعملاء والموارد البشرية والهندسة، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
+  en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, projects, meetings, mail, docs, files, CRM, human resources and engineering live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
+  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والمشاريع والاجتماعات والبريد والمستندات والملفات والعملاء والموارد البشرية والهندسة، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
 };
 
 const HYBRID = {
@@ -82,12 +82,14 @@ const HYBRID = {
     'AI and MCP clients act on behalf of a person and never hold more access than that person.',
     'Deleting something or acting outside the workspace stops for a person’s approval when a non-human actor asks for it.',
     'Anything created or changed by AI, MCP or an automation carries a visible mark.',
+    'Coding agents such as Claude Code and Codex connect to Deer over MCP with tasks, docs or full access. In the Deer app for Mac, a person can also choose the Claude Code or Codex installed on their computer to answer their private AI conversation, with no Deer AI credits used.',
   ],
   ar: [
     'دير هجين: كل ما يفعله الشخص في الواجهة يستطيع AI أو عميل MCP أو أتمتة أن يفعله عبر الإجراء نفسه، فيمرّ بفحص الصلاحيات نفسه ويُسجَّل بالطريقة نفسها في سجل التدقيق.',
     'يعمل AI وعملاء MCP باسم شخص، ولا يملكون أكثر مما يملكه.',
     'إذا طلب منفّذ غير بشري حذف شيء أو تنفيذ إجراء خارج مساحة العمل، يتوقف الطلب حتى يوافق عليه شخص.',
     'يحمل كل ما أنشأه AI أو MCP أو أتمتة أو عدّله علامة ظاهرة.',
+    'تتصل وكلاء البرمجة مثل Claude Code وCodex بدير عبر MCP بوصول إلى المهام أو المستندات أو وصول كامل. وفي تطبيق دير على Mac يستطيع الشخص أيضًا اختيار Claude Code أو Codex المثبت على جهازه ليجيب في محادثته الخاصة مع AI، دون استهلاك أرصدة AI في دير.',
   ],
 };
 
@@ -100,7 +102,7 @@ function facts(locale, { email, version }) {
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
     'Languages: Arabic (full right-to-left interface) and English',
     `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} billed yearly`).join('; ')}; a one-time Lifetime offer of $${dollars(lifetimePrice)}. Prices are in USD before tax (${localeUrl('/pricing/', 'en')})`,
-    'Plan limits: Pro includes 200 AI credits per seat each month, shared by the workspace; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro',
+    'Plan limits: AI is included in Plus with 50 AI credits per seat each month and in Pro with 200, shared by the workspace, and Pro adds the company knowledge base; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro',
     'Data: the beta is hosted in Frankfurt; a choice of storage region is planned',
     `Contact: ${email}`,
   ];
@@ -111,7 +113,7 @@ function facts(locale, { email, version }) {
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
     `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} مع الفوترة السنوية`).join('؛ ')}؛ وعرض مدى الحياة بدفعة واحدة قدرها ${dollarsAr(lifetimePrice)}. الأسعار بالدولار الأمريكي قبل الضريبة (${localeUrl('/pricing/', 'ar')})`,
-    'حدود الخطط: تتضمن برو 200 رصيد AI لكل مقعد شهرياً، تتشاركها مساحة العمل؛ والتخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو',
+    'حدود الخطط: يأتي AI مع بلس بـ50 رصيدًا لكل مقعد شهرياً ومع برو بـ200، تتشاركها مساحة العمل، وتضيف برو قاعدة معرفة الشركة؛ والتخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو',
     'البيانات: تُستضاف النسخة التجريبية في فرانكفورت، واختيار منطقة التخزين مخطّط له',
     `التواصل: ${email}`,
   ];

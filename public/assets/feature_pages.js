@@ -137,7 +137,7 @@ const pages = {
     const seq = [[0, 1, t('يطلب حذف مهمة', 'Requests a task deletion')], [1, 2, t('يعرض الطلب للموافقة', 'Shows the request for approval')], [2, 1, t('يوافق مرة واحدة', 'Approves once')], [0, 1, t('يعيد الطلب مع معرّف الموافقة', 'Retries with the approval ID')]];
     return `<div class="fp fp--mcp">
       <header class="ref-hero">
-        <div class="ref-hero__copy">${hero(t('أدوات المهام ضمن نطاق يحدّده المالك أو المشرف المخوّل.', 'Task tools within a scope set by an owner or authorized admin.'))}${cta}</div>
+        <div class="ref-hero__copy">${hero(t('من قراءة المهام إلى وصول كامل، ضمن النطاق الذي يختاره المالك أو المشرف المخوّل.', 'From reading tasks to full access, within the scope an owner or authorized admin chooses.'))}${cta}</div>
         <figure class="editor" aria-label="${t('مثال توضيحي لإعداد عميل', 'An illustrative client configuration')}">
           <figcaption><span class="editor__dots"><i></i><i></i><i></i></span><span dir="ltr">mcp.json</span><span class="editor__tag">${t('مثال', 'Example')}</span></figcaption>
           <pre dir="ltr"><code><span class="c-p">{</span>
@@ -154,7 +154,7 @@ const pages = {
       </header>
 
       ${seam('dots')}
-      <section class="scopes">${h2(title(0), t('قراءة المهام، أو إنشاؤها وتعديلها.', 'Read tasks, or create and update them.'))}<div>${scopes.map(([key, value], i) => `<article><header><code dir="ltr">${esc(key.code)}</code><span class="scopes__verb scopes__verb--${i ? 'write' : 'read'}">${i ? t('كتابة', 'Write') : t('قراءة', 'Read')}</span></header><p>${L(value)}</p></article>`).join('')}</div></section>
+      <section class="scopes">${h2(title(0), t('المهام والمستندات، أو وصول كامل إلى دير.', 'Tasks and docs, or full access to Deer.'))}<div>${scopes.map(([key, value], i) => `<article><header><code dir="ltr">${esc(key.code)}</code><span class="scopes__verb scopes__verb--${key.verb || (i ? 'write' : 'read')}">${key.verb === 'full' ? t('كامل', 'Full') : key.verb === 'both' ? t('قراءة وكتابة', 'Read and write') : i ? t('كتابة', 'Write') : t('قراءة', 'Read')}</span></header><p>${L(value)}</p></article>`).join('')}</div></section>
 
       ${seam('hatch')}
       <section class="runbook">${h2(title(1), t('من الإعدادات إلى العميل، ثم المراجعة.', 'From settings to the client, then review.'))}<ol>${items(1).map((item, i) => `<li><span dir="ltr">$ ${i + 1}</span><div><h3>${L(item.title)}</h3><p>${L(item.body)}</p></div></li>`).join('')}</ol></section>

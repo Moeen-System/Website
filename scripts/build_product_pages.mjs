@@ -27,6 +27,8 @@ function structuredData(page, locale, { contactEmail, version }) {
   const crumbs = post ? [home, [pageTitle('blog', locale), sitePages.blog.path], [pageTitle(page, locale), path]] : [home, [pageTitle(page, locale), path]];
   const graph = [organization(contactEmail), website(), ...webPage(locale, path, { title, description, type: pageTypes[page] ?? 'WebPage', crumbs, image })];
   if (post) graph.push(article(locale, path, { type: 'BlogPosting', title: entry.label[locale], description, image, section: entry.topic?.[locale] }));
+  // Module pages carry their own questions (site_content.js), shown on the page and marked up here.
+  if (entry.faq) graph.push(faqPage(locale, path, entry.faq.map(([question, answer]) => ({ question: question[locale], answer: answer[locale] }))));
   if (page === 'pricing') {
     graph.push(softwareApplication(locale, { plans, lifetimePrice, features: productFeatures(locale), version }));
     graph.push(faqPage(locale, path, pricingQuestions.items.map(item => ({ question: item.title[locale], answer: item.body[locale] }))));
@@ -168,12 +170,14 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     const rendered = content[page][locale] = renderContent(page, locale, context);
     await writeFile(folder + 'index.html', pageDocument(page, locale, context, symbols, fontScript, seo, rendered));
   })));
-  // Preserve shared links to former paths on static hosts: the assistant, and Files before it became Storage.
-  const moved = [['ai/ai-moeen', '/ai/assistant/', 'AI'], ['product/data', '/product/storage/', 'Storage']];
-  await Promise.all(moved.map(async ([from, to, name]) => {
-    await mkdir(root + 'dist/' + from, { recursive: true });
-    await writeFile(root + 'dist/' + from + '/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}${iconLinks}<link rel="canonical" href="https://deerapp.co${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${name}</a></body></html>`);
-  }));
+  // Preserve shared links to former paths on static hosts, in both languages: the assistant, Files
+  // (once /product/data/ and then /product/storage/) and Projects (once /product/teams/).
+  const moved = [['ai/ai-moeen', '/ai/assistant/', 'AI'], ['product/data', '/product/files/', 'Files'], ['product/storage', '/product/files/', 'Files'], ['product/teams', '/product/projects/', 'Projects']];
+  await Promise.all(moved.flatMap(([from, to, name]) => [['', 'ar', 'rtl'], ['/en', 'en', 'ltr']].map(async ([prefix, lang, dir]) => {
+    const target = prefix + to;
+    await mkdir(root + 'dist' + prefix + '/' + from, { recursive: true });
+    await writeFile(root + 'dist' + prefix + '/' + from + '/index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}${iconLinks}<link rel="canonical" href="https://deerapp.co${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${name}</a></body></html>`);
+  })));
   console.log(`Built ${productPages.length} product, company, comparison and resource pages in Arabic and English.`);
   const shared = lastModified(root, contentFiles);
   const released = changelog?.releases[0]?.date;

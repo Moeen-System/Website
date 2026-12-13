@@ -36,6 +36,11 @@ function render() {
     const src = `/assets/shots2/${node.dataset.shot}_${node.dataset.locale ?? locale}_${theme}.png`;
     if (!node.src.endsWith(src)) node.src = src;
   });
+  // Captures of the demo workspace shared with the product pages (/assets/app_shots/).
+  document.querySelectorAll('img[data-app]').forEach((node) => {
+    const src = `/assets/app_shots/${node.dataset.app}_${locale}_${theme}.webp`;
+    if (!node.src.endsWith(src)) node.src = src;
+  });
   renderNavigation(locale, theme);
   root.classList.remove('i18n-pending');
 }

@@ -47,9 +47,14 @@ function featureTile(id, page) {
   </a>`;
 }
 
+// Use cases: one with a page links to it, the rest are marked Coming soon.
 export function upcomingList(group, illustrated = false) {
   const soon = { ar: 'قريباً', en: 'Coming soon' };
-  return `<ul class="upcoming-list${illustrated ? ' upcoming-list--illustrated' : ''}">${group.upcoming.map(([name, drawing]) => `
+  const available = { ar: 'متاح الآن', en: 'Available' };
+  return `<ul class="upcoming-list${illustrated ? ' upcoming-list--illustrated' : ''}">${group.upcoming.map(([name, drawing, page]) => page
+    ? `
+    <li class="upcoming-list__live"><a href="${sitePages[page].path}">${illustrated ? illustration(drawing) : ''}<span class="upcoming-list__text">${label(name)}${label(available, 'small')}</span></a></li>`
+    : `
     <li>${illustrated ? illustration(drawing) : ''}<span class="upcoming-list__text">${label(name)}${label(soon, 'small')}</span></li>`).join('')}</ul>`;
 }
 

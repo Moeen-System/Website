@@ -1147,6 +1147,12 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   font-size: 11px; font-weight: 500; line-height: 1.65; white-space: nowrap;
 }
 [data-theme="dark"] .upcoming-list small { background: #40300e; color: #ffda76; }
+/* A use case that is available today links to its page, with a green tag. */
+.upcoming-list__live > a { display: contents; color: inherit; text-decoration: none; }
+.upcoming-list--illustrated li.upcoming-list__live { color: var(--ink); cursor: pointer; border-radius: 8px; }
+.upcoming-list--illustrated li.upcoming-list__live:hover { background: var(--sunken); }
+.upcoming-list .upcoming-list__live small { background: #dcfce7; color: #166534; }
+[data-theme="dark"] .upcoming-list .upcoming-list__live small { background: #0f2e1a; color: #86efac; }
 .mega__view--use_cases { inline-size: 414px; }
 .upcoming-list--illustrated { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 8px; }
 .upcoming-list--illustrated li { display: flex; align-items: center; gap: 7px; min-block-size: 39px; padding: 3px 5px; color: var(--muted); font-size: 13px; cursor: default; }
@@ -1314,3 +1320,18 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .site-footer__base .status-pill:hover { background: var(--sunken); text-decoration: none; }
 .site-footer__base .site-footer__end { display: flex; align-items: center; gap: 12px; }
 .site-footer__base .site-footer__end .footer-socials { display: flex; align-items: center; gap: 4px; }
+
+/* ---- Modules: every part of the company, one card each, and the Home that follows them ---------- */
+.modules { display: grid; gap: 40px; }
+.modules__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
+.modules__grid li { display: flex; border-inline-end: 1px solid var(--line); border-block-end: 1px solid var(--line); }
+.modules__card { display: grid; align-content: start; gap: 6px; inline-size: 100%; min-block-size: 196px; padding: 24px; color: inherit; text-decoration: none; transition: background-color .2s; }
+.modules__card:hover { background: var(--sunken); }
+.modules__art { inline-size: 56px; block-size: 44px; margin-block-end: auto; object-fit: contain; object-position: start; }
+.modules__card b { margin-block-start: 22px; color: var(--ink); font-size: 16px; font-weight: 500; }
+.modules__card span { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.modules__home { margin: 0; display: grid; gap: 14px; }
+.modules__home img { inline-size: 100%; block-size: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 32px 80px -36px rgb(0 0 0 / .35); }
+.modules__home figcaption { color: var(--muted); font-size: 14px; text-align: center; }
+@media (max-width: 1023px) { .modules__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 539px) { .modules__grid { grid-template-columns: minmax(0, 1fr); } .modules__card { min-block-size: 0; } }
