@@ -78,14 +78,14 @@ const SUMMARY = {
 
 const HYBRID = {
   en: [
-    'People, AI agents and MCP clients work on shared records through Deer actions. Access depends on the person and the connection. Billing and account security are controlled by people.',
+    'Deer is hybrid: everything a person does in the interface, AI, an MCP client or an automation can do through the same action. Each one passes the same permission check and leaves the same record in the audit log.',
     'AI and MCP clients act on behalf of a person and never hold more access than that person.',
     'Deleting something or acting outside the workspace stops for a person’s approval when a non-human actor asks for it.',
     'Anything created or changed by AI, MCP or an automation carries a visible mark.',
     'Coding agents such as Claude Code and Codex connect to Deer over MCP with tasks, docs or full access. In the Deer app for Mac, a person can also choose the Claude Code or Codex installed on their computer to answer their private AI conversation, with no Deer AI credits used.',
   ],
   ar: [
-    'يعمل الأشخاص ووكلاء الذكاء الاصطناعي وعملاء MCP على السجلات نفسها عبر إجراءات دير. يتحدد الوصول بحسب صلاحيات الشخص والاتصال، وتبقى الفوترة وأمن الحساب بيد الأشخاص.',
+    'دير هجين: كل ما يفعله الشخص في الواجهة يستطيع AI أو عميل MCP أو أتمتة أن يفعله عبر الإجراء نفسه، فيمرّ بفحص الصلاحيات نفسه ويُسجَّل بالطريقة نفسها في سجل التدقيق.',
     'يعمل AI وعملاء MCP باسم شخص، ولا يملكون أكثر مما يملكه.',
     'إذا طلب منفّذ غير بشري حذف شيء أو تنفيذ إجراء خارج مساحة العمل، يتوقف الطلب حتى يوافق عليه شخص.',
     'يحمل كل ما أنشأه AI أو MCP أو أتمتة أو عدّله علامة ظاهرة.',
@@ -100,8 +100,6 @@ function facts(locale, { email, version }) {
     `Sign up: ${SIGNUP}`,
     `Current release: ${version}, a public cloud beta`,
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
-    'Workspace: Home brings together tasks, approvals and meetings. Projects link docs, channels and repositories. With Engineering access and issue visibility enabled, GitHub and GitLab issues appear alongside tasks.',
-    'Subscriptions: owners and admins of an actively subscribed workspace can preview the prorated cost before changing plans, billing cycles or seats.',
     'Languages: Arabic (full right-to-left interface) and English',
     `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} billed yearly`).join('; ')}; a one-time Lifetime offer of $${dollars(lifetimePrice)}. Prices are in USD before tax (${localeUrl('/pricing/', 'en')})`,
     'Plan limits: AI is included in Plus with 50 AI credits per seat each month and in Pro with 200, shared by the workspace, and Pro adds the company knowledge base; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro',
@@ -113,8 +111,6 @@ function facts(locale, { email, version }) {
     `إنشاء حساب: ${SIGNUP}`,
     `الإصدار الحالي: ${version}، نسخة تجريبية سحابية متاحة للجميع`,
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
-    'مساحة العمل: تجمع الرئيسية المهام والموافقات والاجتماعات. ويربط المشروع مستنداته وقناته ومستودعاته. تظهر مشكلات GitHub وGitLab بجانب المهام لمن لديه وصول إلى الهندسة عند تفعيل عرض المشكلات.',
-    'الاشتراكات: يستطيع المالك والمشرف في مساحة ذات اشتراك نشط مراجعة فرق التكلفة قبل تعديل الخطة أو دورة الفوترة أو عدد المقاعد.',
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
     `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} مع الفوترة السنوية`).join('؛ ')}؛ وعرض مدى الحياة بدفعة واحدة قدرها ${dollarsAr(lifetimePrice)}. الأسعار بالدولار الأمريكي قبل الضريبة (${localeUrl('/pricing/', 'ar')})`,
     'حدود الخطط: يأتي AI مع بلس بـ50 رصيدًا لكل مقعد شهرياً ومع برو بـ200، تتشاركها مساحة العمل، وتضيف برو قاعدة معرفة الشركة؛ والتخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو',

@@ -7,7 +7,7 @@ import { buildDiscovery } from './build_discovery.mjs';
 import { swashHeaders } from '../public/assets/swash.js';
 import { EN, PAGE_DESCRIPTION, PAGE_TITLE } from '../public/assets/landing_copy.js';
 import { escape, lifetimePrice, plans } from '../public/assets/product_content.js';
-import { docsUrl, localizeLinks } from '../public/assets/locale_paths.js';
+import { localizeLinks } from '../public/assets/locale_paths.js';
 import { ICON_VERSION, checkIcons, englishChrome, faqPage, htmlLanguage, iconLinks, themeColor, lastModified, organization, seoHead, softwareApplication, webPage, website } from './seo.mjs';
 import { productFeatures } from './build_product_pages.mjs';
 import { draftPosts } from '../public/assets/site_content.js';
@@ -57,7 +57,6 @@ function englishLanding(html) {
     .replace(/<[a-z0-9]+\b[^>]*\sdata-i18n-label="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/aria-label="([^"]*)"/, (attribute, text) => `aria-label="${swap(key, text)}"`))
     .replace(/<img\b[^>]*\sdata-i18n-alt="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/\salt="([^"]*)"/, (attribute, text) => ` alt="${swap(key, text)}"`))
     .replace(/<img\b[^>]*\sdata-shot="[^"]+"[^>]*>/g, tag => (/\sdata-locale=/.test(tag) ? tag : tag.replace(/(src="\/assets\/shots2\/[^"]*?)_ar_/, '$1_en_')))
-    .replace(/<source\b[^>]*\sdata-mobile-app="[^"]+"[^>]*>/g, tag => tag.replace(/(srcset="\/assets\/app_shots\/[^"]*?)_ar_/, '$1_en_'))
     .replace(/<img\b[^>]*\sdata-app="[^"]+"[^>]*>/g, tag => tag.replace(/(src="\/assets\/app_shots\/[^"]*?)_ar_/, '$1_en_'));
   // Text that could not be swapped (nested markup) would stay Arabic on the English page.
   const left = [...html.matchAll(/\sdata-i18n="([^"]+)"[^>]*>[^<]*<(?!\/)/g)].map(match => match[1]).filter(key => EN[key] !== undefined);
@@ -82,7 +81,6 @@ function homeHead(locale) {
   return seoHead({ locale, path: '/', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale], graph, home: true });
 }
 
-const homeDocsLinks = (html, locale) => html.replace(/href="(\/docs\/[^"]*)"/g, (_, path) => `href="${docsUrl(path, locale)}"`);
 const withIcons = html => html.replace('<!-- SITE_ICONS -->', themeColor(false) + '\n' + iconLinks);
 const arabicHome = withIcons(htmlLanguage(publishable, 'ar'))
   .replace(/<main\b[\s\S]*?<\/main>/, swashHeaders)
@@ -90,14 +88,14 @@ const arabicHome = withIcons(htmlLanguage(publishable, 'ar'))
   .replace('<!-- SITE_NAVIGATION -->', buildNavigation())
   .replace('<!-- SITE_FOOTER -->', buildFooter())
   .replace('<!-- THMANYAH_WEBFONT -->', fontScript);
-await writeFile(root + 'dist/index.html', homeDocsLinks(arabicHome, 'ar'));
+await writeFile(root + 'dist/index.html', arabicHome);
 const english = englishLanding(withIcons(htmlLanguage(publishable, 'en'))
   .replace(seoMarker, homeHead('en'))
   .replace('<!-- SITE_NAVIGATION -->', englishChrome(buildNavigation()))
   .replace('<!-- SITE_FOOTER -->', englishChrome(buildFooter()))
   .replace('<!-- THMANYAH_WEBFONT -->', fontScript));
 await mkdir(root + 'dist/en', { recursive: true });
-await writeFile(root + 'dist/en/index.html', localizeLinks(homeDocsLinks(english.html, 'en'), 'en'));
+await writeFile(root + 'dist/en/index.html', localizeLinks(english.html, 'en'));
 if(production){
   const styles=await readFile(root+'dist/assets/arabic_font.css','utf8');
   const previewFontFiles=/,\n    url\(\/assets\/fonts\/thmanyahsans-[A-Za-z]+\.woff2\) format\("woff2"\)/g;

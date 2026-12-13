@@ -137,9 +137,9 @@ Unread conversations in your **Focus** inbox also appear in the **For you** list
 
 ## AI, MCP and approvals {#ai-and-approvals}
 
-In your private Deer AI conversation, ask about a message or ask for a draft reply. Your mailbox is personal. Mail actions stay out of shared channel AI conversations. Full-access MCP clients can request eligible mail actions within the connection owner’s permissions.
+In the current beta, AI cannot read, send or change your mail. Mail is not among the actions AI can use, and MCP clients cannot reach Mail either. Sending, replying and organising mail is done by you, in the interface.
 
-Sending mail and making external mailbox changes require human approval when requested by AI or MCP. Review the recipient and message before approving. See [Approvals](/docs/ai/approvals/).
+The rule for the future is already built into every Mail action. Sending a message and changing a message in your mailbox are **External** actions. When anyone other than a person, such as an AI agent, an MCP client or an automation, asks to run an External action, it stops and waits for a person's approval. See [Approvals](/docs/ai/approvals/).
 
 ## Mail actions {#mail-actions}
 

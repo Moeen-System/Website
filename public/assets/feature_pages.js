@@ -91,7 +91,7 @@ const pages = {
         `<div class="day__wide">${capture('workspace_skills', 894, 439, t('المهارات المحفوظة في دير', 'Saved skills in Deer'))}</div>`],
     ];
     const bounds = [
-      [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('المهام والمستندات والاجتماعات والعملاء', 'Tasks, docs, meetings and CRM'), t('بريدك وإجازاتك في محادثتك الخاصة', 'Your mail and leave, in your private chat'), t('خطة وخطوات يمكنك التراجع عنها', 'A plan, and steps you can undo')]],
+      [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('أي إجراء يحق لك تشغيله في دير', 'Any action you may run in Deer'), t('المهام والمستندات والاجتماعات والعملاء', 'Tasks, docs, meetings and CRM'), t('بريدك وإجازاتك في محادثتك الخاصة', 'Your mail and leave, in your private chat'), t('خطة وخطوات يمكنك التراجع عنها', 'A plan, and steps you can undo')]],
       [t('ينتظر موافقتك', 'Waits for your approval'), [t('الحذف', 'Deletion'), t('مشاركة الملفات ونقلها', 'Sharing and moving files'), t('تغيير أعضاء القنوات والمشاريع', 'Changing channel and project members'), t('دعوة الأعضاء وإزالتهم', 'Inviting and removing members')]],
       [t('يبقى للأشخاص وحدهم', 'Stays with people'), [t('كلمات المرور والجلسات', 'Passwords and sessions'), t('الفوترة والخطط', 'Billing and plans'), t('حذف الحسابات ومساحات العمل', 'Deleting accounts and workspaces'), t('الانضمام إلى المكالمات', 'Joining calls')]],
     ];
@@ -229,13 +229,13 @@ const pages = {
   // ---- Integrations: a constellation and a directory -------------------------------------------
   integrations(locale) {
     const { t, L, cta, h1, items, title, h2 } = kit('integrations', locale);
+    const ring = ['gmail', 'outlook', 'google_calendar', 'zoom', 'google_drive', 'slack', 'github', 'notion', 'google_sheets', 'figma', 'jira', 'hubspot'];
     const directory = [
-      ['gmail', 'Gmail', 'mail'], ['outlook', 'Outlook', 'mail'],
-      ['google_calendar', 'Google Calendar', 'calendar'], ['outlook', 'Outlook Calendar', 'calendar'],
-      ['zoom', 'Zoom', 'meetings'], ['github', 'GitHub', 'engineering'], ['gitlab', 'GitLab', 'engineering'],
+      ['gmail', 'Gmail', 'mail'], ['outlook', 'Outlook', 'mail'], ['google_calendar', 'Google Calendar', 'calendar'], ['zoom', 'Zoom', 'meetings'],
+      ['google_drive', 'Google Drive', 'files'], ['google_sheets', 'Google Sheets', 'files'], ['slack', 'Slack', 'work'], ['notion', 'Notion', 'work'],
+      ['github', 'GitHub', 'work'], ['jira', 'Jira', 'work'], ['figma', 'Figma', 'work'], ['hubspot', 'HubSpot', 'work'],
     ];
-    const ring = [...new Set(directory.map(([logo]) => logo))];
-    const filters = [['all', t('الكل', 'All')], ['mail', t('البريد', 'Mail')], ['calendar', t('التقويم', 'Calendar')], ['meetings', t('الاجتماعات', 'Meetings')], ['engineering', t('الهندسة', 'Engineering')]];
+    const filters = [['all', t('الكل', 'All')], ['mail', t('البريد', 'Mail')], ['calendar', t('التقويم', 'Calendar')], ['meetings', t('الاجتماعات', 'Meetings')], ['files', t('الملفات', 'Files')], ['work', t('أدوات العمل', 'Work tools')]];
     return `<div class="fp fp--int">
       <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>
       <div class="sky" aria-hidden="true">
@@ -249,8 +249,8 @@ const pages = {
         <ul>${items(0).map((item) => `<li>${logo(item.logo, 32)}<div><h3>${L(item.title)}</h3><p>${L(item.body)}</p></div></li>`).join('')}</ul></section>
 
       ${seam('hatch')}
-      <section class="directory" data-directory><div class="directory__head">${h2(t('حسابات البريد والتقويم والهندسة', 'Accounts for mail, scheduling and engineering'), '')}</div>
-        <p>${t('صفِّ الحسابات بحسب نوع العمل. افتح التكاملات في دير للتحقق من توفر التطبيق أو لطلب تطبيق آخر.', 'Choose an account below by workflow. Open Integrations in Deer to check availability or request another app.')}</p>
+      <section class="directory" data-directory><div class="directory__head">${h2(t('دليل التكاملات', 'Integrations directory'), t('صفِّه بحسب نوع العمل.', 'Filter it by the kind of work.'))}<span class="fp-tag">${t('معاينة', 'Preview')}</span></div>
+        <p>${t('تختلف الإمكانات من تطبيق إلى آخر، وتتوقّف على الأذونات التي يمنحها الحساب المتصل.', 'What each app supports varies, and depends on the permissions the connected account grants.')}</p>
         <div class="directory__filters" role="group" aria-label="${t('تصفية التطبيقات', 'Filter apps')}">${filters.map(([key, name], i) => `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
         <ul class="directory__grid">${directory.map(([key, name, kind]) => `<li data-kind="${kind}">${logo(key, 30)}<b>${name}</b></li>`).join('')}</ul></section>
 

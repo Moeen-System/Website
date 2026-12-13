@@ -104,7 +104,7 @@ Your connections are also removed when you leave or are removed from the workspa
 
 ## AI, MCP and integrations {#ai-and-mcp}
 
-Use your private AI conversation to work with your connected accounts. A person completes account authorization. A full-access MCP connection offers eligible actions within its owner’s permissions. See [MCP tools](/docs/connect/mcp_tools/).
+In the current beta, AI cannot use your connected apps, their tools, your mail or your provider calendars. MCP clients cannot reach integrations either: MCP offers task tools only. See [MCP tools](/docs/connect/mcp_tools/).
 
 The approval rule is already part of every integration action. `integrations.connect` and `integrations.run_tool` are **External**. When an AI agent, an MCP client or an automation asks to run an External action, it stops for a person's approval. See [Approvals](/docs/ai/approvals/).
 

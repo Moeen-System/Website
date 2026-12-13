@@ -114,10 +114,6 @@ export const pricingQuestions = {
       body: bilingual('تُحسب الفوترة الشهرية بسعر المقعد الشهري. ولحساب المبلغ السنوي، اضرب السعر الشهري المعروض في الخيار السنوي في 12، ثم في عدد المقاعد.', 'Monthly billing uses the monthly seat rate. For yearly billing, multiply the displayed yearly monthly rate by 12, then multiply by the number of seats.'),
     },
     {
-      title: bilingual('كيف أعدّل اشتراكًا نشطًا؟', 'How do I change an active subscription?'),
-      body: bilingual('يفتح المالك أو المشرف «الخطط» لتغيير الخطة أو دورة الفوترة أو عدد المقاعد. يعرض دير فرق التكلفة المستحق الآن وقيمة الدفعة التالية قبل التأكيد.', 'An owner or admin can change the plan, billing cycle or seat count in Plans. Deer shows the prorated amount due now and the next regular charge before confirmation.'),
-    },
-    {
       title: bilingual('هل أحتاج إلى خطة برو للاحتفاظ بالملفات؟', 'Do I need Pro to store files?'),
       body: bilingual('رفع الملفات وتنظيمها متاح في الخطط الثلاث. ويضيف بلس AI، ويضيف برو فهرسة المحتوى والبحث فيه بقاعدة المعرفة.', 'You can upload and organize files on all three plans. Plus adds AI, and Pro adds knowledge base indexing and retrieval.'),
     },

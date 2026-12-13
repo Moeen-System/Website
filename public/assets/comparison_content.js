@@ -22,8 +22,8 @@ export const comparisonPages = {
       },
       {
         topic: pair('أدوات العمل', 'Workspace tools'),
-        deer: pair('لكل مشروع قناة ومهام ومستندات وملفات. ويمكن للفريق حجز موعد مع عميل من مساحة العمل نفسها.',
-          'Each project has a channel, tasks, docs and files. The team can also share a booking link with a customer.'),
+        deer: pair('لكل فريق قناة ومهام وملفات في دير، وفي مساحة العمل نفسها تجتمع الاجتماعات والبريد.',
+          'Each Deer team has a channel, tasks, and files, with meetings and email in the same workspace.'),
         other: pair('اجمع المحادثات والمكالمات والتحديثات من تطبيقات فريقك في Slack.',
           'Bring messages, huddles, and updates from your team’s connected apps into Slack.'),
       },
@@ -41,8 +41,8 @@ export const comparisonPages = {
       },
       {
         topic: pair('متابعة عمل الفريق', 'Following up on team work'),
-        deer: pair('يمكن للمالك أو المسؤول في خطتي بلس وبرو نقل قنوات Pumble العامة إلى دير مع الردود وتوقيت الرسائل والملفات المتاحة.',
-          'On Plus and Pro, owners and admins can bring public Pumble channels into Deer with their timestamps, replies and available files.'),
+        deer: pair('تجتمع مهام الفريق وقناته وملفاته في دير. وتظهر تعليقات المهام في القنوات المرتبطة بها.',
+          'A team’s tasks, channel, and files live together in Deer. Task comments can appear in linked channels.'),
         other: pair('يتكامل Pumble مع Plaky لإدارة المشاريع ومع Clockify لتتبّع الوقت.',
           'Pumble integrates with Plaky for project management and Clockify for time tracking.'),
       },
@@ -53,15 +53,15 @@ export const comparisonPages = {
     [
       {
         topic: pair('متابعة المهام', 'Tracking work'),
-        deer: pair('اعرض مشكلات GitHub أو GitLab بجانب المهام. حوّل المشكلة إلى مهمة لتحدّد أولويتها وموعدها وتسجّل الوقت عليها.',
-          'See GitHub or GitLab issues alongside tasks. Plan an issue as a task to set its priority, give it a due date and log time.'),
+        deer: pair('اعرض المهام في قائمة أو لوحة، وأسند المهمة إلى أكثر من عضو عند الحاجة.',
+          'View tasks in a list or board and assign a task to multiple team members when needed.'),
         other: pair('تابع مسائل التطوير والمشاريع ودورات العمل، وافرز الطلبات الواردة في Linear.',
           'Track software issues, projects, and cycles, and triage incoming requests in Linear.'),
       },
       {
         topic: pair('النقاش حول المهمة', 'Discussing work'),
-        deer: pair('اربط المهمة بمشروع له قناته ومستنداته. وتابع التعليقات في المهمة أو في القنوات المرتبطة بها.',
-          'Keep tasks with their project’s channel and docs. Follow comments on the task or in its linked channels.'),
+        deer: pair('اربط المهمة بفريق له قناته وملفاته. وتابع التعليقات في المهمة أو في القنوات المرتبطة بها.',
+          'Keep tasks with their team’s channel and files. Follow comments on the task or in its linked channels.'),
         other: pair('يجمع Linear النقاش المتعلق بكل مسألة في تعليقاتها، ويتكامل مع Slack لإرسال التحديثات.',
           'Linear keeps discussion on the issue and can send updates through its Slack integration.'),
       },
@@ -72,15 +72,15 @@ export const comparisonPages = {
     [
       {
         topic: pair('مكان حفظ المعرفة', 'Organizing knowledge'),
-        deer: pair('اكتب مستندات المشروع في دير وقسّمها إلى صفحات. علّق على فقرة بعينها أو استعد نسخة سابقة من سجل المستند.',
-          'Write project docs in Deer and organize them into pages. Comment on a passage or restore an earlier version from the doc’s history.'),
+        deer: pair('نظّم الملفات في مجلدات وشاركها مع فريقك. وتضيف خطة برو قاعدة معرفة يبحث فيها AI ضمن صلاحياتك. أما محرّرات المستندات والجداول والعروض فهي ضمن خريطة الطريق.',
+          'Organize files in folders and share them with your team. Pro adds a knowledge base AI can search within your permissions. Dedicated document, spreadsheet, and presentation editors are on the roadmap.'),
         other: pair('اكتب المستندات وصفحات المعرفة، ونظّم بياناتك في قواعد بخصائص وطرق عرض تختارها.',
           'Write docs and wiki pages, and organize information in databases with customizable properties and views.'),
       },
       {
         topic: pair('تنسيق العمل اليومي', 'Coordinating day-to-day work'),
-        deer: pair('لكل مشروع قناة ومهام ومستندات وملفات. ويمكن لأعضائه متابعة الاجتماعات والبريد من مساحة العمل نفسها.',
-          'Give each project a channel, tasks, docs and files. Members can also use meetings and email in the same workspace.'),
+        deer: pair('لكل فريق قناة ومهام وملفات. ويمكن لأعضائه متابعة الاجتماعات والبريد من مساحة العمل نفسها.',
+          'Give each team a channel, tasks, and files. Members can also use meetings and email in the same workspace.'),
         other: pair('تابع المشاريع والمهام في قواعد البيانات، ونسّق العمل بالتعليقات والإشارات داخل الصفحات.',
           'Track projects and tasks in databases and coordinate with comments and mentions on pages.'),
       },

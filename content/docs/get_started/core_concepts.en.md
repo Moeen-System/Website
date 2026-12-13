@@ -99,7 +99,7 @@ Every workspace has its own plan:
 | Plan | What it includes |
 | --- | --- |
 | **Free** | Workspace tools for up to three seats. |
-| **Plus** | Paid seats and 50 AI credits per seat each month. |
-| **Pro** | Everything in Plus, with 200 AI credits per seat each month and the knowledge base. |
+| **Plus** | Everything in Free, with more seats. |
+| **Pro** | Everything in Plus, with AI and the knowledge base. |
 
-Members and pending invitations count toward seats. Each workspace has its own subscription. See [Pricing](/pricing/) and [Billing](/docs/admin/billing/).
+Seats count members and pending invitations. Changing one workspace's plan does not change another. Online payment is not available in the beta yet {{badge:Soon}}. See [Pricing](/pricing/) and [Billing](/docs/admin/billing/).

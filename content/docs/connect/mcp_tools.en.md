@@ -173,7 +173,7 @@ After a timeout, repeat the same call with the same key and arguments from the s
 
 ## Approval flow {#approval-flow}
 
-A task-scoped connection needs approval to run `tasks.delete`. A full-access connection also stops for external, destructive, administrative and access-changing actions. The connection owner reviews the request.
+`tasks.delete` is the only MCP tool that needs a person's approval. The person who approves is the one who created the connection.
 
 :::steps
 #### The client asks

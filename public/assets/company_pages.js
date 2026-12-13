@@ -27,9 +27,7 @@ const pages = {
       ['chat', t('تضيع القرارات وسط الرسائل', 'Decisions get lost in messages'), 'mod_chat'],
       ['tasks', t('لا يعرف الفريق من يتابع المهمة', 'Nobody knows who owns a task'), 'mod_tasks'],
       ['data', t('ملفات العمل متفرّقة', 'Work files are scattered'), 'ai_scene_library'],
-      ['crm', t('لا نعرف من يتابع الصفقة', 'A deal needs a follow-up owner'), 'd_crm_record'],
-      ['people', t('تتفرّق طلبات الإجازة بين المحادثات', 'Leave requests get lost in chat'), 'd_people_leave'],
-      ['engineering', t('نحتاج إلى معرفة ما نُشر', 'The team needs to see what shipped'), 'stage_engineering'],
+      ['mail', t('متابعات العملاء عالقة في البريد', 'Client follow-ups are stuck in email'), 'mod_mail'],
       ['ai_moeen', t('يتكرّر الطلب نفسه كل أسبوع', 'The same request comes up every week'), 'ai_scene_response'],
     ];
     const states = [
@@ -84,9 +82,6 @@ const pages = {
       [t('المهام', 'Tasks'), 'task', from('tasks', 2)],
       [t('الاجتماعات', 'Meetings'), 'video', from('meetings', 2)],
       ['AI', 'spark', from('ai_moeen', 2)],
-      ...['crm', 'people', 'engineering', 'documents', 'mac_agent'].map(id => [
-        L(infoPages[id].label), 'file', infoPages[id].faq.map(([title, body]) => ({ title, body })),
-      ]),
       [t('الاشتراك', 'Billing'), 'file', questions],
     ];
     let n = 0;
@@ -265,7 +260,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     plus: t('لفريق يكبر ويريد AI في عمله اليومي.', 'For a growing team that wants AI in its daily work.'),
     pro: t('لفريق يفوّض عملاً أكثر إلى AI.', 'For a team that delegates more work to AI.'),
   };
-  const base = [t('المشاريع والمهام', 'Projects and tasks'), t('المحادثات والاجتماعات', 'Chat and meetings'), t('المستندات والملفات والبريد', 'Docs, files and mail'), t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), t('التكاملات', 'Integrations')];
+  const base = [t('المشاريع والمهام', 'Projects and tasks'), t('المحادثات والاجتماعات', 'Chat and meetings'), t('الملفات والبريد', 'Files and email'), t('التكاملات', 'Integrations')];
   const privateSupport = t('دعم في مجموعة خاصة 7 أيام في الأسبوع', 'Private group support 7 days a week');
   const featureRequest = t('اطلب أي ميزة تحتاجها', 'Request any feature you’d like');
   const featureRequestLink = `<a href="mailto:${contactEmail}?subject=${encodeURIComponent(t('اقتراح ميزة لدير', 'Deer feature request'))}">${featureRequest}</a>`;
@@ -304,7 +299,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
   const every = plans.map(() => yes), pro = plans.map((plan) => (plan.id === 'pro' ? yes : no));
   const table = [
     [t('الفريق', 'Team'), [[t('المقاعد', 'Seats'), plans.map((plan) => (plan.seats ? text.freeSeats(plan.seats) : text.paidSeats))], [t('المشاريع', 'Projects'), every]]],
-    [t('العمل', 'Work'), [[t('المهام', 'Tasks'), every], [t('المحادثات', 'Chat'), every], [t('الاجتماعات', 'Meetings'), every], [t('البريد', 'Email'), every], [t('الملفات', 'Files'), every], [t('المستندات', 'Docs'), every], [t('العملاء', 'CRM'), every], [t('الموارد البشرية', 'People'), every], [t('الهندسة', 'Engineering'), every], [t('التكاملات', 'Integrations'), every]]],
+    [t('العمل', 'Work'), [[t('المهام', 'Tasks'), every], [t('المحادثات', 'Chat'), every], [t('الاجتماعات', 'Meetings'), every], [t('البريد', 'Email'), every], [t('الملفات', 'Files'), every], [t('التكاملات', 'Integrations'), every]]],
     [t('التخزين', 'Storage'), [[t('تخزين مساحة العمل', 'Workspace storage'), plans.map(plan => ({ free: t('100 م.ب', '100 MB'), plus: t('5 غ.ب لكل مقعد', '5 GB per seat'), pro: t('10 غ.ب لكل مقعد', '10 GB per seat') })[plan.id])], [t('حجم الملف', 'File size'), plans.map(plan => ({ free: t('حتى 10 م.ب', 'Up to 10 MB'), plus: t('حتى 25 م.ب', 'Up to 25 MB'), pro: t('حتى 50 م.ب', 'Up to 50 MB') })[plan.id])]]],
     [t('الذكاء الاصطناعي', 'AI'), [['AI', plans.map(plan => plan.id === 'free' ? no : yes)], [t('رصيد AI الشهري', 'Monthly AI credits'), plans.map(plan => ({ plus: t('50 لكل مقعد', '50 per seat'), pro: t('200 لكل مقعد', '200 per seat') })[plan.id] ?? no)], [text.knowledge, pro]]],
     [t('الدعم', 'Support'), [[privateSupport, plans.map(plan => plan.id === 'free' ? no : yes)], [featureRequest, pro]]],
@@ -345,13 +340,6 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     <p class="pr-terms">${text.priceTerms}</p>
 
     ${seam('hatch')}
-    <section class="plan-change">
-      <div><h2>${t('تعديل اشتراك قائم', 'Change an existing subscription')}</h2>
-        <p>${t('يستطيع المالك أو المسؤول تغيير الخطة أو عدد المقاعد أو دورة الفوترة من «الخطط». قبل التأكيد، يظهر المبلغ المستحق الآن وقيمة الدفعة التالية.', 'Owners and admins can change the plan, seats or billing cycle from Plans. Review the amount due now and the next regular charge before confirming.')}</p>
-        <a href="https://docs.deerapp.co/${locale === 'en' ? 'en/' : ''}admin/billing/#change-plan">${t('دليل الاشتراك والفوترة', 'Read the billing guide')}</a></div>
-      <figure><img data-app="plan_quote" src="/assets/app_shots/plan_quote_${locale}_light.webp" width="524" height="434" loading="lazy" alt="${t('مثال على معاينة تكلفة تعديل اشتراك في دير', 'Example subscription change quote in Deer')}"></figure>
-    </section>
-    ${seam('dots')}
     <section class="calc" id="calculator" data-calc data-currency="${DEFAULT_CURRENCY}" data-plans="${plans.map((plan) => `${plan.id}:${plan.annual}`).join(',')}">
       <div class="calc__tools"><h2><span>${t('احسب ما توفّره مع دير.', 'See what you save with Deer.')}</span> <span class="dim">${t('ضع علامة على ما تدفعه اليوم.', 'Tick what you pay for today.')}</span></h2>
         <ul>${TOOLS.map(({ id, name, category, cents, selected, logo = id }) => {

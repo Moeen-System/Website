@@ -79,7 +79,3 @@
   .comparison__feature dl,
   .comparison__details { grid-template-columns: minmax(0, 1fr); }
 }
-
-.comparison__capture { margin: 0; padding: clamp(12px, 3vw, 28px); background: var(--sunken); border: 1px solid var(--line); border-radius: 14px; }
-.comparison__capture img { display: block; width: 100%; max-height: 380px; object-fit: contain; height: auto; }
-.comparison__capture a { display: inline-flex; gap: 8px; align-items: center; margin-block-start: 12px; color: var(--ink); }

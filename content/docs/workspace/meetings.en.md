@@ -174,7 +174,7 @@ AI can schedule, edit and cancel Deer meetings for you, save your working hours,
 - Scheduling, editing and cancelling always stop for your [approval](/docs/ai/approvals/).
 - AI cannot read, edit or cancel events synced from your connected Google or Outlook accounts, and its calendar export leaves them out.
 
-Full-access MCP clients can request eligible meeting actions within the connection owner’s permissions. See [MCP tools](/docs/connect/mcp_tools/).
+Meetings actions are not available to MCP clients. See [MCP tools](/docs/connect/mcp_tools/).
 
 ## Actions {#actions}
 
