@@ -82,6 +82,17 @@ Select **Record a voice message** in the composer to speak your request. AI read
 
 The composer on the AI page shows the engine and model AI uses. A workspace owner or admin chooses the **Engine and model** and the **Reasoning** level. Everyone else sees the choice but cannot change it. More reasoning is more careful but slower.
 
+### Claude Code or Codex on your Mac {#on-this-mac}
+
+In the Deer Mac app, the engine picker also shows **On this Mac** with Claude Code or Codex if one is installed on your Mac. Choose one and it answers your private AI conversations with your own Claude or ChatGPT account, and uses no Deer AI credits. Choosing Deer AI again turns it off.
+
+- The first time, the Mac app asks for your consent for that workspace. **Allowed on this Mac** then shows in the picker, and **Take back** removes the consent.
+- Everything the agent does in Deer runs through your permissions and appears in the audit log as AI.
+- The answer runs only in the Mac app on your Mac. On the web or a phone, the conversation says so and offers **Answer with Deer AI** for that request.
+- Custom agents, shared channels and routines keep using Deer AI.
+
+The workspace owner decides which roles may use it with the **Claude Code or Codex on own computer** rule in [Roles and permissions](/docs/admin/roles_and_permissions/#feature-rules).
+
 ## Workspace knowledge {#workspace-knowledge}
 
 Before each request, AI reads a short briefing about the workspace: its members and roles, departments, projects, channels, CRM tables, workspace docs and connected repositories. It includes only what the people in the conversation may see, and never salaries, mail or private content. The workspace owner can turn the **Workspace knowledge for AI** rule off in [Roles and permissions](/docs/admin/roles_and_permissions/#feature-rules).

@@ -72,6 +72,8 @@ To put a doc somewhere else, choose **Move doc**: to **My docs**, a project, the
 
 Every Docs page works like [Files](/docs/workspace/files/): switch between **List** and **Grid**, sort by name or date, search titles and text with **Search docs**, and select several docs to pin, archive, restore or delete them together. Search folds Arabic letter variants, so a word matches however its alef or taa marbuta is written.
 
+In **Grid**, Docs works as folders, like Files. A doc with pages inside it shows as a folder; open it to see the doc and its pages, with the folder path above them. **New doc** inside a folder adds a page to that folder's doc. Each project has its own folder, and right-clicking the background inside a folder offers **Go to parent folder**.
+
 **Pin to sidebar** keeps a doc you use often under Docs in the sidebar. Pins are personal.
 
 ## Import and export {#import-export}

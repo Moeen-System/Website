@@ -34,7 +34,7 @@ Others see **Ask a workspace owner or admin to connect a provider.** Choose **Ma
 | **Issues** | The issues in the chosen repositories. Filter by **Open**, **Closed** or **All**, and find the ones **Without a task**. |
 | **Repositories** | The chosen repositories, with their branches, languages and visibility. |
 | **Pipelines** | Recent pipeline runs with their stages, status and duration. |
-| **Deployments** | Environments and deployment history {{badge:Soon}}. |
+| **Deployments** | Each repository's environments, what is **Running now** in each, and the **Deployment history**. |
 
 ## Work on a pull request {#pull-requests}
 
@@ -57,6 +57,17 @@ Select an issue to open it beside the list, with its labels, assignees and comme
 
 On **Pipelines**, **Re-run** starts a run again and **Cancel run** stops one in progress, on the provider.
 
+## Deployments {#deployments}
+
+**Deployments** reads your repositories' environments and deployments from GitHub or GitLab on every sync. Pick a repository or keep **All repositories**.
+
+- **Deploy** starts a deployment of a version to an environment at the provider. Deer suggests the **Latest commit that passed checks**. A production deployment first warns that it reaches customers.
+- **Roll back** deploys an earlier release again. Asking **Roll back this release?** is the only confirmation, because a rollback can only be reversed with a new deployment.
+- A deployment waiting for environment review shows **Approve and deploy** and **Reject**. Someone other than the person who requested it decides.
+- Each deployment shows who requested it, who approved it and who deployed it, with its status, version and duration.
+
+If you cannot deploy to an environment, Deer shows **You cannot deploy here**.
+
 ## Owner rules {#rules}
 
 Owners decide how merging and pipelines work in [Roles and permissions](/docs/admin/roles_and_permissions/):
@@ -75,7 +86,8 @@ An author never reviews their own pull request. Merging, deploying and rolling b
 
 ## Limits in the current beta {#limits}
 
-- Merging, closing, reopening, re-running and cancelling go to GitHub or GitLab. Reviews, draft changes, required approvals and deployments are kept in Deer only and are not sent to the provider yet.
+- Merging, closing, reopening, re-running, cancelling and deployments go to GitHub or GitLab. Reviews, draft changes and required approvals are kept in Deer only and are not sent to the provider yet.
+- Only a person can approve or reject a waiting deployment. AI and MCP clients cannot.
 - One provider account is the source for the whole workspace.
 
 ## Actions {#actions}
@@ -92,6 +104,9 @@ An author never reviews their own pull request. Merging, deploying and rolling b
 | `engineering.link_task` | Links a pull request to a task. | Write |
 | `engineering.link_issue` | Links an issue to a task. | Write |
 | `engineering.rerun_pipeline`, `engineering.cancel_pipeline` | Re-runs or cancels a pipeline on the provider. | Write |
+| `engineering.deploy` | Deploys a version to an environment on the provider. | External |
+| `engineering.rollback` | Deploys an earlier release again. | External |
+| `engineering.decide_deployment` | Approves or rejects a deployment waiting for review, on the provider. | External |
 
 :::cards
 - [Tasks](/docs/workspace/tasks/) Link pull requests to the work they deliver.

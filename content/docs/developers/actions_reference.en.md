@@ -101,6 +101,7 @@ Using AI needs a plan that includes AI.
 | `chat.start_ai_dm` | Opens your private conversation with AI. | Write | Members |
 | `chat.ai_decide` | Approves or rejects an action AI proposed. | Write | Members |
 | `chat.ai_cancel` | Stops the remaining steps of your request. | Write | Members |
+| `chat.ai_device_engine` | Chooses Claude Code or Codex on your Mac, or Deer AI, for your private AI conversations. People only. | Write | **Claude Code or Codex on own computer** rule: Members |
 | `agents.create` | Creates an AI agent, private or shared. | Write | Members |
 | `agents.update` | Changes an agent's name, colour, instructions, skills or sharing. | Write | Members |
 | `agents.delete` | Turns an agent off and archives its conversations. | Destructive | Members |
@@ -254,6 +255,9 @@ Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/
 | `engineering.link_task` | Links a pull request to a task. | Write | Members |
 | `engineering.link_issue` | Links an issue to a task. | Write | Members |
 | `engineering.rerun_pipeline`, `engineering.cancel_pipeline` | Re-runs or cancels a pipeline on the provider. | Write | **Run and cancel pipelines** rule: Members |
+| `engineering.deploy` | Deploys a version to an environment on the provider. | External | **Deploy to staging and previews** rule: Members; **Deploy to production**: Admins |
+| `engineering.rollback` | Deploys an earlier release again. | External | **Deploy to staging and previews** rule: Members; **Deploy to production**: Admins |
+| `engineering.decide_deployment` | Approves or rejects a deployment waiting for review. People only. | External | **Deploy to production** rule: Admins |
 
 ## Profile and notifications {#profile}
 
