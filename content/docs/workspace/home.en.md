@@ -57,7 +57,7 @@ Select **Ask AI** in the page header, or press <kbd>⌘</kbd> <kbd>J</kbd>, to o
 ## Related pages {#related}
 
 :::cards
-- [Actions](/docs/workspace/actions/) Follow updates to your tasks, teams and meetings.
+- [Actions](/docs/workspace/actions/) Follow updates to your tasks, projects and meetings.
 - [Tasks](/docs/workspace/tasks/) Plan work with assignees, due dates and status.
 - [Approvals](/docs/ai/approvals/) How Deer pauses AI and MCP work for a person.
 - [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/) Open search, AI and the sidebar from the keyboard.

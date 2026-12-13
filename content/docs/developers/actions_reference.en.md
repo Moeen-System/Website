@@ -20,7 +20,7 @@ Each row is one action, the single definition that the interface, AI and MCP use
 | Owner | The workspace owner only |
 | Your account | Any signed-in person, outside any workspace role |
 
-Owners and admins can change module access for a role or a person, so your workspace may differ. Many actions also check the record itself: you can edit only your own messages, open only teams you belong to, and so on.
+Owners and admins can change module access for a role or a person, so your workspace may differ. Many actions also check the record itself: you can edit only your own messages, open only projects you belong to, and so on.
 
 Modules still in preview, such as Finance, have no cloud actions yet and are not listed. Actions that only Deer staff can run are not listed either.
 
@@ -28,9 +28,9 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `tasks.list` | Lists tasks, filtered by assignee, team, status or overdue state. | Read | Everyone |
+| `tasks.list` | Lists tasks, filtered by assignee, project, status or overdue state. | Read | Everyone |
 | `tasks.create` | Creates a task. | Write | Members |
-| `tasks.update` | Edits a task: title, description, team, assignees, priority, status, due date, repeat, blockers, labels and comment channels. | Write | Members |
+| `tasks.update` | Edits a task: title, description, project, assignees, priority, status, due date, repeat, blockers, labels and comment channels. | Write | Members |
 | `tasks.set_status` | Changes a task's status. | Write | Members |
 | `tasks.assign` | Sets who is assigned. | Write | Members |
 | `tasks.add_comment` | Adds a comment with text, images or a voice note. | Write | Members |
@@ -50,14 +50,12 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 | `tasks.delete_template` | Deletes a template. Its creator, admins and the owner only. | Write | Members |
 | `tasks.list_templates` | Lists the templates you can see. | Read | Everyone |
 
-## Teams {#teams}
-
-Teams keep the `projects` id for compatibility.
+## Projects {#projects}
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `projects.create` | Creates a team, optionally linked to a channel. | Write | Members |
-| `projects.update` | Changes a team's name, brief, members, channel, visibility or status. Team members, owners and admins only. | Write | Members |
+| `projects.create` | Creates a project, optionally linked to a channel. | Write | Members |
+| `projects.update` | Changes a project's name, brief, members, channel, visibility or status. Project members, owners and admins only. | Write | Members |
 | `projects.edit` | Same as `projects.update`. | Write | Members |
 
 ## Chat {#chat}

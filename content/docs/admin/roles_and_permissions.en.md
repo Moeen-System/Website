@@ -24,7 +24,7 @@ Each module grants one of four levels: **Admin**, **Read & write**, **Read** or 
 | Module | Owner | Admin | Member | Guest |
 | --- | --- | --- | --- | --- |
 | Actions | Admin | Admin | Read & write | Hidden |
-| Teams | Admin | Admin | Read & write | Hidden |
+| Projects | Admin | Admin | Read & write | Hidden |
 | Chat | Admin | Admin | Read & write | Read |
 | Meetings | Admin | Admin | Read & write | Hidden |
 | Mail | Admin | Admin | Read & write | Hidden |
@@ -157,7 +157,7 @@ When you ask AI or an AI agent to do something, it acts as you. It can use only 
 
 - sends something outside the workspace or deletes something;
 - needs admin access to a module;
-- changes an existing team, a channel's members or settings, or moves or shares files.
+- changes an existing project, a channel's members or settings, or moves or shares files.
 
 Owners and admins can also require approval for every AI change in **Settings**, then **AI control and usage**, with **Require approval for AI write actions**. See [Approvals](/docs/ai/approvals/) and [Usage](/docs/ai/usage/).
 

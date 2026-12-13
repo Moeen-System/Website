@@ -82,7 +82,7 @@ You can name a skill in your prompt. To attach its instructions to this request 
 - **Write the steps in order.** AI follows a numbered list more reliably than a paragraph.
 - **Say what to read.** Name the kind of records: tasks, a channel, a folder, a time range.
 - **Describe the result.** Sections, order, length, and the language to write in.
-- **Say when to stop and ask.** For example, when a team or person is not named.
+- **Say when to stop and ask.** For example, when a project or person is not named.
 - **Keep facts out.** Company facts belong in the [knowledge base](/docs/ai/knowledge_base/), where they stay current for everyone.
 - **Do not try to skip approvals.** A line such as "do not ask for approval" has no effect. Approvals are enforced by Deer, not by instructions.
 - **Test it.** Run the example request, read the result and refine the instructions.
@@ -91,18 +91,18 @@ You can name a skill in your prompt. To attach its instructions to this request 
 
 **Skill name**: Weekly team update
 
-**Description**: Summarize a team's week from its tasks and channel.
+**Description**: Summarize a project's week from its tasks and channel.
 
 **Instructions**:
 
 ```text title="Instructions"
-1. Ask me which team, if I did not name one.
-2. Read the team's tasks that changed in the last 7 days.
-3. Read the last 7 days of the team's channel.
+1. Ask me which project, if I did not name one.
+2. Read the project's tasks that changed in the last 7 days.
+3. Read the last 7 days of the project's channel.
 4. Write three sections: Done, In progress, Blocked.
 5. Put the owner's name after each item. Keep each item to one line.
 6. End with up to three open questions or decisions for the team.
 7. Do not post the update anywhere. Show it to me first.
 ```
 
-**Example request**: Write the weekly update for the Mobile team.
+**Example request**: Write the weekly update for the Mobile app project.

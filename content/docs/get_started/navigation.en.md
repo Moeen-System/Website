@@ -12,10 +12,10 @@ The sidebar lists everything you can open. From top to bottom:
 
 - **The workspace menu**, with the workspace name and logo.
 - **Search or run…**, which opens the [command palette](#command-palette).
-- **Home**, **Actions** and **Teams**.
+- **Home**, **Actions** and **Projects**.
 - **Work**: **Meetings**, **Mail**, **Tasks**, **Docs**, **Files**, **People**, **CRM**, **Engineering**, **Skills** and **Integrations**.
 - **Channels** and **Chats**: your channels, direct messages and **AI**.
-- **Teams**: the teams you belong to. This section starts collapsed.
+- **Projects**: the projects you belong to. This section starts collapsed.
 - At the bottom: the Deer version badge, **Upgrade** on the Free plan, **Settings**, and your name.
 
 A module with several pages opens in place in the sidebar. **CRM**, for example, unfolds to show **Deals**, **Companies**, **People**, your own tables and the views you pinned, and **Docs** shows its places and the docs you pinned. The module you are in unfolds by itself, and you can open or fold any other.
@@ -47,7 +47,7 @@ The palette groups its results:
 
 | Group | What you find |
 | --- | --- |
-| **Workspace members**, **Channels & conversations**, **Teams**, **Tasks**, **Messages**, **Files**, **Email** | Records that match what you type. |
+| **Workspace members**, **Channels & conversations**, **Projects**, **Tasks**, **Messages**, **Files**, **Email** | Records that match what you type. |
 | **Contacts** | People you exchange mail with. Choose one to **Write an email**, **Invite to a meeting** or **Show emails with them**. |
 | **Apps** | Your integrations. |
 | **Go to** | Every module you can open. |
@@ -61,7 +61,7 @@ The **Actions** group is the same list that AI and MCP clients use, filtered by 
 
 ## Search {#search}
 
-The command palette searches across the workspace: members, channels and conversations, teams, tasks, messages, files and your email. <kbd>/</kbd> also opens it, except in Mail. Pages with long lists, such as **Tasks** and **Files**, also have their own search field and filters for that page.
+The command palette searches across the workspace: members, channels and conversations, projects, tasks, messages, files and your email. <kbd>/</kbd> also opens it, except in Mail. Pages with long lists, such as **Tasks** and **Files**, also have their own search field and filters for that page.
 
 ## Page header {#page-header}
 
@@ -102,11 +102,11 @@ In a text field that has text, the shortcut undoes typing instead. Undo covers y
 ## Notifications {#notifications}
 
 - **Deer notifications** in the bell collects workspace access invitations, Deer updates, service notices and billing notices.
-- **Actions** in the sidebar shows task, team and meeting updates, workspace invitations and approval requests.
+- **Actions** in the sidebar shows task, project and meeting updates, workspace invitations and approval requests.
 - **Chat** shows messages, replies and mention indicators. Set message alerts in **Settings**, then **Notifications**. The desktop app can also show [system notices](/docs/get_started/desktop_app/#notifications).
 
 ## Settings {#settings}
 
-Select **Settings** at the bottom of the sidebar. The sidebar then shows the settings pages, grouped into your account, your preferences, the workspace, plans and billing, and **About Deer**. Select **Workspace** at the top to return to your work. What you can change depends on your role. See [Members and teams](/docs/admin/members_and_teams/).
+Select **Settings** at the bottom of the sidebar. The sidebar then shows the settings pages, grouped into your account, your preferences, the workspace, plans and billing, and **About Deer**. Select **Workspace** at the top to return to your work. What you can change depends on your role. See [Members and projects](/docs/admin/members_and_teams/).
 
 For every shortcut, see [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/).

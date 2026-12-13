@@ -160,7 +160,7 @@ Deer answers each request with a single JSON response. Protocol details are in t
 
 Adding a comment needs commenter access to the doc, and editing needs editor access. Moving, sharing and archiving docs are not available to MCP.
 
-The client sees only the tasks you can see, including private teams you belong to. If your own permission changes, the tool list changes with it. Tasks a client creates or edits show its mark, so everyone can tell the change came from MCP.
+The client sees only the tasks you can see, including private projects you belong to. If your own permission changes, the tool list changes with it. Tasks a client creates or edits show its mark, so everyone can tell the change came from MCP.
 
 `tasks.delete` always stops for your approval. The full tool reference and the approval flow are in [MCP tools](/docs/connect/mcp_tools/).
 

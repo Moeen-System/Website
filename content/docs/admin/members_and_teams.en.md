@@ -1,12 +1,12 @@
 ---
-title: Members and teams
-description: Invite people to your workspace, manage pending invitations, remove members, and group people into teams with shared tasks, files and a channel.
-nav: Members and teams
+title: Members and projects
+description: Invite people to your workspace, manage pending invitations, remove members, and group people into projects with shared tasks, files and a channel.
+nav: Members and projects
 ---
 
 ## Who manages members {#who-manages-members}
 
-Owners and admins manage the people in a workspace from **Settings**, then **Members & teams**. Members and guests do not see this page.
+Owners and admins manage the people in a workspace from **Settings**, then **Members**. Members and guests do not see this page.
 
 | Task | Owner | Admin |
 | --- | --- | --- |
@@ -22,8 +22,8 @@ The person who creates a workspace becomes its owner. See [Roles and permissions
 ## Invite people {#invite-people}
 
 :::steps
-#### Open Members & teams
-Open **Settings**, then **Members & teams** under **Workspace**.
+#### Open Members
+Open **Settings**, then **Members** under **Workspace**.
 
 #### Choose Invite member
 Select **Invite member** at the top of the page.
@@ -61,7 +61,7 @@ When the person joins, Deer emails them a welcome to the workspace and lets the 
 
 ## Cancel a pending invitation {#cancel-an-invitation}
 
-Open **Members & teams**, find the address under **Pending invitations** and select **Cancel invitation**. The link stops working and the seat is free again. Only the owner can cancel an invitation for an admin.
+Open **Members**, find the address under **Pending invitations** and select **Cancel invitation**. The link stops working and the seat is free again. Only the owner can cancel an invitation for an admin.
 
 ## Remove a member {#remove-a-member}
 
@@ -69,7 +69,7 @@ Removing a member erases their private data in this workspace. It cannot be undo
 
 :::steps
 #### Find the person
-Open **Settings**, then **Members & teams**, and find the person in the members table.
+Open **Settings**, then **Members**, and find the person in the members table.
 
 #### Choose Remove member
 Select **Remove member** in their row. Deer explains what will be erased.
@@ -82,7 +82,7 @@ When you remove someone:
 
 - Their membership ends at once, and Deer disconnects them from any call in the workspace.
 - Their private files, folders and skills, the mail and calendar cached for them, their personal records and the direct messages they sent in this workspace are erased.
-- Shared team work stays: tasks, team files and channel messages remain for everyone else. Tasks and comments they created show **Former member** as their author.
+- Shared project work stays: tasks, project files and channel messages remain for everyone else. Tasks and comments they created show **Former member** as their author.
 - Their events in this workspace's audit log, and invitations they sent, are deleted.
 - Their Deer account and their other workspaces are not affected.
 - Any invitation for their address in this workspace is deleted, so an old link cannot bring them back.
@@ -96,45 +96,49 @@ A member's role is set when you invite them. Settings does not have a control to
 > [!WARNING]
 > Removing a member and inviting them again with a different role erases their private data in the workspace. Use a permission override when you only need to change access.
 
-## Teams {#teams}
+## Projects {#projects}
 
-A team brings people, tasks, files and a channel together. Teams live in the **Teams** module in the sidebar. Owners, admins and members can create and join teams. Guests cannot open **Teams** unless an owner or admin grants them access.
+A project brings people, tasks, files and a channel together. Projects live in the **Projects** module in the sidebar. Owners, admins and members can create and join projects. Guests cannot open **Projects** unless an owner or admin grants them access.
 
-![A team with its members, linked channel and tasks](shot:mod_teams)
+![A project with its members, linked channel and tasks](shot:mod_teams)
 
-This section covers what administrators need. For the full guide, see [Teams](/docs/workspace/projects/).
+This section covers what administrators need. For the full guide, see [Projects](/docs/workspace/projects/).
 
-### Create a team {#create-a-team}
+### Create a project {#create-a-project}
 
 :::steps
-#### Open Teams
-Select **Teams** in the sidebar, then **New team**.
+#### Open Projects
+Select **Projects** in the sidebar, then **New project**.
 
 #### Fill in the details
-Enter a **Team name** and a **Task key** of two to eight Latin letters, unique in the workspace. Task numbers in the team start with this key. Choose who can see the team under **Sharing**: **Workspace** or **Team members only**. You can add a **Brief**, an **Icon**, a **Color** and a **Linked channel**.
+Enter a **Project name** and a **Task key** of two to eight Latin letters, unique in the workspace. Task numbers in the project start with this key. Choose who can see the project under **Sharing**: **Workspace** or **Project members only**. You can add a **Brief**, an **Icon**, a **Color** and a **Linked channel**.
 
-#### Create the team
-Confirm. You become the team's first member.
+#### Create the project
+Confirm. You become the project's first member.
 :::
 
-### Manage team members {#manage-team-members}
+### Manage project members {#manage-project-members}
 
-Team members, owners and admins can manage a team. Open the team, choose **Manage team members**, search for people and select **Save members**. To take one person out, choose **Remove from team** from their options.
+Project members, owners and admins can manage a project. Open the project, choose **Manage project members**, search for people and select **Save members**. To take one person out, choose **Remove from project** from their options.
 
-Team membership decides who works together in the team. It does not change anyone's workspace role or permissions. Team members see every shared task in the team, including tasks assigned to others.
+Project membership decides who works together in the project. It does not change anyone's workspace role or permissions. Project members see every shared task in the project, including tasks assigned to others.
 
-### The team channel and files {#team-channel-and-files}
+### The project channel and files {#project-channel-and-files}
 
-Each team can have one linked channel. Link an existing channel with **Choose channel**, or select **Create channel** on the team page to make a new one. A channel created from the team starts with the team's members, and it follows the team: when you add or remove team members, Deer updates the channel's members to match.
+Each project can have one linked channel. Link an existing channel with **Choose channel**, or select **Create channel** on the project page to make a new one. A channel created from the project starts with the project's members, and it follows the project: when you add or remove project members, Deer updates the channel's members to match.
 
-Team files sit in the team's **Files** view. Opening a team's files requires team membership.
+Project files sit in the project's **Files** view. Opening a project's files requires project membership.
 
-### Archive a team {#archive-a-team}
+### Archive a project {#archive-a-project}
 
-When a team's work is done, choose **Archive team** from **Team options**. Its tasks and files are kept. Choose **Restore team** to make it active again.
+When a project's work is done, choose **Archive project** from **Project options**. Its tasks and files are kept. Choose **Restore project** to make it active again.
 
 > [!NOTE]
-> AI can create a team for you, but it asks for your approval before it changes an existing team, its members or its channel.
+> AI can create a project for you, but it asks for your approval before it changes an existing project, its members or its channel.
+
+## Departments {#departments}
+
+A person's department is where they sit in the company, and it comes from their record in [People](/docs/workspace/people/). It shows in **Settings**, **Members**, on a project's **Members** tab and on profiles. A department does not change anyone's access: roles and workspace rules decide that.
 
 ## Guests {#guests}
 

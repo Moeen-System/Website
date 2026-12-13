@@ -15,7 +15,7 @@ Open **Docs** from the sidebar. Its pages are listed under it:
 | **Recent** | Everything you can open, newest edit first, with your pinned docs at the top. | You |
 | **My docs** | Your own docs. | Only you and people you share them with. |
 | **Workspace** | The workspace home that everyone sees. | Every member. Guests only when a doc is shared with them. |
-| **Teams** | Docs that belong to a team. They also appear in the **Docs** tab on the team's page. | Members of the team. |
+| **Projects** | Docs that belong to a project. They also appear in the **Docs** tab on the project's page. | Members of the project. |
 | **Shared with me** | Docs someone else owns that you were added to. | You |
 | **Archive** | Archived docs you can open, ready to restore or delete for good. | You |
 
@@ -25,7 +25,7 @@ A doc can also sit inside another doc as a page, up to five levels deep. Pages f
 
 :::steps
 #### Start a new doc
-Select **New doc** in the header of any Docs page, or right-click a place in the sidebar and choose **New doc here**. In a team, choose **New doc in a team**. You can also choose **New doc** from the **Actions** list in a chat message.
+Select **New doc** in the header of any Docs page, or right-click a place in the sidebar and choose **New doc here**. In a project, choose **New doc in a project**. You can also choose **New doc** from the **Actions** list in a chat message.
 
 #### Give it a title
 Type in **Doc title**, and select **Add icon** if you want an emoji beside it.
@@ -58,9 +58,9 @@ Choose **Share** in an open doc. Each doc has a role for everyone in its place, 
 | **Editor** | Yes | Yes | Yes | No |
 | Owner | Yes | Yes | Yes | Yes |
 
-The owner always manages the doc. Workspace owners and admins with editor access can manage team and workspace docs, but never someone's personal docs. Sharing is changed on the top doc and applies to every page inside it.
+The owner always manages the doc. Workspace owners and admins with editor access can manage project and workspace docs, but never someone's personal docs. Sharing is changed on the top doc and applies to every page inside it.
 
-To put a doc somewhere else, choose **Move doc**: to **My docs**, a team, the workspace home, or inside another doc.
+To put a doc somewhere else, choose **Move doc**: to **My docs**, a project, the workspace home, or inside another doc.
 
 ## Comments, history and activity {#comments-and-history}
 
@@ -121,7 +121,7 @@ An MCP client can read and write docs when its connection includes Docs access. 
 | `docs.edit_comment`, `docs.resolve_comment`, `docs.delete_comment`, `docs.restore_comment` | Edits, resolves, deletes or restores a comment. | Write |
 
 :::cards
-- [Teams](/docs/workspace/projects/) Each team's page has its own Docs tab.
+- [Projects](/docs/workspace/projects/) Each project's page has its own Docs tab.
 - [Files](/docs/workspace/files/) Store files, folders and attachments.
 - [MCP tools](/docs/connect/mcp_tools/) Read and write docs from an external agent.
 :::

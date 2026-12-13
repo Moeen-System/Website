@@ -37,7 +37,7 @@ AI works only through Deer's own actions, the same ones people use. Every action
 | Area | Examples |
 | --- | --- |
 | Tasks | Find tasks, create a task, change its status, assign it, comment on it. |
-| Teams | Look up a team, create one, update its members or details. |
+| Projects | Look up a project, create one, update its members or details. |
 | Chat | Summarize a channel, send a message, create a channel, pin or react. |
 | Reminders and routines | Create, list, edit, snooze or cancel your personal reminders and AI routines. |
 | Docs | Find and read docs, write a new doc, edit one or comment on it. |

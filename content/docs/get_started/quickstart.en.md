@@ -51,7 +51,7 @@ If you already have an account, the invitation also appears in **Actions** under
 
 ## Invite people later {#invite-people}
 
-Open the workspace menu at the top of the sidebar and select **Invite members**. Owners and admins can also invite and manage people in **Settings**, under **Members & teams**. Each invitation is sent by email and grants access only after the invited person accepts it. Read more in [Members and teams](/docs/admin/members_and_teams/).
+Open the workspace menu at the top of the sidebar and select **Invite members**. Owners and admins can also invite and manage people in **Settings**, under **Members**. Each invitation is sent by email and grants access only after the invited person accepts it. Read more in [Members and projects](/docs/admin/members_and_teams/).
 
 ## Create your first task {#first-task}
 
@@ -60,7 +60,7 @@ Open the workspace menu at the top of the sidebar and select **Invite members**.
 Select **Tasks** in the sidebar.
 
 #### Start a new task
-Select **New task**. Give it a title, then choose assignees, a due date or a team if you need them. You can leave a task unassigned.
+Select **New task**. Give it a title, then choose assignees, a due date or a project if you need them. You can leave a task unassigned.
 
 #### Save it
 Select **Create task**. The task appears in the list, and you can switch to the board with **Board view**.

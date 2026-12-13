@@ -35,7 +35,7 @@ AI always asks before it:
 - Takes an external action.
 - Takes an administrative action, such as inviting or removing members or changing workspace details.
 - Changes who can reach a channel, or changes a channel's settings.
-- Changes an existing team in any way. Creating a team does not need approval.
+- Changes an existing project in any way. Creating a project does not need approval.
 - Shares files, moves files, or groups files into a folder, since each of these can change who sees them.
 
 A workspace owner or admin can also turn on **Require approval for AI write actions**. With it on, every action that creates or edits records waits for approval too. AI's own reply in the conversation is not affected. See [Usage and limits](/docs/ai/usage/#workspace-controls).

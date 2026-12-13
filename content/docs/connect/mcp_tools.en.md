@@ -19,7 +19,7 @@ Each tool also carries standard MCP annotations: `readOnlyHint` is `true` for `t
 
 | Tool | What it does | Scope | Risk | Approval |
 | --- | --- | --- | --- | --- |
-| `tasks.list` | Lists tasks, filtered by assignee, team, status or overdue state. | `tasks:read` | Read | No |
+| `tasks.list` | Lists tasks, filtered by assignee, project, status or overdue state. | `tasks:read` | Read | No |
 | `tasks.create` | Creates a task. | `tasks:write` | Write | No |
 | `tasks.update` | Edits an existing task. | `tasks:write` | Write | No |
 | `tasks.set_status` | Changes a task's status. | `tasks:write` | Write | No |
@@ -51,10 +51,10 @@ These appear when the connection has **Docs access**. Each tool works only on do
 Tools refer to records by their internal id, not by their display key:
 
 - `task` is the task's `id` from `tasks.list`, not its key such as `APP-145`.
-- `project` is a team id. Tasks returned by `tasks.list` include `projectId`.
+- `project` is a project id. Tasks returned by `tasks.list` include `projectId`.
 - `assignee` and the entries of `assignees` are person ids. Tasks include `assigneeId` and `assigneeIds`.
 
-There is no tool for looking up people or teams by name yet. Use the ids returned with existing tasks.
+There is no tool for looking up people or projects by name yet. Use the ids returned with existing tasks.
 
 ## Tool reference {#tool-reference}
 
@@ -65,7 +65,7 @@ All fields are optional. With no input, the tool returns every task you can see.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `assignee` | string | Person id. |
-| `project` | string | Team id. |
+| `project` | string | Project id. |
 | `status` | string | `backlog`, `todo`, `in-progress`, `in-review` or `done`. |
 | `overdue` | boolean | `true` for open tasks past their due date. |
 
@@ -77,7 +77,7 @@ Each task in the result has `id`, `key`, `title`, `status`, `priority`, `due`, `
 | --- | --- | --- |
 | `title` | string | Required. 1 to 1000 characters. |
 | `description` | string | Up to 20,000 characters. |
-| `project` | string | Team id. The team must not be archived. |
+| `project` | string | Project id. The project must not be archived. |
 | `assignee` | string | One person id. |
 | `assignees` | string | A JSON array of person ids, sent as a string: `"[\"<person-id>\"]"`. |
 | `priority` | string | `urgent`, `high`, `medium` or `low`. Default `medium`. |
@@ -90,7 +90,7 @@ The result includes `entity` with the new task's `id`.
 
 ### tasks.update {#tasks-update}
 
-`task` is required. Every other field from `tasks.create` is optional and changes only what you send. An empty `project` removes the task from its team, and an empty `due` clears the date. Two extra fields:
+`task` is required. Every other field from `tasks.create` is optional and changes only what you send. An empty `project` removes the task from its project, and an empty `due` clears the date. Two extra fields:
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -223,5 +223,5 @@ The retry after approval and its response:
 :::cards
 - [MCP](/docs/connect/mcp/) Create, configure and revoke a connection.
 - [Errors and approvals](/docs/developers/errors_and_approvals/) Every error a client can receive.
-- [Tasks](/docs/workspace/tasks/) How tasks, teams and trash work in Deer.
+- [Tasks](/docs/workspace/tasks/) How tasks, projects and trash work in Deer.
 :::

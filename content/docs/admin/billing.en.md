@@ -10,7 +10,7 @@ Every workspace has its own plan. Prices are in US dollars per seat per month, b
 
 | Plan | Billed monthly | Billed yearly | Seats | Includes |
 | --- | --- | --- | --- | --- |
-| **Free** | $0 | $0 | Up to 3 | Teams, tasks, chat, meetings, mail, files and integrations. |
+| **Free** | $0 | $0 | Up to 3 | Projects, tasks, chat, meetings, mail, files and integrations. |
 | **Plus** | $7.50 per seat/month | $6 per seat/month ($72 per seat a year) | As many as you buy | Everything in Free, plus private group support 7 days a week. |
 | **Pro** {{badge:Pro}} | $12 per seat/month | $10.50 per seat/month ($126 per seat a year) | As many as you buy | Everything in Plus, plus AI, the knowledge base and feature requests. |
 

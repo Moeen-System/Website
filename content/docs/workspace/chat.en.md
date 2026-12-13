@@ -4,7 +4,7 @@ description: Talk in channels and direct messages, mention people and AI, share 
 nav: Chat
 ---
 
-Chat is where your workspace talks. Channels hold team and topic conversations, and direct messages hold private ones. Your conversations with AI sit in the same list, so asking AI feels like asking a colleague.
+Chat is where your workspace talks. Channels hold project and topic conversations, and direct messages hold private ones. Your conversations with AI sit in the same list, so asking AI feels like asking a colleague.
 
 ## Find your conversations {#conversations}
 
@@ -31,7 +31,7 @@ Enter a **Channel name**, such as `app-launch`.
 Turn on **Private channel** to limit it to the people you add. Leave it off for a public channel anyone in the workspace can read.
 :::
 
-You can also create a channel for a team from the team page. That channel starts with all team members. See [Teams](/docs/workspace/projects/#linked-channel).
+You can also create a channel for a project from the project page. That channel starts with all project members. See [Projects](/docs/workspace/projects/#linked-channel).
 
 ## Manage a channel {#manage-a-channel}
 
@@ -50,8 +50,8 @@ Type in the message box and press <kbd>Enter</kbd> to send. The toolbar under th
 - **Message formatting**: **Bold**, **Italic**, **Underline**, **Link**, **Code**, **Bullet list**, **Numbered list** and **Quote**.
 - **Emoji**, and **Send a GIF or sticker**. GIFs and stickers come from KLIPY and are sent as their own message.
 - **Mention**, to insert `@` and pick someone or something.
-- **Actions**, which inserts `/` so you can start an action such as **Create task**, **Create team**, **Schedule meeting** or **Create email** without leaving the conversation.
-- **Link a task or team**, to insert a link to a record.
+- **Actions**, which inserts `/` so you can start an action such as **Create task**, **Create project**, **Schedule meeting** or **Create email** without leaving the conversation.
+- **Link a task or project**, to insert a link to a record.
 - **Record a voice message**.
 
 ## Mention people, channels and records {#mentions}
@@ -62,7 +62,7 @@ Type `@` to open the list of **People, skills, apps and records**:
 - `#` and a name links a channel.
 - `@` and a task key, such as `@APP-148`, links that task.
 
-The list groups what it finds into sections: people, files, teams, channels and tasks. You can mention a folder, and browse files one folder at a time.
+The list groups what it finds into sections: people, files, projects, channels and tasks. You can mention a folder, and browse files one folder at a time.
 
 ## Ask AI in a conversation {#mention-ai}
 
@@ -100,7 +100,7 @@ Open a message's **More** menu:
 
 ## Turn a message into a task {#turn-into-task}
 
-Hover a message and select **Turn into task**. The task form opens with the message text as the title, so you can add a team, assignees and a due date before you create it. See [Tasks](/docs/workspace/tasks/#create-a-task).
+Hover a message and select **Turn into task**. The task form opens with the message text as the title, so you can add a project, assignees and a due date before you create it. See [Tasks](/docs/workspace/tasks/#create-a-task).
 
 The new task shows the message under **Source**, and the message lists the tasks made from it, so you can move between them.
 
