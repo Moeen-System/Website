@@ -157,7 +157,7 @@ function head({ title, description, path, locale, graph, markdown, preview }) {
 ${seoHead({ locale, path: docsPath(path, 'ar'), origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: markdown ? 'article' : 'website', graph, markdown, preview: { path, ...preview } })}
 <meta name="theme-color" content="#131313">
 <meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer_2">
 <link rel="apple-touch-icon" href="/apple_touch_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

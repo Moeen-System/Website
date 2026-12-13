@@ -68,7 +68,7 @@ Your conversations with an agent are private to you, even when the agent is shar
 
 ## Permissions and approvals {#permissions-and-approvals}
 
-Agents have no permission settings of their own. Each request runs with the permissions of the person who asked, and the agent can reach only the parts of Deer that AI can use: tasks, teams, chat, reminders, meetings, files, skills, profiles and, for admins, workspace settings. See [What AI can do](/docs/ai/overview/#what-ai-can-do).
+Agents have no permission settings of their own. Each request runs with the permissions of the person who asked, and the agent can reach only the parts of Deer that AI can use: tasks, projects, chat, reminders, meetings, files, skills, profiles and, for admins, workspace settings. See [What AI can do](/docs/ai/overview/#what-ai-can-do).
 
 There is no approval setting for each agent. Every agent follows the workspace's approval rules:
 

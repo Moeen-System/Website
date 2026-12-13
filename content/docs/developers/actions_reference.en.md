@@ -20,7 +20,7 @@ Each row is one action, the single definition that the interface, AI and MCP use
 | Owner | The workspace owner only |
 | Your account | Any signed-in person, outside any workspace role |
 
-Owners and admins can change module access for a role or a person, so your workspace may differ. Many actions also check the record itself: you can edit only your own messages, open only teams you belong to, and so on.
+Owners and admins can change module access for a role or a person, so your workspace may differ. Many actions also check the record itself: you can edit only your own messages, open only projects you belong to, and so on.
 
 Modules still in preview, such as Finance, have no cloud actions yet and are not listed. Actions that only Deer staff can run are not listed either.
 
@@ -28,9 +28,9 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `tasks.list` | Lists tasks, filtered by assignee, team, status or overdue state. | Read | Everyone |
+| `tasks.list` | Lists tasks, filtered by assignee, project, status or overdue state. | Read | Everyone |
 | `tasks.create` | Creates a task. | Write | Members |
-| `tasks.update` | Edits a task: title, description, team, assignees, priority, status, due date, repeat, blockers, labels and comment channels. | Write | Members |
+| `tasks.update` | Edits a task: title, description, project, assignees, priority, status, due date, repeat, blockers, labels and comment channels. | Write | Members |
 | `tasks.set_status` | Changes a task's status. | Write | Members |
 | `tasks.assign` | Sets who is assigned. | Write | Members |
 | `tasks.add_comment` | Adds a comment with text, images or a voice note. | Write | Members |
@@ -50,14 +50,12 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 | `tasks.delete_template` | Deletes a template. Its creator, admins and the owner only. | Write | Members |
 | `tasks.list_templates` | Lists the templates you can see. | Read | Everyone |
 
-## Teams {#teams}
-
-Teams keep the `projects` id for compatibility.
+## Projects {#projects}
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `projects.create` | Creates a team, optionally linked to a channel. | Write | Members |
-| `projects.update` | Changes a team's name, brief, members, channel, visibility or status. Team members, owners and admins only. | Write | Members |
+| `projects.create` | Creates a project, optionally linked to a channel. | Write | Members |
+| `projects.update` | Changes a project's name, brief, members, channel, visibility or status. Project members, owners and admins only. | Write | Members |
 | `projects.edit` | Same as `projects.update`. | Write | Members |
 
 ## Chat {#chat}
@@ -103,6 +101,7 @@ Using AI needs a plan that includes AI.
 | `chat.start_ai_dm` | Opens your private conversation with AI. | Write | Members |
 | `chat.ai_decide` | Approves or rejects an action AI proposed. | Write | Members |
 | `chat.ai_cancel` | Stops the remaining steps of your request. | Write | Members |
+| `chat.ai_device_engine` | Chooses Claude Code or Codex on your Mac, or Deer AI, for your private AI conversations. People only. | Write | **Claude Code or Codex on own computer** rule: Members |
 | `agents.create` | Creates an AI agent, private or shared. | Write | Members |
 | `agents.update` | Changes an agent's name, colour, instructions, skills or sharing. | Write | Members |
 | `agents.delete` | Turns an agent off and archives its conversations. | Destructive | Members |
@@ -125,6 +124,7 @@ Using AI needs a plan that includes AI.
 | `meetings.call_presence` | Saves your call connection status. | Write | Everyone |
 | `meetings.leave_call` | Leaves a call. | Write | Everyone |
 | `meetings.save_booking_link` | Creates or edits a booking link that people outside the workspace can use. | External | **Booking links** rule: Members. Team links: Admins |
+| `meetings.update_booking` | Changes a booked meeting: time, length, guest details, note, and its meeting link or address. The host, the link's maker or an admin. | Write | Members |
 | `meetings.delete_booking_link` | Deletes a booking link. Its maker or an admin. | Write | Members |
 | `meetings.restore_booking_link` | Restores a deleted booking link. | Write | Members |
 | `meetings.cancel_booking` | Cancels a booked meeting and emails the guest. The host, the link's maker or an admin. | Destructive | Members |
@@ -247,11 +247,17 @@ Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/
 | --- | --- | --- | --- |
 | `engineering.connect_source` | Connects your GitHub or GitLab account as the workspace source. | External | **Connect GitHub or GitLab** rule: Admins |
 | `engineering.disconnect_source` | Disconnects the Git provider. | Write | **Connect GitHub or GitLab** rule: Admins |
-| `engineering.sync` | Reads repositories, pull requests and pipelines from the provider. | Read | Members |
+| `engineering.browse_source` | Lists your account, its organizations or groups, and an owner's repositories. | Read | **Connect GitHub or GitLab** rule: Admins |
+| `engineering.choose_repos` | Changes the organization and repositories Engineering reads. | Write | **Connect GitHub or GitLab** rule: Admins |
+| `engineering.sync` | Reads the chosen repositories with their pull requests, issues and pipelines. | Read | Members |
 | `engineering.merge_pull` | Merges a pull request on the provider. | External | **Merge pull requests** rule: Members |
 | `engineering.close_pull`, `engineering.reopen_pull` | Closes or reopens a pull request on the provider. | Write | Members |
 | `engineering.link_task` | Links a pull request to a task. | Write | Members |
+| `engineering.link_issue` | Links an issue to a task. | Write | Members |
 | `engineering.rerun_pipeline`, `engineering.cancel_pipeline` | Re-runs or cancels a pipeline on the provider. | Write | **Run and cancel pipelines** rule: Members |
+| `engineering.deploy` | Deploys a version to an environment on the provider. | External | **Deploy to staging and previews** rule: Members; **Deploy to production**: Admins |
+| `engineering.rollback` | Deploys an earlier release again. | External | **Deploy to staging and previews** rule: Members; **Deploy to production**: Admins |
+| `engineering.decide_deployment` | Approves or rejects a deployment waiting for review. People only. | External | **Deploy to production** rule: Admins |
 
 ## Profile and notifications {#profile}
 
@@ -291,7 +297,7 @@ Admins hold MCP access unless the owner restricts it.
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `mcp.create_client` | Creates an MCP connection under your identity, with task read or read and write access, and optional docs access. | Write | Admins |
+| `mcp.create_client` | Creates an MCP connection under your identity: full access to every action Deer AI may run, or task read or read and write access with optional docs access. | Write | Admins |
 | `mcp.set_client_status` | Revokes an MCP connection and its token immediately. | Destructive | Admins |
 | `mcp.resolve_approval` | Approves or rejects a client's request. The connection owner only. | Write | Admins |
 

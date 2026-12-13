@@ -14,8 +14,8 @@ const SIZES = {
   chat_channel: [1440, 900], chat_ai: [1192, 330], chat_dm: [1192, 900],
   team_summary: [1440, 900], team_tasks: [1192, 900], teams_list: [1192, 300],
   storage_explorer: [1440, 900], storage_list: [1192, 900],
-  meetings_upcoming: [1440, 900], meetings_new: [512, 776],
-  mail_read: [1440, 900], mail_totask: [512, 374],
+  meetings_upcoming: [1440, 900], meetings_new: [512, 788],
+  mail_read: [1440, 900], mail_totask: [512, 438],
   arch_approval: [376, 600], arch_mcp: [1192, 290], arch_audit: [1192, 900], arch_inbox: [1192, 500],
 };
 
@@ -92,18 +92,18 @@ const pages = {
   teams(locale) {
     const { t, hero, split, wide, list, end } = layout(locale);
     return `<div class="lp">
-      ${hero('teams', 'team_summary', t('صفحة فريق إطلاق التطبيق: الخصائص والنبذة والنشاط', 'The Customer App Launch team page: properties, brief and activity'))}
-      ${split(t('عمل الفريق في تبويب واحد', 'The team’s work in one tab'), t('لكل فريق مهامه وأعضاؤه وملفاته وقناته في صفحته. تبدأ أرقام مهامه بمفتاح الفريق، مثل APP-145.', 'Each team keeps its tasks, members, files and channel on its page. Its task numbers start with the team key, like APP-145.'), 'team_tasks', t('تبويب المهام في صفحة فريق', 'The Tasks tab on a team page'))}
-      ${wide(t('كل الفرق في جدول واحد', 'Every team in one table'), t('الحالة والأعضاء وما اكتمل من المهام لكل فريق.', 'Status, members and completed tasks for each team.'), 'teams_list', t('قائمة الفرق في مساحة عمل تجريبية', 'The teams list in a demo workspace'), 'strip')}
-      ${list(t('وأيضاً', 'Also in Teams'), [
-        [t('النبذة', 'Brief'), t('ما يتولّاه الفريق، لمن ينضم إليه.', 'What the team owns, for whoever joins.')],
-        [t('قناة مرتبطة', 'Linked channel'), t('قناة تتبع أعضاء الفريق.', 'A channel that follows the team’s members.')],
-        [t('الأعضاء', 'Members'), t('أضف زملاءك أو أزلهم من إدارة الفريق.', 'Add or remove people from Manage team.')],
-        [t('الملفات', 'Files'), t('ملفات الفريق ومرفقات قناته.', 'The team’s files and its channel attachments.')],
+      ${hero('teams', 'team_summary', t('صفحة مشروع إطلاق التطبيق: الخصائص والملخص والنشاط', 'The Customer App Launch project page: properties, brief and activity'))}
+      ${split(t('عمل المشروع في تبويب واحد', 'The project’s work in one tab'), t('لكل مشروع مهامه وأعضاؤه ومستنداته وملفاته وقناته في صفحته. تبدأ أرقام مهامه برمز المشروع، مثل APP-145.', 'Each project keeps its tasks, members, docs, files and channel on its page. Its task numbers start with the project key, like APP-145.'), 'team_tasks', t('تبويب المهام في صفحة مشروع', 'The Tasks tab on a project page'))}
+      ${wide(t('كل المشاريع في جدول واحد', 'Every project in one table'), t('الحالة والأعضاء وما اكتمل من المهام لكل مشروع.', 'Status, members and completed tasks for each project.'), 'teams_list', t('قائمة المشاريع في مساحة عمل تجريبية', 'The projects list in a demo workspace'), 'strip')}
+      ${list(t('وأيضاً', 'Also in Projects'), [
+        [t('الملخص', 'Brief'), t('ما يتولّاه المشروع، لمن ينضم إليه.', 'What the project covers, for whoever joins.')],
+        [t('قناة مرتبطة', 'Linked channel'), t('قناة تتبع أعضاء المشروع.', 'A channel that follows the project’s members.')],
+        [t('الأعضاء', 'Members'), t('أضف زملاءك أو أزلهم من إدارة أعضاء المشروع.', 'Add or remove people from Manage project members.')],
+        [t('المستندات والملفات', 'Docs and files'), t('مستندات المشروع وملفاته ومرفقات قناته.', 'The project’s docs, files and channel attachments.')],
         [t('النشاط', 'Activity'), t('من أنشأ وأسند ونقل، ومتى.', 'Who created, assigned and moved what, and when.')],
-        [t('الحالة', 'Status'), t('فرق نشطة، وأخرى مؤرشفة.', 'Active teams, and archived ones.')],
+        [t('الحالة', 'Status'), t('مشاريع نشطة، وأخرى مؤرشفة.', 'Active projects, and archived ones.')],
       ])}
-      ${end(t('أنشئ أول فريق في دير.', 'Set up your first team in Deer.'))}
+      ${end(t('أنشئ أول مشروع في دير.', 'Set up your first project in Deer.'))}
     </div>`;
   },
 

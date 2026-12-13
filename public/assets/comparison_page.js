@@ -56,8 +56,8 @@ export function comparisonPage(page, locale, plans) {
       </div>
       <div>
         <h2 data-plain>${t('AI يعمل بصلاحيات واضحة', 'AI with clear permissions')}</h2>
-        <p>${t('في خطة برو، ينفّذ AI إجراءات دير ضمن الصلاحيات الممنوحة له. ويتوقف للموافقة قبل تنفيذ إجراء خارجي أو إجراء لا يمكن التراجع عنه. وما ينفّذه يظهر في سجل التدقيق.',
-          'On Pro, AI runs Deer actions within its granted permissions. External or destructive actions require human approval, and the audit log records what AI does.')}</p>
+        <p>${t('في خطتي بلس وبرو، ينفّذ AI إجراءات دير ضمن الصلاحيات الممنوحة له. ويتوقف للموافقة قبل تنفيذ إجراء خارجي أو إجراء لا يمكن التراجع عنه. وما ينفّذه يظهر في سجل التدقيق.',
+          'On Plus and Pro, AI runs Deer actions within its granted permissions. External or destructive actions require human approval, and the audit log records what AI does.')}</p>
         <a href="/product/architecture/">${t('كيف يعمل AI في دير؟', 'See how AI works in Deer')}${arrow}</a>
       </div>
     </section>

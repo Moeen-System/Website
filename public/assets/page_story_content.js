@@ -8,7 +8,7 @@ const example = (title, ar, en, note) => ({ kind: 'example', title, quote: pair(
 const images = {
   task: shot('mod_tasks', 1200, 750, 'مهمة تظهر في مراحل مختلفة على لوحة دير', 'A task shown at different stages of the Deer board'),
   chat: shot('mod_chat', 1200, 750, 'نقاش في قناة المنتج يتضمّن ردًا من AI', 'The product channel with a team discussion and an AI reply'),
-  team: shot('setup_teams', 1424, 720, 'صفحة فريق تجريبي في دير', 'A demo team page in Deer'),
+  team: shot('setup_teams', 1424, 720, 'صفحة مشروع تجريبي في دير', 'A demo project page in Deer'),
   data: shot('workspace_data', 930, 670, 'مجلد الملفات الخاصة ومجلد ملفات مساحة العمل في دير', 'The private and workspace file folders in Deer'),
   meeting: shot('workspace_meetings', 1338, 968, 'قائمة الاجتماعات المقبلة في مساحة عمل تجريبية', 'Upcoming meetings in a demo workspace'),
   mail: shot('mod_mail', 1200, 750, 'رسالة بريدية وبجانبها مهمة لمتابعتها', 'An email alongside its follow-up task'),
@@ -44,12 +44,12 @@ export const pageStories = {
   },
   teams: {
     blocks: [
-      block('steps', pair('ثلاث خطوات لتجهيز الفريق', 'Set up the team for its first project'), [
-        point('اكتب نبذة', 'Write a brief', 'اذكر ما يتولّاه الفريق وما يحتاج الأعضاء إلى معرفته عند الانضمام.', 'Describe what the team owns and what a new member should know.'),
-        point('أضف الأعضاء واربط القناة', 'Add members and link the channel', 'أنشئ قناة من صفحة الفريق لتضم أعضاءه، أو اختر قناة قائمة وراجع أعضاءها من إعداداتها.', 'Create a channel from the team page to include the team’s members, or link an existing channel and review its membership in channel settings.'),
-        point('اجمع المهام والملفات', 'Bring in tasks and files', 'استخدم تبويبات الفريق لمراجعة العمل الجاري والملفات التي يحتاج الأعضاء إلى الرجوع إليها.', 'Use the team tabs to review work in progress and find the files people keep coming back to.'),
+      block('steps', pair('ثلاث خطوات لتجهيز المشروع', 'Set up a project in three steps'), [
+        point('اكتب ملخصاً', 'Write a brief', 'اذكر ما يتولّاه المشروع وما يحتاج الأعضاء إلى معرفته عند الانضمام.', 'Describe what the project covers and what a new member should know.'),
+        point('أضف الأعضاء واربط القناة', 'Add members and link the channel', 'أنشئ قناة من صفحة المشروع لتضم أعضاءه، أو اختر قناة قائمة وراجع أعضاءها من إعداداتها.', 'Create a channel from the project page to include its members, or link an existing channel and review its membership in channel settings.'),
+        point('اجمع المهام والمستندات والملفات', 'Bring in tasks, docs and files', 'استخدم تبويبات المشروع لمراجعة العمل الجاري والمستندات والملفات التي يرجع إليها الأعضاء.', 'Use the project tabs to review work in progress and find the docs and files people keep coming back to.'),
       ]),
-      scene(point('اعرف أين تبدأ في كل فريق', 'Give new teammates a starting point', 'يستطيع العضو الجديد قراءة النبذة، ثم فتح المهام والقناة من صفحة الفريق نفسها. وإذا تغيّرت عضوية الفريق، تتبعها القناة التي أُنشئت له.', 'A new teammate can read the brief, then open tasks and chat from the same team page. Membership changes also carry over to a channel created for that team.'), images.team),
+      scene(point('اعرف أين تبدأ في كل مشروع', 'Give new members a starting point', 'يستطيع العضو الجديد قراءة الملخص، ثم فتح المهام والقناة من صفحة المشروع نفسها. وإذا تغيّرت عضوية المشروع، تتبعها القناة التي أُنشئت له.', 'A new member can read the brief, then open tasks and chat from the same project page. Membership changes also carry over to a channel created for that project.'), images.team),
     ],
   },
   data: {
@@ -111,7 +111,7 @@ export const pageStories = {
       ]),
       block('faq', pair('التوفّر والصلاحيات', 'Access and availability'), [
         point('متى أراجع الإجراء قبل تنفيذه؟', 'When do I review an action before it runs?', 'يعرض دير الإجراءات التي تحتاج إلى موافقة، مثل الحذف أو تغيير صلاحية المشاركة، حتى تراجع طلبك أولًا.', 'Deer shows actions that need your approval, such as deletion or a change to sharing access, so you can review your request first.'),
-        point('كيف يتوفّر AI؟', 'How do I get access to AI?', 'تحتاج مساحة العمل إلى خطة برو مفعّلة وإعداد مزوّد الذكاء الاصطناعي.', 'The workspace needs an active Pro plan and a configured AI provider.'),
+        point('كيف يتوفّر AI؟', 'How do I get access to AI?', 'تحتاج مساحة العمل إلى خطة بلس أو برو مفعّلة: 50 رصيداً لكل مقعد شهرياً في بلس، و200 مع قاعدة المعرفة في برو.', 'The workspace needs an active Plus or Pro plan: 50 credits per seat each month on Plus, and 200 with the knowledge base on Pro.'),
       ]),
     ],
   },
