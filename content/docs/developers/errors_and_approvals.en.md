@@ -67,12 +67,12 @@ When a tool refuses, the text content holds an object with a `code`:
 | `MCP_APPROVAL_REQUIRED` | With an `approvalId`: a person must approve first. Without one, on a retry: the approval id is unknown, rejected, expired, already used or for different arguments. |
 | `MCP_TOO_MANY_APPROVALS` | The connection already has 20 open approval requests. Wait for decisions or expiry. |
 | `RECORD_UNAVAILABLE` | The task does not exist, or the id is a display key instead of the task `id`. |
-| `PROJECT_UNAVAILABLE` | The team does not exist or you cannot open it. |
-| `PROJECT_ARCHIVED` | The team is archived, so tasks cannot be added to it. |
+| `PROJECT_UNAVAILABLE` | The project does not exist or you cannot open it. |
+| `PROJECT_ARCHIVED` | The project is archived, so tasks cannot be added to it. |
 | `ASSIGNEE_UNAVAILABLE` | A person id is not a member of the workspace. |
 | `TASK_DEPENDENCY_CYCLE` | The blockers would make a task block itself. |
 | `SUBTASK_UNAVAILABLE` | There is no subtask at that `index`. |
-| `CHANNEL_UNAVAILABLE` | A comment channel is not linked to the task's team or is not open to you. |
+| `CHANNEL_UNAVAILABLE` | A comment channel is not linked to the task's project or is not open to you. |
 | `FILE_TOO_LARGE` | Comment attachments exceed the count or size limit. |
 | `MODULE_DISABLED` | Tasks is turned off for this workspace. |
 | `MCP_TOOL_FAILED` | An unexpected error while running the tool. |

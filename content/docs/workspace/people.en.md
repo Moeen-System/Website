@@ -47,12 +47,12 @@ Open someone's profile from a mention, from **View profile** on a chat message o
 - their photo and name
 - **About**, with their bio
 - their email address and location
-- **Teams** they belong to, if you can read Teams
+- **Projects** they belong to, if you can read Projects
 - **Current tasks** assigned to them that are not done, if you can read Tasks
 
 On someone else's profile, **Send message** opens a direct message with them. See [Chat](/docs/workspace/chat/).
 
-A profile opens in a side sheet beside the page you are on, so you do not lose your place. It shows the person's status, role, team and current tasks.
+A profile opens in a side sheet beside the page you are on, so you do not lose your place. It shows the person's status, role, department and current tasks.
 
 ## The People module {#people-module}
 

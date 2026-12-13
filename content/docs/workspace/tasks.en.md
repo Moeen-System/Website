@@ -4,7 +4,7 @@ description: Plan and track work with assignees, due dates, priorities and statu
 nav: Tasks
 ---
 
-Tasks holds every task in your workspace: tasks that belong to a [team](/docs/workspace/projects/) and standalone tasks that belong to no team. A task is the same record everywhere it appears, on Home, in a team, in a chat mention or in an AI answer, so a change in one place shows up in all of them.
+Tasks holds every task in your workspace: tasks that belong to a [project](/docs/workspace/projects/) and standalone tasks that belong to no project. A task is the same record everywhere it appears, on Home, in a project, in a chat mention or in an AI answer, so a change in one place shows up in all of them.
 
 ![The task board with Backlog, To do and In progress columns](shot:board)
 
@@ -24,7 +24,7 @@ The view switcher has four views, and a fifth, **Time**, while time tracking is 
 
 | View | What it shows |
 | --- | --- |
-| **List** | Tasks grouped by status. Each row shows the title, priority, key, labels, team, due date and the first assignee. |
+| **List** | Tasks grouped by status. Each row shows the title, priority, key, labels, project, due date and the first assignee. |
 | **Board** | One column per status. Drag a card to another column to change its status. |
 | **Calendar** | A month grid of tasks by due date. Overdue tasks are marked **Overdue**, and a counter shows how many tasks have no due date. Select a day number to create a task due that day. |
 | **Trash** | Deleted tasks, which you can restore or delete forever. |
@@ -39,7 +39,7 @@ Tasks move through five statuses in this order: **Backlog**, **To do**, **In pro
 Select **New task**, or the plus button beside a status group or column. You can also type `/` in a chat message, or press <kbd>⌘</kbd> <kbd>K</kbd> and search for **Create task**.
 
 #### Fill in the form
-Only **Title** is required. Leave **Team** empty to create a standalone task.
+Only **Title** is required. Leave **Project** empty to create a standalone task.
 
 #### Create it
 Deer gives the task its key. A new task starts in **To do** with **Medium** priority unless you choose otherwise.
@@ -55,7 +55,7 @@ You can also turn a chat message or an email into a task. In chat, choose **Turn
 | --- | --- |
 | **Title** | Required. |
 | **Description** | Free text. |
-| **Team** | Optional. Archived teams cannot take new tasks. |
+| **Project** | Optional. Archived projects cannot take new tasks. |
 | **Assignees** | One person, several people or nobody. A task with nobody shows **Unassigned**. |
 | **Priority** | **Urgent**, **High**, **Medium** or **Low**. |
 | **Status** | One of the five statuses. |
@@ -66,7 +66,7 @@ You can also turn a chat message or an email into a task. In chat, choose **Turn
 
 ### Task keys {#task-keys}
 
-Every task has a key. A team task uses the team's key and the next number, such as `APP-148`. A standalone task uses `TASK` and a workspace-wide number, such as `TASK-12`. Use the key to search, to mention a task in chat or to refer to it when you ask AI.
+Every task has a key. A project task uses the project's key and the next number, such as `APP-148`. A standalone task uses `TASK` and a workspace-wide number, such as `TASK-12`. Use the key to search, to mention a task in chat or to refer to it when you ask AI.
 
 ## Work in the side panel {#side-panel}
 
@@ -74,7 +74,7 @@ Select a task to open it in a side panel beside the list, so you never lose your
 
 Change any property directly in the panel. Each change is saved as soon as you choose it:
 
-- **Status**, **Assignees**, **Priority**, **Team** and **Due** (with **Clear date** to remove it).
+- **Status**, **Assignees**, **Priority**, **Project** and **Due** (with **Clear date** to remove it).
 - **Repeat**. When you complete a repeating task, Deer creates its next occurrence once, due on the next date in the pattern, with its subtasks reset.
 - **Blocked by**. Choose up to 20 tasks this task waits for. A task cannot wait on itself, directly or through a chain. In the list, a lock marks a task that is **Waiting on other tasks**.
 - **Labels**. Type a label in **New label** and select **Add**.
@@ -91,7 +91,7 @@ When time tracking is on, the task panel has a **Time** section.
 - **Start timer** while you work, then **Stop and log** when you finish, or **Discard** the timer. You can run one timer at a time. To start another, stop the one running on the other task first.
 - Mark an entry **Billable** or **Non-billable**, and delete an entry you logged by mistake with **Delete entry**.
 
-The **Time** view in the view switcher shows a week of logged time. Move between weeks with **Previous week**, **This week** and **Next week**, switch between **My time** and **Everyone**, and group the week **By day** or **By team**. **Export CSV** downloads the entries.
+The **Time** view in the view switcher shows a week of logged time. Move between weeks with **Previous week**, **This week** and **Next week**, switch between **My time** and **Everyone**, and group the week **By day** or **By project**. **Export CSV** downloads the entries.
 
 Owners decide how this works in [Roles and permissions](/docs/admin/roles_and_permissions/):
 
@@ -101,11 +101,11 @@ Owners decide how this works in [Roles and permissions](/docs/admin/roles_and_pe
 | **Edit other people's time** | Admins | Who can edit or delete time that someone else logged. Everyone can edit their own. |
 | **Export time** | Members | Who can download logged time as a CSV file for invoicing. |
 
-You see time logged on tasks you can open. Team totals follow the task's current team.
+You see time logged on tasks you can open. Project totals follow the task's current project.
 
 ## Task templates {#templates}
 
-A template keeps a task's title, description, priority, labels, assignees, team, repeat and subtasks, so you can start the same kind of task again in one click.
+A template keeps a task's title, description, priority, labels, assignees, project, repeat and subtasks, so you can start the same kind of task again in one click.
 
 :::steps
 #### Save a task as a template
@@ -115,7 +115,7 @@ Open the task, open **More** and choose **Save as template**.
 Open the menu beside **New task** and choose **New task from template**, then pick the template. The new task gets the template's subtasks and labels, and a due date if the template sets one.
 :::
 
-The **Task templates** rule decides who can save templates for the workspace. Members can by default. The person who saved a template, and owners and admins, can delete it. A template saved with a team is visible only to people who can open that team.
+The **Task templates** rule decides who can save templates for the workspace. Members can by default. The person who saved a template, and owners and admins, can delete it. A template saved with a project is visible only to people who can open that project.
 
 ## Comments and activity {#comments}
 
@@ -123,11 +123,11 @@ The **Activity** section shows who created the task and when. A task created by 
 
 Under **Comments**, write in **Write a comment…** and select **Send**. A comment can also carry up to five images (PNG, JPEG, WebP or GIF) and one voice recording, up to 10 MB in total. Use **Attach image** or **Record a voice message**.
 
-For a task in a team, comments can also be posted to the team's linked channels. Use the **Comment sharing channels** button above the comments:
+For a task in a project, comments can also be posted to the project's linked channels. Use the **Comment sharing channels** button above the comments:
 
 | Option | Where comments go |
 | --- | --- |
-| **All linked channels** | The task and every active channel linked to the team that you can post in. |
+| **All linked channels** | The task and every active channel linked to the project that you can post in. |
 | **Task only** | The task only. |
 | **Selected channels** | The task and the channels you tick. |
 
@@ -135,7 +135,7 @@ A shared comment appears in the channel with the task key and title, and the com
 
 ## Search, filter and save views {#filter-and-save}
 
-Select **Filter** to show the filter panel. You can filter by **Team**, **Assignee** (including **Me** and **Unassigned**), **Priority** and **Status**. Active filters are listed under the toolbar. Select **Clear filters** to reset them.
+Select **Filter** to show the filter panel. You can filter by **Project**, **Assignee** (including **Me** and **Unassigned**), **Priority** and **Status**. Active filters are listed under the toolbar. Select **Clear filters** to reset them.
 
 To keep a setup, open **Saved views** and select **Save current view**. A saved view remembers the scope, the list or board layout, the search text and the filters. Saved views are private to you in this workspace, up to 20 views.
 
@@ -145,13 +145,13 @@ To keep a setup, open **Saved views** and select **Save current view**. A saved 
 
 ## Who can see a task {#visibility}
 
-A standalone task, and a task in a team shared with the workspace, is visible to everyone whose role can read Tasks. A task in a team limited to **Team members only** is visible to that team's members and to workspace owners and admins. Members of a team see every task in it, including tasks assigned to others.
+A standalone task, and a task in a project shared with the workspace, is visible to everyone whose role can read Tasks. A task in a project limited to **Project members only** is visible to that project's members and to workspace owners and admins. Members of a project see every task in it, including tasks assigned to others.
 
 ## AI and MCP on tasks {#ai-and-mcp}
 
 AI and MCP clients use the same task actions you do, with the same permission checks, and every change they make carries their mark in the task, in [Actions](/docs/workspace/actions/) and in the [audit log](/docs/admin/audit_log/). The **Created by AI** tab lists tasks AI created.
 
-**AI** {{badge:Pro}}. Select **Review task with AI** in a task, or **Review this view with AI** in the toolbar, to open your AI conversation with a request to review the task or the visible tasks. You can also ask AI in plain words, such as “create a task to review the launch plan tomorrow”. AI waits for your approval before deleting a task. If owners or admins turn on **Require approval for AI write actions**, it also asks before creating or editing tasks. See [Approvals](/docs/ai/approvals/).
+**AI** {{badge:Plus}}. Select **Review task with AI** in a task, or **Review this view with AI** in the toolbar, to open your AI conversation with a request to review the task or the visible tasks. You can also ask AI in plain words, such as “create a task to review the launch plan tomorrow”. AI waits for your approval before deleting a task. If owners or admins turn on **Require approval for AI write actions**, it also asks before creating or editing tasks. See [Approvals](/docs/ai/approvals/).
 
 **MCP.** An MCP client with task access can list, create, edit, assign, comment on, change the status of and delete tasks, and tick subtasks. Deleting a task waits for approval in Deer. See [MCP](/docs/connect/mcp/) and [MCP tools](/docs/connect/mcp_tools/).
 
@@ -159,8 +159,8 @@ AI and MCP clients use the same task actions you do, with the same permission ch
 
 | Action | What it does | Risk | MCP |
 | --- | --- | --- | --- |
-| `tasks.list` | Lists tasks, filtered by assignee, team, status or overdue state. | Read | Yes |
-| `tasks.create` | Creates a team or standalone task. | Write | Yes |
+| `tasks.list` | Lists tasks, filtered by assignee, project, status or overdue state. | Read | Yes |
+| `tasks.create` | Creates a project or standalone task. | Write | Yes |
 | `tasks.update` | Edits task properties, labels and comment sharing channels. | Write | Yes |
 | `tasks.set_status` | Moves a task to another status. | Write | Yes |
 | `tasks.assign` | Assigns a task to one or more people, or nobody. | Write | Yes |

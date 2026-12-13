@@ -14,7 +14,7 @@ File storage itself is available on every plan. On Free and Plus, your files sta
 
 On Pro, Deer indexes two kinds of files:
 
-- Files in **Files**: private, team and workspace files alike.
+- Files in **Files**: private, project and workspace files alike.
 - Files sent in channels and direct messages, including files you attach in your conversations with AI.
 
 Deer looks for new and changed files every 30 seconds and indexes them in the background. When a file changes, it is indexed again. When a file is deleted, its passages leave the index.
@@ -60,7 +60,7 @@ When a question needs your documents, AI searches the knowledge base by meaning,
 - **Passages, not whole libraries.** Each search returns up to 12 matching passages, and AI can read a whole indexed document when it needs more.
 - **Answers cite their sources.** AI links each fact to the document it came from, with the page, paragraph, row or slide where it can. Opening a link downloads the original file after Deer checks your access again.
 - **A file name narrows the search.** Write the exact file name, such as `pricing_2026.pdf`, to search only that file. If you cannot open a file with that name, AI finds nothing rather than searching other files.
-- **Live records are read live.** Tasks, teams, meetings and messages are read directly from Deer when AI needs them, so they are always current.
+- **Live records are read live.** Tasks, projects, meetings and messages are read directly from Deer when AI needs them, so they are always current.
 
 ## Permissions are respected {#permissions}
 
@@ -74,7 +74,7 @@ AI never uses a document to answer someone who cannot open it.
 Deer checks access to every source at each stage: before searching, before AI uses a passage, before it writes generated content anywhere and before it publishes its reply.
 
 - **Links do not grant access.** Posting a link to a private file in a channel does not let anyone else open it, and AI will not use it there.
-- **Private content stays private.** Before AI writes into a channel, team or shared file, Deer checks that everyone who can read the destination can also read every source AI used.
+- **Private content stays private.** Before AI writes into a channel, project or shared file, Deer checks that everyone who can read the destination can also read every source AI used.
 - **Answers follow their sources.** If a source is later deleted or its sharing narrows, answers built on it are hidden and show that the source's access changed.
 
 ## Limits {#limits}

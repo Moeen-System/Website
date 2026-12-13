@@ -50,7 +50,7 @@ nav: اختصارات لوحة المفاتيح
 | <kbd>G</kbd> <kbd>C</kbd> | المحادثات |
 | <kbd>G</kbd> <kbd>M</kbd> | البريد |
 | <kbd>G</kbd> <kbd>T</kbd> | المهام |
-| <kbd>G</kbd> <kbd>P</kbd> | الفرق |
+| <kbd>G</kbd> <kbd>P</kbd> | المشاريع |
 | <kbd>G</kbd> <kbd>R</kbd> | الاجتماعات |
 | <kbd>G</kbd> <kbd>D</kbd> | الملفات |
 | <kbd>G</kbd> <kbd>U</kbd> | العملاء |
@@ -63,7 +63,7 @@ nav: اختصارات لوحة المفاتيح
 | <kbd>N</kbd> <kbd>T</kbd> | **إنشاء مهمة** |
 | <kbd>N</kbd> <kbd>M</kbd> | **إرسال بريد** |
 | <kbd>N</kbd> <kbd>C</kbd> | **إنشاء قناة** |
-| <kbd>N</kbd> <kbd>P</kbd> | **إنشاء فريق** |
+| <kbd>N</kbd> <kbd>P</kbd> | **إنشاء مشروع** |
 | <kbd>N</kbd> <kbd>R</kbd> | **جدولة اجتماع** |
 
 لا ترى إلا الوحدات والإجراءات المسموح لك بها. ويفتح <kbd>/</kbd> البحث، إلا في البريد حيث يبحث في رسائلك.

@@ -15,6 +15,7 @@ The Deer desktop app opens the same workspace as the web app, in its own window.
 - **Calls that float.** A call you join floats in a small box outside the Deer window, so it stays visible over other apps. Full screen opens in its own window. See [Calls](/docs/workspace/meetings/#calls).
 - **A window that fits.** Deer opens with a window that fills most of the screen height each time you start it.
 - **Reconnects by itself.** If Deer's server restarts while you work, the app shows Deer's own screen and reconnects on its own, instead of an error page.
+- **A clean title bar on macOS.** The workspace button sits on the same row as the sidebar button, and the window buttons appear when you point at the end of that row.
 - **On macOS**, a **Transparent sidebar** with five looks (**Balanced**, **Clear**, **Focus**, **Warm**, **Cool**) and an **App icon color** for the Dock (**Black**, **White** or **Blue**). Find both in **Settings**, under **Appearance & language**.
 
 Deer asks for the microphone, camera or screen only when you turn one on, never at launch.
@@ -81,13 +82,7 @@ Deer updates in two ways:
 - **Workspace updates** arrive automatically, as they do on the web. They apply between edits and calls without discarding your work.
 - **App updates** change the desktop app itself. Deer checks for them while it runs. When one is available, **Update Deer** appears at the bottom of the sidebar.
 
-:::steps
-#### Download the update
-Select **Update Deer** in the sidebar, and Deer downloads and verifies the update. You can also open **Settings**, then **Changelog**, select **Check desktop updates**, and then **Download update**.
-
-#### Restart
-When the download is verified, select **Restart to update**. Deer installs the update and opens again.
-:::
+Select **Update Deer** in the sidebar, or open **Settings**, then **Changelog**. When an update is ready, Changelog shows **Update available:** with the version and one **Update and restart** button. Deer downloads the update with a progress bar, verifies it, installs it and opens again in one step. If a step fails, select **Try again**.
 
 Deer will not restart while you have a draft, an open form or an active call. Save or close your work first.
 

@@ -80,11 +80,11 @@ In Deer's cloud service in Frankfurt, Germany. To check your workspace's region,
 
 ### How do I delete my account? {#delete-account}
 
-Go to **Settings**, then **My account**, and select **Delete account** under **Irreversible actions**. This deletes your account and private data across all workspaces and signs you out on the web and desktop. Shared team work stays, without your name. Delete or transfer the workspaces you own first. See [Data and privacy](/docs/admin/data_and_privacy/).
+Go to **Settings**, then **My account**, and select **Delete account** under **Irreversible actions**. This deletes your account and private data across all workspaces and signs you out on the web and desktop. Shared work stays, without your name. Delete or transfer the workspaces you own first. See [Data and privacy](/docs/admin/data_and_privacy/).
 
 ### How do I delete a workspace? {#delete-workspace}
 
-Only the owner can. Go to **Settings**, then **General**, and select **Delete workspace** under **Irreversible actions**. This deletes the workspace's files, teams, tasks, messages and member data for everyone. Member accounts and their other workspaces remain. Export your data first if you need it.
+Only the owner can. Go to **Settings**, then **General**, and select **Delete workspace** under **Irreversible actions**. This deletes the workspace's files, projects, tasks, messages and member data for everyone. Member accounts and their other workspaces remain. Export your data first if you need it.
 
 ### My invitation has expired. What now? {#invitation-expired}
 

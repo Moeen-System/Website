@@ -27,7 +27,7 @@ Read [Core concepts](/docs/get_started/core_concepts/) for the full model.
 ## Who Deer is for {#who-deer-is-for}
 
 - **Teams that work in Arabic.** The interface is written in Arabic first, with a full right-to-left layout, and switches to English instantly.
-- **Workspace owners and admins** who want one place for members, teams, roles and an audit log.
+- **Workspace owners and admins** who want one place for members, projects, roles and an audit log.
 - **Teams that delegate work to AI** and want every AI step to stay visible and reviewable.
 - **Developers** who connect their own AI clients to Deer through MCP.
 
@@ -38,15 +38,15 @@ Deer is in a cloud beta. Your work is saved in the cloud and shared with your wo
 | Module | What you do there |
 | --- | --- |
 | **Home** | See your day in one place. |
-| **Actions** | Follow updates to your tasks, teams and meetings, and workspace invitations. |
-| **Teams** | Group members, tasks, files and a linked channel. |
+| **Actions** | Follow updates to your tasks, projects and meetings, and workspace invitations. |
+| **Projects** | Group members, a brief, tasks, docs, files and a linked channel. |
 | **Chat** | Talk in channels and direct messages, and start a quick call. |
 | **Meetings** | Schedule meetings, sync calendars and join voice and video calls. |
 | **Mail** | Read and send email from a connected Gmail or Outlook account. |
 | **Tasks** | Plan work in lists and boards with assignees, due dates and status. |
-| **Files** | Keep private, team and channel files in folders. |
+| **Files** | Keep private, project and channel files in folders. |
 | **People** | Manage employee records and leave requests. |
-| **AI** {{badge:Pro}} | Ask the built-in AI, create AI agents and give them skills. |
+| **AI** {{badge:Plus}} | Ask the built-in AI, create AI agents and give them skills. |
 | **Integrations** | Connect the apps your team already uses. |
 | **MCP** | Let external AI clients work in Deer with permissions you set. |
 
@@ -59,7 +59,7 @@ Some areas are not available yet. Automations, spreadsheets, presentations and f
 
 :::cards
 - [Get started](/docs/get_started/quickstart/) Create an account, set up a workspace and learn your way around.
-- [Workspace](/docs/workspace/home/) Tasks, teams, chat, meetings, mail, files and people.
+- [Workspace](/docs/workspace/home/) Tasks, projects, chat, meetings, mail, docs, files and people.
 - [AI](/docs/ai/overview/) Ask AI, build AI agents and skills, and review approvals.
 - [Integrations and MCP](/docs/connect/integrations/) Connect your apps and your own AI clients.
 - [Administration](/docs/admin/members_and_teams/) Members, roles, the audit log, billing and security.

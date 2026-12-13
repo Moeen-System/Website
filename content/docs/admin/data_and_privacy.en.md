@@ -17,7 +17,7 @@ Some features send data to other services when you use them:
 | Feature | Service | What it receives |
 | --- | --- | --- |
 | Calls and meetings in Deer | LiveKit | Call audio, video and screen sharing while a call is running. |
-| AI {{badge:Pro}} | The AI provider Deer is configured with | Your request and the context needed to answer it. |
+| AI {{badge:Plus}} | The AI provider Deer is configured with | Your request and the context needed to answer it. |
 | Mail, calendars and other integrations | The provider you connect, such as Google or Microsoft | What the connected app needs to read and send for you. |
 | GIF and sticker picker | KLIPY, contacted directly by your browser | Your search terms and an identifier derived from your Deer account. |
 | Sign-in with Google, GitHub or Microsoft | That provider | The sign-in request. Deer receives your name, email and photo. |
@@ -30,7 +30,7 @@ Workspace membership and permissions decide who can open each record. A few rule
 
 - **Private stays private.** Your private files, folders, skills and AI conversations are visible only to you, even to an owner or admin.
 - **Your mailbox is yours.** Mail and calendars you connect are visible only to you, in the workspace where you connected them.
-- **Teams and channels are scoped.** Team files need team membership, and a private channel's messages are visible only to its members.
+- **Projects and channels are scoped.** Project files need project membership, and a private channel's messages are visible only to its members.
 
 Admins can see the workspace audit log, which records actions but not the content of messages or files. See [Audit log](/docs/admin/audit_log/).
 
@@ -57,7 +57,7 @@ The archive uses open formats (JSON and the original files):
 | In the archive | What it holds |
 | --- | --- |
 | `workspace.json` | Members and their roles. |
-| One JSON file per record type | Teams, tasks, channels, skills, meetings, folders, file details, employee records and leave requests the owner can open. |
+| One JSON file per record type | Projects, tasks, channels, skills, meetings, folders, file details, employee records and leave requests the owner can open. |
 | `messages/` | The full history of every channel the owner can read, one line per message. |
 | `files/` | The files the owner can open, in their folders. |
 | `audit.jsonl` | The workspace audit log. |
@@ -72,13 +72,13 @@ Deer has three ways to erase data. Each one explains what it will erase and asks
 
 | Operation | Where | Who | Erases | Keeps |
 | --- | --- | --- | --- | --- |
-| Remove a member | **Settings**, **Members & teams** | Owner or admin | The person's private data in this workspace | Shared team work, their account and other workspaces |
-| Delete your account | **Settings**, **My account** | You | Your account and private data in every workspace | Shared team work, without your name |
+| Remove a member | **Settings**, **Members** | Owner or admin | The person's private data in this workspace | Shared project work, their account and other workspaces |
+| Delete your account | **Settings**, **My account** | You | Your account and private data in every workspace | Shared work, without your name |
 | Delete a workspace | **Settings**, **General** | Owner | Everything in the workspace | Members' accounts and other workspaces |
 
 ### Remove a member {#remove-a-member}
 
-Removing a member ends their membership and erases, in this workspace only: their private files, folders and skills, their AI conversations, the mail and calendar cached for them, their personal records and preferences, the direct messages they sent, their app connections, their audit events and the invitations they sent. Tasks and comments they created stay, shown as **Former member**. For the steps, see [Members and teams](/docs/admin/members_and_teams/#remove-a-member).
+Removing a member ends their membership and erases, in this workspace only: their private files, folders and skills, their AI conversations, the mail and calendar cached for them, their personal records and preferences, the direct messages they sent, their app connections, their audit events and the invitations they sent. Tasks and comments they created stay, shown as **Former member**. For the steps, see [Members and projects](/docs/admin/members_and_teams/#remove-a-member).
 
 ### Delete your account {#delete-your-account}
 
@@ -111,7 +111,7 @@ If you have not joined or created a workspace yet, you can also delete your acco
 
 Only the owner can delete a workspace. Open **Settings**, then **General**. Under **Irreversible actions**, select **Delete workspace**, read the scope, select **Continue**, type the workspace name exactly and select **Delete permanently**.
 
-Deleting a workspace erases every record in it: tasks, teams, channels, messages and reactions, uploaded files, memberships, invitations, app connections and the audit log, and ends its subscription. Deer disconnects every member from calls first. Member accounts and their other workspaces are not affected.
+Deleting a workspace erases every record in it: tasks, projects, channels, messages and reactions, uploaded files, memberships, invitations, app connections and the audit log, and ends its subscription. Deer disconnects every member from calls first. Member accounts and their other workspaces are not affected.
 
 If the only workspace you belong to is deleted, Deer tells you when you next sign in, and lets you create a new workspace or sign out.
 
