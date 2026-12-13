@@ -8,7 +8,7 @@ import { swashHeaders } from '../public/assets/swash.js';
 import { EN, PAGE_DESCRIPTION, PAGE_TITLE } from '../public/assets/landing_copy.js';
 import { escape, lifetimePrice, plans } from '../public/assets/product_content.js';
 import { localizeLinks } from '../public/assets/locale_paths.js';
-import { englishChrome, faqPage, htmlLanguage, lastModified, organization, seoHead, softwareApplication, webPage, website } from './seo.mjs';
+import { ICON_VERSION, checkIcons, englishChrome, faqPage, htmlLanguage, iconLinks, themeColor, lastModified, organization, seoHead, softwareApplication, webPage, website } from './seo.mjs';
 import { productFeatures } from './build_product_pages.mjs';
 import { draftPosts } from '../public/assets/site_content.js';
 import { writeCardList } from './link_previews.mjs';
@@ -28,6 +28,7 @@ const landing=await readFile(root+'public/index.html','utf8');
 const publishable=production
   ? landing.replace(/^[ \t]*<(section|a)\b[^>]* data-placeholder="proof"[^>]*>[\s\S]*?<\/\1>\n?/gm,'')
   : landing;
+if(!landing.includes('<!-- SITE_ICONS -->'))throw Error('Missing site icons marker.');
 if(!landing.includes('<!-- SITE_NAVIGATION -->'))throw Error('Missing site navigation marker.');
 if(production && /data-placeholder="proof"/.test(publishable))throw Error('Placeholder proof remains in the production landing page.');
 await rm(root+'dist',{recursive:true,force:true});
@@ -37,6 +38,9 @@ await cp(root+'public',root+'dist',{
   recursive:true,
   filter:source=>!production || !source.startsWith(root+'public/assets/fonts/thmanyah'),
 });
+// The checkout page is copied as it is; give it the shared icon links.
+const checkout = await readFile(root + 'dist/checkout/index.html', 'utf8');
+await writeFile(root + 'dist/checkout/index.html', checkout.replace('<!-- SITE_ICONS -->', themeColor(false) + '\n' + iconLinks));
 const fontScript = production ? await buildWebfonts(root) : '';
 const seoMarker = /<!-- SITE_SEO\b[^>]*-->/;
 if (!seoMarker.test(landing)) throw Error('Missing site SEO marker.');
@@ -76,14 +80,15 @@ function homeHead(locale) {
   return seoHead({ locale, path: '/', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale], graph, home: true });
 }
 
-const arabicHome = htmlLanguage(publishable, 'ar')
+const withIcons = html => html.replace('<!-- SITE_ICONS -->', themeColor(false) + '\n' + iconLinks);
+const arabicHome = withIcons(htmlLanguage(publishable, 'ar'))
   .replace(/<main\b[\s\S]*?<\/main>/, swashHeaders)
   .replace(seoMarker, homeHead('ar'))
   .replace('<!-- SITE_NAVIGATION -->', buildNavigation())
   .replace('<!-- SITE_FOOTER -->', buildFooter())
   .replace('<!-- THMANYAH_WEBFONT -->', fontScript);
 await writeFile(root + 'dist/index.html', arabicHome);
-const english = englishLanding(htmlLanguage(publishable, 'en')
+const english = englishLanding(withIcons(htmlLanguage(publishable, 'en'))
   .replace(seoMarker, homeHead('en'))
   .replace('<!-- SITE_NAVIGATION -->', englishChrome(buildNavigation()))
   .replace('<!-- SITE_FOOTER -->', englishChrome(buildFooter()))
@@ -105,7 +110,7 @@ const notFoundBody=(locale)=>{
   const base=ar?'':'/en';
   return `<div class="not-found__card" data-locale="${locale}"${ar?'':' hidden'}>
     <p class="not-found__code" aria-hidden="true">404</p>
-    <img class="not-found__mark" src="/favicon.svg?v=deer_2" alt="" width="44" height="44">
+    <img class="not-found__mark" src="/favicon.svg?v=${ICON_VERSION}" alt="" width="44" height="44">
     <h1>${text.title}</h1>
     <p>${text.body}</p>
     <p class="not-found__path" data-path></p>
@@ -129,8 +134,7 @@ await writeFile(root+'dist/404.html',`<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الصفحة غير موجودة · دير</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer_2">
-<link rel="apple-touch-icon" href="/apple_touch_icon.png">
+${iconLinks}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
@@ -155,7 +159,7 @@ ${buildFooter('not_found')}
 // The waitlist has closed. Shared /waitlist/ links open the App's sign-up instead.
 const signup='https://app.deerapp.co/signup';
 await mkdir(root+'dist/waitlist',{recursive:true});
-await writeFile(root+'dist/waitlist/index.html',`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دير · Deer</title><meta name="robots" content="noindex"><link rel="canonical" href="${signup}"><meta http-equiv="refresh" content="0; url=${signup}"></head><body><a href="${signup}">جرّب دير · Try Deer</a></body></html>`);
+await writeFile(root+'dist/waitlist/index.html',`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دير · Deer</title><meta name="robots" content="noindex">${iconLinks}<link rel="canonical" href="${signup}"><meta http-equiv="refresh" content="0; url=${signup}"></head><body><a href="${signup}">جرّب دير · Try Deer</a></body></html>`);
 console.log('Built the Deer landing page in Arabic and English.');
 // The blog has no published posts yet. Addresses of the unpublished drafts, once live, open the blog
 // instead. Render keeps files from earlier deploys and skips redirect rules where a file exists, so
@@ -164,7 +168,7 @@ for (const { path } of Object.values(draftPosts)) {
   for (const [prefix, lang, dir, label] of [['', 'ar', 'rtl', 'مدوّنة دير'], ['/en', 'en', 'ltr', 'Deer blog']]) {
     const blog = `${prefix}/blog/`;
     await mkdir(root + 'dist' + prefix + path, { recursive: true });
-    await writeFile(root + 'dist' + prefix + path + 'index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${label}</title><meta name="robots" content="noindex"><link rel="canonical" href="${blog}"><meta http-equiv="refresh" content="0; url=${blog}"></head><body><a href="${blog}">${label}</a></body></html>`);
+    await writeFile(root + 'dist' + prefix + path + 'index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${label}</title><meta name="robots" content="noindex">${iconLinks}<link rel="canonical" href="${blog}"><meta http-equiv="refresh" content="0; url=${blog}"></head><body><a href="${blog}">${label}</a></body></html>`);
   }
 }
 const product = await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail, version);
@@ -175,3 +179,5 @@ await buildDiscovery(root, { routes: [homeRoute, ...product.routes], pages: prod
 // The link preview cards the pages asked for; build_link_previews.mjs draws them from this list.
 await writeCardList(root + '.cache/link_previews.json');
 if (english.missing.length) console.warn(`English landing copy falls back to Arabic for: ${english.missing.join(', ')}`);
+// Every page on both hosts must carry the current favicon links.
+await checkIcons([root + 'dist/', root + 'dist_docs/']);

@@ -5,7 +5,7 @@ import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, 
 import { blogPosts, plannedModules, sitePages } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
-import { article, englishChrome, faqPage, lastModified, noindex, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
+import { article, englishChrome, faqPage, iconLinks, lastModified, noindex, themeColor, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
 
 const pageTypes = { about: 'AboutPage', support: 'ContactPage', blog: 'CollectionPage' };
 // Every page shares the copy modules; the release and roadmap pages also follow their feeds.
@@ -89,9 +89,8 @@ function pageDocument(page, locale, context, symbols, fontScript, seo, rendered)
 ${fontScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${seoHead({ locale, path, ...meta, preview: cardFor(page, locale, context.feed) })}
-<meta name="theme-color" content="${dark ? '#000000' : '#fafafa'}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer_2">
-<link rel="apple-touch-icon" href="/apple_touch_icon.png">
+${themeColor(dark)}
+${iconLinks}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
@@ -173,7 +172,7 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
   const moved = [['ai/ai-moeen', '/ai/assistant/', 'AI'], ['product/data', '/product/storage/', 'Storage']];
   await Promise.all(moved.map(async ([from, to, name]) => {
     await mkdir(root + 'dist/' + from, { recursive: true });
-    await writeFile(root + 'dist/' + from + '/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}<link rel="canonical" href="https://deerapp.co${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${name}</a></body></html>`);
+    await writeFile(root + 'dist/' + from + '/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}${iconLinks}<link rel="canonical" href="https://deerapp.co${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${name}</a></body></html>`);
   }));
   console.log(`Built ${productPages.length} product, company, comparison and resource pages in Arabic and English.`);
   const shared = lastModified(root, contentFiles);
