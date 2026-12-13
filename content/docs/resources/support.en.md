@@ -66,6 +66,6 @@ Some problems are faster to solve inside your workspace:
 - **You cannot see a module or a button.** Your role may not allow it. Ask a workspace owner or admin to check **Roles & permissions**. See [Roles and permissions](/docs/admin/roles_and_permissions/).
 - **Your invitation expired.** Ask an owner or admin for a new one. Invitations last five days.
 - **You forgot your password.** Select **Forgot your password?** on the sign-in page.
-- **AI does not reply.** AI needs the Pro plan, and workspace limits can pause it. See [AI usage](/docs/ai/usage/).
+- **AI does not reply.** AI needs the Plus or Pro plan, and workspace limits can pause it. See [AI usage](/docs/ai/usage/).
 
 If none of these apply, [contact the team](#contact).

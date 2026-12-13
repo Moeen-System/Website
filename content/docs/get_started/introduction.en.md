@@ -46,7 +46,7 @@ Deer is in a cloud beta. Your work is saved in the cloud and shared with your wo
 | **Tasks** | Plan work in lists and boards with assignees, due dates and status. |
 | **Files** | Keep private, project and channel files in folders. |
 | **People** | Manage employee records and leave requests. |
-| **AI** {{badge:Pro}} | Ask the built-in AI, create AI agents and give them skills. |
+| **AI** {{badge:Plus}} | Ask the built-in AI, create AI agents and give them skills. |
 | **Integrations** | Connect the apps your team already uses. |
 | **MCP** | Let external AI clients work in Deer with permissions you set. |
 

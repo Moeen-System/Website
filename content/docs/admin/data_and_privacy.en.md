@@ -17,7 +17,7 @@ Some features send data to other services when you use them:
 | Feature | Service | What it receives |
 | --- | --- | --- |
 | Calls and meetings in Deer | LiveKit | Call audio, video and screen sharing while a call is running. |
-| AI {{badge:Pro}} | The AI provider Deer is configured with | Your request and the context needed to answer it. |
+| AI {{badge:Plus}} | The AI provider Deer is configured with | Your request and the context needed to answer it. |
 | Mail, calendars and other integrations | The provider you connect, such as Google or Microsoft | What the connected app needs to read and send for you. |
 | GIF and sticker picker | KLIPY, contacted directly by your browser | Your search terms and an identifier derived from your Deer account. |
 | Sign-in with Google, GitHub or Microsoft | That provider | The sign-in request. Deer receives your name, email and photo. |

@@ -151,7 +151,7 @@ A standalone task, and a task in a project shared with the workspace, is visible
 
 AI and MCP clients use the same task actions you do, with the same permission checks, and every change they make carries their mark in the task, in [Actions](/docs/workspace/actions/) and in the [audit log](/docs/admin/audit_log/). The **Created by AI** tab lists tasks AI created.
 
-**AI** {{badge:Pro}}. Select **Review task with AI** in a task, or **Review this view with AI** in the toolbar, to open your AI conversation with a request to review the task or the visible tasks. You can also ask AI in plain words, such as “create a task to review the launch plan tomorrow”. AI waits for your approval before deleting a task. If owners or admins turn on **Require approval for AI write actions**, it also asks before creating or editing tasks. See [Approvals](/docs/ai/approvals/).
+**AI** {{badge:Plus}}. Select **Review task with AI** in a task, or **Review this view with AI** in the toolbar, to open your AI conversation with a request to review the task or the visible tasks. You can also ask AI in plain words, such as “create a task to review the launch plan tomorrow”. AI waits for your approval before deleting a task. If owners or admins turn on **Require approval for AI write actions**, it also asks before creating or editing tasks. See [Approvals](/docs/ai/approvals/).
 
 **MCP.** An MCP client with task access can list, create, edit, assign, comment on, change the status of and delete tasks, and tick subtasks. Deleting a task waits for approval in Deer. See [MCP](/docs/connect/mcp/) and [MCP tools](/docs/connect/mcp_tools/).
 

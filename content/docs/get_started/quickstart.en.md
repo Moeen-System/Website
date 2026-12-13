@@ -86,7 +86,7 @@ Select **Ask AI** at the top of any page, or press <kbd>⌘</kbd> <kbd>J</kbd> (
 Try a request such as "Create a task to review the launch plan for tomorrow." AI uses the same actions you do, with your permissions. Anything it creates carries the AI mark. If a step would delete something or leave the workspace, AI stops and asks for your approval first.
 
 > [!IMPORTANT]
-> AI is part of the Pro plan. On Free and Plus, the rest of the workspace works as usual. See [AI overview](/docs/ai/overview/).
+> AI is part of the Plus and Pro plans. On Free, the rest of the workspace works as usual. See [AI overview](/docs/ai/overview/).
 
 ## Next steps {#next-steps}
 

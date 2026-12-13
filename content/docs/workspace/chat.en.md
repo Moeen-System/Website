@@ -66,14 +66,14 @@ The list groups what it finds into sections: people, files, projects, channels a
 
 ## Ask AI in a conversation {#mention-ai}
 
-{{badge:Pro}} Type `@AI` in any channel or direct message to bring AI into the conversation. To ask a shared AI agent instead, mention its handle. Reply to an AI message to continue with the same agent.
+{{badge:Plus}} Type `@AI` in any channel or direct message to bring AI into the conversation. To ask a shared AI agent instead, mention its handle. Reply to an AI message to continue with the same agent.
 
 AI answers in the conversation, with its mark on the message. It works only with what you can access and through the same actions you can run. When an action needs approval, AI pauses and shows **Waiting for your approval** above the message box. Only the person who asked can approve. See [Actions](/docs/workspace/actions/#ai-requests).
 
 You can also hover any message and select **Ask AI about this message**.
 
 > [!NOTE]
-> AI is part of the Pro plan. If your workspace plan does not include AI, or AI is paused or out of tokens, your message is still sent to the channel; AI simply does not reply. See [AI usage](/docs/ai/usage/).
+> AI is part of the Plus and Pro plans. If your workspace plan does not include AI, or AI is paused or out of tokens, your message is still sent to the channel; AI simply does not reply. See [AI usage](/docs/ai/usage/).
 
 ## Reply to a message {#replies}
 

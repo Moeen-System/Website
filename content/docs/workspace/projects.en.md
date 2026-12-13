@@ -81,7 +81,7 @@ Project members and workspace owners and admins can manage a project, if their r
 - **Manage project** edits the name, icon, color, brief, linked channel and status.
 - **Project options** → **Archive project** archives it, and **Restore project** brings it back. An archived project keeps its tasks, but it cannot take new tasks or new channels.
 
-AI can create a project for you {{badge:Pro}}, but it waits for your approval before it changes an existing project: its details, members or status. See [Approvals](/docs/ai/approvals/).
+AI can create a project for you {{badge:Plus}}, but it waits for your approval before it changes an existing project: its details, members or status. See [Approvals](/docs/ai/approvals/).
 
 ## Project actions {#project-actions}
 
