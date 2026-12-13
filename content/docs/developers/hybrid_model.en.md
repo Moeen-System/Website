@@ -114,7 +114,7 @@ Work that leaves Deer, such as sending mail or running an app tool, is never ret
 | --- | --- |
 | Interface | Every action in the [actions reference](/docs/developers/actions_reference/) that your role allows. |
 | AI | Native Deer actions in the conversation, under your permission and approvals. Mail, connected apps and provider calendars are excluded. |
-| MCP | Eight task tools. See [MCP tools](/docs/connect/mcp_tools/). |
+| MCP | Task tools, optional Docs tools, or full access to eligible actions within the connection owner’s permissions. See [MCP tools](/docs/connect/mcp_tools/). |
 | Automations | Workflows {{badge:Soon}}. |
 | Public endpoint | One action: `settings.join_waitlist`. See [API](/docs/developers/api/). |
 

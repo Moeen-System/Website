@@ -176,6 +176,10 @@ Deleting a task through MCP waits for your approval in Deer. A workspace can hav
 
 Every action by AI, an agent, an MCP client or an automation is recorded with its actor and the person it acted for. See [Audit log](/docs/admin/audit_log/).
 
+## Repository issues {#repository-issues}
+
+In Tasks, **Repository issues in Tasks** controls issue visibility and **Keep linked tasks and issues in step** controls completion sync. In Engineering, **Close and assign issues** sets who may change the state and assignees at the provider. See [Tasks](/docs/workspace/tasks/#repository-issues).
+
 ## Not available yet {#not-available}
 
 Custom roles, single sign-on with SAML and automatic member provisioning with SCIM are not available in the beta. Check the [roadmap](/roadmap/) for what is planned.

@@ -67,6 +67,10 @@ Linking an existing channel does not copy or move its messages. Comments on proj
 - To move an existing task, open it and change **Project** in its side panel. Choose **No project** to make it standalone.
 - On Home, the empty **My tasks** section offers **New project** when your workspace has no projects yet.
 
+## Link repositories {#repositories}
+
+Open **Summary** and find **Repositories** under **Properties**. With access to Engineering and permission to edit the project, select the repositories that belong to it. Their [issues appear in the project’s task view](/docs/workspace/tasks/#repository-issues) when repository issues are enabled.
+
 ## Brief, status and activity {#summary}
 
 The **Summary** tab shows the project's **Status**, **Project key**, member count, task progress (for example, 3/6 completed) and linked **Channel**.

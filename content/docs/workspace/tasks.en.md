@@ -18,6 +18,12 @@ Select **Tasks** in the sidebar. The toolbar at the top holds everything that ch
 - **Filter**, the **Saved views** bookmark and the view switcher.
 - **Review this view with AI**, the AI button at the end.
 
+## Work with repository issues {#repository-issues}
+
+With access to Engineering and **Repository issues in Tasks** enabled, open **All** in List or Board view. Use **Filter**, then **Source** or **Repository**, to narrow the list. An unlinked issue has its provider number. A linked issue appears once, as its Deer task.
+
+Open an issue to close or reopen it or change its provider assignees if your role allows it. Plan it as a task to give it a Deer priority, due date or time entries. When **Keep linked tasks and issues in step** is enabled, finishing a linked task closes the issue. Closing the issue at the provider finishes the task on the next sync.
+
 ## Choose a view {#views}
 
 The view switcher has four views, and a fifth, **Time**, while time tracking is on. All of them show the same tasks, after your scope, search and filters.

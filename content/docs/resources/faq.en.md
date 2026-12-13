@@ -12,7 +12,7 @@ Yes. Deer is written in Arabic first, with a full right-to-left layout, and ever
 
 ### What does "hybrid" mean in Deer? {#what-is-hybrid}
 
-Everything you can do in the interface, AI and MCP clients can do through the same action, with the same permission check and the same audit record. Non-human work always carries a visible mark. See [Core concepts](/docs/get_started/core_concepts/).
+People, AI and MCP clients work on shared records through Deer actions. Scope and permissions determine which actions each can run. Agent changes carry a visible mark. See [Core concepts](/docs/get_started/core_concepts/).
 
 ### Is Deer finished? {#is-it-finished}
 
@@ -22,7 +22,7 @@ No. Deer is in a cloud beta. Your work is saved and shared with your workspace, 
 
 ### Which plan includes AI? {#which-plan-ai}
 
-AI, AI agents and the knowledge base are part of the Pro plan. On Free and Plus, the rest of the workspace works normally, including file storage. See [Pricing](/pricing/) and [AI overview](/docs/ai/overview/).
+Plus includes AI and 50 credits per seat each month. Pro includes 200 and adds the file knowledge base. File storage is available on every plan. See [AI usage](/docs/ai/usage/) and [Billing](/docs/admin/billing/).
 
 ### Can AI change things without asking me? {#ai-without-asking}
 
@@ -48,7 +48,7 @@ Up to three seats per workspace. The owner, every other member and every pending
 
 ### Can I pay online? {#pay-online}
 
-Not yet. Online payment is not available in the beta {{badge:Soon}}, and no card is charged. Prices are on the [pricing page](/pricing/). To ask about a paid plan, write to [team@deerapp.co](mailto:team@deerapp.co).
+Choose a seat count and billing cycle on the [pricing page](/pricing/). An owner or admin reviews the subscription in Deer and continues to Paddle when checkout is available. For an active subscription, see [Change plans](/docs/admin/billing/#change-plan).
 
 ## Apps and devices {#apps-and-devices}
 
@@ -58,7 +58,7 @@ Yes, for macOS on Apple silicon and for 64-bit Windows. It adds system notificat
 
 ### Is there a mobile app? {#mobile-app}
 
-Not as a store app yet. Native apps for iOS and Android are on the [roadmap](/roadmap/) {{badge:Soon}}. Today, open [app.deerapp.co](https://app.deerapp.co) in your phone's browser. Deer fits the phone screen, with a tab bar for Home, Actions, Chat and Tasks, and tables shown as cards.
+Native iOS and Android clients are in development. On your phone, open [Deer](https://app.deerapp.co/) in Safari or Chrome and add it to your Home Screen. The [download section](/#download) lists the publicly available apps.
 
 To keep Deer on your phone, add it to your Home Screen. On iPhone and iPad, open the Share menu in Safari and choose **Add to Home Screen**. On Android, choose **Install app** or **Add to Home screen** from the browser menu. Then turn on [alerts on this device](/docs/workspace/reminders/#device-alerts) to hear about mentions, direct messages and approvals while Deer is closed.
 

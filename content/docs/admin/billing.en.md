@@ -20,7 +20,7 @@ The [pricing page](/pricing/) also lists a one-time Lifetime plan. To ask about 
 
 ### AI credits {#ai-tokens}
 
-AI and the knowledge base need the Pro plan. Pro includes 200 AI credits per seat each month, shared by the whole workspace. One credit is one US cent of AI model cost, and a typical request uses about 1 to 3 credits. Credits renew at the start of each calendar month (UTC) and do not carry over. Adding seats adds credits.
+Plus includes 50 AI credits per seat each month. Pro includes 200 and adds the knowledge base. Seats contribute to one workspace balance. One credit covers one US cent of model cost. Credits renew on the first of each month (UTC).
 
 Owners and admins can also set a lower monthly token limit, choose an alert threshold or pause AI for the workspace in **Settings**, then **AI control and usage**. See [Usage](/docs/ai/usage/).
 
@@ -80,7 +80,7 @@ Select **Review Plus** or **Review Pro**. In **Review workspace subscription**, 
 Only owners and admins can change the plan. Other people see a note asking them to contact the workspace owner.
 
 > [!IMPORTANT]
-> Online payment is not available yet {{badge:Soon}}. **Continue to payment** stays unavailable in the beta. Reviewing a plan does not change it and no payment is taken. If you need a paid plan during the beta, write to team@deerapp.co. Follow progress on the [roadmap](/roadmap/).
+> For a first subscription, **Continue to payment** opens Paddle checkout when payments are enabled. For an active subscription, open **Plans**, choose a different plan or billing cycle, or select **Change seats**. Review the prorated amount due now and the next regular charge, then select **Confirm change**. A declined payment leaves the current subscription in place.
 
 ## If a payment is missed {#missed-payments}
 
@@ -113,4 +113,4 @@ Open **Settings**, then **General**, and under **Prices** choose a **Price displ
 
 ## Payments and invoices {#payments-and-invoices}
 
-The **Payments and invoices** section in **Subscription & billing** says that online payments are not available yet. In the beta, Deer does not store a payment method, charge a card or issue invoices. Payment methods and invoices will appear in this section when paid subscriptions are turned on {{badge:Soon}}.
+For a workspace with a Paddle subscription, **Subscription & billing** shows the payment method, next payment and invoice history. Open an invoice to download its PDF, or use the card update link to change the payment method. Only workspace owners and admins can manage billing.

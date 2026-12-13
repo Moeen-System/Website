@@ -253,6 +253,8 @@ Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/
 | `engineering.merge_pull` | Merges a pull request on the provider. | External | **Merge pull requests** rule: Members |
 | `engineering.close_pull`, `engineering.reopen_pull` | Closes or reopens a pull request on the provider. | Write | Members |
 | `engineering.link_task` | Links a pull request to a task. | Write | Members |
+| `engineering.set_issue_state` | Closes or reopens the issue at the provider. | Write | **Close and assign issues** rule: Members |
+| `engineering.set_issue_assignees` | Updates assignees at the provider. | Write | **Close and assign issues** rule: Members |
 | `engineering.link_issue` | Links an issue to a task. | Write | Members |
 | `engineering.rerun_pipeline`, `engineering.cancel_pipeline` | Re-runs or cancels a pipeline on the provider. | Write | **Run and cancel pipelines** rule: Members |
 | `engineering.deploy` | Deploys a version to an environment on the provider. | External | **Deploy to staging and previews** rule: Members; **Deploy to production**: Admins |
@@ -321,6 +323,8 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.billing_get` | Reads the plan, seats and pricing. | Read | Members |
 | `settings.billing_update` | Saves billing details. | Write | Admins |
 | `settings.billing_checkout` | Checks a subscription quote and payment availability. | External | Admins |
+| `settings.billing_change_preview` | Quotes the prorated difference and next charge. People only. | Read | Admins |
+| `settings.billing_change` | Confirms a change to plan, cycle or seats on an active subscription. People only. | External | Admins |
 | `settings.billing_invoices` | Lists subscription invoices, the payment method and the next payment date. People only, not AI or MCP. | Read | Admins |
 | `settings.billing_invoice` | Opens the PDF of a subscription invoice. People only. | Read | Admins |
 | `settings.billing_payment_method` | Opens a secure page to change the card. Nothing is charged. People only. | External | Admins |

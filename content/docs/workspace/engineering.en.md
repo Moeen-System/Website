@@ -38,7 +38,7 @@ Others see **Ask a workspace owner or admin to connect a provider.** Choose **Ma
 
 ## Work on a pull request {#pull-requests}
 
-Select a pull request to open it beside the list, with its **Changes**, **Commits**, **Checks**, **Reviewers** and **Activity**.
+Open a pull request to read its Markdown description with headings, checklists, images and code blocks. The side panel also shows changes, commits, checks, reviewers and activity.
 
 - **Merge pull request** merges it on GitHub or GitLab. **Merge requirements** shows what must pass first. Your provider still enforces its own reviews, checks and branch protection.
 - **Close without merging** and **Reopen pull request** change its state on the provider.
@@ -50,7 +50,7 @@ Select a pull request to open it beside the list, with its **Changes**, **Commit
 Select an issue to open it beside the list, with its labels, assignees and comments.
 
 - **Create a task for it** starts a Deer task from the issue, and **Link a task** connects it to an existing one. The task panel then shows the issue, and **Unlink task** removes the link.
-- **Open at the provider** opens the issue on GitHub or GitLab. Issues are read on every sync, so update the issue itself at the provider.
+- Close or reopen an issue in Deer with permission to edit issues. **Open at the provider** takes you to its original record. In [Tasks](/docs/workspace/tasks/#repository-issues) you can also change the provider assignees.
 - **Summarize with AI** opens your AI conversation about it.
 
 ## Pipelines {#pipelines}
@@ -102,6 +102,8 @@ An author never reviews their own pull request. Merging, deploying and rolling b
 | `engineering.browse_source` | Lists your account, its organizations or groups, and an owner's repositories. | Read |
 | `engineering.choose_repos` | Changes the organization and repositories Engineering reads. | Write |
 | `engineering.link_task` | Links a pull request to a task. | Write |
+| `engineering.set_issue_state` | Closes or reopens the issue at the provider. | Write |
+| `engineering.set_issue_assignees` | Updates assignees at the provider. | Write |
 | `engineering.link_issue` | Links an issue to a task. | Write |
 | `engineering.rerun_pipeline`, `engineering.cancel_pipeline` | Re-runs or cancels a pipeline on the provider. | Write |
 | `engineering.deploy` | Deploys a version to an environment on the provider. | External |

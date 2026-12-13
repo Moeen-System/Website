@@ -75,6 +75,10 @@ Message details are hidden by default. Switch on **Message previews in notificat
 > [!NOTE]
 > Notifications arrive only while Deer is running. On macOS, closing the window hides Deer and keeps alerts working. Click the Dock icon to bring it back. Quit fully with <kbd>⌘</kbd> <kbd>Q</kbd>, and alerts stop until you open it again.
 
+## Use a coding agent on your Mac {#mac-agent}
+
+If your workspace role allows it and Claude Code or Codex is installed on your Mac, open your private AI chat. In the engine picker, choose **On this Mac** and select the agent and its permissions. Assistant mode uses Deer tools. Full agent mode can work on files in its working folder and attach the result to the reply. Local requests use no Deer AI credits. See [On your Mac](/ai/mac/).
+
 ## Updates {#updates}
 
 Deer updates in two ways:

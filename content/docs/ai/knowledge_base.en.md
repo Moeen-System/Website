@@ -4,7 +4,7 @@ description: Let AI answer from your workspace documents and company context, wi
 nav: Knowledge base
 ---
 
-The knowledge base lets AI search the documents in your workspace and answer with links to its sources. It is part of the {{badge:Pro}} plan, together with AI.
+The Pro knowledge base lets AI search indexed files you can open and answer with links to its sources. Plus also includes AI and uses conversation context.
 
 File storage itself is available on every plan. On Free and Plus, your files stay in **Files** as usual. Only AI indexing and search need Pro.
 
