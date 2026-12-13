@@ -26,9 +26,10 @@
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #131313; --panel: #171717; --panel-2: #202020; --sunken: #171717;
+  /* True black, as in the App since 0.56: a black ground with slightly lighter panels. */
+  --bg: #000000; --panel: #0a0a0a; --panel-2: #1a1a1a; --sunken: #0a0a0a;
   --ink: #fafafa; --ink-2: #d4d4d4; --muted: #a3a3a3; --dim: #737373;
-  --line: #262626; --line-2: #404040; --plus: #525252;
+  --line: #212121; --line-2: #3a3a3a; --plus: #525252;
   --brand-soft: #16233b;
   --media-edge: var(--media-edge-dark);
   --shadow: 0 1px 2px rgb(0 0 0 / .4); --shadow-lg: 0 1px 2px rgb(0 0 0 / .5), 0 20px 48px rgb(0 0 0 / .5);
