@@ -23,7 +23,7 @@ const strings = {
     cadence: 'دورة الفوترة', annual: 'سنوي', monthly: 'شهري', perSeat: 'لكل مقعد شهريًا',
     monthlyNote: 'فوترة شهرية', annualNote: amount => `${amount} لكل مقعد سنويًا`,
     freeNote: 'مجانية لكل مساحة عمل', freeSeats: count => `حتى ${count} مقاعد`, paidSeats: 'المقاعد حسب الاشتراك',
-    workspace: 'الفرق والمهام والمحادثات', tools: 'الملفات والبريد والاجتماعات والتكاملات', knowledge: 'قاعدة المعرفة للذكاء الاصطناعي',
+    workspace: 'المشاريع والمهام والمحادثات', tools: 'الملفات والبريد والاجتماعات والتكاملات', knowledge: 'قاعدة المعرفة للذكاء الاصطناعي',
     priceTerms: 'الأسعار قبل الضريبة ومقرّبة إلى أقرب وحدة من العملة.',
     feature: 'جديد', improvement: 'تحسينات', fix: 'إصلاحات', archive: 'الإصدارات السابقة',
     release: (version) => `الإصدار ${version}`,
@@ -41,7 +41,7 @@ const strings = {
     cadence: 'Billing period', annual: 'Yearly', monthly: 'Monthly', perSeat: 'per seat/month',
     monthlyNote: 'Billed monthly', annualNote: amount => `${amount} per seat, billed yearly`,
     freeNote: 'Free per workspace', freeSeats: count => `Up to ${count} seats`, paidSeats: 'Seats based on subscription',
-    workspace: 'Teams, tasks, and chat', tools: 'Files, email, meetings, and integrations', knowledge: 'AI knowledge base',
+    workspace: 'Projects, tasks, and chat', tools: 'Files, email, meetings, and integrations', knowledge: 'AI knowledge base',
     priceTerms: 'Prices are before tax and rounded to the nearest whole unit.',
     feature: 'New', improvement: 'Improved', fix: 'Fixed', archive: 'Earlier releases',
     release: (version) => `Release ${version}`,
@@ -115,7 +115,7 @@ export const pricingQuestions = {
     },
     {
       title: bilingual('هل أحتاج إلى خطة برو للاحتفاظ بالملفات؟', 'Do I need Pro to store files?'),
-      body: bilingual('رفع الملفات وتنظيمها متاح في الخطط الثلاث. تحتاج إلى برو عند استخدام AI أو فهرسة المحتوى والبحث فيه بقاعدة المعرفة.', 'You can upload and organize files on all three plans. Pro adds AI and knowledge base indexing and retrieval.'),
+      body: bilingual('رفع الملفات وتنظيمها متاح في الخطط الثلاث. ويضيف بلس AI، ويضيف برو فهرسة المحتوى والبحث فيه بقاعدة المعرفة.', 'You can upload and organize files on all three plans. Plus adds AI, and Pro adds knowledge base indexing and retrieval.'),
     },
   ],
 };
