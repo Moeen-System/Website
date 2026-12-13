@@ -76,8 +76,8 @@ const pages = {
     const mark = (key, text) => (key === 'owner' || key === 'due' ? `<button type="button" class="mk mk--${key}" data-mark="${key}" aria-pressed="true">${text}</button>` : `<span class="mk mk--${key}">${text}</span>`);
     const field = (key, name, value, empty) => `<div class="slip__row" data-field="${key}"><dt>${name}</dt><dd><span class="mk mk--${key}">${value}</span>${empty ? `<em>${empty}</em>` : ''}</dd></div>`;
     const ask = t(
-      `أنشئ مهمة ${mark('title', 'لمراجعة شاشة الترحيب')} في فريق ${mark('team', 'إطلاق التطبيق')}، وأسنِدها إلى ${mark('owner', 'سارة')}، على أن تنتهي <span class="mk-end">${mark('due', 'يوم الخميس')}.</span>`,
-      `Create a task to ${mark('title', 'review the welcome screen')} in the ${mark('team', 'App launch')} team, assign it to ${mark('owner', 'Sara')}, and make it due <span class="mk-end">${mark('due', 'Thursday')}.</span>`,
+      `أنشئ مهمة ${mark('title', 'لمراجعة شاشة الترحيب')} في مشروع ${mark('team', 'إطلاق التطبيق')}، وأسنِدها إلى ${mark('owner', 'سارة')}، على أن تنتهي <span class="mk-end">${mark('due', 'يوم الخميس')}.</span>`,
+      `Create a task to ${mark('title', 'review the welcome screen')} in the ${mark('team', 'App launch')} project, assign it to ${mark('owner', 'Sara')}, and make it due <span class="mk-end">${mark('due', 'Thursday')}.</span>`,
     );
     const capture = (name, width, height, alt, cls = '') => `<img class="${cls}" data-shot="${name}" src="/assets/shots2/${name}_${locale}_light.png" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
     const day = [
@@ -91,14 +91,14 @@ const pages = {
         `<div class="day__wide">${capture('workspace_skills', 894, 439, t('المهارات المحفوظة في دير', 'Saved skills in Deer'))}</div>`],
     ];
     const bounds = [
-      [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('إنشاء المهام وتعديلها وإسنادها', 'Create, edit, and assign tasks'), t('جدولة الاجتماعات في دير', 'Schedule meetings in Deer'), t('الكتابة في القنوات المتاحة لك', 'Post in channels you can access'), t('البحث في المستندات المتاحة لك', 'Search documents you can read')]],
-      [t('ينتظر موافقتك', 'Waits for your approval'), [t('الحذف', 'Deletion'), t('مشاركة الملفات ونقلها', 'Sharing and moving files'), t('تغيير أعضاء القنوات والفرق', 'Changing channel and team members'), t('دعوة الأعضاء وإزالتهم', 'Inviting and removing members')]],
-      [t('لا يصل إليه في هذا الإصدار', 'Out of reach in this release'), [t('البريد', 'Email'), t('التقاويم والملفات الخارجية', 'External calendars and drives'), t('المكالمات وتسجيلاتها', 'Calls and recordings'), t('كلمات المرور والفوترة', 'Passwords and billing')]],
+      [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('أي إجراء يحق لك تشغيله في دير', 'Any action you may run in Deer'), t('المهام والمستندات والاجتماعات والعملاء', 'Tasks, docs, meetings and CRM'), t('بريدك وإجازاتك في محادثتك الخاصة', 'Your mail and leave, in your private chat'), t('خطة وخطوات يمكنك التراجع عنها', 'A plan, and steps you can undo')]],
+      [t('ينتظر موافقتك', 'Waits for your approval'), [t('الحذف', 'Deletion'), t('مشاركة الملفات ونقلها', 'Sharing and moving files'), t('تغيير أعضاء القنوات والمشاريع', 'Changing channel and project members'), t('دعوة الأعضاء وإزالتهم', 'Inviting and removing members')]],
+      [t('يبقى للأشخاص وحدهم', 'Stays with people'), [t('كلمات المرور والجلسات', 'Passwords and sessions'), t('الفوترة والخطط', 'Billing and plans'), t('حذف الحسابات ومساحات العمل', 'Deleting accounts and workspaces'), t('الانضمام إلى المكالمات', 'Joining calls')]],
     ];
     const places = [
       [t('في قناة', 'In a channel'), t('اذكر AI ليرى الفريق الطلب والرد. يعتمد الرد على ما يحقّ لأعضاء القناة الاطّلاع عليه.', 'Mention AI so the team sees the request and the reply. The reply uses what the channel’s members may see.')],
       [t('في محادثة خاصة', 'In a private chat'), t('يرجع إلى المستندات والمحادثات المتاحة لك. راجع المصدر قبل أن تنقل الرد إلى قناة.', 'It uses the documents and conversations you can open. Check the source before moving a reply to a channel.')],
-      [t('خطة برو', 'The Pro plan'), `${L(blocks[2]?.items?.[1]?.body)} <a href="/pricing/">${t('قارن الخطط', 'Compare plans')}</a>`],
+      [t('خطتا بلس وبرو', 'The Plus and Pro plans'), `${L(blocks[2]?.items?.[1]?.body)} <a href="/pricing/">${t('قارن الخطط', 'Compare plans')}</a>`],
     ];
     return `<div class="fp fp--ai">
       <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>

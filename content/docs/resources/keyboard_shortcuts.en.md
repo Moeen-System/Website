@@ -50,7 +50,7 @@ Press two keys one after the other, not together: <kbd>G</kbd> then a letter goe
 | <kbd>G</kbd> <kbd>C</kbd> | Chat |
 | <kbd>G</kbd> <kbd>M</kbd> | Mail |
 | <kbd>G</kbd> <kbd>T</kbd> | Tasks |
-| <kbd>G</kbd> <kbd>P</kbd> | Teams |
+| <kbd>G</kbd> <kbd>P</kbd> | Projects |
 | <kbd>G</kbd> <kbd>R</kbd> | Meetings |
 | <kbd>G</kbd> <kbd>D</kbd> | Files |
 | <kbd>G</kbd> <kbd>U</kbd> | CRM |
@@ -63,7 +63,7 @@ Press two keys one after the other, not together: <kbd>G</kbd> then a letter goe
 | <kbd>N</kbd> <kbd>T</kbd> | **Create task** |
 | <kbd>N</kbd> <kbd>M</kbd> | **Send email** |
 | <kbd>N</kbd> <kbd>C</kbd> | **Create channel** |
-| <kbd>N</kbd> <kbd>P</kbd> | **Create team** |
+| <kbd>N</kbd> <kbd>P</kbd> | **Create project** |
 | <kbd>N</kbd> <kbd>R</kbd> | **Schedule meeting** |
 
 You see only the modules and actions you are allowed to use. <kbd>/</kbd> opens search, except in Mail, where it searches your mail.

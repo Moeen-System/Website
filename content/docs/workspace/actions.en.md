@@ -1,6 +1,6 @@
 ---
 title: Actions
-description: Follow what happens to your tasks, teams and meetings, accept workspace invitations and approve or reject work that AI and MCP clients ask to do.
+description: Follow what happens to your tasks, projects and meetings, accept workspace invitations and approve or reject work that AI and MCP clients ask to do.
 nav: Actions
 ---
 
@@ -10,7 +10,7 @@ nav: Actions
 
 Actions shows changes to work you can open:
 
-- Changes other people make to tasks and teams you can see: a new task, an edit, a status change, a new assignee, a comment, a completed subtask or a deletion.
+- Changes other people make to tasks and projects you can see: a new task, an edit, a status change, a new assignee, a comment, a completed subtask or a deletion.
 - Work that AI or an MCP client did on your behalf. These entries carry the AI or MCP mark, so you can always tell them apart from a person's work.
 - Updates to meetings on your calendar, including meetings from a connected calendar.
 - Changes to docs you can open: a new doc, an edit, a move, a share, an archive or a comment.
@@ -36,7 +36,7 @@ Use the tabs at the top of the page. Actions opens on **For you**.
 | **For you** | What is waiting on you: unread updates, approvals you can decide, and unread conversations in your Mail **Focus** inbox. Opening an email here takes you to Mail and marks it read, which you can undo. |
 | **All** | Everything in Actions. |
 | **Unread** | Only what you have not read, with a count. |
-| **Tasks** | Updates about tasks and teams. |
+| **Tasks** | Updates about tasks and projects. |
 | **Meetings** | Updates about meetings. |
 | **Docs** | Updates about docs. |
 | **Approvals** | Pending AI and MCP requests you can decide. |
@@ -52,7 +52,7 @@ Read state is saved to your account in this workspace, so it follows you to the 
 
 ## Accept a workspace invitation {#invitations}
 
-An invitation shows the workspace name and logo, the role you will have (**Admin**, **Member** or **Guest**) and when the invitation expires. Select **Accept and join** to join. Members and admins land on Home; guests land in Chat. See [Members and teams](/docs/admin/members_and_teams/).
+An invitation shows the workspace name and logo, the role you will have (**Admin**, **Member** or **Guest**) and when the invitation expires. Select **Accept and join** to join. Members and admins land on Home; guests land in Chat. See [Members and projects](/docs/admin/members_and_teams/).
 
 ## Notifications {#notifications}
 
@@ -81,7 +81,7 @@ Select **Approve** to let the action run, or **Reject** to stop it. AI continues
 
 Only the person who asked AI can approve its actions. Someone typing “approved” in a channel does not count. If the record changes after AI asked, the approval no longer applies and AI has to ask again. Rejected actions are recorded in the [audit log](/docs/admin/audit_log/) with the AI as the actor.
 
-AI always waits for approval before an external action, a deletion, an admin action, a change to an existing team, a change to channel settings or members, or moving and sharing files. Workspace owners and admins can also turn on **Require approval for AI write actions** in **Settings → AI control and usage**, so AI asks before it creates or edits any record. AI is part of the Pro plan {{badge:Pro}}.
+AI always waits for approval before an external action, a deletion, an admin action, a change to an existing project, a change to channel settings or members, or moving and sharing files. Workspace owners and admins can also turn on **Require approval for AI write actions** in **Settings → AI control and usage**, so AI asks before it creates or edits any record. AI is part of the Pro plan {{badge:Pro}}.
 
 ### Approve an MCP request {#mcp-requests}
 

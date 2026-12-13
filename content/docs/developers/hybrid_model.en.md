@@ -75,7 +75,7 @@ An MCP connection with `tasks:write`, owned by an admin whose task access was lo
 | `destructive` | Deletes, or cannot be undone. | Confirms first. | **Stops for a person's approval.** |
 | `external` | Leaves the workspace: sends email, calls an app, schedules with a provider. | Runs, and the form warns. | **Stops for a person's approval.** |
 
-The approval rule for `destructive` and `external` cannot be loosened. AI also asks for approval before administrative actions and before changes to channel, team or file access. See [Approvals](/docs/ai/approvals/).
+The approval rule for `destructive` and `external` cannot be loosened. AI also asks for approval before administrative actions and before changes to channel, project or file access. See [Approvals](/docs/ai/approvals/).
 
 ## Approvals {#approvals}
 

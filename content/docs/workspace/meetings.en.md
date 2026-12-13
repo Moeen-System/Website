@@ -111,11 +111,13 @@ Select **New link**. Give it a title, a **Duration** (15, 30, 45, 60 or 90 minut
 Select **Copy link** and send it to clients or add it to your email signature. **Open booking page** shows the page as your guests see it.
 :::
 
-On the booking page, a guest picks a day and a free time, enters their **Name** and **Email**, and an optional **Phone number** and **Note for the host**, then selects **Confirm booking**. Deer only offers times inside your working hours that do not clash with your Deer events or connected calendars. The guest receives an email with a link to **Reschedule** or **Cancel meeting**, and you get a notice when a meeting is booked, moved or canceled.
+On the booking page, a guest picks a day on a month calendar that marks the free days, then a time grouped into morning, afternoon and evening, shown in their own time zone. They select **Continue**, enters their **Name** and **Email**, and an optional **Phone number** and **Note for the host**, then selects **Confirm booking**. Deer only offers times inside your working hours that do not clash with your Deer events or connected calendars. The guest receives an email with a link to **Reschedule** or **Cancel meeting**, and you get a notice when a meeting is booked, moved or canceled.
 
 **Booked meetings** lists upcoming meetings booked through your links or that you host. From a link's **More** menu you can **Edit** it, **Pause bookings** and **Resume bookings**, or **Delete link**. Deleting a link can be undone. Canceling a booked meeting emails the guest.
 
-A team link spreads meetings across several **Hosts**, offering a time when one of them is free.
+To change a booked meeting, select **Edit** on it or right-click it and choose **Edit meeting**. The host, the link's maker or an admin can change the time, the length, the guest's details and note, and the meeting link or address for that meeting. Changes can be undone.
+
+A team link spreads meetings across several **Hosts**, offering a time when one of them is free. The host list shows every member, with you first, and a link needs at least one host.
 
 Owners decide who may publish links in [Roles and permissions](/docs/admin/roles_and_permissions/):
 

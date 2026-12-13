@@ -11,12 +11,12 @@ AI usage is measured in AI credits and shared by the whole workspace. This page 
 | Plan | AI and AI agents | Knowledge base | Monthly AI credits |
 | --- | --- | --- | --- |
 | **Free** | Not included | Not included | None |
-| **Plus** | Not included | Not included | None |
+| **Plus** | Included | Not included | 50 per seat |
 | **Pro** | Included | Included | 200 per seat |
 
 The credits of every seat are pooled, so the whole team shares them. A Pro workspace with 5 seats has 1,000 credits a month, and one person can use more than 200 when others use less. Credits do not carry over to the next month. Adding seats adds credits right away.
 
-On Free or Plus, opening AI shows **AI is available on Pro** with a **View plans** button. Every other part of the workspace keeps working, including **Files**. For prices and seats, see [Billing](/docs/admin/billing/).
+On Free, opening AI shows **AI is available on Plus and Pro** with a **View plans** button. Every other part of the workspace keeps working, including **Files**. For prices and seats, see [Billing](/docs/admin/billing/).
 
 ## How usage is counted {#how-usage-is-counted}
 
@@ -46,7 +46,7 @@ Open **Settings** and choose **AI control and usage**. Every member can see this
 
 When the credits run out, the page shows **This month’s AI credits are used up. They renew on the 1st of next month, or add seats to get more.** If your admins set a token limit, a warning appears when usage reaches the alert threshold: **Usage reached this workspace's alert threshold.** At that limit it reads **The workspace reached its monthly token limit.**
 
-Deer checks Pro eligibility when you use AI. If the workspace moves to Free, requests and indexing pause until it returns to Pro. See [What happens if a payment is missed](/docs/admin/billing/#missed-payments).
+Deer checks the plan when you use AI. If the workspace moves to Free, AI requests pause until it returns to Plus or Pro. Indexing for the knowledge base needs Pro. See [What happens if a payment is missed](/docs/admin/billing/#missed-payments).
 
 ## Workspace controls {#workspace-controls}
 

@@ -1,6 +1,6 @@
 ---
 title: Core concepts
-description: Understand workspaces, roles, teams, actions, actors, risk levels, approvals, the audit log and plans before you go deeper.
+description: Understand workspaces, roles, projects, actions, actors, risk levels, approvals, the audit log and plans before you go deeper.
 nav: Core concepts
 ---
 
@@ -8,7 +8,7 @@ A few ideas explain almost everything in Deer. Read this page once and the rest 
 
 ## Workspace {#workspace}
 
-A **workspace** is your company's space in Deer. It holds your members, teams, tasks, conversations, files and settings. One account can belong to several workspaces. Switch between them from the workspace menu at the top of the sidebar.
+A **workspace** is your company's space in Deer. It holds your members, projects, tasks, conversations, files and settings. One account can belong to several workspaces. Switch between them from the workspace menu at the top of the sidebar.
 
 Each workspace has its own plan, members and data. Nothing in one workspace is visible from another.
 
@@ -20,24 +20,24 @@ Everyone in a workspace is a **member** with one role:
 | --- | --- |
 | **Owner** | Everything, including billing and deleting the workspace. |
 | **Admin** | Manages members, permissions and modules. Reads the audit log. |
-| **Member** | Works in the modules available to their teams. |
+| **Member** | Works in the modules their role allows. |
 | **Guest** | Sees only what was shared with them. |
 
 Owners and admins can adjust access per module in **Settings**, under **Roles & permissions**. A setting for one member takes precedence over their role. See [Roles and permissions](/docs/admin/roles_and_permissions/).
 
-## Teams {#teams}
+## Projects {#projects}
 
-A **team** groups members with their own tasks, files and a linked channel. Use teams for departments, projects or clients. Team files are visible only to team members. See [Teams](/docs/workspace/projects/).
+A **project** groups members with a brief, their own tasks, docs, files and a linked channel. Use projects for any shared piece of work, such as a launch or a client. Project files are visible only to project members. Where a person sits in the company is their **department**, which comes from People. See [Projects](/docs/workspace/projects/).
 
 ## Modules and records {#modules-and-records}
 
 A **module** is one area of the product, such as Tasks, Chat or Files. The sidebar shows the modules your role can open.
 
-A **record** is one thing inside a module: a task, a message, a file, a meeting or a team. Lists open a record in a side panel next to the list, so you keep your place.
+A **record** is one thing inside a module: a task, a message, a file, a meeting or a project. Lists open a record in a side panel next to the list, so you keep your place.
 
 ## Actions {#actions}
 
-An **action** is anything that reads or changes data: **Create task**, **Invite member**, **Create team**, and so on. Every change in Deer happens through an action. There is no second, hidden path.
+An **action** is anything that reads or changes data: **Create task**, **Invite member**, **Create project**, and so on. Every change in Deer happens through an action. There is no second, hidden path.
 
 The same action list powers:
 

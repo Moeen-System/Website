@@ -4,7 +4,7 @@ description: Upload and organize files in folders, choose who can see them and p
 nav: Files
 ---
 
-**Files** brings your private files, team files and channel attachments together in one place. Open it from the sidebar, or from the **Files** tab inside any team.
+**Files** brings your private files, project files and channel attachments together in one place. Open it from the sidebar, or from the **Files** tab inside any project.
 
 ![The Deer Files page in the Explorer view](shot:workspace_data)
 
@@ -31,9 +31,9 @@ Every file and folder has one sharing level:
 | --- | --- |
 | **Private** | Only you. |
 | **Workspace** | Everyone in the workspace with permission to read files. |
-| **Team** | Only members of the linked team. |
+| **Project** | Only members of the linked project. |
 
-A team file appears both in the team's **Files** tab and in **All files**. It is one file, not two copies. When someone leaves a team, they lose access to its files.
+A project file appears both in the project's **Files** tab and in **All files**. It is one file, not two copies. When someone leaves a project, they lose access to its files.
 
 A folder has one sharing level, and everything inside it follows that level. When you upload a file into a folder or move a file there, it takes the folder's sharing.
 
@@ -45,7 +45,7 @@ When someone sends a file in a channel, it appears in Files inside a folder name
 
 :::steps
 #### Choose the place
-Open **All files**, a folder or a team's **Files** tab. Everything you upload takes the sharing of that place.
+Open **All files**, a folder or a project's **Files** tab. Everything you upload takes the sharing of that place.
 
 #### Set sharing at the top level
 In **All files**, outside any folder, choose **Private** or **Workspace** from **Upload visibility**. It starts on **Private**.
@@ -59,7 +59,7 @@ A folder keeps its structure as it is. If a folder with the same name already ex
 Files accepts any file type. It keeps the file exactly as you uploaded it and returns the same file when you download it.
 
 > [!NOTE]
-> You can upload to a team only if you are a member and the team is active. Archived teams are read only.
+> You can upload to a project only if you are a member and the project is active. Archived projects are read only.
 
 ## Create folders and text documents {#create-folders}
 
@@ -91,7 +91,7 @@ Select files and folders with their checkboxes, or choose **Select all**, then u
 
 - **Group into folder**: creates a new folder and puts the selected items in it. The items must be in the same folder with the same sharing.
 - **Duplicate**: copies the items, including everything inside selected folders. A copied folder gets a number after its name, such as “Reports (2)”.
-- **Share**: changes sharing to **Private**, **Workspace** or **Team**, including everything inside selected folders.
+- **Share**: changes sharing to **Private**, **Workspace** or **Project**, including everything inside selected folders.
 - **Delete**: moves the items and everything inside them to Trash.
 
 An item inside a folder follows that folder's sharing. To change the sharing of one item inside a folder, move it out of the folder first.
@@ -156,7 +156,7 @@ Read actions need the `data:read` scope; all other actions need `data:write`.
 AI and MCP clients see files only with the permissions of the person they act for. Any delete they request waits for a person's approval before it runs. Their other changes run directly, unless a workspace owner or admin turns on **Require approval for AI write actions**. Read more in [Approvals](/docs/ai/approvals/).
 
 :::cards
-- [Teams](/docs/workspace/projects/) A team's files, members and channel in one place.
+- [Projects](/docs/workspace/projects/) A project's files, members and channel in one place.
 - [Chat](/docs/workspace/chat/) Send files in channels and direct messages.
 - [Knowledge base](/docs/ai/knowledge_base/) Let AI answer from your company's files.
 :::

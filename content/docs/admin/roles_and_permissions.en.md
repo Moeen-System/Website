@@ -24,7 +24,7 @@ Each module grants one of four levels: **Admin**, **Read & write**, **Read** or 
 | Module | Owner | Admin | Member | Guest |
 | --- | --- | --- | --- | --- |
 | Actions | Admin | Admin | Read & write | Hidden |
-| Teams | Admin | Admin | Read & write | Hidden |
+| Projects | Admin | Admin | Read & write | Hidden |
 | Chat | Admin | Admin | Read & write | Read |
 | Meetings | Admin | Admin | Read & write | Hidden |
 | Mail | Admin | Admin | Read & write | Hidden |
@@ -130,6 +130,8 @@ Module access decides whether someone can open a module and edit in it. Feature 
 | Meetings | **Team booking links** | Admins and owner |
 | Chat | **AI memory** | On |
 | Chat | **AI routines** | Members, admins and owner |
+| Chat | **Workspace knowledge for AI** | On |
+| Chat | **Claude Code or Codex on own computer** | Members, admins and owner |
 | Docs | **Publish to the workspace home** | Members, admins and owner |
 | Docs | **Archive other people's docs** | Admins and owner |
 | Docs | **Delete docs for good** | Members, admins and owner |
@@ -157,7 +159,7 @@ When you ask AI or an AI agent to do something, it acts as you. It can use only 
 
 - sends something outside the workspace or deletes something;
 - needs admin access to a module;
-- changes an existing team, a channel's members or settings, or moves or shares files.
+- changes an existing project, a channel's members or settings, or moves or shares files.
 
 Owners and admins can also require approval for every AI change in **Settings**, then **AI control and usage**, with **Require approval for AI write actions**. See [Approvals](/docs/ai/approvals/) and [Usage](/docs/ai/usage/).
 

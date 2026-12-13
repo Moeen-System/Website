@@ -51,7 +51,7 @@ If you already have an account, the invitation also appears in **Actions** under
 
 ## Invite people later {#invite-people}
 
-Open the workspace menu at the top of the sidebar and select **Invite members**. Owners and admins can also invite and manage people in **Settings**, under **Members & teams**. Each invitation is sent by email and grants access only after the invited person accepts it. Read more in [Members and teams](/docs/admin/members_and_teams/).
+Open the workspace menu at the top of the sidebar and select **Invite members**. Owners and admins can also invite and manage people in **Settings**, under **Members**. Each invitation is sent by email and grants access only after the invited person accepts it. Read more in [Members and projects](/docs/admin/members_and_teams/).
 
 ## Create your first task {#first-task}
 
@@ -60,7 +60,7 @@ Open the workspace menu at the top of the sidebar and select **Invite members**.
 Select **Tasks** in the sidebar.
 
 #### Start a new task
-Select **New task**. Give it a title, then choose assignees, a due date or a team if you need them. You can leave a task unassigned.
+Select **New task**. Give it a title, then choose assignees, a due date or a project if you need them. You can leave a task unassigned.
 
 #### Save it
 Select **Create task**. The task appears in the list, and you can switch to the board with **Board view**.
@@ -86,7 +86,7 @@ Select **Ask AI** at the top of any page, or press <kbd>⌘</kbd> <kbd>J</kbd> (
 Try a request such as "Create a task to review the launch plan for tomorrow." AI uses the same actions you do, with your permissions. Anything it creates carries the AI mark. If a step would delete something or leave the workspace, AI stops and asks for your approval first.
 
 > [!IMPORTANT]
-> AI is part of the Pro plan. On Free and Plus, the rest of the workspace works as usual. See [AI overview](/docs/ai/overview/).
+> AI is part of the Plus and Pro plans. On Free, the rest of the workspace works as usual. See [AI overview](/docs/ai/overview/).
 
 ## Next steps {#next-steps}
 

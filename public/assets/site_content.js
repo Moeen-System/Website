@@ -19,10 +19,10 @@ export const infoPages = {
     related: ['tasks', 'ai_moeen'],
   },
   teams: {
-    path: '/product/teams/', label: pair('الفرق', 'Teams'), teaser: pair('أعضاء الفريق ومهامه وقناته', 'Members, tasks, and a channel'),
-    title: pair('مكان واحد لعمل كل فريق.', 'Give each team a place to work.'),
-    lead: pair('اجمع أعضاء الفريق ومهامه وقناته وملفاته، ليعرف الجميع أين يجدون ما يحتاجون إليه.', 'Keep the team’s members, tasks, channel, and files together so everyone knows where to look.'),
-    image: image('mod_teams', 1200, 750, 'رسم من واجهة دير يربط الفريق بأعضائه وقناته ومهامه', 'Deer interface composition connecting a team with its members, channel, and tasks'),
+    path: '/product/teams/', label: pair('المشاريع', 'Projects'), teaser: pair('أعضاء المشروع ومهامه ومستنداته وقناته', 'Members, tasks, docs, and a channel'),
+    title: pair('مكان واحد لكل مشروع.', 'Give each project a place to work.'),
+    lead: pair('اجمع أعضاء المشروع وملخصه ومهامه ومستنداته وملفاته وقناته، ليعرف الجميع أين يجدون ما يحتاجون إليه.', 'Keep a project’s members, brief, tasks, docs, files, and channel together so everyone knows where to look.'),
+    image: image('mod_teams', 1200, 750, 'رسم من واجهة دير يربط المشروع بأعضائه وقناته ومهامه', 'Deer interface composition connecting a project with its members, channel, and tasks'),
     related: ['tasks', 'data'],
   },
   data: {
