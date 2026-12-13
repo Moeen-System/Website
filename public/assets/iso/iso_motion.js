@@ -3,29 +3,13 @@
 var e = {
 	yaw: 45,
 	pitch: 35.264
-}, t = {
-	top: {
-		yaw: 0,
-		pitch: 90
-	},
-	end: {
-		yaw: 90,
-		pitch: 0
-	},
-	start: {
-		yaw: 0,
-		pitch: 0
-	}
-}, n = (e, t, n) => ({
-	yaw: e.yaw + (t.yaw - e.yaw) * n,
-	pitch: e.pitch + (t.pitch - e.pitch) * n
-}), r = Math.SQRT2 * Math.cos(Math.PI / 6), i = (e) => Math.round(e * 100) / 100, a = (e = "line") => e === "accent" ? "mn-iso-accent" : e === "mark" ? "mn-iso-mark" : "mn-iso-face", o = ({ tone: e, dash: t, fill: n }) => `class="${a(e)}${t ? " mn-iso-dash" : ""}${n === "accent" ? " mn-iso-accent-fill" : n === "paper" ? " mn-iso-paper-fill" : ""}"`, s = {
-	rect: (e, t, n, r, i = {}) => `<rect x="${e}" y="${t}" width="${n}" height="${r}" rx="${i.rx ?? 0}" ${o(i)}/>`,
-	line: (e, t, n, r, i = {}) => `<path d="M${e} ${t}L${n} ${r}" ${o(i)}/>`,
-	circle: (e, t, n, r = {}) => `<circle cx="${e}" cy="${t}" r="${n}" ${o(r)}/>`,
-	path: (e, t = {}) => `<path d="${e}" ${o(t)}/>`
+}, t = Math.SQRT2 * Math.cos(Math.PI / 6), n = (e) => Math.round(e * 100) / 100, r = (e = "line") => e === "mark" ? "mn-iso-mark" : "mn-iso-face", i = ({ tone: e, dash: t, fill: n }) => `class="${r(e)}${t ? " mn-iso-dash" : ""}${n === "paper" ? " mn-iso-paper-fill" : ""}"`, a = {
+	rect: (e, t, n, r, a = {}) => `<rect x="${e}" y="${t}" width="${n}" height="${r}" rx="${a.rx ?? 0}" ${i(a)}/>`,
+	line: (e, t, n, r, a = {}) => `<path d="M${e} ${t}L${n} ${r}" ${i(a)}/>`,
+	circle: (e, t, n, r = {}) => `<circle cx="${e}" cy="${t}" r="${n}" ${i(r)}/>`,
+	path: (e, t = {}) => `<path d="${e}" ${i(t)}/>`
 };
-function c(e) {
+function o(e) {
 	let t = [...e].sort((e, t) => e[0] - t[0] || e[1] - t[1]), n = (e, t, n) => (t[0] - e[0]) * (n[1] - e[1]) - (t[1] - e[1]) * (n[0] - e[0]), r = [], i = [];
 	for (let e of t) {
 		for (; r.length >= 2 && n(r[r.length - 2], r[r.length - 1], e) <= 0;) r.pop();
@@ -37,7 +21,7 @@ function c(e) {
 	}
 	return r.slice(0, -1).concat(i.slice(0, -1));
 }
-var l = (e) => `M${e.map(([e, t]) => `${i(e)} ${i(t)}`).join("L")}Z`, u = class {
+var s = (e) => `M${e.map(([e, t]) => `${n(e)} ${n(t)}`).join("L")}Z`, c = class {
 	out = [];
 	points = [];
 	cosY;
@@ -48,16 +32,16 @@ var l = (e) => `M${e.map(([e, t]) => `${i(e)} ${i(t)}`).join("L")}Z`, u = class 
 		let n = t.yaw * Math.PI / 180, r = t.pitch * Math.PI / 180;
 		this.cosY = Math.cos(n), this.sinY = Math.sin(n), this.cosP = Math.cos(r), this.sinP = Math.sin(r);
 	}
-	at(e, t, n = 0) {
-		return [r * (e * this.cosY - t * this.sinY), r * ((e * this.sinY + t * this.cosY) * this.sinP - n * this.cosP)];
+	at(e, n, r = 0) {
+		return [t * (e * this.cosY - n * this.sinY), t * ((e * this.sinY + n * this.cosY) * this.sinP - r * this.cosP)];
 	}
 	pt(e, t, n) {
 		let r = this.at(e, t, n);
 		return this.points.push(r), r;
 	}
-	plane(e, t, n, r) {
-		let a = this.at(...e), o = this.at(...t), s = this.at(...n);
-		return this.out.push(`<g transform="matrix(${i(o[0])} ${i(o[1])} ${i(s[0])} ${i(s[1])} ${i(a[0])} ${i(a[1])})">${r}</g>`), this;
+	plane(e, t, r, i) {
+		let a = this.at(...e), o = this.at(...t), s = this.at(...r);
+		return this.out.push(`<g transform="matrix(${n(o[0])} ${n(o[1])} ${n(s[0])} ${n(s[1])} ${n(a[0])} ${n(a[1])})">${i}</g>`), this;
 	}
 	onTop(e, t, n, r) {
 		return this.plane([
@@ -104,26 +88,29 @@ var l = (e) => `M${e.map(([e, t]) => `${i(e)} ${i(t)}`).join("L")}Z`, u = class 
 			-1
 		], r);
 	}
-	guide(e, t, n = "mark", r = !0) {
-		let [o, s] = [this.pt(...e), this.pt(...t)];
-		return this.out.push(`<path d="M${i(o[0])} ${i(o[1])}L${i(s[0])} ${i(s[1])}" class="${a(n)}${r ? " mn-iso-dash" : ""}"/>`), this;
+	include(e, t, n = 0) {
+		return this.pt(e, t, n), this;
 	}
-	block(e, t, n, r, o, s, u = {}) {
-		let d = Math.max(.01, Math.min(u.r ?? 5, Math.min(r, o) * .22, r / 2 - .01, o / 2 - .01)), f = (n) => {
-			let i = [], a = [
+	guide(e, t, i = "mark", a = !0) {
+		let [o, s] = [this.pt(...e), this.pt(...t)];
+		return this.out.push(`<path d="M${n(o[0])} ${n(o[1])}L${n(s[0])} ${n(s[1])}" class="${r(i)}${a ? " mn-iso-dash" : ""}"/>`), this;
+	}
+	block(e, t, i, a, c, l, u = {}) {
+		let d = Math.max(.01, Math.min(u.r ?? 5, Math.min(a, c) * .22, a / 2 - .01, c / 2 - .01)), f = (n) => {
+			let r = [], i = [
 				[
-					e + r - d,
+					e + a - d,
 					t + d,
 					-90
 				],
 				[
-					e + r - d,
-					t + o - d,
+					e + a - d,
+					t + c - d,
 					0
 				],
 				[
 					e + d,
-					t + o - d,
+					t + c - d,
 					90
 				],
 				[
@@ -132,32 +119,32 @@ var l = (e) => `M${e.map(([e, t]) => `${i(e)} ${i(t)}`).join("L")}Z`, u = class 
 					180
 				]
 			];
-			for (let [e, t, r] of a) for (let a = 0; a <= 6; a++) {
-				let o = (r + a * 15) * Math.PI / 180;
-				i.push([
+			for (let [e, t, a] of i) for (let i = 0; i <= 6; i++) {
+				let o = (a + i * 15) * Math.PI / 180;
+				r.push([
 					e + d * Math.cos(o),
 					t + d * Math.sin(o),
 					n
 				]);
 			}
-			return i;
-		}, p = f(n + s).map((e) => this.pt(...e)), m = [...f(n).map((e) => this.pt(...e)), ...p], h = u.ghost ? "mn-iso-accent mn-iso-dash" : a(u.tone), g = u.ghost ? "mn-iso-none" : "mn-iso-side";
-		if (this.out.push(`<path d="${l(c(m))}" class="${g} ${h}"/>`), s > 1.5) {
-			let a = d * Math.SQRT1_2, c = this.at(e + r - d + a, t + o - d + a, n), l = this.at(e + r - d + a, t + o - d + a, n + s);
-			this.out.push(`<path d="M${i(c[0])} ${i(c[1])}L${i(l[0])} ${i(l[1])}" class="${h}"/>`);
+			return r;
+		}, p = f(i + l).map((e) => this.pt(...e)), m = [...f(i).map((e) => this.pt(...e)), ...p], h = u.ghost ? "mn-iso-mark mn-iso-dash" : r(u.tone), g = u.ghost ? "mn-iso-none" : "mn-iso-side";
+		if (this.out.push(`<path d="${s(o(m))}" class="${g} ${h}"/>`), l > 1.5) {
+			let r = d * Math.SQRT1_2, o = this.at(e + a - d + r, t + c - d + r, i), s = this.at(e + a - d + r, t + c - d + r, i + l);
+			this.out.push(`<path d="M${n(o[0])} ${n(o[1])}L${n(s[0])} ${n(s[1])}" class="${h}"/>`);
 		}
-		return this.out.push(`<path d="${l(p)}" class="${u.ghost ? "mn-iso-none" : u.tint ? "mn-iso-tint" : "mn-iso-paper"} ${h}"/>`), u.top && this.onTop(e, t, n + s, u.top), u.end && this.onEnd(e + r, t + o, n + s, u.end), u.start && this.onStart(e, t + o, n + s, u.start), this;
+		return this.out.push(`<path d="${s(p)}" class="${u.ghost ? "mn-iso-none" : "mn-iso-paper"} ${h}"/>`), u.top && this.onTop(e, t, i + l, u.top), u.end && this.onEnd(e + a, t + c, i + l, u.end), u.start && this.onStart(e, t + c, i + l, u.start), this;
 	}
-	cylinder(e, t, n, r, i, o = {}) {
-		let s = (n) => Array.from({ length: 36 }, (i, a) => {
+	cylinder(e, t, n, i, a, c = {}) {
+		let l = (n) => Array.from({ length: 36 }, (r, a) => {
 			let o = a * Math.PI / 18;
 			return [
-				e + r * Math.cos(o),
-				t + r * Math.sin(o),
+				e + i * Math.cos(o),
+				t + i * Math.sin(o),
 				n
 			];
-		}), u = s(n + i).map((e) => this.pt(...e)), d = [...s(n).map((e) => this.pt(...e)), ...u], f = a(o.tone);
-		return this.out.push(`<path d="${l(c(d))}" class="mn-iso-side ${f}"/>`), this.out.push(`<path d="${l(u)}" class="${o.tint ? "mn-iso-tint" : "mn-iso-paper"} ${f}"/>`), o.top && this.onTop(e, t, n + i, o.top), this;
+		}), u = l(n + a).map((e) => this.pt(...e)), d = [...l(n).map((e) => this.pt(...e)), ...u], f = r(c.tone);
+		return this.out.push(`<path d="${s(o(d))}" class="mn-iso-side ${f}"/>`), this.out.push(`<path d="${s(u)}" class="mn-iso-paper ${f}"/>`), c.top && this.onTop(e, t, n + a, c.top), this;
 	}
 	bounds() {
 		let e = Infinity, t = Infinity, n = -Infinity, r = -Infinity;
@@ -172,405 +159,243 @@ var l = (e) => `M${e.map(([e, t]) => `${i(e)} ${i(t)}`).join("L")}Z`, u = class 
 	markup() {
 		return this.out.join("");
 	}
-}, d = (e, t, n, r = 6) => n.map((n, i) => s.line(e, t + i * r, e + n, t + i * r, { tone: "mark" })).join(""), f = (e, t, n = "line") => s.rect(e, t, 8, 8, {
-	rx: 2,
-	tone: n
-}) + s.path(`M${e + 2} ${t + 4}l2 2 3-4`, { tone: n }), p = {
-	tasks: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 48, 48, 6), e.block(0, 0, 12, 48, 48, 6, { top: f(8, 8, "accent") + s.line(20, 12, 40, 12) + f(8, 21) + s.line(20, 25, 36, 25) + f(8, 34) + d(20, 38, [30]) });
-		}
+}, l = [
+	"tasks",
+	"projects",
+	"mail",
+	"inbox",
+	"chat",
+	"files",
+	"meetings",
+	"recordings",
+	"people",
+	"skills",
+	"activity",
+	"invoices",
+	"usage",
+	"connections",
+	"security",
+	"search",
+	"leave",
+	"payroll",
+	"workspace",
+	"notes",
+	"workflow",
+	"records"
+], u = (e, t, n, r = 0, i = 1) => t + (n - t) * Math.min(1, Math.max(0, (e - r) / (i - r)));
+function d(e, t, n, r, i, a, o) {
+	if (!(o - a < 2)) for (let [s, c] of [
+		[t, n + i],
+		[t + r, n + i],
+		[t + r, n]
+	]) e.guide([
+		s,
+		c,
+		a
+	], [
+		s,
+		c,
+		o
+	]);
+}
+var f = {
+	tasks: (e, t) => {
+		e.block(0, 0, 0, 48, 48, 6);
+		let n = 12 + u(t, 0, 14);
+		d(e, 0, 0, 48, 48, 12, n), e.block(0, 0, n, 48, 48, 6, { top: a.rect(9, 9, 9, 9, { rx: 2 }) + a.path("M11.5 13.5l2 2 3-4") + a.line(24, 13.5, 39, 13.5, { tone: "mark" }) });
 	},
-	projects: {
-		view: "start",
-		draw: (e) => {
-			let t = [];
-			for (let e = 0; e < 2; e++) for (let n = 0; n < 2; n++) for (let r = 0; r < 2; r++) t.push([
-				e,
-				n,
-				r
-			]);
-			t.sort((e, t) => e[0] + e[1] - t[0] - t[1] || e[2] - t[2]);
-			for (let [n, r, i] of t) e.block(n * 22, r * 22, i * 22, 20, 20, 20, {
-				tint: n === 1 && r === 1 && i === 1,
-				tone: n === 1 && r === 1 && i === 1 ? "accent" : "line"
-			});
-		}
+	projects: (e, t) => {
+		let n = 2 + u(t, 0, 8);
+		for (let [t, r] of [
+			[0, 0],
+			[1, 0],
+			[0, 1],
+			[1, 1]
+		]) e.block(t * (22 + n), r * (22 + n), 0, 22, 22, 22);
 	},
-	mail: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 60, 44, 6, { top: s.path("M4 4l26 18 26-18") });
-			for (let [t, n] of [
-				[8, 8],
-				[52, 8],
-				[52, 36]
-			]) e.guide([
-				t,
-				n,
-				6
-			], [
-				t,
-				n,
-				26
-			]);
-			e.block(8, 8, 26, 44, 28, 2, { top: d(6, 7, [
-				24,
-				18,
-				22
-			]) + s.rect(26, 18, 13, 6, {
-				rx: 3,
-				fill: "accent",
-				tone: "accent"
-			}) });
-		}
+	mail: (e, t) => {
+		let n = u(t, 2, 22);
+		t > .02 && e.block(10, 8, n, 40, 28, 2), e.block(0, 0, 0, 60, 44, 6, { top: a.path("M4 4l26 18 26-18") });
 	},
-	inbox: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 62, 46, 10, { top: s.rect(5, 5, 52, 36, { rx: 4 }) }), e.block(5, 5, 3, 52, 36, 7, {});
-			for (let [t, n] of [
-				[12, 10],
-				[50, 10],
-				[50, 36]
-			]) e.guide([
-				t,
-				n,
-				10
-			], [
-				t,
-				n,
-				30
-			]);
-			e.block(12, 10, 30, 38, 26, 2, { top: s.line(6, 7, 26, 7, { tone: "accent" }) + d(6, 13, [20, 24]) });
-		}
+	inbox: (e, t) => {
+		e.block(0, 0, 0, 62, 46, 10, { top: a.rect(5, 5, 52, 36, { rx: 4 }) });
+		let n = u(t, 34, 4);
+		d(e, 12, 10, 38, 26, 10, n), e.block(12, 10, n, 38, 26, 2);
 	},
-	chat: {
-		view: "end",
-		draw: (e) => {
-			e.block(0, 0, 0, 5, 46, 60, { end: s.path("M6 8h24a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H15l-5 4v-4H6a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z") + s.path("M16 34h24a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-3v4l-5-4H16a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z", { tone: "accent" }) });
-		}
+	chat: (e, t) => {
+		e.block(0, 0, 0, 5, 40, 30, { end: a.line(8, 12, 30, 12, { tone: "mark" }) }), e.block(18, 14, u(t, 6, 20), 5, 36, 26);
 	},
-	files: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 56, 44, 5), e.block(0, 0, 11, 56, 44, 5), e.block(0, 0, 22, 56, 44, 5, { top: s.path("M6 6h14l4 5h26v27H6z") + s.line(6, 16, 50, 16, { tone: "accent" }) });
-		}
+	files: (e, t) => {
+		for (let n = 0; n < 3; n++) e.block(0, 0, n * u(t, 8, 16), 50, 40, 4, n === 2 ? { top: a.path("M6 6h12l4 5h22v23H6z", { tone: "mark" }) } : {});
 	},
-	meetings: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 60, 56, 10);
-			let t = s.line(6, 9, 54, 9, { tone: "mark" });
-			for (let e = 0; e < 4; e++) for (let n = 0; n < 3; n++) (e !== 2 || n !== 1) && (t += s.rect(6 + e * 12 + 1.5, 14 + n * 12 + 1.5, 9, 9, {
-				rx: 2,
-				tone: "mark"
-			}));
-			e.onTop(0, 0, 10, t);
-			let n = 31.5, r = 27.5;
-			e.block(n, r, 10, 9, 9, .5, { ghost: !0 });
-			for (let [t, i] of [
-				[n, 36.5],
-				[40.5, 36.5],
-				[40.5, r]
-			]) e.guide([
-				t,
-				i,
-				10
-			], [
-				t,
-				i,
-				28
-			], "accent");
-			e.block(n, r, 28, 9, 9, 9, {
-				tint: !0,
-				tone: "accent"
-			});
-		}
+	meetings: (e, t) => {
+		e.block(0, 0, 0, 60, 48, 8);
+		let n = "";
+		for (let e = 0; e < 4; e++) for (let t = 0; t < 3; t++) (e !== 2 || t !== 1) && (n += a.rect(6 + e * 12 + 1.5, 6 + t * 12 + 1.5, 9, 9, {
+			rx: 2,
+			tone: "mark"
+		}));
+		e.onTop(0, 0, 8, n);
+		let r = 31.5, i = 19.5, o = 8 + u(t, 0, 16);
+		d(e, r, i, 9, 9, 8, o), e.block(r, i, o, 9, 9, 4);
 	},
-	recordings: {
-		view: "end",
-		draw: (e) => {
-			e.block(-24, -8, 0, 54, 76, 3), e.block(0, 0, 3, 5, 60, 42, { end: s.rect(4, 4, 52, 34, { rx: 4 }) + s.path("M25 14l10 7-10 7z") + s.circle(49, 9, 2.5, {
-				tone: "accent",
-				fill: "accent"
-			}) });
-		}
+	recordings: (e, t) => {
+		let n = u(t, 0, Math.PI);
+		e.cylinder(0, 0, 0, 26, 8, { top: a.circle(0, 0, 6) + a.circle(Math.cos(n) * 16, Math.sin(n) * 16, 3, { tone: "mark" }) });
 	},
-	people: {
-		view: "end",
-		draw: (e) => {
-			e.block(-22, -10, 0, 4, 42, 56, { end: s.rect(13, 4, 16, 3, {
-				rx: 1.5,
-				tone: "mark"
-			}) });
-			for (let [t, n] of [
-				[-10, 0],
-				[-10, 56],
-				[32, 56]
-			]) e.guide([
-				-18,
-				t,
-				n
-			], [
+	people: (e, t) => {
+		let n = a.circle(19, 18, 6) + a.path("M9 38a10 10 0 0 1 20 0");
+		e.block(-14, u(t, 8, -22), 0, 4, 38, 50, { end: n }), e.block(0, 0, 0, 4, 38, 50, { end: n });
+	},
+	skills: (e, t) => {
+		e.block(0, 0, 0, 44, 32, 4), e.block(0, 0, 8, 44, 32, 4), e.block(u(t, 0, 18), 0, 16, 44, 32, 4, { top: a.line(7, 9, 30, 9, { tone: "mark" }) + a.line(7, 16, 24, 16, { tone: "mark" }) });
+	},
+	activity: (e, t) => {
+		let n = u(t, 6, 14);
+		e.block(0, 0, 0, 56, 44, 5, { top: a.path(`M6 22h12l5 ${-n}l7 ${n * 2}l5 ${-n}h15`) });
+	},
+	invoices: (e, t) => {
+		e.block(0, 0, 0, 46, 58, 3, { top: a.line(7, 10, 28, 10, { tone: "mark" }) + a.line(7, 18, 38, 18, { tone: "mark" }) + a.line(24, 46, 38, 46) });
+		for (let t = 0; t < 2; t++) e.cylinder(64, 30, t * 5, 10, 5);
+		e.cylinder(64, 30, 10 + u(t, 0, 12), 10, 5);
+	},
+	usage: (e, t) => {
+		[
+			12,
+			22,
+			16,
+			30
+		].forEach((n, r) => e.block(r * 16, 0, 0, 12, 12, n + u(t, 0, 10, r * .12, .6 + r * .12)));
+	},
+	connections: (e, t) => {
+		let n = u(t, 34, 14);
+		e.guide([
+			10,
+			10,
+			10
+		], [
+			30 + n,
+			10,
+			10
+		]), e.block(0, 0, 0, 20, 20, 20), e.block(20 + n, 0, 0, 20, 20, 20);
+	},
+	security: (e, t) => {
+		let n = 34 + u(t, 0, 10);
+		e.block(0, 0, 0, 40, 40, 34, { end: a.circle(20, 14, 4) + a.line(20, 18, 20, 24) }), e.include(10, 20, n + 20).include(30, 20, n + 20), e.plane([
+			10,
+			20,
+			n
+		], [
+			1,
+			0,
+			0
+		], [
+			0,
+			0,
+			-1
+		], a.path("M0 0V-10a10 10 0 0 1 20 0V0"));
+	},
+	search: (e, t) => {
+		e.block(0, 0, 0, 58, 46, 4, { top: a.line(8, 12, 40, 12, { tone: "mark" }) + a.line(8, 22, 48, 22, { tone: "mark" }) + a.line(8, 32, 30, 32, { tone: "mark" }) }), e.cylinder(u(t, 18, 40), 22, 10, 13, 3, { top: a.circle(0, 0, 8) });
+	},
+	leave: (e, t) => {
+		let n = "";
+		for (let e = 0; e < 15; e++) n += a.rect(6 + e % 5 * 12 + 1.5, 6 + Math.floor(e / 5) * 12 + 1.5, 9, 9, {
+			rx: 2,
+			tone: "mark"
+		});
+		n += a.rect(19, 19, 12 * u(t, 1, 3) - 2, 10, {
+			rx: 4,
+			fill: "paper"
+		}), e.block(0, 0, 0, 72, 48, 8, { top: n });
+	},
+	payroll: (e, t) => {
+		for (let n = 0; n < 3; n++) e.block(0, 0, n * u(t, 6, 12), 56, 30, 3, n === 2 ? { top: a.circle(28, 15, 6) } : {});
+	},
+	workspace: (e, t) => {
+		[
+			[
 				0,
-				t + 10,
-				n
-			]);
-			e.block(0, 0, 0, 4, 42, 56, { end: s.rect(13, 4, 16, 3, { rx: 1.5 }) + s.rect(7, 12, 28, 30, {
-				rx: 4,
-				tone: "accent",
-				fill: "accent"
-			}) + s.circle(21, 23, 5, { tone: "accent" }) + s.path("M12 40a9 9 0 0 1 18 0", { tone: "accent" }) + d(9, 48, [24]) });
-		}
-	},
-	skills: {
-		view: "end",
-		draw: (e) => {
-			e.block(-14, 8, 0, 4, 44, 58, { end: d(6, 10, [
-				26,
-				30,
+				0,
 				22
-			]) }), e.block(0, 0, 0, 4, 44, 58, { end: s.path("M30 0v14l4-3 4 3V0", { tone: "accent" }) + s.line(6, 10, 24, 10) + d(6, 20, [
-				32,
-				28,
-				32,
-				20
-			]) + s.rect(6, 44, 32, 8, {
-				rx: 2,
-				tone: "mark",
-				dash: !0
-			}) });
-		}
-	},
-	activity: {
-		view: "top",
-		draw: (e) => {
-			for (let t = 0; t < 3; t++) e.block(0, 0, t * 8, 54, 44, 4);
-			for (let [t, n] of [
-				[0, 44],
-				[54, 44],
-				[54, 0]
-			]) e.guide([
-				t,
-				n,
-				20
-			], [
-				t,
-				n,
-				34
-			]);
-			e.block(0, 0, 34, 54, 44, 4, { top: s.path("M5 22h10l5-12 7 24 6-28 5 16h11", { tone: "accent" }) });
-		}
-	},
-	invoices: {
-		view: "top",
-		draw: (e) => {
-			for (let t = 0; t < 4; t++) e.cylinder(-18, 20, t * 5, 10, 5, { top: t === 3 ? s.circle(0, 0, 6, { tone: "mark" }) : void 0 });
-			e.block(0, 0, 0, 50, 62, 3, { top: s.line(6, 8, 30, 8) + d(6, 18, [
-				38,
-				38,
+			],
+			[
+				1,
+				0,
 				30
-			]) + s.line(6, 42, 44, 42, { tone: "mark" }) + s.line(28, 52, 44, 52, { tone: "accent" }) });
-		}
-	},
-	usage: {
-		view: "start",
-		draw: (e) => {
-			e.block(-6, -6, 0, 72, 24, 3), [
-				14,
-				26,
-				20,
+			],
+			[
+				0,
+				1,
+				14
+			],
+			[
+				1,
+				1,
 				40
-			].forEach((t, n) => e.block(n * 16, 0, 3, 12, 12, t, {
-				tint: n === 3,
-				tone: n === 3 ? "accent" : "line"
-			}));
-		}
+			]
+		].forEach(([n, r, i], a) => e.block(n * 24, r * 24, 0, 22, 22, i + u(t, 0, 10, a * .1, .6 + a * .1)));
 	},
-	connections: {
-		view: "start",
-		draw: (e) => {
-			e.block(-6, -6, 0, 82, 32, 3), e.guide([
-				10,
-				10,
-				13
-			], [
-				64,
-				10,
-				13
-			], "mark"), e.block(0, 0, 3, 20, 20, 20), e.block(32, 5, 3, 10, 10, 10, {
-				tint: !0,
-				tone: "accent"
-			}), e.block(54, 0, 3, 20, 20, 20);
-		}
+	notes: (e, t) => {
+		e.block(0, 0, 0, 48, 52, 5);
+		let n = 9 + u(t, 0, 12);
+		d(e, 0, 0, 48, 52, 9, n), e.block(0, 0, n, 48, 52, 2, { top: a.path("M34 0v12h14", { tone: "mark" }) + a.line(8, 22, 38, 22, { tone: "mark" }) + a.line(8, 30, 30, 30, { tone: "mark" }) });
 	},
-	security: {
-		view: "end",
-		draw: (e) => {
-			e.block(0, 0, 0, 44, 44, 44, {
-				end: s.circle(22, 18, 6, { tone: "accent" }) + s.path("M20 24l-2 10h8l-2-10", { tone: "accent" }),
-				start: d(8, 10, [28, 20], 8)
-			});
-		}
+	workflow: (e, t) => {
+		e.guide([
+			9,
+			9,
+			0
+		], [
+			51,
+			9,
+			0
+		]), e.guide([
+			51,
+			9,
+			0
+		], [
+			51,
+			51,
+			0
+		]), e.block(0, 0, 0, 18, 18, 12), e.block(42, 0, 0, 18, 18, 12);
+		let [n, r] = t < .5 ? [9 + 84 * t, 9] : [51, 9 + 84 * (t - .5)];
+		t > .02 && t < .98 && e.block(n - 4, r - 4, 0, 8, 8, 8), e.block(42, 42, 0, 18, 18, 12);
 	},
-	search: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 56, 48, 4, { top: d(6, 8, [
-				36,
-				44,
-				28,
-				40,
-				32,
-				22
-			]) });
-			for (let [t, n] of [[28, 38], [38, 28]]) e.guide([
-				t,
-				n,
-				4
-			], [
-				t,
-				n,
-				26
-			]);
-			e.cylinder(28, 24, 26, 15, 4, {
-				tone: "accent",
-				tint: !0,
-				top: s.circle(0, 0, 10, { tone: "accent" })
-			});
-		}
-	},
-	leave: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 72, 48, 8, { top: Array.from({ length: 15 }, (e, t) => s.rect(6 + t % 5 * 12 + 1.5, 6 + Math.floor(t / 5) * 12 + 1.5, 9, 9, {
-				rx: 2,
-				tone: "mark"
-			})).join("") + s.rect(19, 19, 34, 10, {
-				rx: 4,
-				tone: "accent",
-				fill: "accent"
-			}) });
-		}
-	},
-	payroll: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 56, 32, 3), e.block(0, 0, 6, 56, 32, 3), e.block(0, 0, 12, 56, 32, 3, { top: s.circle(28, 16, 7, { tone: "accent" }) + s.line(6, 16, 12, 16, { tone: "mark" }) + s.line(44, 16, 50, 16, { tone: "mark" }) + s.rect(3, 3, 50, 26, {
-				rx: 3,
-				tone: "mark"
-			}) });
-			for (let t = 0; t < 3; t++) e.cylinder(70, 22, t * 5, 10, 5, { top: t === 2 ? s.circle(0, 0, 6, { tone: "mark" }) : void 0 });
-		}
-	},
-	workspace: {
-		view: "top",
-		draw: (e) => {
-			let t = [[1, 2], [2, 3]];
-			for (let [n, r] of [
-				[0, 0],
-				[1, 0],
-				[0, 1],
-				[1, 1]
-			]) for (let i = 0; i < t[n][r]; i++) {
-				let t = n === 1 && r === 1 && i === 2;
-				e.block(n * 22, r * 22, i * 22, 20, 20, 20, {
-					tint: t,
-					tone: t ? "accent" : "line",
-					top: t ? f(6, 6, "accent") : void 0
-				});
-			}
-		}
-	},
-	notes: {
-		view: "top",
-		draw: (e) => {
-			e.block(0, 0, 0, 50, 54, 4), e.block(0, 0, 8, 50, 54, 4, { top: s.path("M36 0v12h14", { tone: "mark" }) + d(7, 20, [
-				34,
-				36,
-				30,
-				20
-			], 7) + s.line(29, 38, 29, 45, { tone: "accent" }) });
-		}
-	},
-	workflow: {
-		view: "top",
-		draw: (e) => {
-			e.block(-6, -6, 0, 72, 72, 3), e.guide([
-				9,
-				9,
-				3
-			], [
-				51,
-				9,
-				3
-			]), e.guide([
-				9,
-				9,
-				3
-			], [
-				9,
-				51,
-				3
-			]), e.guide([
-				9,
-				51,
-				3
-			], [
-				51,
-				51,
-				3
-			]), e.block(0, 0, 3, 18, 18, 14), e.block(42, 0, 3, 18, 18, 14), e.block(0, 42, 3, 18, 18, 14), e.block(42, 42, 3, 18, 18, 14, {
-				tint: !0,
-				tone: "accent"
-			});
-		}
-	},
-	records: {
-		view: "top",
-		draw: (e) => {
-			for (let t = 0; t < 3; t++) e.block(0, 0, t * 8, 50, 50, 4, t === 2 ? { top: d(8, 10, [
-				34,
-				28,
-				34,
-				20
-			], 8) } : {});
-			e.block(0, 0, 24, 50, 50, .5, { ghost: !0 });
-			for (let [t, n] of [
-				[0, 50],
-				[50, 50],
-				[50, 0]
-			]) e.guide([
-				t,
-				n,
-				24
-			], [
-				t,
-				n,
-				42
-			]);
-			e.block(0, 0, 42, 50, 50, 4, {
-				tone: "accent",
-				top: s.rect(8, 8, 34, 34, {
-					rx: 4,
-					tone: "accent",
-					dash: !0
-				})
-			});
-		}
+	records: (e, t) => {
+		for (let t = 0; t < 3; t++) e.block(0, 0, t * 8, 50, 50, 4);
+		let n = 24 + u(t, 0, 18);
+		d(e, 0, 0, 50, 50, 24, n), e.block(0, 0, n, 50, 50, 4);
 	}
-}, m = .1;
-function h(r, i, a) {
-	let o = p[r];
-	if (!o) return null;
-	let s = new u(n(e, t[o.view], i));
-	o.draw(s);
-	let [c, l, d, f] = s.bounds(), h = Math.min(1, (a.width - 12) / (d - c), (a.height - 12) / (f - l)) * (1 + m * i), g = a.x + a.width / 2 - (c + d) / 2 * h, _ = a.y + a.height / 2 - (l + f) / 2 * h;
+}, p = 6, m = [
+	0,
+	.25,
+	.5,
+	.75,
+	1
+];
+function h(e) {
+	let t = Infinity, n = Infinity, r = -Infinity, i = -Infinity;
+	for (let a of m) {
+		let o = new c();
+		f[e](o, a);
+		let [s, l, u, d] = o.bounds();
+		t = Math.min(t, s), n = Math.min(n, l), r = Math.max(r, u), i = Math.max(i, d);
+	}
 	return {
-		markup: s.markup(),
-		transform: `translate(${g.toFixed(2)} ${_.toFixed(2)}) scale(${h.toFixed(4)})`
+		x: t - p,
+		y: n - p,
+		width: r - t + 12,
+		height: i - n + 12
 	};
 }
-export { h as isoPose };
+function g(e, t, n) {
+	let r = f[e];
+	if (!r) return null;
+	let i = new c();
+	return r(i, t), {
+		markup: i.markup(),
+		transform: ""
+	};
+}
+export { l as ISO_SCENES, h as isoFrame, g as isoPose };
