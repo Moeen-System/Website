@@ -90,7 +90,7 @@ ${fontScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${seoHead({ locale, path, ...meta, preview: cardFor(page, locale, context.feed) })}
 <meta name="theme-color" content="${dark ? '#000000' : '#fafafa'}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer_2">
 <link rel="apple-touch-icon" href="/apple_touch_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
