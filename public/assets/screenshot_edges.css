@@ -9,7 +9,7 @@
   img[data-shot]:not([data-shot="ask"], [data-shot^="mod_"], .stage__window img,
     .ai-scene__library img, .ai-scene__message img, .platform-tile__log img,
     .workspace-tools__screen img, .day__crop img, .day__wide img, .feature-visual img),
-  .stage__window, .ai-scene__library, .ai-scene__message, .platform-tile__log,
+  .stage__window, .work-stage > .deer-visual, .start-step__art > .deer-visual, .ai-scene__library, .ai-scene__message, .platform-tile__log,
   .workspace-tools__screen, .day__crop, .day__wide, .download__visual img,
   .ch-window, .feature-visual, .release-image, .lp-frame .lp-img, .lp-crop .lp-img,
   .shot__frame img
