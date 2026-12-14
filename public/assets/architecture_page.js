@@ -27,9 +27,9 @@ function masthead() {
 
 function trace(t, marks) {
   const actors = [
-    ['person', t('أنت', 'You'), t('يُنفّذ دير طلبك ضمن صلاحياتك في مساحة العمل.', 'Deer checks your current workspace permissions.')],
-    ['ai', t('وكيل دير', 'Deer AI'), t('يعمل وكيل دير ضمن صلاحياتك ويسجّل ما يُنجزه باسمه.', 'Deer AI acts within your permissions and appears in the audit log as the agent.')],
-    ['mcp', 'MCP', t('يتحقّق دير من نطاق الاتصال وصلاحيات صاحبه معًا.', 'The action must fit the connection’s scope and its owner’s permissions.')],
+    ['person', t('أنت', 'You'), t('ترسل الواجهة اسم الإجراء والقيم التي أدخلها المستخدم، ويتحقّق الخادم من صلاحياته الحالية.', 'The interface sends the action name and form values. The server checks the person’s current permissions.')],
+    ['ai', t('وكيل دير', 'Deer AI'), t('يسجّل دير هويّة الوكيل واسم من فوّضه، ويتحقّق من صلاحيات ذلك الشخص.', 'Deer records both the agent and the person who delegated the work. The person’s permissions apply.')],
+    ['mcp', 'MCP', t('لا ينفّذ دير الإجراء إلا إذا سمح به نطاق اتصال MCP وصلاحيات صاحبه معًا.', 'An MCP tool call must fall within both the connection’s scope and its owner’s current permissions.')],
   ];
   const options = [
     ['create', t('إنشاء مهمة', 'Create a task'), t('تُحفظ المهمة', 'Task saved'), t('يُحفظ التغيير وإيصاله وسجل التدقيق معًا.', 'The change, receipt and audit entry are saved together.')],
@@ -95,14 +95,14 @@ export function architecturePage(locale) {
   };
   const steps = [
     [t('الطلب', 'Request'), t('يحمل الطلب اسم الإجراء ومدخلاته، ويمنع مفتاح التكرار تنفيذ التغيير مرتين.', 'The request names the action and supplies its input. An idempotency key prevents duplicate changes.'), 'action · input · idempotency key'],
-    [t('القفل', 'Lock'), t('تُقرأ العضوية الحالية، وتُقفل مساحة العمل حتى ينتهي التغيير.', 'Current membership is read and the workspace is locked until the change is done.'), 'membership · workspace lock'],
-    [t('الفحص', 'Check'), t('تُراجَع المدخلات بحسب تعريف الإجراء، ثم صلاحية من طلبه.', 'The input is checked against the action’s definition, then the requester’s access.'), 'schema · scope'],
+    [t('القفل', 'Lock'), t('يتحقّق الخادم من العضوية الحالية ويقفل مساحة العمل حتى لا يتعارض تغييران متزامنان.', 'The server checks current membership and locks the workspace so concurrent changes cannot conflict.'), 'membership · workspace lock'],
+    [t('الفحص', 'Check'), t('يتحقّق الخادم من المدخلات وصلاحيات صاحب الطلب وأي موافقة يتطلّبها الإجراء.', 'The server validates the inputs, checks access and verifies any required approval.'), 'schema · scope'],
     [t('التنفيذ', 'Run'), t('يُحفظ التغيير، أو تُسجَّل مهمة دائمة إذا جرى العمل في خدمة خارجية.', 'The change is saved, or a durable job is recorded when the work happens in an outside service.'), 'mutation · durable job'],
-    [t('الإيصال', 'Receipt'), t('يُكتب الإيصال وسجل التدقيق في المعاملة نفسها مع التغيير.', 'The receipt and the audit entry are written in the same transaction as the change.'), 'receipt · audit'],
-    [t('التحديث', 'Refresh'), t('يعود الناتج، ويرى كل عضو ما يحق له رؤيته فقط.', 'The result comes back, and each member sees only what they may see.'), 'authorized refresh'],
+    [t('الإيصال', 'Receipt'), t('يحفظ دير التغيير وإيصال التنفيذ وقيد التدقيق في معاملة واحدة. إذا تعذّر حفظ أحدها، يتراجع عن المعاملة بأكملها.', 'Deer writes the change, its receipt and the audit entry in one transaction. If any write fails, all three roll back.'), 'receipt · audit'],
+    [t('التحديث', 'Refresh'), t('يحدّث دير عرض كل عضو بحسب صلاحياته، فتظهر المهمة الجديدة لمن يحقّ له رؤيتها.', 'Deer refreshes each member’s view according to their access. The new task appears for everyone allowed to see it.'), 'authorized refresh'],
   ];
   const approvalRules = [
-    [t('مرتبطة بالطلب نفسه', 'Bound to the exact request'), t('تُحفظ بصمة الطلب، فإن تغيّر أي شيء فيه احتاج إلى موافقة جديدة.', 'A hash of the request is stored, so any change to it needs a new approval.')],
+    [t('مرتبطة بالطلب نفسه', 'Bound to the exact request'), t('يحفظ دير بصمة لمدخلات الطلب. إذا تغيّر معرّف المهمة مثلًا، لم تعد الموافقة صالحة.', 'Deer stores a hash of the arguments. Changing the task ID, for example, invalidates the approval.')],
     [t('تُستخدم مرة واحدة', 'Used once'), t('يعيد عميل MCP الطلب نفسه برقم الموافقة، ولا يصلح الرقم لطلب آخر.', 'The MCP client resubmits the same request with the approval ID, which works for nothing else.')],
     [t('تُنفَّذ مع التغيير', 'Committed with the change'), t('تُستهلك الموافقة ويُحفظ التغيير معاً، أو لا يحدث أيٌّ منهما.', 'The approval is used and the change saved together, or neither happens.')],
   ];
@@ -112,10 +112,10 @@ export function architecturePage(locale) {
     ['tasks.delete', t('حذف', 'Destructive'), t('بانتظار موافقة سارة', 'Waiting for Sara’s approval'), 'wait'],
   ];
   const runtime = [
-    [t('خطوة بخطوة', 'Step by step'), t('تُحفظ كل خطوة مع إجرائها ومدخلاتها وبصمة الطلب.', 'Each step is stored with its action, input and request hash.')],
-    [t('مؤلف واحد لكل رسالة', 'One author per message'), t('كل رسالة كتبها شخص أو كتبها AI، ولا تجمع بينهما.', 'Every message was written by a person or by AI, never both.')],
-    [t('أدوات محدودة', 'Limited tools'), t('لا تدخل إجراءات البريد والتكاملات وتسجيل الدخول والوسائط ضمن أدواته.', 'Mail, integration, sign-in and media actions are not among its tools.')],
-    [t('معرفة بمصادرها', 'Knowledge with sources'), t('تُفهرس الملفات داخل PostgreSQL نفسها، بلا قاعدة بيانات متجهات منفصلة، وتذكر الإجابات مصادرها.', 'Files are indexed inside PostgreSQL itself, with no separate vector database, and answers cite their sources.')],
+    [t('حالة التنفيذ', 'Checkpoints'), t('يحفظ دير استدعاءات الأدوات ونتائجها ليتمكّن من استئناف العمل بعد انتظار الموافقة أو انقطاع التنفيذ.', 'Deer saves tool calls and results so a worker can resume after a pause or an interruption.')],
+    [t('هوية المنفّذ', 'Attribution'), t('يربط سجل التدقيق كل محاولة بالوكيل ومن فوّضه، بما فيها المحاولات المرفوضة والطلبات المعلّقة.', 'The audit log ties each attempt to the agent and the requester, including denied attempts and pending approvals.')],
+    [t('حدود السياق', 'Audience'), t('قبل نشر محتوى في قناة، يتحقّق دير من أن أعضاءها يستطيعون الاطّلاع على المصادر التي استند إليها الوكيل.', 'Before writing to a shared channel, Deer checks whether its members can access the sources the agent used.')],
+    [t('التحقّق من النتيجة', 'Evidence of completion'), t('قبل أن يعلن الوكيل إتمام عمل، يقارن دير ما ورد في الرد بإيصالات الإجراءات الناجحة في الطلب نفسه.', 'Before the agent reports what it completed, Deer checks its claims against successful action receipts from this run.')],
   ];
   const quality = [
     ['bolt', t('إجراء واحد', 'One action'), t('تعريف واحد تستخدمه الواجهة وAI وعملاء MCP.', 'One definition used by the interface, AI and MCP clients.')],
@@ -128,18 +128,18 @@ export function architecturePage(locale) {
     ['docs', t('فحص قبل كل دمج', 'Checked before every merge'), t('النصوص والأنواع واختبارات API والرموز التصميمية وحدود التصميم والبناء النهائي، ومعها فحوص Rust لسطح المكتب.', 'Text, types, API tests, design tokens, design boundaries and the production build, plus Rust checks for the desktop.')],
   ];
   const layers = [
-    [t('الرموز التصميمية', 'Design tokens'), t('مصدر واحد للألوان والخطوط والمقاسات والحركة، تُولَّد منه CSS وTypeScript وRust.', 'One source for colors, type, sizes and motion, generating CSS, TypeScript and Rust.'), ['tokens.json']],
-    [t('النواة', 'Core'), t('الإجراءات والأدوار والصلاحيات والفاعلون، بلا واجهة ولا تخزين.', 'Actions, roles, permissions and actors, with no interface and no storage.'), ['TypeScript']],
-    [t('الواجهة', 'Interface'), t('مكوّنات مشتركة، ولكل وحدة مجلدها.', 'Shared components, and one folder per module.'), ['React 19', 'Tailwind 4', 'Radix']],
-    [t('سطح المكتب', 'Desktop'), t('الواجهة نفسها في تطبيق أصلي، وجلساته محفوظة في خزنة النظام.', 'The same interface in a native app, with sessions kept in the system vault.'), ['Rust', 'Tauri 2']],
-    [t('الخادم', 'API'), t('ينفّذ الإجراءات بعد التحقق، ويصل إلى البيانات، ويدير مهام الخدمات الخارجية.', 'Runs actions after verification, reaches the data and manages outside-service jobs.'), ['Fastify 5', 'Zod 4', 'Better Auth']],
-    [t('البيانات', 'Data'), t('قاعدة بيانات واحدة في منطقة التخزين، وفيها فهرس المعرفة أيضاً.', 'One database in the storage region, holding the knowledge index too.'), ['PostgreSQL 18']],
+    [t('الرموز التصميمية', 'Design tokens'), t('تستمدّ واجهتا الويب وسطح المكتب الألوان والخطوط والمقاسات من مصدر واحد.', 'Web and desktop share the same definitions for color, typography and spacing.'), ['tokens.json']],
+    [t('النواة', 'Core'), t('تحدّد النواة من يطلب الإجراء وما يتطلّبه من صلاحيات ومتى يحتاج إلى موافقة.', 'The core defines who can request an action, what access it needs and when approval applies.'), ['TypeScript']],
+    [t('الواجهة', 'Interface'), t('تستخدم النماذج تعريفات الإجراءات نفسها التي يعتمد عليها الوكيل لاختيار الأدوات.', 'Forms use the same action definitions that an agent uses to select tools.'), ['React 19', 'Tailwind 4', 'Radix']],
+    [t('سطح المكتب', 'Desktop'), t('يعرض تطبيق سطح المكتب واجهة الويب نفسها ويحفظ بيانات الجلسة في خزنة النظام.', 'The native app hosts the same interface and keeps sessions in the operating system’s vault.'), ['Rust', 'Tauri 2']],
+    [t('الخادم', 'API'), t('يتحقّق الخادم من كل طلب وينفّذ الإجراء المسموح به، سواء جاء من نموذج أو من وكيل.', 'The server checks and executes each action, whether the request came from a form or an agent.'), ['Fastify 5', 'Zod 4', 'Better Auth']],
+    [t('البيانات', 'Data'), t('تجمع قاعدة البيانات سجلات العمل وحالة تنفيذ الوكيل وإيصالات الإجراءات.', 'PostgreSQL stores workspace records, agent checkpoints and action receipts together.'), ['PostgreSQL 18']],
   ];
 
   const chapters = [
-    ['arch-anatomy', t('مسار الإجراء', 'Action path')],
-    ['approvals', t('الموافقات', 'Approvals')],
-    ['agents', t('الوكلاء', 'Agents')],
+    ['arch-anatomy', t('الإجراءات المشتركة', 'Shared actions')],
+    ['approvals', t('قواعد التنفيذ', 'Execution rules')],
+    ['agents', t('عمل الوكيل', 'Agent runs')],
     ['layers', t('طبقات النظام', 'System layers')],
   ];
   const chapter = (i) => `<p class="arch-kicker">${number(i)}${chapters[i][1]}</p>`;
@@ -151,9 +151,9 @@ export function architecturePage(locale) {
     <header class="arch-hero">
       ${masthead()}
       <p class="arch-title">${t('بنية دير الهجينة', 'Hybrid agentic architecture')}</p>
-      <h1>${t('فريقك ووكلاؤك.', 'People and agents.')} <span>${t('نظام واحد.', 'One system.')}</span></h1>
-      <p class="arch-intro">${t('سواء أنشأت مهمة بنفسك أو طلبت من وكيل إنشائها، يستخدم دير الإجراء نفسه، ويتحقّق من صلاحياتك ويسجّل من نفّذه.', 'Create a task yourself or ask an agent. Deer checks your permissions, runs the same action and records who did the work.')}</p>
-      <div class="arch-actions"><a href="#arch-anatomy" class="btn btn--solid btn--lg">${t('تتبّع إجراءً', 'Trace an action')}${icon('arrow')}</a></div>
+      <h1>${t('من يستخدم', 'Who operates')} <span>${t('برمجيات اليوم؟', 'modern software?')}</span></h1>
+      <p class="arch-intro">${t('في التطبيقات التقليدية، يختار الإنسان كل خطوة بنفسه. أمّا وكيل الذكاء الاصطناعي فيستطيع تحديد الخطوات انطلاقًا من هدف. تجمع بنية دير الهجينة الطريقتين، فيتابع كلّ منهما ما بدأه الآخر.', 'In a traditional app, a person chooses each step. An AI agent can work out the steps from a goal. Deer’s hybrid architecture lets people and agents take turns on the same work.')}</p>
+      <div class="arch-actions"><a href="#arch-anatomy" class="btn btn--solid btn--lg">${t('استكشف البنية', 'Explore the architecture')}${icon('arrow')}</a></div>
     </header>
     <nav class="arch-index" aria-label="${t('أقسام البنية الهجينة', 'Architecture chapters')}">
       ${chapters.map(([id, name], i) => `<a href="#${id}">${number(i)}${name}${icon('arrow')}</a>`).join('')}
@@ -161,18 +161,18 @@ export function architecturePage(locale) {
 
     <section class="arch-chapter" id="arch-anatomy">
       ${chapter(0)}
-      <div class="arch-head"><h2>${t('ثلاثة مداخل، مسار واحد.', 'Three ways in. <span class="arch-line">One path.</span>')}</h2>
-        <p>${t('اختر إجراءً وغيّر من يطلبه لترى متى يتوقّف التنفيذ. يفترض هذا المثال أن لديك صلاحية إنشاء المهام وحذفها.', 'Choose an action and switch who requests it. This example assumes you have permission to create and delete tasks.')}</p>
+      <div class="arch-head"><h2>${t('إجراء واحد، واجهات متعددة.', 'One action, <span class="arch-line">many interfaces.</span>')}</h2>
+        <p>${t('يشترك النموذج الذي يملؤه الشخص والأداة التي يستدعيها الوكيل في تعريف واحد للإجراء. يحدّد هذا التعريف المدخلات والصلاحية المطلوبة ودرجة الخطورة. غيّر مصدر الطلب أدناه لترى ما يظلّ ثابتًا.', 'In Deer, a form and an AI tool share an action definition. It specifies the inputs, the permission required and the risk of the change. Switch between callers below to see which parts of the request stay the same.')}</p>
       </div>
       ${trace(t, marks)}
-      ${fold(t('كيف ينفّذ دير الإجراء في ست خطوات؟', 'Inside an action, step by step'), `<ol class="arch-steps">${steps.map(([head, line, chip], i) => `<li>${number(i)}<h3>${head}</h3><p>${line}</p>${code(chip)}</li>`).join('')}</ol>`)}
+      ${fold(t('من الطلب إلى حفظ التغيير', 'How the server commits a change'), `<ol class="arch-steps">${steps.map(([head, line, chip], i) => `<li>${number(i)}<h3>${head}</h3><p>${line}</p>${code(chip)}</li>`).join('')}</ol>`)}
     </section>
 
     <section class="arch-chapter" id="approvals">
       <div class="arch-split">
         <div>${chapter(1)}
-          <h2>${t('أنت صاحب القرار.', 'You have the final say.')}</h2>
-          <p>${t('إذا طلب وكيلك حذف مهمة، فلك وحدك أن توافق أو ترفض. ترى الطلب في تبويب الموافقات، وأي تغيير في تفاصيله يحتاج إلى موافقة جديدة.', 'When your agent asks to delete a task, only you can approve or reject it. Review the exact request in Approvals. If the details change, Deer asks again.')}</p>
+          <h2>${t('من يقرّر ما يُنفَّذ؟', 'Who decides what runs?')}</h2>
+          <p>${t('قد يقترح نموذج الذكاء الاصطناعي خططًا مختلفة للهدف نفسه. يطبّق الخادم القواعد ذاتها على كل خطة، فيتحقّق من هوية من فوّض العمل وصلاحياته، ويحدّد أيّ الخطوات تتطلّب موافقته.', 'A model can propose different plans for the same goal. The server applies the same rules to every plan. It checks who delegated the work, what they can do and whether a particular step needs their approval.')}</p>
         </div>
         ${fingerprint()}
       </div>
@@ -180,14 +180,14 @@ export function architecturePage(locale) {
         <thead><tr><th scope="col">${t('نوع الإجراء', 'Action type')}</th><th scope="col">${t('أنت', 'You')}</th><th scope="col">${t('وكيل AI أو MCP', 'AI or MCP')}</th></tr></thead>
         <tbody>${risks.map(([name, body, person, agent]) => `<tr><th scope="row">${name}<small>${body}</small></th><td>${person}</td><td>${agent === stops ? icon('shield') : ''}${agent}</td></tr>`).join('')}</tbody>
       </table>
-      <p class="arch-note">${t('هذه القواعد الافتراضية للإجراءات المتاحة لكل طرف. قد يطلب دير موافقات إضافية، منها تغيير صلاحيات الوصول.', 'These defaults apply to actions each actor can use. Some changes, including changes to access, require additional approval.')}</p>
-      ${fold(t('كيف يحمي دير موافقتك؟', 'What keeps an approval secure?'), list(approvalRules))}
+      <p class="arch-note">${t('تطبّق هذه القواعد بعد التحقّق من الصلاحيات. وتتطلّب تغييرات الوصول موافقة إضافية، حتى لو كان الإجراء في الأصل تعديلًا عاديًا.', 'These defaults apply after the permission check. A change that grants access can require approval even when the underlying action is a routine edit.')}</p>
+      ${fold(t('كيف ترتبط الموافقة بطلب واحد؟', 'How an approval binds to one request'), list(approvalRules))}
     </section>
 
     <section class="arch-chapter" id="agents">
       ${chapter(2)}
-      <div class="arch-head"><h2>${t('لكل خطوة أثر.', 'Every step leaves a record.')}</h2>
-        <p>${t('يُظهر سجل التدقيق من طلب الإجراء ومن نفّذه وما الذي تغيّر. ويشمل المحاولات المرفوضة والطلبات المعلّقة.', 'The audit log shows who asked, who acted and what changed. It includes denied attempts and requests still waiting for approval.')}</p>
+      <div class="arch-head"><h2>${t('كيف يتحوّل الهدف إلى خطوات؟', 'How agents choose the next step.')}</h2>
+        <p>${t('يستخدم الوكيل نتيجة كل خطوة لاختيار الخطوة التالية. في طلب سارة، يقرأ مهام الإطلاق ثم ينشئ مهمة للمراجعة. وحين يتوقّف عند الحذف، تكون مهمة المراجعة قد ظهرت على لوحة الفريق.', 'An agent reads the result of each action before choosing the next. Deer saves each change as it happens. So when the agent pauses for Sara’s approval to delete the old task, her team can already work on the new one.')}</p>
       </div>
       <figure class="arch-run">
         <figcaption>
@@ -197,17 +197,17 @@ export function architecturePage(locale) {
         ${art('flow_field')}
         <ol>${runRows.map(([action, risk, state, tone]) => `<li class="is-${tone}">${code(action)}<span>${risk}</span><strong>${icon(tone === 'done' ? 'check' : 'shield')}${state}</strong></li>`).join('')}</ol>
       </figure>
-      <div class="arch-pair"><div><h3>${t('وكيل دير', 'Deer AI')}</h3><p>${t('ينفّذ وكيل دير الإجراءات باسمك، ويحفظ كل خطوة من الطلب في PostgreSQL لتعرف أين توقّف العمل ولماذا.', 'Deer AI uses Deer’s own actions. A background worker records each step in PostgreSQL so you can see where a run stopped and why.')}</p>
-        ${fold(t('كيف يعمل الوكيل؟', 'How Deer AI works'), list(runtime))}
+      <div class="arch-pair"><div><h3>${t('وكيل دير', 'Deer AI')}</h3><p>${t('يدير دير تسلسل الخطوات ويحفظ النتائج في PostgreSQL. بعد موافقة سارة، يستأنف الوكيل العمل من الخطوة المعلّقة دون إنشاء مهمة المراجعة مرة أخرى.', 'Deer manages the sequence and saves each result in PostgreSQL. Once Sara approves, the run can resume at the pending step without creating a second review task.')}</p>
+        ${fold(t('كيف يحفظ دير حالة التنفيذ؟', 'What Deer remembers between steps'), list(runtime))}
       </div>
-      <div><h3>${t('الوكلاء عبر MCP', 'External agents via MCP')}</h3><p>${t('اربط أداة مثل Claude Code أو Codex بدير وحدّد نطاق الاتصال. لا يستطيع الوكيل تجاوز صلاحياتك، وتظهر إجراءاته في سجل التدقيق نفسه.', 'Connect Claude Code or Codex and choose what the connection can do. Your permissions still set the limit. Each action goes into the same audit log.')}</p>
-        <a href="/ai/mcp/">${t('ربط وكيل خارجي', 'Connect an agent')}${icon('arrow')}</a>
+      <div><h3>${t('الوكلاء عبر MCP', 'External agents via MCP')}</h3><p>${t('يختار وكيل خارجي مثل Codex الخطوات ويتّصل بدير عبر بروتوكول سياق النموذج (MCP). يتيح دير الأدوات ويتحقّق من كل استدعاء ويسجّله في سجل التدقيق نفسه.', 'An external agent plans the steps and calls Deer through the Model Context Protocol (MCP). Deer checks each call and records it in the same audit log.')}</p>
+        <a href="/ai/mcp/">${t('كيف يعمل اتصال MCP؟', 'How MCP connects to Deer')}${icon('arrow')}</a>
       </div></div>
     </section>
 
     <section class="arch-chapter" id="layers">
       ${chapter(3)}
-      <h2>${t('كيف بُني دير؟', 'Inside the stack.')}</h2>
+      <h2>${t('كيف يفصل دير بين التخطيط والتنفيذ؟', 'How Deer separates planning from execution.')}</h2>
       <fieldset class="arch-stack">
         <legend class="page-sr">${t('استكشف طبقات النظام', 'Explore each layer')}</legend>
         ${layers.map(([head, line, chips], i) => `<label style="--plane:${i}">
@@ -217,13 +217,13 @@ export function architecturePage(locale) {
           <span class="arch-detail">${line}</span>
         </label>`).join('')}
       </fieldset>
-      <p class="arch-region">${icon('globe')}${t('تُحفظ بيانات كل مساحة عمل في منطقة واحدة. فرانكفورت متاحة حاليًا، والسعودية والإمارات قيد الإعداد.', 'Each workspace stores its data in one region. Frankfurt is available today. Saudi Arabia and the UAE are in preparation.')}</p>
-      ${fold(t('ما الذي نفحصه قبل دمج الكود؟','What we check before each merge'), `<ul class="arch-checks">${quality.map(([name, head, line]) => `<li>${icon(name)}<h3>${head}</h3><p>${line}</p></li>`).join('')}</ul>`)}
+      <p class="arch-region">${icon('globe')}${t('تقرأ اللوحة والوكيل السجلات نفسها في مساحة العمل. يحفظ دير بيانات كل مساحة في منطقة واحدة. فرانكفورت متاحة حاليًا، والسعودية والإمارات قيد الإعداد.', 'The board and the agent read the same workspace records. Each workspace keeps its data in one region. Frankfurt is available today, with Saudi Arabia and the UAE in preparation.')}</p>
+      ${fold(t('ما الذي تختبره فحوص البنية؟', 'How we test the architecture'), `<ul class="arch-checks">${quality.map(([name, head, line]) => `<li>${icon(name)}<h3>${head}</h3><p>${line}</p></li>`).join('')}</ul>`)}
     </section>
 
     <section class="arch-end">
       ${art('dither_waves')}
-      <h2>${t('وكلاؤك يعملون وفق قواعد فريقك.', 'Your agents, under your team’s rules.')}</h2>
+      <h2>${t('يبدأ العمل في محادثة ويتابعه الفريق على اللوحة.', 'A conversation can start the work. The team can finish it on the board.')}</h2>
       ${signup}
     </section>
   </div>`;
