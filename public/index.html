@@ -66,7 +66,10 @@
         </div>
       </div>
       <div class="stage reveal reveal--late">
-        <div class="stage__window"><img width="2080" height="1300" data-shot="app" src="/assets/shots2/app_ar_light.png" alt="قائمة المهام في دير، وبجانبها AI بعد أن أنشأ مهمة جديدة" data-i18n-alt="app_alt" fetchpriority="high"></div>
+        <picture class="stage__window">
+          <source media="(max-width: 639px)" data-app="home/hero_compact" srcset="/assets/app_shots/home/hero_compact_ar_light.webp">
+          <img class="deer-visual" width="2880" height="1800" data-app="home/hero" src="/assets/app_shots/home/hero_ar_light.webp" alt="لوحة مهام دير ونتيجة طلب إنشاء مهمة لمراجعة ملاحظات الإطلاق" data-i18n-alt="app_alt" fetchpriority="high">
+        </picture>
       </div>
     </div>
   </section>
@@ -100,7 +103,7 @@
       <ol class="start-steps reveal" id="setup-steps">
         <li class="start-step" data-current>
           <figure class="start-step__art" aria-hidden="true">
-            <img width="1016" height="492" data-shot="setup_invite" src="/assets/shots2/setup_invite_ar_light.png" alt="" loading="lazy">
+            <img class="deer-visual" width="1280" height="800" data-app="home/invite" src="/assets/app_shots/home/invite_ar_light.webp" alt="" loading="lazy">
           </figure>
           <div class="start-step__copy">
             <span class="start-step__number" aria-hidden="true">01</span>
@@ -110,7 +113,7 @@
         </li>
         <li class="start-step">
           <figure class="start-step__art" aria-hidden="true">
-            <img width="1000" height="716" data-shot="setup_company" src="/assets/shots2/setup_company_ar_light.png" alt="" loading="lazy">
+            <img class="deer-visual" width="1280" height="800" data-app="home/knowledge" src="/assets/app_shots/home/knowledge_ar_light.webp" alt="" loading="lazy">
           </figure>
           <div class="start-step__copy">
             <span class="start-step__number" aria-hidden="true">02</span>
@@ -120,7 +123,7 @@
         </li>
         <li class="start-step">
           <figure class="start-step__art" aria-hidden="true">
-            <img width="1424" height="720" data-shot="setup_teams" src="/assets/shots2/setup_teams_ar_light.png" alt="" loading="lazy">
+            <img class="deer-visual" width="1280" height="800" data-app="home/project" src="/assets/app_shots/home/project_ar_light.webp" alt="" loading="lazy">
           </figure>
           <div class="start-step__copy">
             <span class="start-step__number" aria-hidden="true">03</span>
@@ -163,144 +166,144 @@
       <article class="work-chapter" id="work-planning">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_0">لوحة تُظهر ما ينتظر الفريق.</h3><p data-i18n="work_summary_0">رتّب العمل بحسب حالته، واعرض ما يخصّ مشروعًا أو مسؤولًا أو أولوية بعينها.</p></header>
-          <figure class="work-stage work-stage--sunken"><canvas class="work-stage__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_tasks_board" src="/assets/shots2/stage_tasks_board_ar_light.png" alt="لوحة المهام في دير بأعمدة تعرض مراحل العمل" data-i18n-alt="work_main_alt_0" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2880" height="1620" data-app="high_class/board" src="/assets/app_shots/high_class/board_ar_light.webp" alt="لوحة المهام في دير بأعمدة تعرض مراحل العمل" data-i18n-alt="work_main_alt_0" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_0_0">تابع تقدّم المهمة</h4>
             <p data-i18n="work_detail_copy_0_0">تنتقل المهمة بين مراحل العمل، وتظل تفاصيلها والمسؤول عنها في سجلها.</p>
-            <figure><img width="1200" height="750" data-shot="mod_tasks" src="/assets/shots2/mod_tasks_ar_light.png" alt="مهمة في ثلاث مراحل على لوحة دير" data-i18n-alt="work_detail_alt_0_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="2880" height="1620" data-app="high_class/progress" src="/assets/app_shots/high_class/progress_ar_light.webp" alt="بطاقات مهام في مراحل مختلفة على اللوحة" data-i18n-alt="work_detail_alt_0_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_0_1">اجمع عمل كل مشروع</h4>
             <p data-i18n="work_detail_copy_0_1">تجد أعضاء المشروع ومهامه ومستنداته وقناته في صفحة واحدة.</p>
-            <figure><img width="1200" height="750" data-shot="mod_teams" src="/assets/shots2/mod_teams_ar_light.png" alt="مشروع ترتبط به قناة وأعضاء ومهام" data-i18n-alt="work_detail_alt_0_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="2880" height="1620" data-app="high_class/projects" src="/assets/app_shots/high_class/projects_ar_light.webp" alt="أعضاء المشاريع وتقدّم العمل في كل مشروع" data-i18n-alt="work_detail_alt_0_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
       <article class="work-chapter" id="work-conversations">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_1">لكل نقاش مكان.</h3><p data-i18n="work_summary_1">ثبّت ما يحتاج الفريق إلى الرجوع إليه في القناة، وناقش الأمور الفردية في الرسائل المباشرة.</p></header>
-          <figure class="work-stage work-stage--dark"><canvas class="work-stage__art" data-deer-art="flow_field" data-art-theme="dark" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_chat" src="/assets/shots2/stage_chat_ar_light.png" alt="محادثة فريق في إحدى قنوات دير" data-i18n-alt="work_main_alt_1" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2400" height="1500" data-app="home/conversation" src="/assets/app_shots/home/conversation_ar_light.webp" alt="محادثة فريق في إحدى قنوات دير" data-i18n-alt="work_main_alt_1" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_1_0">اتفقوا على المسؤول</h4>
             <p data-i18n="work_detail_copy_1_0">اطلب من AI تسجيل ما اتفقتم عليه وإسناد المهمة إلى من سيتابعها.</p>
-            <figure><img width="1200" height="750" data-shot="mod_chat" src="/assets/shots2/mod_chat_ar_light.png" alt="نقاش في قناة المنتج يتضمّن ردًا من AI" data-i18n-alt="work_detail_alt_1_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1920" height="1200" data-app="blocks/chat_to_task" src="/assets/app_shots/blocks/chat_to_task_ar_light.webp" alt="سؤال في قناة المنتج والمهمة المسندة إلى خالد" data-i18n-alt="work_detail_alt_1_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_1_1">ميّز الرسائل التي تحتاج إلى متابعة</h4>
             <p data-i18n="work_detail_copy_1_1">إذا احتاجت الرسالة إلى رد أو مراجعة، سجّل المتابعة مهمةً على اللوحة.</p>
-            <figure><img width="1200" height="750" data-shot="mod_mail" src="/assets/shots2/mod_mail_ar_light.png" alt="رسالة بريد يتصل بها إجراء إنشاء مهمة" data-i18n-alt="work_detail_alt_1_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1280" height="800" data-app="home/email" src="/assets/app_shots/home/email_ar_light.webp" alt="رسالة بريد وخيار تحويلها إلى مهمة أو جدولة اجتماع" data-i18n-alt="work_detail_alt_1_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
       <article class="work-chapter" id="work-meetings">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_2">تابع قرارات كل اجتماع مع الفريق.</h3><p data-i18n="work_summary_2">حدّد الموعد والمشاركين، ثم حوّل ما اتفقتم عليه إلى مهام يمكن للفريق متابعتها.</p></header>
-          <figure class="work-stage work-stage--sunken"><canvas class="work-stage__art" data-deer-art="dot_sphere" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_meetings" src="/assets/shots2/stage_meetings_ar_light.png" alt="الاجتماعات القادمة في دير مرتّبةً حسب اليوم" data-i18n-alt="work_main_alt_2" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2880" height="1620" data-app="high_class/huddle" src="/assets/app_shots/high_class/huddle_ar_light.webp" alt="مكالمة جارية في قناة المنتج والاجتماعات القادمة" data-i18n-alt="work_main_alt_2" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_2_0">تابع بنود العمل</h4>
             <p data-i18n="work_detail_copy_2_0">تبقى المتابعة ظاهرة على لوحة الفريق.</p>
-            <figure><img width="1200" height="750" data-shot="mod_tasks" src="/assets/shots2/mod_tasks_ar_light.png" alt="مهمة تنتقل بين حالات العمل" data-i18n-alt="work_detail_alt_2_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="2880" height="1620" data-app="high_class/followups" src="/assets/app_shots/high_class/followups_ar_light.webp" alt="ثلاث مهام من بنود اجتماع مراجعة الإطلاق" data-i18n-alt="work_detail_alt_2_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_2_1">وزّع ما اتفقتم عليه</h4>
             <p data-i18n="work_detail_copy_2_1">عيّن مسؤولًا لكل متابعة ليعرف الفريق من يتولّاها.</p>
-            <figure><img width="1200" height="750" data-shot="mod_teams" src="/assets/shots2/mod_teams_ar_light.png" alt="بطاقة مشروع مع الأعضاء والمهام" data-i18n-alt="work_detail_alt_2_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="2880" height="1620" data-app="high_class/properties" src="/assets/app_shots/high_class/properties_ar_light.webp" alt="بطاقة مهمة مع المسؤول والأولوية والموعد" data-i18n-alt="work_detail_alt_2_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
       <article class="work-chapter" id="work-docs">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_4">اكتب مع فريقك في مكان واحد.</h3><p data-i18n="work_summary_4">لكل مشروع مجلد مستندات، وتنقسم المستندات الطويلة إلى صفحات، ويبقى سجل الإصدارات محفوظًا.</p></header>
-          <figure class="work-stage work-stage--sunken"><canvas class="work-stage__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_docs" src="/assets/shots2/stage_docs_ar_light.png" alt="مستند في دير داخل مجلد مشروع" data-i18n-alt="work_main_alt_4" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2400" height="1500" data-app="home/writing" src="/assets/app_shots/home/writing_ar_light.webp" alt="مستند مفتوح فوق قائمة المستندات الأخيرة في دير" data-i18n-alt="work_main_alt_4" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_4_0">مستندات بصفحات</h4>
             <p data-i18n="work_detail_copy_4_0">ابدأ بمستند واحد، وقسّمه إلى صفحات حين يطول.</p>
-            <figure><img width="1200" height="750" data-shot="d_docs" src="/assets/shots2/d_docs_ar_light.png" alt="مستند مواصفات في دير بعناوينه وقائمة مقترحاته" data-i18n-alt="work_detail_alt_4_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1920" height="1200" data-app="blocks/doc_folders" src="/assets/app_shots/blocks/doc_folders_ar_light.webp" alt="مجلد فريق المنتج والمستندات التي يحتويها" data-i18n-alt="work_detail_alt_4_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_4_1">ما تغيّر مؤخرًا</h4>
             <p data-i18n="work_detail_copy_4_1">تجد ما ثبّته وما عُدّل حديثًا، أينما كان في مساحة العمل.</p>
-            <figure><img width="1200" height="750" data-shot="d_docs_recent" src="/assets/shots2/d_docs_recent_ar_light.png" alt="قائمة المستندات الأحدث في دير مع أصحابها ومواقعها" data-i18n-alt="work_detail_alt_4_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1280" height="800" data-app="home/recent" src="/assets/app_shots/home/recent_ar_light.webp" alt="المستندات الأخيرة وأصحابها في دير" data-i18n-alt="work_detail_alt_4_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
       <article class="work-chapter" id="work-crm">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_5">عملاؤك بجانب عمل فريقك.</h3><p data-i18n="work_summary_5">تابع الأشخاص والشركات والصفقات في لوحة أو جدول، وتبقى مهام المتابعة مهامّ عادية في دير.</p></header>
-          <figure class="work-stage work-stage--dark"><canvas class="work-stage__art" data-deer-art="flow_field" data-art-theme="dark" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_crm" src="/assets/shots2/stage_crm_ar_light.png" alt="لوحة الصفقات في دير بأعمدة مراحل البيع" data-i18n-alt="work_main_alt_5" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2400" height="1500" data-app="home/pipeline" src="/assets/app_shots/home/pipeline_ar_light.webp" alt="لوحة الصفقات في دير بأعمدة مراحل البيع" data-i18n-alt="work_main_alt_5" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_5_0">كل ما يخص الصفقة في لوحة واحدة</h4>
             <p data-i18n="work_detail_copy_5_0">المرحلة والقيمة والشركة والمسؤول، مع النشاط والملاحظات والمهام المرتبطة.</p>
-            <figure><img width="1200" height="750" data-shot="d_crm_record" src="/assets/shots2/d_crm_record_ar_light.png" alt="صفقة مفتوحة في دير بمرحلتها وقيمتها وشركتها" data-i18n-alt="work_detail_alt_5_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1920" height="1200" data-app="blocks/crm" src="/assets/app_shots/blocks/crm_ar_light.webp" alt="شركة وصفقة مرتبطة بها مع القيمة والمسؤول" data-i18n-alt="work_detail_alt_5_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_5_1">الشركات والأشخاص في جداول</h4>
             <p data-i18n="work_detail_copy_5_1">أضف أعمدتك، واحفظ طرق العرض، وابحث في السجلات بالعربية أو الإنجليزية.</p>
-            <figure><img width="1200" height="750" data-shot="d_crm_companies" src="/assets/shots2/d_crm_companies_ar_light.png" alt="جدول الشركات في دير بالنطاق والقطاع والمدينة" data-i18n-alt="work_detail_alt_5_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1280" height="800" data-app="home/companies" src="/assets/app_shots/home/companies_ar_light.webp" alt="جدول الشركات مع النطاق والقطاع لكل شركة" data-i18n-alt="work_detail_alt_5_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
       <article class="work-chapter" id="work-people">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_6">فريقك وسجلاته في مكان واحد.</h3><p data-i18n="work_summary_6">أعضاء مساحة العمل هم موظفوك: الإجازات والرواتب والتوظيف في سجلاتهم نفسها.</p></header>
-          <figure class="work-stage work-stage--sunken"><canvas class="work-stage__art" data-deer-art="dot_sphere" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_people" src="/assets/shots2/stage_people_ar_light.png" alt="نظرة عامة على الموارد البشرية في دير" data-i18n-alt="work_main_alt_6" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2400" height="1500" data-app="home/people" src="/assets/app_shots/home/people_ar_light.webp" alt="طلبات الموظفين وتوزيع الفريق على الأقسام ومراحل التوظيف" data-i18n-alt="work_main_alt_6" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_6_0">طلبات الإجازة</h4>
             <p data-i18n="work_detail_copy_6_0">وافق على الطلبات أو ارفضها، مع الرصيد المتبقي وتداخل الإجازات في القسم.</p>
-            <figure><img width="1200" height="750" data-shot="d_people_leave" src="/assets/shots2/d_people_leave_ar_light.png" alt="طلبات إجازة تنتظر الموافقة في دير" data-i18n-alt="work_detail_alt_6_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1280" height="800" data-app="home/time_off" src="/assets/app_shots/home/time_off_ar_light.webp" alt="طلب إجازة مع الرصيد المتبقي وخيارَي الموافقة والرفض" data-i18n-alt="work_detail_alt_6_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_6_1">التوظيف</h4>
             <p data-i18n="work_detail_copy_6_1">تابع الوظائف المفتوحة والمرشحين في كل مرحلة حتى التعيين.</p>
-            <figure><img width="1200" height="750" data-shot="d_people_recruit" src="/assets/shots2/d_people_recruit_ar_light.png" alt="لوحة التوظيف في دير بالوظائف ومراحل المرشحين" data-i18n-alt="work_detail_alt_6_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1920" height="1200" data-app="blocks/hiring" src="/assets/app_shots/blocks/hiring_ar_light.webp" alt="مراحل التوظيف ومواعيد المقابلات" data-i18n-alt="work_detail_alt_6_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
       <article class="work-chapter" id="work-engineering">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_7">طلبات الدمج والإصدارات بجانب المهام.</h3><p data-i18n="work_summary_7">اربط GitHub أو GitLab لترى ما ينتظر مراجعتك، وما نُشر، وما فشل، دون مغادرة دير.</p></header>
-          <figure class="work-stage work-stage--blue"><canvas class="work-stage__art" data-deer-art="dither_waves" data-art-theme="blue" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_engineering" src="/assets/shots2/stage_engineering_ar_light.png" alt="نظرة عامة على الهندسة في دير بطلبات الدمج والإصدارات" data-i18n-alt="work_main_alt_7" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2400" height="1500" data-app="home/engineering" src="/assets/app_shots/home/engineering_ar_light.webp" alt="نظرة عامة على الهندسة في دير بطلبات الدمج والإصدارات" data-i18n-alt="work_main_alt_7" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_7_0">طلبات الدمج</h4>
             <p data-i18n="work_detail_copy_7_0">المراجعة والفحوص والمهمة المرتبطة بكل طلب دمج.</p>
-            <figure><img width="1200" height="750" data-shot="d_eng_pulls" src="/assets/shots2/d_eng_pulls_ar_light.png" alt="طلبات الدمج المفتوحة في دير مع حالة المراجعة" data-i18n-alt="work_detail_alt_7_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="2880" height="1620" data-app="high_class/reviews" src="/assets/app_shots/high_class/reviews_ar_light.webp" alt="طلبات الدمج التي تنتظر المراجعة" data-i18n-alt="work_detail_alt_7_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_7_1">الإصدارات</h4>
             <p data-i18n="work_detail_copy_7_1">البيئات وآخر إصدار في كل منها، والنشر الذي ينتظر موافقة.</p>
-            <figure><img width="1200" height="750" data-shot="d_eng_deploy" src="/assets/shots2/d_eng_deploy_ar_light.png" alt="بيئات النشر في دير وإصدار ينتظر الموافقة" data-i18n-alt="work_detail_alt_7_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1920" height="1200" data-app="blocks/deployments" src="/assets/app_shots/blocks/deployments_ar_light.webp" alt="نشر الإصدار في بيئة الاختبار وانتظار الموافقة في بيئة الإنتاج" data-i18n-alt="work_detail_alt_7_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
       <article class="work-chapter" id="work-agents">
         <div class="work-chapter__main">
           <header><h3 data-i18n="work_title_3">فوّض العمل من داخل محادثاتك.</h3><p data-i18n="work_summary_3">ابدأ محادثة خاصة مع أحد الوكلاء، أو اذكره في القناة ليطّلع الفريق على الطلب.</p></header>
-          <figure class="work-stage work-stage--blue"><canvas class="work-stage__art" data-deer-art="dither_waves" data-art-theme="blue" data-manual data-transparent aria-hidden="true"></canvas><img width="2160" height="1350" data-shot="stage_tasks_ai" src="/assets/shots2/stage_tasks_ai_ar_light.png" alt="قائمة المهام وإلى جانبها لوحة AI جاهزة لاستقبال الطلب" data-i18n-alt="work_main_alt_3" loading="lazy"></figure>
+          <figure class="work-stage"><img class="deer-visual" width="2880" height="1620" data-app="high_class/assistant" src="/assets/app_shots/high_class/assistant_ar_light.webp" alt="مهمة مفتوحة على اللوحة وسؤال إلى AI عن المهام المتأخرة" data-i18n-alt="work_main_alt_3" loading="lazy"></figure>
         </div>
         <div class="work-chapter__details">
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_3_0">اطلب بالعربية أو الإنجليزية</h4>
             <p data-i18n="work_detail_copy_3_0">صِف المطلوب، واذكر الموعد أو المسؤول متى كان ذلك مهمًا.</p>
-            <figure><img width="712" height="216" data-shot="ask" src="/assets/shots2/ask_ar_light.png" alt="طلب مكتوب في حقل AI" data-i18n-alt="work_detail_alt_3_0" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="2880" height="1620" data-app="high_class/create" src="/assets/app_shots/high_class/create_ar_light.webp" alt="طلب إلى AI لإنشاء مهمة والنتيجة" data-i18n-alt="work_detail_alt_3_0" loading="lazy"></figure>
           </div>
           <div class="work-detail">
             <h4 data-i18n="work_detail_title_3_1">تأكّد من نتيجة التفويض</h4>
             <p data-i18n="work_detail_copy_3_1">ارجع إلى السجل لمعرفة ما نُفّذ ومن نفّذه.</p>
-            <figure><img width="1520" height="960" data-shot="audit" src="/assets/shots2/audit_ar_light.png" alt="سجل التدقيق في دير" data-i18n-alt="work_detail_alt_3_1" loading="lazy"></figure>
+            <figure><img class="deer-visual" width="1280" height="800" data-app="home/audit" src="/assets/app_shots/home/audit_ar_light.webp" alt="سجل التدقيق يعرض من نفّذ كل إجراء ونتيجته" data-i18n-alt="work_detail_alt_3_1" loading="lazy"></figure>
           </div>
         </div>
       </article>
@@ -317,7 +320,7 @@
       </header>
       <figure class="ai-scene reveal" aria-labelledby="ai-title">
         <div class="ai-scene__library">
-          <img width="1324" height="900" data-shot="ai_scene_library" src="/assets/shots2/ai_scene_library_ar_light.png" alt="المستندات الأحدث في دير التي يستطيع AI الرجوع إليها" data-i18n-alt="ai_library_alt" loading="lazy">
+          <img class="deer-visual" width="1060" height="720" data-app="home/ai_library" src="/assets/app_shots/home/ai_library_ar_light.webp" alt="المستندات الأحدث في دير التي يستطيع AI الرجوع إليها" data-i18n-alt="ai_library_alt" loading="lazy">
         </div>
         <div class="ai-scene__signals" aria-hidden="true">
           <span class="ai-scene__signal ai-scene__signal--docs"><svg class="i i--lg"><use href="#i-docs"/></svg></span>
@@ -326,10 +329,10 @@
           <span class="ai-scene__signal ai-scene__signal--calendar"><svg class="i i--lg"><use href="#i-calendar"/></svg></span>
         </div>
         <div class="ai-scene__message ai-scene__message--request">
-          <img width="1040" height="104" data-shot="ai_scene_request" src="/assets/shots2/ai_scene_request_ar_light.png" alt="طلب في قناة المنتج لتلخيص ما بقي قبل الإطلاق وإنشاء المهام الناقصة" data-i18n-alt="ai_request_alt" loading="lazy">
+          <img class="deer-visual" width="816" height="220" data-app="home/ai_question" src="/assets/app_shots/home/ai_question_ar_light.webp" alt="طلب في قناة المنتج لتلخيص ما بقي قبل الإطلاق وإنشاء المهام الناقصة" data-i18n-alt="ai_request_alt" loading="lazy">
         </div>
         <div class="ai-scene__message ai-scene__message--response">
-          <img width="1040" height="310" data-shot="ai_scene_response" src="/assets/shots2/ai_scene_response_ar_light.png" alt="ردّ تجريبي من AI يلخّص ما بقي قبل الإطلاق ويذكر المهمة التي أنشأها" data-i18n-alt="ai_response_alt" loading="lazy">
+          <img class="deer-visual" width="816" height="400" data-app="home/ai_answer" src="/assets/app_shots/home/ai_answer_ar_light.webp" alt="ردّ تجريبي من AI يلخّص ما بقي قبل الإطلاق ويذكر المهمة التي أنشأها" data-i18n-alt="ai_response_alt" loading="lazy">
         </div>
       </figure>
       <ul class="ai-feature__details">
@@ -410,7 +413,7 @@
             <a class="bento__go" href="/docs/connect/mcp/" aria-label="دليل MCP" data-i18n-label="bt_mcp_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
           <div class="bento__stage">
-            <div class="shot" style="--w:600px"><img width="1280" height="544" data-shot="bento_mcp" src="/assets/shots2/bento_mcp_ar_light.png" alt="اتصالات MCP في إعدادات دير، ولكل اتصال صلاحياته" data-i18n-alt="bt_mcp_alt" loading="lazy"></div>
+            <div class="shot"><img class="deer-visual" width="1488" height="668" data-app="home/clients" src="/assets/app_shots/home/clients_ar_light.webp" alt="اتصالات MCP في إعدادات دير، ولكل اتصال صلاحياته" data-i18n-alt="bt_mcp_alt" loading="lazy"></div>
           </div>
         </article>
         <article class="bento__card bento__card--wide bento__card--teams">
@@ -419,7 +422,7 @@
             <a class="bento__go" href="/docs/admin/members_and_teams/" aria-label="دليل الأعضاء والمشاريع" data-i18n-label="bt_teams_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
           <div class="bento__stage">
-            <div class="shot shot--fit" style="--w:400px"><img width="840" height="880" data-shot="bento_teams" src="/assets/shots2/bento_teams_ar_light.png" alt="صفحة مشروع في دير برمز المهام والأعضاء والقناة" data-i18n-alt="bt_teams_alt" loading="lazy"></div>
+            <div class="shot"><img class="deer-visual" width="1488" height="668" data-app="home/team" src="/assets/app_shots/home/team_ar_light.webp" alt="صفحة مشروع في دير برمز المهام والأعضاء والقناة" data-i18n-alt="bt_teams_alt" loading="lazy"></div>
           </div>
         </article>
         <article class="bento__card bento__card--palette">
@@ -428,7 +431,7 @@
             <a class="bento__go" href="/docs/resources/keyboard_shortcuts/" aria-label="اختصارات لوحة المفاتيح" data-i18n-label="bt_keys_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
           <div class="bento__stage">
-            <div class="shot" style="--w:490px"><img width="1168" height="936" data-shot="bento_palette" src="/assets/shots2/bento_palette_ar_light.png" alt="لوحة البحث والإجراءات في دير" data-i18n-alt="bt_k_alt" loading="lazy"></div>
+            <div class="shot"><img class="deer-visual" width="1920" height="1200" data-app="blocks/command_search" src="/assets/app_shots/blocks/command_search_ar_light.webp" alt="البحث عن مهمة برقمها في دير" data-i18n-alt="bt_k_alt" loading="lazy"></div>
           </div>
         </article>
         <article class="bento__card bento__card--undo">
@@ -437,7 +440,7 @@
             <a class="bento__go" href="/docs/get_started/navigation/#undo" aria-label="التراجع عن التغييرات" data-i18n-label="bt_undo_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
           <div class="bento__stage">
-            <div class="shot shot--end" style="--w:360px"><img width="501" height="360" data-shot="bento_undo" src="/assets/shots2/bento_undo_ar_light.png" alt="قائمة المهام في دير وأسفلها شريط التراجع بعد حذف مهمة" data-i18n-alt="bt_z_alt" loading="lazy"></div>
+            <div class="shot"><img class="deer-visual" width="1920" height="1200" data-app="blocks/undo" src="/assets/app_shots/blocks/undo_ar_light.webp" alt="التراجع عن حذف مهمة" data-i18n-alt="bt_z_alt" loading="lazy"></div>
           </div>
         </article>
         <article class="bento__card bento__card--rules">
@@ -446,7 +449,7 @@
             <a class="bento__go" href="/docs/admin/roles_and_permissions/" aria-label="الأدوار والصلاحيات" data-i18n-label="bt_rules_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
           <div class="bento__stage">
-            <div class="shot" style="--w:440px"><img width="1400" height="1128" data-shot="bento_rules" src="/assets/shots2/bento_rules_ar_light.png" alt="قواعد الميزات في إعدادات الأدوار والصلاحيات" data-i18n-alt="bt_rules_alt" loading="lazy"></div>
+            <div class="shot"><img class="deer-visual" width="1920" height="1200" data-app="blocks/owner_rules" src="/assets/app_shots/blocks/owner_rules_ar_light.webp" alt="صلاحيات الفريق في إدارة المشكلات والنشر وتجاوز الفحوص" data-i18n-alt="bt_rules_alt" loading="lazy"></div>
           </div>
         </article>
       </div>

@@ -1,103 +1,301 @@
-/* The hybrid architecture page is always black: the page locks the dark theme and these tokens make
-   it a true black. Its layout is the workspace pages' own (workspace_pages.css). */
-
-html[data-theme-lock="dark"] {
-  --bg: #000; --panel: #0b0b0c; --panel-2: #121214; --sunken: #08080a;
-  --ink: #f4f4f5; --ink-2: #d4d4d8; --muted: #8e8e96; --dim: #5f5f66;
-  --line: #1d1d21; --line-2: #2c2c31; --plus: #34343a;
+/* Only loaded on the two architecture routes. Keep the shared navigation and page rails. */
+html[data-theme-lock="dark"] { --brand: #fafafa; --brand-soft: #191919; --line: #202020; }
+[data-theme-lock] [data-theme-toggle] { display: none; }
+[data-product-page="architecture"] .section.product-page { padding-block: 0; }
+.arch {
+  --edge: calc(1px - var(--pad));
+  --space: clamp(64px, 8vw, 106px);
+  --inset: clamp(0px, 6vw - 36px, 48px);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
 }
-html[data-theme-lock="dark"] [data-theme-toggle] { display: none; }
-.lp--dark .lp-frame { box-shadow: none; }
-.lp--dark .lp-crop .lp-img { box-shadow: none; }
-.lp--dark .lp-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 639px) { .lp--dark .lp-list--3 { grid-template-columns: minmax(0, 1fr); } }
+.arch :is(h1,h2,h3,strong) { font-weight: 500; color: var(--ink); }
+[data-density] .product-page .arch h1 { font-size: clamp(34px, 6.5vw, 76px); line-height: 1.03; letter-spacing: -.058em; }
+[data-density] .product-page .arch h2 { font-size: clamp(31px, 4.1vw, 52px); line-height: 1.08; letter-spacing: -.048em; }
+[data-density]:lang(ar) .product-page .arch :is(h1,h2) { line-height: 1.24; letter-spacing: 0; }
+[data-density]:lang(ar) .product-page .arch h1 { font-size: clamp(min(8.55vw, 41px), 6vw, 70px); }
+.arch h3 { font-size: 18px; }
+.arch p { text-wrap: pretty; }
+.arch code, .arch-no, .arch-title:lang(en), .arch-kicker:lang(en), .arch-example:lang(en) { font: 400 12px/1.6 var(--mono); }
+.arch-title:lang(en), .arch-kicker:lang(en), .arch-example:lang(en) { text-transform: uppercase; letter-spacing: .105em; font-size: 11px; }
+.arch-no { color: #919191; }
+@media (min-width: 741px) { .arch-head h2 > .arch-line { display: block; } }
+.arch fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.arch label { cursor: pointer; }
+.arch input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.arch input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.arch canvas { display: block; inline-size: 100%; block-size: 100%; }
+.arch .btn { font-size: 14px; min-block-size: 42px; padding-inline: 19px; }
 
-/* ---- The engineering story (architecture_page.js) ------------------------------------------------
-   Hairlines on black, product-grade panels, one blue: the path every change travels. */
-.arch { --arch-blue: #266DF0; --arch-panel: #0b0b0c; --arch-deep: #050506; }
-.arch code { padding: 3px 8px; border-radius: 6px; background: #111113; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2); font: 400 12px/1.5 "JetBrains Mono", ui-monospace, monospace; white-space: nowrap; }
-
-/* Hero: the Deer mark drawn in characters, behind the words on the far side. */
-.arch-hero { position: relative; isolation: isolate; min-block-size: clamp(420px, 46vw, 600px); align-content: center; }
-.arch-hero__art { position: absolute; z-index: -1; inset-block: -28px 0; inset-inline-end: 0; inline-size: min(46%, 640px); block-size: calc(100% + 28px); mask-image: linear-gradient(to left, #000 50%, transparent); }
-[dir="rtl"] .arch-hero__art { mask-image: linear-gradient(to right, #000 50%, transparent); }
-@media (min-width: 900px) { .arch-hero > :not(.arch-hero__art) { max-inline-size: 54%; } }
-
-/* One path for every change. */
-.arch-loop { margin: 0; padding: clamp(16px, 3vw, 40px); overflow-x: auto; border-radius: 22px; background: var(--arch-deep); box-shadow: inset 0 0 0 1px var(--line); }
-.arch-loop svg { display: block; inline-size: 100%; min-inline-size: 720px; block-size: auto; }
-.arch-node rect { fill: var(--arch-panel); stroke: var(--line-2); stroke-width: 1; }
-.arch-node--core rect { stroke: var(--arch-blue); }
-.arch-node__t { fill: var(--ink); font-size: 22px; font-weight: 500; text-anchor: middle; }
-.arch-node__s { fill: var(--muted); font-size: 15px; text-anchor: middle; }
-.arch-wire { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
-.arch-flow { fill: none; stroke: var(--arch-blue); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 22; animation: arch-flow 1.6s linear infinite; }
-@keyframes arch-flow { to { stroke-dashoffset: -24; } }
-
-.arch-actors, .arch-steps, .arch-rules, .arch-points, .arch-quality, .arch-layers { margin: 0; padding: 0; list-style: none; }
-.arch h3 { color: var(--ink); font-size: 16px; font-weight: 500; }
-.arch li p { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
-:lang(ar) .arch li p { line-height: 1.85; }
-
-.arch-actors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.arch-actors li { display: grid; align-content: start; gap: 8px; padding: 22px; border-radius: 16px; background: var(--arch-panel); box-shadow: inset 0 0 0 1px var(--line); }
-.arch-mark { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 10px; background: var(--ink); color: #000; }
-.arch-mark svg { inline-size: 20px; block-size: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.arch-mark--ai { overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px var(--line-2); }
-.arch-mark--ai img { inline-size: 100%; block-size: 100%; }
-
-/* Inside an action: six fixed steps. */
-.arch-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
-.arch-steps li { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; min-block-size: 220px; padding: 22px; border-radius: 16px; background: var(--arch-panel); box-shadow: inset 0 0 0 1px var(--line); }
-.arch-steps__n { color: var(--dim); font: 400 13px/1 "JetBrains Mono", ui-monospace, monospace; text-align: start; }
-:lang(ar) .arch-steps__n { text-align: end; }
-.arch-steps code { justify-self: start; margin-block-start: 8px; }
-
-.arch-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
-.arch-rules li, .arch-points li { display: grid; gap: 4px; padding-block: 18px 20px; border-block-start: 1px solid var(--line); }
-.arch-points { display: grid; margin-block-start: 8px; }
-
-/* AI runtime: an illustrative run over drifting art. */
-.arch-runtime { align-items: center; }
-.arch-run { position: relative; isolation: isolate; display: grid; place-items: center; margin: 0; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px); overflow: hidden; border-radius: 22px; background: var(--arch-deep); box-shadow: inset 0 0 0 1px var(--line); }
-.arch-run__art { position: absolute; z-index: -1; inset: 0; inline-size: 100%; block-size: 100%; opacity: .28; mask-image: radial-gradient(80% 80% at 50% 50%, transparent 30%, #000); }
-.arch-run__card { display: grid; gap: 14px; inline-size: min(100%, 520px); padding: 18px; border-radius: 16px; background: rgb(11 11 12 / .94); box-shadow: inset 0 0 0 1px var(--line-2), 0 30px 80px -30px #000; }
-.arch-run__card header { display: flex; align-items: center; gap: 12px; }
-.arch-run__card header div { display: grid; flex: 1; gap: 2px; min-inline-size: 0; }
-.arch-run__card header b { color: var(--ink); font-size: 14.5px; font-weight: 500; }
-.arch-run__card header small { color: var(--muted); font-size: 13px; }
-.arch-run__card header em { padding: 1px 8px; border-radius: 999px; color: var(--muted); font-size: 11.5px; font-style: normal; box-shadow: inset 0 0 0 1px var(--line-2); }
-.arch-run__card ol { display: grid; margin: 0; padding: 0; list-style: none; }
-.arch-run__card li { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 10px; padding-block: 11px; border-block-start: 1px solid var(--line); }
-.arch-run__card li > span { color: var(--dim); font: 400 12px/1 "JetBrains Mono", ui-monospace, monospace; }
-.arch-run__card li small { color: var(--muted); font-size: 12.5px; }
-.arch-run__card li b { color: var(--muted); font-size: 12.5px; font-weight: 500; }
-.arch-run__card li.is-wait b { color: #fbbf24; }
-.arch-run__card footer { padding-block-start: 12px; border-block-start: 1px solid var(--line); }
-
-/* Engineering checked before every merge. */
-.arch-quality { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.arch-quality li { display: grid; align-content: start; gap: 8px; padding: 22px; border-radius: 16px; background: var(--arch-panel); box-shadow: inset 0 0 0 1px var(--line); }
-.arch-quality .i { inline-size: 22px; block-size: 22px; margin-block-end: 6px; color: var(--ink); }
-
-/* Layers with clear boundaries: a stack, each row one job. */
-.arch-layers { display: grid; gap: 8px; }
-.arch-layers li { display: grid; grid-template-columns: minmax(140px, 1.2fr) minmax(0, 3fr) auto; align-items: center; gap: 24px; padding: 18px 22px; border-radius: 14px; background: var(--arch-panel); box-shadow: inset 0 0 0 1px var(--line); }
-.arch-layers li:last-child { box-shadow: inset 0 0 0 1px var(--arch-blue); }
-.arch-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.arch-region { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14.5px; }
-.arch-region .i { flex: none; inline-size: 18px; block-size: 18px; color: var(--ink); }
-
-@media (prefers-reduced-motion: reduce) { .arch-flow { animation: none; } }
-@media (max-width: 1023px) {
-  .arch-quality { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .arch-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The cover. Stationary registration marks and a slow current on either side of the letter. */
+.arch-hero { text-align: center; padding-block-end: clamp(52px, 5vw, 76px); }
+.arch-field {
+  margin-inline: var(--edge);
+  block-size: clamp(232px, min(30vw, 38svh), 370px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
 }
-@media (max-width: 639px) {
-  .arch-actors, .arch-steps, .arch-rules, .arch-quality { grid-template-columns: minmax(0, 1fr); }
-  .arch-steps li { min-block-size: 0; }
-  .arch-layers li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .arch-chips { justify-content: flex-start; }
-  .arch-hero { min-block-size: 0; }
-  .arch-hero__art, [dir="rtl"] .arch-hero__art { position: relative; z-index: 0; inset: auto; inline-size: 100%; block-size: 220px; margin-block-end: 8px; mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+.arch-field::before, .arch-field > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.arch-field::before {
+  content: ""; background: url(/assets/patterns/dark/grid_major.svg) center;
+  mask-image: radial-gradient(ellipse at center, #000 8%, transparent 72%);
+}
+.arch-orbit {
+  position: relative;
+  height: 84%;
+  height: round(down, 84%, 2px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#090909 12%, #000 49%, transparent 70%);
+}
+.arch-orbit::before, .arch-orbit::after {
+  content: ""; position: absolute; inset: 3%; border: 1px dashed #393939; border-radius: 50%;
+}
+.arch-orbit::after { inset: -5%; border: 1px solid #1b1b1b; }
+.arch-orbit canvas { position: absolute; inset: 0; mask-image: radial-gradient(circle, #000 53%, transparent 70%); }
+.arch-pulse { stroke: white; stroke-dasharray: 24 976; stroke-dashoffset: -380; stroke-width: 1.35; }
+@media (prefers-reduced-motion: no-preference) {
+  .arch-pulse { animation: arch-current 6s linear infinite; }
+  @keyframes arch-current { to { stroke-dashoffset: -1380; } }
+}
+.arch-title { display: flex; align-items: center; justify-content: center; gap: 13px; margin-block: 12px 20px; color: #c1c1c1; font-size: 14px; }
+.arch-title::before,.arch-title::after { content: ""; width: 38px; height: 10px; background: url(/assets/patterns/dark/diagonal_bands.svg) center; }
+.arch h1 > span { display: block; background: linear-gradient(#eee,#858585); background-clip: text; color: transparent; }
+.arch-intro { margin: 22px auto 26px; max-inline-size: 560px; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.55; text-wrap: balance; }
+.arch-actions .i { transform: rotate(90deg); }
+.arch-index { display: grid; grid-template-columns: repeat(4,1fr); margin-inline: var(--edge); border-block: 1px solid var(--line); }
+.arch-index a {
+  display: flex; gap: 14px; align-items: center; padding: 22px var(--pad); font-size: 14px;
+  color: var(--ink-2); text-decoration: none; transition: background .2s;
+}
+.arch-index a + a { border-inline-start: 1px solid var(--line); }
+.arch-index .i { margin-inline-start: auto; color: #787878; transform: rotate(45deg); }
+.arch-index:dir(rtl) .i { transform: rotate(135deg); }
+.arch-index a:is(:hover,:focus-visible) { background: var(--panel-2); color: white; }
+
+/* Sections open on a measured seam, with no panels around the illustrations. */
+.arch-chapter { position: relative; padding: var(--space) var(--inset); }
+.arch-chapter + .arch-chapter::before {
+  content: ""; position: absolute; inset-inline: var(--edge); inset-block-start: -13px;
+  height: 14px; background: url(/assets/patterns/dark/ticks.svg) center bottom repeat-x; opacity: .6;
+}
+.arch-kicker { display: flex; align-items: center; gap: 14px; margin-block-end: 22px; color: #c2c2c2; font-size: 14px; }
+.arch-kicker .arch-no { display: flex; align-items: center; gap: 14px; }
+.arch-kicker:dir(rtl) .arch-no { flex-direction: row-reverse; }
+.arch-kicker .arch-no::after { content: ""; width: 44px; height: 1px; background: var(--line-2); }
+.arch-head, .arch-split, .arch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+.arch-head { margin-block-end: 52px; }
+.arch-prose p + p { margin-block-start: 1em; }
+.arch-fold { border-block: 1px solid var(--line); font-size: 14px; }
+.arch-fold summary, .arch-pair a { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding-block: 19px; color: var(--ink-2); }
+.arch-fold summary::-webkit-details-marker { display: none; }
+.arch-fold summary:hover, .arch-pair a:hover { color: white; }
+.arch-fold[open] summary .i { transform: rotate(45deg) scale(.7); }
+.arch-list, .arch-checks { display: grid; gap: 22px; padding-block: 10px 32px; }
+.arch-list h3, .arch-checks h3, .arch-steps h3 { font-size: 15px; margin-block-end: 3px; }
+.arch-checks { grid-template-columns: 1fr 1fr; column-gap: 44px; }
+.arch-checks li { position: relative; padding-inline-start: 28px; }
+.arch-checks .i { position: absolute; inset-inline-start: 0; top: 4px; }
+
+/* The action diagram is a local example. Radio controls also work with keyboard navigation. */
+.arch-trace {
+  position: relative; isolation: isolate; padding-block: 6px 30px;
+}
+.arch-trace::before {
+  position: absolute; content: ""; inset: -16px 0 0; z-index: -1;
+  background: url(/assets/patterns/dark/dots.svg) center;
+  mask-image: radial-gradient(ellipse 42% 40% at 50% 48%, #000, transparent);
+}
+.arch-trace .arch-options { display: flex; width: fit-content; margin-inline: auto; padding: 3px; border: 1px solid var(--line-2); border-radius: 30px; background: var(--panel); }
+.arch-options label span, .arch-origins label span {
+  display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px;
+  padding: 7px 18px; border-radius: 40px; transition: background .2s, color .2s;
+}
+.arch-options label:hover span, .arch-origins label:hover span { color: #fff; }
+.arch-options :checked + span { color: #111; background: #eee; }
+.arch-path { display: grid; grid-template-columns: 16% 26% 16% 13% 29%; align-items: center; margin-block: 42px; }
+.arch-origins { display: grid; gap: 12px; }
+.arch-origins label span { border-radius: 12px; border: 1px solid #242424; background: #080808; block-size: 52px; }
+.arch-origins :checked + span { border-color: #777; color: white; background: #191919; }
+.arch-origins svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.arch-origins img { filter: invert(1); }
+.arch-wires { width: 100%; height: 180px; stroke: #303030; }
+.arch-path:dir(rtl) .arch-wires { transform: scaleX(-1); }
+.arch-wires .arch-pulse { animation-duration: 3s; stroke-dasharray: 55 945; }
+.arch-trace:has([value=person]:checked) .arch-wires .from-person,
+.arch-trace:has([value=ai]:checked) .arch-wires .from-ai,
+.arch-trace:has([value=mcp]:checked) .arch-wires .from-mcp { stroke: #aaa; }
+.arch-mobile-lines { display: none; }
+.arch-core { text-align: center; position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 0, #232323, #080808 72%); border: 1px solid #4a4a4a; color: white; }
+.arch-core::before { content: ""; position: absolute; inset: -9px; border: 1px dashed #555; border-radius: 50%; }
+.arch-link { height: 1px; background: linear-gradient(90deg, #949494, #444); }
+.arch-outcome { padding-inline-start: 24px; font-size: 14px; }
+.arch-outcome strong { font-size: 17px; display: flex; align-items: center; gap: 8px; margin-block-end: 6px; }
+.arch-context { text-align: center; min-block-size: 3.2em; font-size: 14px; }
+.arch-trace:not(:has([value=create]:checked)) .on-create,
+.arch-trace:has([value=create]:checked) :is(.on-delete,.on-confirm),
+.arch-trace:has([value=person]:checked) .arch-outcome .on-delete,
+.arch-trace:not(:has([value=person]:checked)) :is(.on-confirm, .arch-context .from-person, .from-person .arch-pulse),
+.arch-trace:not(:has([value=ai]:checked)) :is(.arch-context .from-ai, .from-ai .arch-pulse),
+.arch-trace:not(:has([value=mcp]:checked)) :is(.arch-context .from-mcp, .from-mcp .arch-pulse) { display: none; }
+.arch-steps li { display: grid; grid-template-columns: 28px 100px 1fr 248px; gap: 12px; padding-block: 18px; border-block-start: 1px solid var(--line); }
+.arch-steps code { justify-self: end; color: #bebebe; }
+
+
+/* The fingerprint sits over the same cipher that appears in Deer's security artwork. */
+.arch-split p:not(.arch-kicker), .arch-pair p { margin-block-start: 20px; }
+.arch-print { position: relative; display: grid; place-items: center; }
+.arch-print::before {
+  content: ""; position: absolute; inset: -10%;
+  background: url(/assets/patterns/dark/cipher.svg) center;
+  mask-image: radial-gradient(ellipse, transparent 24%, #000 50%, transparent 72%);
+}
+.arch-print svg { width: 74%; max-width: 310px; transform: rotate(18deg); color: #fafafa; mask-image: linear-gradient(black 72%, transparent); }
+.arch-table { inline-size: 100%; font-size: 15px; margin-block: 48px 16px; border-collapse: collapse; }
+.arch-table :is(th,td) { padding: 18px 0; text-align: start; border-block-end: 1px solid var(--line); font-weight: 400; }
+.arch-table thead th { font-size: 13px; }
+.arch-table th:first-child { width: 44%; }
+.arch-table th:nth-child(2) { width: 24%; }
+.arch-table tbody { color: var(--ink-2); }
+.arch-table small { display: block; color: var(--muted); font-size: 13px; }
+.arch-table .i { margin-inline-end: 8px; vertical-align: -.17em; }
+.arch-note, .arch-region { font-size: 14px; margin-block-end: 36px; }
+
+/* A written example and its audit trail. */
+.arch-run {
+  position: relative; display: grid; align-items: center; grid-template-columns: 39% 37%; justify-content: space-between;
+  margin-inline: calc(-1 * var(--inset)); padding: 64px var(--inset);
+  border-block: 1px solid var(--line); isolation: isolate; background: #060606;
+}
+.arch-run canvas {
+  position: absolute; inset-inline-start: 32%; width: 36%; z-index: -1; opacity: .5;
+  mask-image: radial-gradient(ellipse 32% 49%, #000, transparent);
+}
+.arch-run blockquote { font-size: clamp(21px, 2.25vw, 28px); line-height: 1.45; color: var(--ink); margin-block-start: 15px; text-wrap: balance; }
+.arch-example { font-size: 14px; }
+.arch-run li { position: relative; display: grid; grid-template-columns: 1fr auto; padding-inline-start: 32px; font-size: 13px; }
+.arch-run li + li { padding-block-start: 26px; }
+.arch-run li + li::before { position: absolute; content: ""; height: calc(100% - 3px); inset-inline-start: 7px; bottom: calc(100% - 23px); border-inline-start: 1px dashed #535353; }
+.arch-run code { justify-self: start; color: #fafafa; font-size: 15px; }
+.arch-run strong { color: var(--muted); font-weight: 400; grid-column: 1/-1; }
+.arch-run .i { position: absolute; inset-inline-start: 0; top: 4px; }
+.arch-run li + li .i { top: 30px; }
+.arch-run .is-wait strong { color: #fff; }
+.arch-pair { align-items: start; padding-block-start: 56px; }
+.arch-pair h3 { font-size: 24px; }
+.arch-pair p { margin-block: 10px 24px; }
+.arch-pair a { border-block: 1px solid var(--line); text-decoration: none; font-size: 14px; }
+.arch-pair:dir(rtl) a .i { transform: scaleX(-1); }
+
+/* Exploded 2:1 stack. Each radio owns both its directory row and its physical plane. */
+.arch .arch-stack {
+  position: relative; padding-block: 22px 0; margin-block: 40px; padding-inline-start: 49%; isolation: isolate;
+  --pitch: 49px;
+}
+.arch-stack::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: -6%; width: 56%;
+  background: url(/assets/patterns/dark/isometric.svg) center;
+  mask-image: radial-gradient(ellipse, #000 28%, transparent 70%);
+}
+.arch-layer {
+  display: flex; align-items: center; gap: 20px; min-height: var(--pitch);
+  border-block-start: 1px solid var(--line); padding-inline: 8px;
+}
+.arch-layer strong { color: #bbb; }
+.arch-layer span:last-child { display: flex; gap: 10px; margin-inline-start: auto; }
+.arch-layer code { font-size: 11px; }
+.arch-detail { display: none; }
+.arch-stack input:checked ~ .arch-detail {
+  position: absolute; display: block; inset-inline-start: 49%; inset-block-start: calc(22px + 6 * var(--pitch));
+  padding: 20px 8px 0; border-block-start: 1px solid var(--line); font-size: 14px;
+}
+.arch-stack label:hover strong, .arch-stack :checked + span :is(strong,.arch-no,code) { color: white; }
+.arch-stack :checked + span { background: linear-gradient(90deg,#191919,transparent); }
+.arch-stack:dir(rtl) :checked + span { background: linear-gradient(270deg,#191919,transparent); }
+.arch-stack::after { content: ""; display: block; height: 110px; }
+.arch-plane {
+  position: absolute; inset-inline-start: 10%; top: calc(-24px + var(--plane) * var(--pitch)); width: 23%; aspect-ratio: 1;
+  transform: scaleY(.5) rotate(45deg); background: #090909 url(/assets/patterns/dark/dots.svg);
+  border: 1.5px solid #5a5a5a; border-radius: 12px;
+  box-shadow: 6px 6px #111,7px 7px #454545;
+  transition: background-color .25s, transform .3s var(--ease);
+  z-index: calc(6 - var(--plane));
+}
+.arch-plane::before { content: ""; position: absolute; inset: 10px; border-radius: 6px; border: 1px dashed #454545; }
+.arch-stack label:hover .arch-plane { border-color: #eee; }
+.arch-stack :checked ~ .arch-plane { background: #e1e1e1 url(/assets/patterns/light/dots.svg); border-color: white; box-shadow: 6px 6px #999, 7px 7px white; transform: translateY(-6px) scaleY(.5) rotate(45deg); }
+.arch-region { display: flex; align-items: baseline; gap: 12px; }
+.arch-region .i { align-self: flex-start; margin-block-start: 3px; }
+.arch-end { text-align: center; position: relative; isolation: isolate; border-block-start: 1px solid var(--line); padding: var(--space) var(--pad) calc(var(--space) + 140px); margin-inline: var(--edge); }
+.arch-end h2 { max-width: 640px; margin: 0 auto 30px; }
+.arch-end canvas { position: absolute; inset: auto 0 0; height: 220px; z-index: -1; opacity: .65; mask-image: linear-gradient(transparent, #000); }
+
+@media (max-width: 960px) {
+  .arch-index a { padding-inline: 16px; gap: 8px; }
+  .arch-path { grid-template-columns: 20% 21% 18% 9% 32%; }
+  .arch-steps li { grid-template-columns: 26px 90px 1fr; }
+  .arch-steps code { grid-column: 3; justify-self: start; }
+  .arch-layer { gap: 10px; font-size: 14px; }
+  .arch-origins label span { padding-inline: 6px; }
+  .arch .arch-stack { padding-inline-start: 42%; }
+  .arch-stack input:checked ~ .arch-detail { inset-inline-start: 42%; }
+  .arch-plane { inset-inline-start: 8%; top: calc(8px + var(--plane) * var(--pitch)); }
+}
+@media (max-width: 740px) {
+  .arch { font-size: 15px; }
+  .arch-field { overflow: clip; }
+  .arch-field > svg { width: 147%; left: -23.5%; right: auto; }
+  [data-density] .product-page .arch h1 { font-size: clamp(33px, 10vw, 54px); }
+  .arch-orbit { height: auto; width: min(43vw,190px); }
+  .arch-index { grid-template-columns: 1fr 1fr; }
+  .arch-index a { padding-block: 16px; font-size: 13px; }
+  .arch-index a:nth-child(odd) { border-inline-start: 0; }
+  .arch-index a:nth-child(n+3) { border-block-start: 1px solid var(--line); }
+  .arch-head, .arch-split, .arch-pair, .arch-run, .arch-checks { grid-template-columns: 1fr; gap: 20px; }
+  .arch-head { margin-block-end: 28px; }
+  .arch-path { margin-block: 24px 10px; grid-template-columns: minmax(0,1fr); justify-items: center; }
+  .arch-origins { width: 100%; grid-template-columns: repeat(3,1fr); gap: 6px; }
+  .arch-origins label span { font-size: 13px; padding: 6px 0; gap: 5px; height: 44px; }
+  .arch-options label span { padding-inline: 13px; }
+  .arch-steps code { overflow-wrap: anywhere; }
+  .arch-wires { height: 58px; }
+  .arch-wires path { vector-effect: non-scaling-stroke; }
+  .arch-mobile-lines { display: block; }
+  .arch-desktop-lines { display: none; }
+  .arch-link { width: 1px; height: 38px; background: #666; }
+  .arch-core { width: 120px; }
+  .arch-outcome { padding: 12px 0 0; min-height: 6.5em; text-align: center; }
+  .arch-outcome strong { justify-content: center; }
+  .arch-context { min-height: 4.8em; }
+  .arch-steps li { grid-template-columns: 24px 1fr; }
+  .arch-steps :is(code,p) { grid-column: 2; }
+  .arch-print svg { width: 200px; }
+  .arch-print::before { inset: 0 -5%; }
+  .arch-table { margin-block-start: 22px; table-layout: fixed; font-size: 13px; }
+  .arch-table :is(th,td) { padding-block: 12px; padding-inline-end: 6px; }
+  .arch-table th:first-child { width: 35%; }
+  .arch-table th:nth-child(2) { width: 27%; }
+  .arch-table small { font-size: 12px; }
+  .arch-run { gap: 10px; padding: 32px 16px; }
+  .arch-run canvas { position: static; width: 100%; height: 100px; mask-image: radial-gradient(ellipse 50% 50%, #000, transparent); }
+  .arch-pair { gap: 38px; }
+  .arch .arch-stack { --pitch: 36px; padding: 300px 0 0; margin-block: 16px; }
+  .arch-stack::before { height: 300px; width: 100%; inset-inline: 0; }
+  .arch-plane { width: 145px; inset-inline-start: calc(50% - 72px); top: calc(-12px + var(--plane) * var(--pitch)); }
+  .arch-stack input:checked ~ .arch-detail { inset: auto 0 0; height: 102px; }
+  .arch-layer { min-height: 48px; padding-inline: 2px; font-size: 14px; }
+  .arch-layer span:last-child { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .arch-layer code { font-size: 10px; }
+  .arch-layer strong { flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-plane { transition: none; }
+  #bundle .arch-pulse { display: none; }
+}
+@media (forced-colors: active) {
+  .arch h1 > span { color: CanvasText; }
+  .arch input:checked + span { outline: 1px solid Highlight; }
 }

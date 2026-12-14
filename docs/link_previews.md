@@ -7,7 +7,8 @@ Every page has its own 1200 x 630 card in Arabic and English, shown when a deera
 | Page | Card |
 | --- | --- |
 | Home | The brand card, `public/og_ar.png` and `public/og_en.png`, generated in Moeen-System/App with `pnpm preview_cards`. Copy both files here after regenerating them. |
-| Product, AI and blog pages | The page's headline and lead beside its own dark screenshot, cropped from the interface's start edge. |
+| Product and AI pages | The headline and lead beside the complete dark artwork selected in `site_content.js`. Mac and Integrations use the matching blocks from the visual library. |
+| Blog articles | The article headline and lead beside its screenshot. |
 | Pricing | The Free, Plus and Pro plans with their seat prices, from `plans` in `product_content.js`. |
 | Roadmap | The upcoming modules, marked Coming soon. |
 | Changelog | The three latest releases from the App changelog feed. |

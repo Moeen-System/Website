@@ -1,0 +1,163 @@
+/* Export the composition on alpha so page patterns and gutters stay continuous. */
+html, body { background: transparent !important; }
+/* Leave the live app sized so its resize observers stay idle while rendering. */
+body > :not(#home-art) { opacity: 0 !important; pointer-events: none !important; }
+/* Only the demo controls carry color. Shadows follow every layer's own angle. */
+#home-art {
+  --paper: #fff;
+  --backdrop: #fdfdfd;
+  --rim: rgb(0 0 0 / .085);
+  --lift: 0 16px 40px -12px #0002, 0 3px 7px #00000006;
+  --origin: left;
+  --drift: to right;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--foreground);
+}
+.dark #home-art {
+  --paper: #1a1a1a;
+  --backdrop: #0a0a0a;
+  --rim: rgb(255 255 255 / .09);
+  --lift: 0 23px 50px -13px #000b, 0 5px 10px #0003;
+}
+#home-art:dir(rtl) { --origin: right; --drift: to left; }
+#home-art * { animation: none !important; transition: none !important; }
+#home-art .plate {
+  position: absolute;
+  transform-origin: var(--origin) top;
+}
+#home-art .paper {
+  background: var(--paper);
+  outline: 1px solid var(--rim);
+  outline-offset: -1px;
+  border-radius: 15px;
+  padding: 16px;
+  box-shadow: var(--lift);
+}
+#home-art .soft {
+  mask-image: linear-gradient(black 44%, transparent 99%);
+}
+#home-art .deep {
+  mask-image: linear-gradient(black 40%, transparent 96%), linear-gradient(var(--drift), black 68%, transparent 99%);
+  mask-composite: intersect;
+}
+#home-art .scene {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 8%, black 85%, transparent 100%),
+    linear-gradient(var(--drift), transparent, black 7%, black 92%, transparent);
+  mask-composite: intersect;
+}
+#home-art .workspace {
+  display: flex;
+  height: 790px;
+  gap: 8px;
+}
+#home-art .sidebar { padding: 4px; margin-top: 23px; width: 224px; flex: none; }
+#home-art .board { flex: 1; min-width: 0; padding: 0; overflow: hidden; }
+#home-art .board [data-page-content] { --ground: transparent; }
+#home-art .board article { background: var(--paper); border-color: var(--rim); box-shadow: 0 4px 8px #00000005; }
+.dark #home-art .board { background: #111; }
+.dark #home-art .sidebar { background: linear-gradient(125deg,#242424,#141414 66%); }
+.dark #home-art .board article { background: linear-gradient(145deg,#202020,#191919); }
+#home-art .question {
+  background: var(--paper);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 12px 17px;
+}
+#home-art .answer { padding: 19px; }
+#home-art .flexline { display: flex; align-items: center; gap: 12px; }
+#home-art .column { display: flex; flex-direction: column; gap: 12px; }
+#home-art .conversation [data-message-id] { padding-block: 9px; }
+#home-art [data-message-id] > .absolute { display: none; }
+#home-art .title, #home-art h1 { font-weight: 550; font-size: 18px; line-height: 1.45; }
+#home-art .table-card table { width: 100%; min-width: 0; table-layout: auto; border-spacing: 0; }
+#home-art .table-card :is(td,th) {
+  background: transparent;
+  position: static;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding: 8px;
+}
+#home-art .table-card tbody tr:last-child td { border: 0; }
+#home-art .table-card :is(.truncate, td) { white-space: normal; text-overflow: unset; overflow: visible; }
+#home-art .project dl > div { min-height: 32px; }
+#home-art .project dl > div > dt { width: 108px; }
+#home-art .deals { display: flex; gap: 12px; align-items: flex-start; }
+#home-art .deals article { background: var(--paper); border-color: var(--rim); box-shadow: none; }
+#home-art .team h1 { flex: none; }
+#home-art .editor { mask-image: radial-gradient(ellipse 71% 72%, black 67%, transparent 100%); }
+#home-art .workspace::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 52% 58%, var(--backdrop), transparent 60%);
+  opacity: .82;
+}
+#home-art .flat { height: 100%; padding: 16px 20px; display: grid; align-content: center; }
+#home-art .document { height: 100%; padding: 12px; mask-image: linear-gradient(black 32%, transparent 75%); }
+#home-art .document nav { margin-bottom: 14px; }
+#home-art .document td { padding-block: 10px; }
+#home-art .invite { margin-inline-start: auto; }
+#home-art .tall > * { margin-block-end: 18px; }
+#home-art .mail [role="group"] { margin-top: 16px; }
+#home-art .project h1 { flex: none; }
+#home-art .writing { padding: 23px; }
+#home-art .writing textarea { width: 100%; resize: none; font-size: 22px; line-height: 1.4; }
+#home-art .writing header > button, #home-art .flat footer { display: none; }
+#home-art .flat [data-message-id] { margin-block: 0; padding-block: 0; }
+#home-art .flat > div { width: 100%; }
+#home-art .paper .bg-background, #home-art .paper thead, #home-art .table-card thead { background-color: transparent; }
+#home-art .table-card .sticky { position: static; }
+#home-art .tall .truncate { overflow: visible; white-space: normal; }
+
+#home-art[data-name="hero_compact"] .workspace { height: 430px; }
+#home-art[data-name="hero_compact"] .workspace::after {
+  background: linear-gradient(transparent 7%, var(--backdrop) 56%);
+}
+#home-art[data-name="hero_compact"] .answer { padding: 10px 14px; }
+#home-art[data-name="hero_compact"] .answer article > .grid { margin-top: 4px; }
+#home-art[data-name="hero_compact"] .answer header { height: 23px; }
+
+/* Workspace pages. Keep the controls from the app, without its viewport or scrollbars. */
+#home-art .task-list :is([data-page-toolbar], .sticky),
+#home-art .agenda [data-page-toolbar] { background-color: transparent; }
+#home-art .task-list .sticky { position: static; }
+#home-art .task-list [class*="@container/task-list"] { overflow: visible; }
+#home-art .task-fields { display: grid; gap: 18px; }
+#home-art .activity section { margin-top: 0; }
+#home-art .large :is(td, th) { padding-block: 12px; }
+#home-art .approval > article { display: grid; gap: 4px; }
+#home-art .slim { padding: 5px; }
+#home-art .folders .library-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+#home-art .file-stack article { position: absolute; inset: 0 auto auto 0; width: 100%; background: var(--paper); box-shadow: var(--lift); }
+#home-art .file-stack article:nth-child(1) { transform: rotate(11deg) translate(23px, -24px); }
+#home-art .file-stack article:nth-child(2) { transform: rotate(4deg) translate(10px, -11px); }
+#home-art .file-stack article:last-child { transform: rotate(-5deg); }
+#home-art:dir(rtl) .file-stack { transform-origin: right top; }
+#home-art .requests section > .grid,
+#home-art .endpoint > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+#home-art .endpoint pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#home-art .deal-record aside { border: 0; background-color: transparent; }
+#home-art .dialog { display: grid; gap: 14px; }
+#home-art .letter h1 { font-size: 21px; }
+#home-art .letter > article { margin-block: 16px; }
+#home-art .letter > article > div { overflow-wrap: anywhere; }
+#home-art .month .grid-cols-7 > div { min-width: 0; }
+#home-art .month .truncate { white-space: normal; }
+#home-art[data-name="arch_audit"] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#home-art .column > h1 { flex: none; }
+#home-art .letter > article { padding-block: 0; }
+#home-art .letter > article > div > .flex { line-height: 1.55; }
+#home-art .approval article { gap: 0; }
+#home-art .approval dd { white-space: normal; }
+#home-art .month .grid-cols-7 > div { min-height: 92px; }
+#home-art[data-name="storage_list"] input { display: none; }
+#home-art[data-name="storage_list"] th, #home-art[data-name="storage_list"] td { white-space: nowrap; }

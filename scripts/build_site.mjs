@@ -57,7 +57,7 @@ function englishLanding(html) {
     .replace(/<[a-z0-9]+\b[^>]*\sdata-i18n-label="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/aria-label="([^"]*)"/, (attribute, text) => `aria-label="${swap(key, text)}"`))
     .replace(/<img\b[^>]*\sdata-i18n-alt="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/\salt="([^"]*)"/, (attribute, text) => ` alt="${swap(key, text)}"`))
     .replace(/<img\b[^>]*\sdata-shot="[^"]+"[^>]*>/g, tag => (/\sdata-locale=/.test(tag) ? tag : tag.replace(/(src="\/assets\/shots2\/[^"]*?)_ar_/, '$1_en_')))
-    .replace(/<img\b[^>]*\sdata-app="[^"]+"[^>]*>/g, tag => tag.replace(/(src="\/assets\/app_shots\/[^"]*?)_ar_/, '$1_en_'));
+    .replace(/<(?:img|source)\b[^>]*\sdata-app="[^"]+"[^>]*>/g, tag => tag.replace(/(src(?:set)?="\/assets\/app_shots\/[^"]*?)_ar_/, '$1_en_'));
   // Text that could not be swapped (nested markup) would stay Arabic on the English page.
   const left = [...html.matchAll(/\sdata-i18n="([^"]+)"[^>]*>[^<]*<(?!\/)/g)].map(match => match[1]).filter(key => EN[key] !== undefined);
   if (left.length) throw Error(`English landing text inside nested markup: ${left.join(', ')}`);

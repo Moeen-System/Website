@@ -10,24 +10,29 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 
 // Capture sizes in CSS pixels (the files are twice this).
 const SIZES = {
-  tasks_list: [1440, 900], tasks_board: [1192, 900], tasks_calendar: [1192, 900], tasks_detail: [376, 900],
-  chat_channel: [1440, 900], chat_ai: [1192, 330], chat_dm: [1192, 900],
-  team_summary: [1440, 900], team_tasks: [1192, 900], teams_list: [1192, 300],
-  storage_explorer: [1440, 900], storage_list: [1192, 900],
-  meetings_upcoming: [1440, 900], meetings_new: [512, 788],
-  mail_read: [1440, 900], mail_totask: [512, 438],
-  meetings_booking: [1192, 900],
-  crm_board: [1440, 900], crm_record: [1192, 900], crm_companies: [1192, 900],
-  people_overview: [1440, 900], people_leave: [1192, 900], people_payroll: [1192, 900], people_recruit: [1192, 900],
-  eng_overview: [1440, 900], eng_pulls: [1192, 900], eng_deploy: [1192, 900], eng_issues: [1192, 900],
-  docs_recent: [1440, 900], docs_page: [1192, 900],
-  arch_approval: [376, 600], arch_mcp: [1192, 290], arch_audit: [1192, 900], arch_inbox: [1192, 500],
+  'high_class/board': [1440, 810], 'high_class/hiring': [1440, 810],
+  'high_class/environments': [1440, 810], 'high_class/repositories': [1440, 810],
+  'blocks/booking': [960, 600], 'blocks/issue_to_review': [1440, 810],
+  'blocks/doc_folders': [960, 600], 'product_views/layer_issue': [1200, 675],
+  'home/ai_question': [408, 110], 'home/ai_answer': [408, 200], 'home/audit': [640, 400],
+  'home/conversation': [1200, 750],
+  'products/tasks_list': [1200, 750], 'products/tasks_calendar': [960, 600], 'products/tasks_detail': [960, 600],
+  'products/chat_channel': [1200, 750], 'products/chat_ai': [1000, 440], 'products/chat_dm': [960, 600],
+  'products/team_summary': [1200, 750], 'products/team_tasks': [960, 600], 'products/teams_list': [1000, 440],
+  'products/storage_explorer': [1200, 750], 'products/storage_list': [1000, 440],
+  'products/meetings_upcoming': [1200, 750], 'products/meetings_new': [960, 600],
+  'products/mail_read': [1200, 750], 'products/mail_totask': [960, 600],
+  'products/crm_board': [1200, 750], 'products/crm_record': [960, 600], 'products/crm_companies': [1000, 440],
+  'products/people_overview': [1200, 750], 'products/people_leave': [960, 600], 'products/people_payroll': [960, 600],
+  'products/eng_overview': [1200, 750], 'products/docs_recent': [1200, 750],
+  'products/arch_approval': [960, 600], 'products/arch_mcp': [1000, 440], 'products/arch_audit': [1000, 440],
+  'products/skills': [1000, 440], 'products/plan': [960, 600], 'products/library': [1000, 440],
 };
 
 /** A capture of the demo workspace. It swaps with the page's language and theme (product_pages.js). */
-export function capture(name, alt, locale, theme = 'light', eager = false) {
+export function capture(name, alt, locale, theme = 'light', eager = false, cls = 'lp-img') {
   const [width, height] = SIZES[name];
-  return `<img class="lp-img" data-app="${name}" src="/assets/app_shots/${name}_${locale}_${theme}.webp" width="${width}" height="${height}" style="--w:${width}px" alt="${esc(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  return `<img class="${cls} deer-visual" data-app="${name}" src="/assets/app_shots/${name}_${locale}_${theme}.webp" width="${width}" height="${height}" style="--w:${width}px" alt="${esc(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
 /** The shared parts of a page: the hero, sections and the closing list. */
@@ -41,10 +46,10 @@ export function layout(locale, theme = 'light') {
       <h1>${L(infoPages[page].title)}</h1>
       <p class="lp-lead">${L(infoPages[page].lead)}</p>
       <div class="lp-actions">${cta()}<a class="btn btn--ghost btn--lg" href="https://app.deerapp.co/">${t('تسجيل الدخول', 'Sign in')}</a></div>
-      <figure class="lp-frame lp-frame--stage"><canvas class="lp-frame__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas>${shot(image, alt, true)}</figure>
+      <figure class="lp-frame">${shot(image, alt, true)}</figure>
     </header>`;
   const text = (title, body) => `<div class="lp-text"><h2>${title}</h2>${body ? `<p>${body}</p>` : ''}</div>`;
-  // A crop: the capture sits inside a soft panel and runs off its far edge.
+  // Fit the complete image in the space reserved by each section.
   const crop = (name, alt, kind = '') => `<figure class="${['lp-crop', ...kind.split(' ').filter(Boolean).map((k) => `lp-crop--${k}`)].join(' ')}">${shot(name, alt)}</figure>`;
   const split = (title, body, name, alt, kind = '', flip = false) => `<section class="lp-sec lp-split${flip ? ' lp-split--flip' : ''}">${text(title, body)}${crop(name, alt, kind)}</section>`;
   const wide = (title, body, name, alt, kind = 'wide') => `<section class="lp-sec">${text(title, body)}${crop(name, alt, kind)}</section>`;
@@ -68,13 +73,13 @@ const pages = {
   tasks(locale) {
     const { t, hero, pair, split, list, end } = layout(locale);
     return `<div class="lp">
-      ${hero('tasks', 'tasks_list', t('قائمة المهام في مساحة عمل تجريبية، مجمّعة حسب الحالة', 'The task list in a demo workspace, grouped by status'))}
+      ${hero('tasks', 'products/tasks_list', t('قائمة المهام في مساحة عمل تجريبية، مجمّعة حسب الحالة', 'The task list in a demo workspace, grouped by status'))}
       ${pair(t('اللوحة والقائمة والتقويم', 'Board, list and calendar'), t('بدّل طريقة العرض من أعلى الصفحة. تعرض كل طريقة المهام نفسها.', 'Switch views from the top of the page. Each view shows the same tasks.'), [
-        ['tasks_board', t('لوحة المهام موزّعة على أعمدة الحالة', 'The task board, in columns by status'), t('اللوحة', 'Board'), t('انقل المهمة بين الحالات حين يبدأ العمل أو ينتهي.', 'Move a task between statuses as work starts or finishes.')],
-        ['tasks_calendar', t('المهام على تقويم الشهر حسب موعد كل منها', 'Tasks on the month calendar by due date'), t('التقويم', 'Calendar'), t('اعرض المهام على أيام الشهر بحسب مواعيدها.', 'See tasks laid out on the month by due date.'), 'low'],
+        ['high_class/board', t('لوحة المهام بأعمدة مرتبة حسب الحالة', 'The task board grouped by status'), t('اللوحة', 'Board'), t('انقل المهمة بين الحالات حين يبدأ العمل أو ينتهي.', 'Move a task between statuses as work starts or finishes.')],
+        ['products/tasks_calendar', t('مواعيد المهام في تقويم الإطلاق', 'Tasks scheduled around the launch'), t('التقويم', 'Calendar'), t('اعرض المهام على أيام الشهر بحسب مواعيدها.', 'See tasks laid out on the month by due date.'), 'low'],
       ])}
-      ${split(t('مشكلات المستودعات في القائمة نفسها', 'Repository issues in the same list'), t('تظهر مشكلات GitHub وGitLab من المستودعات التي يقرأها دير بجانب مهام الفريق. أغلق المشكلة أو أعد فتحها، أو غيّر المكلّفين بها، أو حوّلها إلى مهمة. وحين تنتهي مهمة مرتبطة بمشكلة، تُغلق المشكلة أيضًا.', 'GitHub and GitLab issues from the repositories Deer reads appear beside your team’s tasks. Close or reopen an issue, change its assignees, or plan it as a task. When a task linked to an issue is done, the issue closes too.'), 'eng_issues', t('مشكلات المستودعات في دير مع المهام المرتبطة بها', 'Repository issues in Deer with their linked tasks'), '', true)}
-      ${split(t('كل ما يخص المهمة في لوحة واحدة', 'Everything about a task in one panel'), t('الحالة والمسؤولون والأولوية والفريق والموعد والتكرار وما يعيقها، وتحتها سجل المهمة والتعليقات. تفتح اللوحة بجانب القائمة فلا تفقد مكانك.', 'Status, assignees, priority, team, due date, repeat and blockers, with the task’s activity and comments below. The panel opens beside the list, so you keep your place.'), 'tasks_detail', t('لوحة تفاصيل مهمة مفتوحة بجانب القائمة', 'A task’s details panel open beside the list'), 'tall')}
+      ${split(t('مشكلات المستودعات في القائمة نفسها', 'Repository issues in the same list'), t('تظهر مشكلات GitHub وGitLab من المستودعات التي يقرأها دير بجانب مهام الفريق. أغلق المشكلة أو أعد فتحها، أو غيّر المكلّفين بها، أو حوّلها إلى مهمة. وحين تنتهي مهمة مرتبطة بمشكلة، تُغلق المشكلة أيضًا.', 'GitHub and GitLab issues from the repositories Deer reads appear beside your team’s tasks. Close or reopen an issue, change its assignees, or plan it as a task. When a task linked to an issue is done, the issue closes too.'), 'product_views/layer_issue', t('مشكلة في المستودع وخيار تحويلها إلى مهمة', 'A repository issue with the option to plan it as a task'), '', true)}
+      ${split(t('كل ما يخص المهمة في لوحة واحدة', 'Everything about a task in one panel'), t('الحالة والمسؤولون والأولوية والفريق والموعد والتكرار وما يعيقها، وتحتها سجل المهمة والتعليقات. تفتح اللوحة بجانب القائمة فلا تفقد مكانك.', 'Status, assignees, priority, team, due date, repeat and blockers, with the task’s activity and comments below. The panel opens beside the list, so you keep your place.'), 'products/tasks_detail', t('تفاصيل المهمة والوقت المسجّل عليها', 'Task properties and time logged'), 'tall')}
       ${list(t('وأيضاً', 'Also in Tasks'), [
         [t('مهامي', 'My tasks'), t('ما أُسند إليك وحدك.', 'Only what is assigned to you.')],
         [t('طرق عرض محفوظة', 'Saved views'), t('احفظ التصفية التي تعود إليها كل أسبوع.', 'Keep the filters you come back to each week.')],
@@ -90,9 +95,9 @@ const pages = {
   chat(locale) {
     const { t, hero, wide, split, list, end } = layout(locale);
     return `<div class="lp">
-      ${hero('chat', 'chat_channel', t('قناة المنتج في مساحة عمل تجريبية، ومكالمة جماعية جارية', 'The product channel in a demo workspace, with a huddle in progress'))}
-      ${wide(t('اذكر AI في القناة', 'Mention AI in the channel'), t('يرد AI في القناة نفسها فيرى الفريق الطلب والرد. وما ينشئه من مهام يظهر باسمه.', 'AI replies in the same channel, so the team sees the request and the answer. Tasks it creates carry its name.'), 'chat_ai', t('خالد يطلب من AI تلخيص ما بقي قبل الإطلاق، ورد AI في القناة', 'Khalid asks AI to sum up what is left before beta, and its reply in the channel'), 'strip')}
-      ${split(t('رسائل مباشرة', 'Direct messages'), t('تحدّث مع زميل على انفراد، وابدأ مكالمة من المحادثة نفسها حين تحتاج إليها.', 'Talk one to one, and start a call from the same conversation when you need one.'), 'chat_dm', t('محادثة مباشرة مع سارة العتيبي', 'A direct message with Sara Al-Otaibi'), '', true)}
+      ${hero('chat', 'products/chat_channel', t('قناة المنتج في مساحة عمل تجريبية، ومكالمة جماعية جارية', 'The product channel in a demo workspace, with a huddle in progress'))}
+      ${wide(t('اذكر AI في القناة', 'Mention AI in the channel'), t('يرد AI في القناة نفسها فيرى الفريق الطلب والرد. وما ينشئه من مهام يظهر باسمه.', 'AI replies in the same channel, so the team sees the request and the answer. Tasks it creates carry its name.'), 'products/chat_ai', t('خالد يطلب من AI تلخيص ما بقي قبل الإطلاق، ورد AI في القناة', 'Khalid asks AI to sum up what is left before beta, and its reply in the channel'), 'strip')}
+      ${split(t('رسائل مباشرة', 'Direct messages'), t('تحدّث مع زميل على انفراد، وابدأ مكالمة من المحادثة نفسها حين تحتاج إليها.', 'Talk one to one, and start a call from the same conversation when you need one.'), 'products/chat_dm', t('محادثة مباشرة مع سارة العتيبي', 'A direct message with Sara Al-Otaibi'), '', true)}
       ${list(t('وأيضاً', 'Also in Chat'), [
         [t('قنوات خاصة', 'Private channels'), t('لمن تضيفهم فقط.', 'Only for the people you add.')],
         [t('مكالمات صوت وصورة', 'Voice and video calls'), t('مكالمة القناة أو مكالمة مباشرة، مع مشاركة الشاشة، في مربع عائم يمكنك تحريكه.', 'A channel call or a direct call, with screen sharing, in a floating box you can move.')],
@@ -108,9 +113,9 @@ const pages = {
   teams(locale) {
     const { t, hero, split, wide, list, end } = layout(locale);
     return `<div class="lp">
-      ${hero('teams', 'team_summary', t('صفحة مشروع إطلاق التطبيق: الخصائص والملخص والنشاط', 'The Customer App Launch project page: properties, brief and activity'))}
-      ${split(t('عمل المشروع في تبويب واحد', 'The project’s work in one tab'), t('لكل مشروع مهامه وأعضاؤه ومستنداته وملفاته وقناته في صفحته. تبدأ أرقام مهامه برمز المشروع، مثل APP-145.', 'Each project keeps its tasks, members, docs, files and channel on its page. Its task numbers start with the project key, like APP-145.'), 'team_tasks', t('تبويب المهام في صفحة مشروع', 'The Tasks tab on a project page'))}
-      ${wide(t('كل المشاريع في جدول واحد', 'Every project in one table'), t('الحالة والأعضاء وما اكتمل من المهام لكل مشروع.', 'Status, members and completed tasks for each project.'), 'teams_list', t('قائمة المشاريع في مساحة عمل تجريبية', 'The projects list in a demo workspace'), 'strip')}
+      ${hero('teams', 'products/team_summary', t('صفحة مشروع إطلاق التطبيق: الخصائص والملخص والنشاط', 'The Customer App Launch project page: properties, brief and activity'))}
+      ${split(t('عمل المشروع في تبويب واحد', 'The project’s work in one tab'), t('لكل مشروع مهامه وأعضاؤه ومستنداته وملفاته وقناته في صفحته. تبدأ أرقام مهامه برمز المشروع، مثل APP-145.', 'Each project keeps its tasks, members, docs, files and channel on its page. Its task numbers start with the project key, like APP-145.'), 'products/team_tasks', t('تبويب المهام في صفحة مشروع', 'The Tasks tab on a project page'))}
+      ${wide(t('كل المشاريع في جدول واحد', 'Every project in one table'), t('الحالة والأعضاء وما اكتمل من المهام لكل مشروع.', 'Status, members and completed tasks for each project.'), 'products/teams_list', t('قائمة المشاريع في مساحة عمل تجريبية', 'The projects list in a demo workspace'), 'strip')}
       ${list(t('وأيضاً', 'Also in Projects'), [
         [t('الملخص', 'Brief'), t('ما يتولّاه المشروع، لمن ينضم إليه.', 'What the project covers, for whoever joins.')],
         [t('قناة مرتبطة', 'Linked channel'), t('قناة تتبع أعضاء المشروع.', 'A channel that follows the project’s members.')],
@@ -126,8 +131,8 @@ const pages = {
   data(locale) {
     const { t, hero, wide, list, end } = layout(locale);
     return `<div class="lp">
-      ${hero('data', 'storage_explorer', t('مجلد ملفات مساحة العمل في المستكشف', 'The workspace files folder in Explorer'))}
-      ${wide(t('اعرف من يستطيع فتح كل ملف', 'Know who can open each file'), t('يظهر لكل ملف مالكه ومشاركته. والملف الخاص يبقى خاصاً، حتى عن مشرف مساحة العمل.', 'Every file shows its owner and its sharing. A private file stays private, even from a workspace admin.'), 'storage_list', t('الملفات في عرض القائمة مع المالك والمشاركة', 'Files in List view with owner and sharing'))}
+      ${hero('data', 'products/storage_explorer', t('المجلدات والمستندات في المستكشف', 'Folders and documents in Explorer'))}
+      ${wide(t('اعرف من يستطيع فتح كل ملف', 'Know who can open each file'), t('يظهر لكل ملف مالكه ومشاركته. والملف الخاص يبقى خاصاً، حتى عن مشرف مساحة العمل.', 'Every file shows its owner and its sharing. A private file stays private, even from a workspace admin.'), 'products/storage_list', t('الملفات في عرض القائمة مع المالك والمشاركة', 'Files in List view with owner and sharing'))}
       ${list(t('وأيضاً', 'Also in Files'), [
         [t('المستكشف والقائمة والشبكة', 'Explorer, list and grid'), t('ثلاث طرق لتصفّح المجلدات.', 'Three ways to browse folders.')],
         [t('رفع مجلد كامل', 'Upload a whole folder'), t('بمجلداته الفرعية، مع مؤشر لما رُفع.', 'With its subfolders, and progress as it uploads.')],
@@ -144,9 +149,9 @@ const pages = {
   meetings(locale) {
     const { t, hero, split, list, end } = layout(locale);
     return `<div class="lp">
-      ${hero('meetings', 'meetings_upcoming', t('الاجتماعات المقبلة في مساحة عمل تجريبية', 'Upcoming meetings in a demo workspace'))}
-      ${split(t('روابط الحجز', 'Booking links'), t('شارك رابطًا يختار منه أي شخص خارج مساحة العمل وقتًا يناسبه من أوقات فراغك، دون حساب في دير. ويظهر الاجتماع المحجوز في اجتماعاتك.', 'Share a link where anyone outside the workspace picks a time from your free hours, without a Deer account. The booked meeting appears in your meetings.'), 'meetings_booking', t('روابط الحجز وساعات العمل في الاجتماعات', 'Booking links and working hours in Meetings'), '', true)}
-      ${split(t('جدولة في نموذج واحد', 'Schedule in one form'), t('العنوان والضيوف والموعد، وهل يكون عن بُعد أو حضورياً. والضيف زميل في مساحة العمل أو عنوان بريد.', 'Title, guests and time, and whether it is remote or in person. A guest can be a teammate or an email address.'), 'meetings_new', t('نموذج جدولة اجتماع', 'The schedule meeting form'), 'tall')}
+      ${hero('meetings', 'products/meetings_upcoming', t('الاجتماعات المقبلة في مساحة عمل تجريبية', 'Upcoming meetings in a demo workspace'))}
+      ${split(t('روابط الحجز', 'Booking links'), t('شارك رابطًا يختار منه أي شخص خارج مساحة العمل وقتًا يناسبه من أوقات فراغك، دون حساب في دير. ويظهر الاجتماع المحجوز في اجتماعاتك.', 'Share a link where anyone outside the workspace picks a time from your free hours, without a Deer account. The booked meeting appears in your meetings.'), 'blocks/booking', t('رابط حجز والأوقات المتاحة لاجتماع مدته نصف ساعة', 'A booking link and available times for a 30-minute meeting'), '', true)}
+      ${split(t('جدولة في نموذج واحد', 'Schedule in one form'), t('العنوان والضيوف والموعد، وهل يكون عن بُعد أو حضورياً. والضيف زميل في مساحة العمل أو عنوان بريد.', 'Title, guests and time, and whether it is remote or in person. A guest can be a teammate or an email address.'), 'products/meetings_new', t('نموذج جدولة اجتماع', 'The schedule meeting form'), 'tall')}
       ${list(t('وأيضاً', 'Also in Meetings'), [
         [t('الانضمام من دير', 'Join from Deer'), t('ادخل الاجتماع من القائمة.', 'Join the meeting from the list.')],
         [t('جدولة من رسالة', 'Schedule from an email'), t('اجتماع بعنوان الرسالة ومن فيها.', 'A meeting titled after the email, with everyone on it.')],
@@ -162,9 +167,9 @@ const pages = {
   mail(locale) {
     const { t, hero, split, list, end } = layout(locale);
     return `<div class="lp">
-      ${hero('mail', 'mail_read', t('رسالة مفتوحة في بريد دير', 'An open message in Deer Mail'))}
-      ${split(t('من رسالة إلى مهمة', 'From an email to a task'), t('«إلى مهمة» يفتح مهمة جديدة بعنوان الرسالة، جاهزة لتحدّد مسؤولها وموعدها.', 'To task opens a new task titled after the message, ready for an owner and a date.'), 'mail_totask', t('نموذج إنشاء مهمة من رسالة', 'The create task form from an email'), 'dialog')}
-      ${split(t('حين يكتب AI رسالة، أنت من يرسلها', 'When AI writes an email, you send it'), t('الإرسال يخرج من مساحة العمل، فتنتظر الرسالة التي صاغها AI موافقتك. لا يُرسل شيء قبلها.', 'Sending leaves the workspace, so a message AI drafted waits for your approval. Nothing is sent before that.'), 'arch_approval', t('رسالة صاغها AI بانتظار الموافقة', 'An email drafted by AI, waiting for approval'), 'tall', true)}
+      ${hero('mail', 'products/mail_read', t('رسالة مفتوحة في بريد دير', 'An open message in Deer Mail'))}
+      ${split(t('من رسالة إلى مهمة', 'From an email to a task'), t('«إلى مهمة» يفتح مهمة جديدة بعنوان الرسالة، جاهزة لتحدّد مسؤولها وموعدها.', 'To task opens a new task titled after the message, ready for an owner and a date.'), 'products/mail_totask', t('نموذج إنشاء مهمة من رسالة', 'The create task form from an email'), 'dialog')}
+      ${split(t('حين يكتب AI رسالة، أنت من يرسلها', 'When AI writes an email, you send it'), t('الإرسال يخرج من مساحة العمل، فتنتظر الرسالة التي صاغها AI موافقتك. لا يُرسل شيء قبلها.', 'Sending leaves the workspace, so a message AI drafted waits for your approval. Nothing is sent before that.'), 'products/arch_approval', t('رسالة صاغها AI بانتظار الموافقة', 'An email drafted by AI, waiting for approval'), 'tall', true)}
       ${list(t('وأيضاً', 'Also in Mail'), [
         ['Gmail · Outlook', t('اربط الحساب الذي تعمل منه.', 'Connect the account you work from.')],
         [t('محادثات', 'Conversations'), t('الرسائل المتتابعة في محادثة واحدة.', 'Replies grouped into one conversation.')],
@@ -179,9 +184,9 @@ const pages = {
   crm(locale) {
     const { t, hero, split, wide, list, faq, end } = layout(locale);
     return `<div class="lp">
-      ${hero('crm', 'crm_board', t('لوحة الصفقات في مساحة عمل تجريبية، موزّعة على المراحل', 'The deals board in a demo workspace, by stage'))}
-      ${split(t('كل ما يخص الصفقة في لوحة واحدة', 'Everything about a deal in one panel'), t('المرحلة والقيمة والشركة والمسؤول وموعد الإغلاق، وتحتها النشاط والملاحظات والمهام المرتبطة. تفتح اللوحة بجانب اللوحة الرئيسية فلا تفقد مكانك.', 'Stage, value, company, owner and close date, with activity, notes and linked tasks below. The panel opens beside the board, so you keep your place.'), 'crm_record', t('لوحة صفقة مفتوحة بجانب لوحة الصفقات', 'A deal panel open beside the deals board'))}
-      ${wide(t('الشركات والأشخاص في جداول', 'Companies and people in tables'), t('أضف أعمدتك، واحفظ طرق العرض، وصفِّ السجلات وابحث فيها بالعربية أو الإنجليزية.', 'Add your own columns, save views, and filter or search records in Arabic or English.'), 'crm_companies', t('جدول الشركات في قسم العملاء', 'The companies table in CRM'))}
+      ${hero('crm', 'products/crm_board', t('لوحة الصفقات في مساحة عمل تجريبية، موزّعة على المراحل', 'The deals board in a demo workspace, by stage'))}
+      ${split(t('كل ما يخص الصفقة في لوحة واحدة', 'Everything about a deal in one panel'), t('المرحلة والقيمة والشركة والمسؤول وموعد الإغلاق، وتحتها النشاط والملاحظات والمهام المرتبطة. تفتح اللوحة بجانب اللوحة الرئيسية فلا تفقد مكانك.', 'Stage, value, company, owner and close date, with activity, notes and linked tasks below. The panel opens beside the board, so you keep your place.'), 'products/crm_record', t('لوحة صفقة مفتوحة بجانب لوحة الصفقات', 'A deal panel open beside the deals board'))}
+      ${wide(t('الشركات والأشخاص في جداول', 'Companies and people in tables'), t('أضف أعمدتك، واحفظ طرق العرض، وصفِّ السجلات وابحث فيها بالعربية أو الإنجليزية.', 'Add your own columns, save views, and filter or search records in Arabic or English.'), 'products/crm_companies', t('جدول الشركات في قسم العملاء', 'The companies table in CRM'))}
       ${list(t('وأيضاً', 'Also in CRM'), [
         [t('مهام المتابعة', 'Follow-up tasks'), t('مهام عادية في دير، مرتبطة بالسجل.', 'Ordinary Deer tasks, linked to the record.')],
         [t('الاستيراد', 'Import'), t('من ملف CSV أو Excel، مع مراجعة الأعمدة.', 'From a CSV or Excel file, with a column review.')],
@@ -198,12 +203,12 @@ const pages = {
   people(locale) {
     const { t, hero, pair, split, list, faq, end } = layout(locale);
     return `<div class="lp">
-      ${hero('people', 'people_overview', t('نظرة عامة على الموارد البشرية في مساحة عمل تجريبية', 'The People overview in a demo workspace'))}
+      ${hero('people', 'products/people_overview', t('نظرة عامة على الموارد البشرية في مساحة عمل تجريبية', 'The People overview in a demo workspace'))}
       ${pair(t('الإجازات والرواتب', 'Time off and payroll'), t('يصل طلب الإجازة إلى من يقرره مع رصيد الموظف ومن يغيب من القسم. وتبدأ دورة الرواتب من الرواتب الثابتة، ثم تُراجع وتُعتمد.', 'A leave request reaches the person who decides, with the balance and who else in the department is away. A payroll run starts from standing pay, then goes for review and approval.'), [
-        ['people_leave', t('طلبات الإجازة بانتظار القرار', 'Leave requests awaiting a decision'), t('الإجازات', 'Time off'), t('اطلب إجازة، واتخذ القرار، وراجع الأرصدة وتقويم الفريق.', 'Request leave, decide it, and check balances and the team calendar.')],
-        ['people_payroll', t('دورات الرواتب شهرًا بشهر', 'Payroll runs month by month'), t('الرواتب', 'Payroll'), t('أنشئ دورة، وعدّل القسائم، ثم اعتمدها.', 'Create a run, adjust payslips, then approve it.')],
+        ['products/people_leave', t('طلبات الإجازة بانتظار القرار', 'Leave requests awaiting a decision'), t('الإجازات', 'Time off'), t('اطلب إجازة، واتخذ القرار، وراجع الأرصدة وتقويم الفريق.', 'Request leave, decide it, and check balances and the team calendar.')],
+        ['products/people_payroll', t('دورات الرواتب شهرًا بشهر', 'Payroll runs month by month'), t('الرواتب', 'Payroll'), t('أنشئ دورة، وعدّل القسائم، ثم اعتمدها.', 'Create a run, adjust payslips, then approve it.')],
       ])}
-      ${split(t('التوظيف من الوظيفة إلى العضوية', 'Hiring, from job to member'), t('انشر وظيفة، وأضف المرشحين، وانقلهم بين المراحل، وجدول المقابلات وقيّمها. وحين تعيّن مرشحًا، ادعُه إلى مساحة العمل بسجل موظف جاهز.', 'Publish a job, add candidates, move them through stages, and schedule and score interviews. When you hire someone, invite them to the workspace with an employee record ready.'), 'people_recruit', t('الوظائف المفتوحة ومراحل المرشحين', 'Open jobs and candidate stages'), '', true)}
+      ${split(t('التوظيف من الوظيفة إلى العضوية', 'Hiring, from job to member'), t('انشر وظيفة، وأضف المرشحين، وانقلهم بين المراحل، وجدول المقابلات وقيّمها. وحين تعيّن مرشحًا، ادعُه إلى مساحة العمل بسجل موظف جاهز.', 'Publish a job, add candidates, move them through stages, and schedule and score interviews. When you hire someone, invite them to the workspace with an employee record ready.'), 'high_class/hiring', t('مواعيد المقابلات وأعداد المرشحين في كل مرحلة', 'Interviews and candidate counts by hiring stage'), '', true)}
       ${list(t('وأيضاً', 'Also in People'), [
         [t('دليل الموظفين', 'Employee directory'), t('والهيكل التنظيمي، مع التصدير.', 'And the org chart, with export.')],
         [t('الأقسام', 'Departments'), t('تأتي أقسام الأعضاء من الموارد البشرية.', 'Member departments come from People.')],
@@ -220,10 +225,10 @@ const pages = {
   engineering(locale) {
     const { t, hero, split, wide, list, faq, end } = layout(locale);
     return `<div class="lp">
-      ${hero('engineering', 'eng_overview', t('نظرة عامة على الهندسة: طلبات الدمج وعمليات النشر في مساحة عمل تجريبية', 'The Engineering overview: pull requests and deployments in a demo workspace'))}
-      ${wide(t('عمليات النشر', 'Deployments'), t('بيئات كل مستودع وما نُشر فيها. انشر نسخة أو تراجع عنها من دير، وتنتظر عمليات النشر التي تحتاج إلى موافقة قرارك.', 'Each repository’s environments and what is deployed there. Deploy or roll back from Deer, and deployments that need approval wait for you.'), 'eng_deploy', t('صفحة عمليات النشر مع البيئات والسجل', 'The Deployments page with environments and history'))}
-      ${split(t('المشكلات والمهام معًا', 'Issues and tasks together'), t('حوّل المشكلة إلى مهمة أو اربطها بمهمة موجودة، فتظهر الشيفرة في المهمة والمهمة في المشكلة.', 'Create a task from an issue or link an existing one, so the task shows its code and the issue shows its task.'), 'eng_issues', t('قائمة المشكلات مع المهام المرتبطة', 'The issues list with linked tasks'), '', true)}
-      ${split(t('طلبات الدمج', 'Pull requests'), t('ما ينتظر مراجعتك، وحالة الفحوص، وMarkdown منسّق في الوصف. ادمج الطلب أو أغلقه من دير، أو اطلب من AI أن يشرحه.', 'What waits for your review, check status, and formatted Markdown descriptions. Merge or close from Deer, or ask AI to explain the change.'), 'eng_pulls', t('قائمة طلبات الدمج في الهندسة', 'The pull request list in Engineering'))}
+      ${hero('engineering', 'products/eng_overview', t('نظرة عامة على الهندسة: طلبات الدمج وعمليات النشر في مساحة عمل تجريبية', 'The Engineering overview: pull requests and deployments in a demo workspace'))}
+      ${wide(t('عمليات النشر', 'Deployments'), t('بيئات كل مستودع وما نُشر فيها. انشر نسخة أو تراجع عنها من دير، وتنتظر عمليات النشر التي تحتاج إلى موافقة قرارك.', 'Each repository’s environments and what is deployed there. Deploy or roll back from Deer, and deployments that need approval wait for you.'), 'high_class/environments', t('إصدارات بيئتَي الاختبار والإنتاج وخيارات النشر والتراجع', 'Staging and production with release versions, deploy and rollback controls'))}
+      ${split(t('المشكلات والمهام معًا', 'Issues and tasks together'), t('حوّل المشكلة إلى مهمة أو اربطها بمهمة موجودة، فتظهر الشيفرة في المهمة والمهمة في المشكلة.', 'Create a task from an issue or link an existing one, so the task shows its code and the issue shows its task.'), 'blocks/issue_to_review', t('مشكلة مرتبطة بمهمة وطلب دمج', 'A repository issue linked to a task and pull request'), '', true)}
+      ${split(t('طلبات الدمج', 'Pull requests'), t('ما ينتظر مراجعتك، وحالة الفحوص، وMarkdown منسّق في الوصف. ادمج الطلب أو أغلقه من دير، أو اطلب من AI أن يشرحه.', 'What waits for your review, check status, and formatted Markdown descriptions. Merge or close from Deer, or ask AI to explain the change.'), 'high_class/repositories', t('طلبات الدمج التي تنتظر مراجعتك والمستودعات المتصلة', 'Pull requests awaiting review and connected repositories'))}
       ${list(t('وأيضاً', 'Also in Engineering'), [
         ['GitHub · GitLab', t('حسابك أو منظمة، والمستودعات التي تختارها.', 'Your account or an organization, and the repositories you choose.')],
         [t('مسارات التشغيل', 'Pipelines'), t('ما فشل ومتى، في كل مستودع.', 'What failed and when, in each repository.')],
@@ -240,8 +245,8 @@ const pages = {
   documents(locale) {
     const { t, hero, split, list, faq, end } = layout(locale);
     return `<div class="lp">
-      ${hero('documents', 'docs_recent', t('المستندات الأخيرة في مساحة عمل تجريبية مع أماكنها', 'Recent docs in a demo workspace, with where each one lives'))}
-      ${split(t('صفحات داخل المستند', 'Pages inside a doc'), t('قسّم المستند الطويل إلى صفحات تحته، واكتب بالعناوين والقوائم والجداول والشيفرة. وتصبح المستندات التي تضم صفحات مجلدات في عرض الشبكة.', 'Split a long doc into pages under it, and write with headings, lists, tables and code. Docs with pages show as folders in the grid view.'), 'docs_page', t('مستند مفتوح في دير مع صفحاته', 'An open doc in Deer with its pages'))}
+      ${hero('documents', 'products/docs_recent', t('المستندات الأخيرة في مساحة عمل تجريبية مع أماكنها', 'Recent docs in a demo workspace, with where each one lives'))}
+      ${split(t('صفحات داخل المستند', 'Pages inside a doc'), t('قسّم المستند الطويل إلى صفحات تحته، واكتب بالعناوين والقوائم والجداول والشيفرة. وتصبح المستندات التي تضم صفحات مجلدات في عرض الشبكة.', 'Split a long doc into pages under it, and write with headings, lists, tables and code. Docs with pages show as folders in the grid view.'), 'blocks/doc_folders', t('مجلد فريق المنتج والمستندات التي يحتويها', 'The product team folder and its three documents'))}
       ${list(t('وأيضاً', 'Also in Docs'), [
         [t('المشاركة', 'Sharing'), t('مع أشخاص محددين، أو مع المشروع كله.', 'With chosen people, or the whole project.')],
         [t('التعليقات', 'Comments'), t('على مقطع محدد أو على المستند كله.', 'On a passage or on the whole doc.')],
