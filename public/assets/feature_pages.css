@@ -20,7 +20,7 @@
 [data-theme="dark"] .fp-tag--blue { color: #8fb4fb; }
 .fp .btn { justify-self: start; }
 .fp-hero--center .btn { justify-self: center; }
-.fp-shot { display: block; inline-size: 100%; block-size: auto; border-radius: 14px; }
+.fp-shot { display: block; inline-size: 100%; block-size: auto; }
 .fp-av { display: inline-block; inline-size: 28px; block-size: 28px; flex: none; border-radius: 8px; background: linear-gradient(135deg, #7dd3a7, #3b82f6); }
 .fp-av--sm { inline-size: 20px; block-size: 20px; border-radius: 6px; }
 .fp-av--b { background: linear-gradient(135deg, #fbbf24, #22c55e); } .fp-av--c { background: linear-gradient(135deg, #22d3ee, #6366f1); }
@@ -97,13 +97,13 @@ button.mk[aria-pressed="false"] { background-size: 0 100%; color: var(--dim); te
 .day li:nth-child(even) { border-inline-start: 1px solid var(--line); } .day li:nth-child(n + 3) { border-block-start: 1px solid var(--line); }
 .day__copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px var(--pad) 18px; }
 .day__copy p { grid-column: 1 / -1; max-inline-size: 400px; font-size: 13px; line-height: 1.7; } .day__copy time { color: var(--dim); font: 12px/22px var(--mono); }
-.day__art { overflow: hidden; display: grid; place-items: center; block-size: 290px; padding: 0 var(--pad); border-block-start: 1px solid var(--line); background: var(--sunken); }
-.day__chat { display: grid; justify-items: start; gap: 8px; inline-size: min(100%, 370px); }
-.day__chat img { max-inline-size: 92%; padding: 6px; border-radius: 10px; background: var(--panel); } .day__chat img + img { justify-self: end; }
-.day__crop { overflow: hidden; inline-size: min(100%, 224px); block-size: 274px; border-radius: 10px; background: var(--panel); }
-.day__crop img { inline-size: 100%; margin-block-start: -5px; }
-.day__wide { overflow: hidden; inline-size: calc(100% + var(--pad)); block-size: 264px; place-self: end start; border-start-start-radius: 10px; background: var(--panel); }
-.day__wide img { inline-size: 640px; max-inline-size: none; margin-block-start: -25px; }
+.day__art { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; block-size: 290px; padding: 0 var(--pad); border-block-start: 1px solid var(--line); }
+.day__chat { display: grid; justify-items: start; gap: 4px; inline-size: min(100%, 368px); }
+.day__image { display: block; inline-size: 100%; block-size: auto; }
+.day__chat img { max-inline-size: 92%; }
+.day__chat img + img { justify-self: end; }
+.day__crop { inline-size: min(100%, 452px); }
+.day__wide { inline-size: min(100%, 600px); }
 .permit { inline-size: min(100%, 375px); overflow: hidden; border: 1px solid var(--media-edge); border-radius: 12px; background: var(--panel); font-size: 13.5px; }
 .permit > header { display: flex; align-items: center; gap: 8px; padding: 11px 16px; background: #fffbeb; } .permit > header .fp-i { color: #b45309; } .permit b, .permit h4 { margin: 0; font-size: 13.5px; font-weight: 500; }
 [data-theme="dark"] .permit > header { background: #2a210c; } [data-theme="dark"] .permit > header .fp-i { color: #fbbf24; }
@@ -328,3 +328,6 @@ button.mk[aria-pressed="false"] { background-size: 0 100%; color: var(--dim); te
 /* Centered heroes rise out of the dither field, as the home page does. */
 .fp-hero--center { position: relative; isolation: isolate; padding-block-end: clamp(72px, 9vw, 120px); }
 .fp-hero__art { position: absolute; z-index: -1; inset-block-end: 0; inset-inline-start: calc(50% - 50vw); inline-size: 100vw; block-size: clamp(96px, 11vw, 150px); opacity: .7; mask-image: linear-gradient(to top, #000 30%, transparent); pointer-events: none; }
+.scopes__verb--both { background: color-mix(in srgb, #3b82f6 15%, transparent); color: #1d4ed8; }
+.scopes__verb--full { background: color-mix(in srgb, #ef4444 14%, transparent); color: #b91c1c; }
+[data-theme="dark"] .scopes__verb--both { color: #60a5fa; } [data-theme="dark"] .scopes__verb--full { color: #f87171; }

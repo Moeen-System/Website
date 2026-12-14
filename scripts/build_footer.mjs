@@ -1,5 +1,5 @@
 import { comparisonPages } from '../public/assets/comparison_content.js';
-import { navigation } from '../public/assets/site_content.js';
+import { navigation, sitePages } from '../public/assets/site_content.js';
 import { appIcon, aria, label, link, textWordmark, upcomingList } from './build_navigation.mjs';
 import { STATUS_OVERALL, statusFeedUrl } from '../public/assets/status_content.js';
 import { SOCIAL_PROFILES } from '../public/assets/social_links.js';
@@ -24,11 +24,15 @@ function statusPill() {
 export function buildFooter(page = 'home') {
   const groups = navigation.filter(item => typeof item === 'object' && item.id !== 'resources');
   const resources = ['changelog', 'roadmap', 'blog', 'pricing', 'docs'];
-  // The featured page of a menu (Deer's hybrid architecture) stands out in its column.
-  const menuLinks = (tiles, tail, featured) => [...tiles.map(([id]) => id), ...(tail ? [tail] : [])].map(id => link(id, page, id === featured ? 'footer-featured' : '')).join('');
+  const menuLinks = tiles => tiles.map(([id]) => link(id, page)).join('');
   const menuColumn = item => {
-    if (item.sections) return item.sections.map((section, index) =>
-      group(index === 0 ? item.label : section.label, menuLinks(section.tiles, index === 0 ? item.featured : item.bottom[0], item.featured))).join('');
+    if (item.id === 'product') {
+      const [workspace, ai] = item.sections;
+      const architecture = sitePages[item.featured];
+      const architectureLink = `<a class="footer-link--badged" href="${architecture.path}"${page === item.featured ? ' aria-current="page"' : ''}>${label(architecture.label)}<small class="footer-link__badge" dir="ltr">AI</small></a>`;
+      return group(item.label, menuLinks(workspace.tiles) + architectureLink + link(item.bottom[0], page)) +
+        group(ai.label, menuLinks(ai.tiles));
+    }
     return group(item.label, item.upcoming ? upcomingList(item) : menuLinks(item.tiles));
   };
   const extras = [

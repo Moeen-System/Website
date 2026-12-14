@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, writeFile, access, cp } from 'node:fs/promises';
 import { escape, render } from './docs_markdown.mjs';
 import { DOCS_ORIGIN, ORIGIN, docsPath, docsUrl, isDocsPath, localePath, localizeLinks } from '../public/assets/locale_paths.js';
-import { article, lastModified, noindex, organization, seoHead, webPage, website } from './seo.mjs';
+import { article, iconLinks, lastModified, noindex, themeColor, organization, seoHead, webPage, website } from './seo.mjs';
 import { arabicWordmark, swashHeaders } from '../public/assets/swash.js';
 
 // The App release the docs describe; the docs update records it in content/docs/sync.json.
@@ -63,7 +63,7 @@ const noDashes = /[\u2013\u2014]/;
 const englishAttributes = html => html.replace(/(aria-label|placeholder|title)="[^"]*"( data-\1-ar="[^"]*" data-\1-en="([^"]*)")/g, '$1="$3"$2');
 // The docs are published at the root of docs.deerapp.co with their own copies of the shared
 // assets. Pages are written with /docs/ paths; every other site link goes to deerapp.co.
-const HOST_FILES = /^\/(?:assets\/|favicon|apple_touch_icon)/;
+const HOST_FILES = /^\/(?:assets\/|favicon|apple_touch_icon|icon_|site\.webmanifest)/;
 function toDocsHost(html) {
   return html.replace(/(\s(?:href|src))="(\/[^"]*)"/g, (match, attribute, path) => {
     if (isDocsPath(path)) return `${attribute}="${docsPath(path, path.startsWith('/en/') ? 'en' : 'ar')}"`;
@@ -155,10 +155,9 @@ function head({ title, description, path, locale, graph, markdown, preview }) {
 <!-- THMANYAH_WEBFONT -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${seoHead({ locale, path: docsPath(path, 'ar'), origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: markdown ? 'article' : 'website', graph, markdown, preview: { path, ...preview } })}
-<meta name="theme-color" content="#131313">
+${themeColor(true)}
 <meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer_2">
-<link rel="apple-touch-icon" href="/apple_touch_icon.png">
+${iconLinks}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -393,7 +392,7 @@ function markdownExport(page, locale) {
 // The docs host serves its own copy of the files its pages load, taken from the built site
 // (dist/), so production font handling carries over. Screenshots are copied as used.
 const SHARED = ['assets/docs.css', 'assets/screenshot_edges.css', 'assets/docs.js', 'assets/prefs.js', 'assets/arabic_font.css', 'assets/brand',
-  'assets/fonts', 'assets/thmanyah_web.js', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'apple_touch_icon.png'];
+  'assets/fonts', 'assets/thmanyah_web.js', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'favicon.ico', 'apple_touch_icon.png', 'icon_192.png', 'icon_512.png', 'site.webmanifest'];
 async function copyAssets(root, out, order) {
   const shots = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].shots.map(shot => `assets/shots2/${shot}_${locale}_dark.png`))));
   // The IndexNow key file proves the docs host too (scripts/indexnow.mjs).
@@ -451,7 +450,7 @@ export async function buildDocs(root, fontScript = '') {
       const folder = out + docsPath(`/docs/${section.id}/`, locale);
       await mkdir(folder, { recursive: true });
       const target = docsPath(section.pages[0].url, locale);
-      await writeFile(folder + 'index.html', `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${escape(section.label[locale])}</title>${noindex}<link rel="canonical" href="${DOCS_ORIGIN}${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${escape(section.label[locale])}</a></body></html>`);
+      await writeFile(folder + 'index.html', `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${escape(section.label[locale])}</title>${noindex}${iconLinks}<link rel="canonical" href="${DOCS_ORIGIN}${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${escape(section.label[locale])}</a></body></html>`);
     }));
   }));
   await writeFile(out + '/search_index.json', JSON.stringify(searchIndex(order)));

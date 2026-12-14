@@ -1,6 +1,7 @@
 // The five AI pages (the workspace pages are in workspace_pages.js). Each page has its own concept and signature piece, built
 // from live HTML and the real product captures; the copy comes from site_content.js and
 // page_story_content.js. Examples on these pages are illustrations: they never touch a workspace.
+import { capture } from './workspace_pages.js';
 import { seam } from './frame.js';
 import { infoPages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
@@ -39,7 +40,6 @@ export const ic = (name, cls = 'fp-i') => `<svg class="${cls}" viewBox="0 0 16 1
 export const status = (name) => `<svg class="i i--sm fp-status fp-status--${name}" aria-hidden="true"><use href="#i-status-${name}"/></svg>`;
 const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
 export const avatar = (seed, size = '') => `<span class="fp-av fp-av--${seed}${size ? ` fp-av--${size}` : ''}" aria-hidden="true"></span>`;
-export const shot = (name, alt, cls = '', eager = false) => `<img class="fp-shot ${cls}" data-shot="${name}" src="/assets/shots2/${name}_ar_light.png" alt="${esc(alt)}" decoding="async"${eager ? '' : ' loading="lazy"'}>`;
 // The home page headline: an ink sentence, then a grey one. swash.js closes the ink sentence.
 const stop = (text) => (/[.؟?!]$/.test(text) ? text : `${text}.`);
 export const logo = (name, size = 28) => `<img src="/assets/logos/${name}.svg" alt="" width="${size}" height="${size}" loading="lazy">`;
@@ -79,16 +79,16 @@ const pages = {
       `أنشئ مهمة ${mark('title', 'لمراجعة شاشة الترحيب')} في مشروع ${mark('team', 'إطلاق التطبيق')}، وأسنِدها إلى ${mark('owner', 'سارة')}، على أن تنتهي <span class="mk-end">${mark('due', 'يوم الخميس')}.</span>`,
       `Create a task to ${mark('title', 'review the welcome screen')} in the ${mark('team', 'App launch')} project, assign it to ${mark('owner', 'Sara')}, and make it due <span class="mk-end">${mark('due', 'Thursday')}.</span>`,
     );
-    const capture = (name, width, height, alt, cls = '') => `<img class="${cls}" data-shot="${name}" src="/assets/shots2/${name}_${locale}_light.png" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    const image = (name, alt) => capture(name, alt, locale, 'light', false, 'day__image');
     const day = [
       ['09:10', t('لخّص النقاش', 'Sum up the discussion'), t('ذكره خالد في القناة، فكتب ما بقي قبل الإطلاق وأنشأ المهمة الناقصة.', 'Khalid mentioned it in the channel. It wrote what was left and created the missing task.'),
-        `<div class="day__chat">${capture('ai_scene_request', 411, 96, t('خالد يطلب من AI تلخيص ما بقي قبل الإطلاق', 'Khalid asks AI to summarize what is left'))}${capture('ai_scene_response', 395, locale === 'ar' ? 176 : 200, t('رد AI يذكر المهمة التي أنشأها', 'The AI reply names the task it created'))}</div>`],
+        `<div class="day__chat">${image('home/ai_question', t('خالد يطلب من AI تلخيص ما بقي قبل الإطلاق', 'Khalid asks AI to summarize what is left'))}${image('home/ai_answer', t('رد AI يذكر المهمة التي أنشأها', 'The AI reply names the task it created'))}</div>`],
       ['11:30', t('أنشئ مهمة لغد', 'Create a task for tomorrow'), t('لم يذكر الطلب مسؤولاً، فبقيت المهمة بلا مسؤول. لا يخمّن من يتولّاها.', 'The request named no owner, so the task stayed unassigned. It doesn’t guess.'),
-        `<div class="day__crop">${capture('plan', 375, 852, t('طلب إنشاء مهمة وخطوات تنفيذه', 'A request to create a task and the steps it ran'))}</div>`],
+        `<div class="day__crop">${image('products/plan', t('طلب إنشاء مهمة والنتيجة', 'A task request and the task AI created'))}</div>`],
       ['14:05', t('شارك خطة الإطلاق', 'Share the launch plan'), t('تغيير المشاركة ينتظر صاحب الطلب. يرى الملف ومن سيطّلع عليه، ثم يقرّر.', 'A sharing change waits for the person who asked. They see the file and who will open it, then decide.'),
         `<div class="permit" data-permit><header>${ic('shield')}<b>${t('موافقتك مطلوبة', 'Your approval is needed')}</b></header><div class="permit__body"><h4>${t('مشاركة ملف', 'Share a file')}</h4><dl><div><dt>${t('الملف', 'File')}</dt><dd>${t('خطة الإطلاق التجريبي', 'Beta launch plan')}.md</dd></div><div><dt>${t('سيطّلع عليه', 'Shared with')}</dt><dd>${t('فريق التسويق', 'Marketing team')}</dd></div></dl></div><footer data-permit-ask><button type="button" data-permit-answer="yes">${ic('check')}${t('موافقة وتنفيذ', 'Approve and run')}</button><button type="button" data-permit-answer="no">${t('رفض', 'Reject')}</button></footer><p class="permit__done" data-permit-done aria-live="polite" hidden data-yes="${t('وافقت، فشُورك الملف مع فريق التسويق.', 'You approved it. The file is now shared with Marketing.')}" data-no="${t('رفضت الطلب، ولم تتغيّر المشاركة.', 'You rejected it. Nothing changed.')}"></p></div>`],
       ['16:40', t('اكتب ملخّص اليوم بصيغة فريقك', 'Write today’s recap your team’s way'), t('أرفق مهارة محفوظة مع الطلب، فيكتب بالصيغة التي اتفق عليها الفريق.', 'Attach a saved skill to the request and it follows the format your team agreed on.'),
-        `<div class="day__wide">${capture('workspace_skills', 894, 439, t('المهارات المحفوظة في دير', 'Saved skills in Deer'))}</div>`],
+        `<div class="day__wide">${image('products/skills', t('المهارات المحفوظة في دير', 'Saved skills in Deer'))}</div>`],
     ];
     const bounds = [
       [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('أي إجراء يحق لك تشغيله في دير', 'Any action you may run in Deer'), t('المهام والمستندات والاجتماعات والعملاء', 'Tasks, docs, meetings and CRM'), t('بريدك وإجازاتك في محادثتك الخاصة', 'Your mail and leave, in your private chat'), t('خطة وخطوات يمكنك التراجع عنها', 'A plan, and steps you can undo')]],
@@ -137,7 +137,7 @@ const pages = {
     const seq = [[0, 1, t('يطلب حذف مهمة', 'Requests a task deletion')], [1, 2, t('يعرض الطلب للموافقة', 'Shows the request for approval')], [2, 1, t('يوافق مرة واحدة', 'Approves once')], [0, 1, t('يعيد الطلب مع معرّف الموافقة', 'Retries with the approval ID')]];
     return `<div class="fp fp--mcp">
       <header class="ref-hero">
-        <div class="ref-hero__copy">${hero(t('أدوات المهام ضمن نطاق يحدّده المالك أو المشرف المخوّل.', 'Task tools within a scope set by an owner or authorized admin.'))}${cta}</div>
+        <div class="ref-hero__copy">${hero(t('من قراءة المهام إلى وصول كامل، ضمن النطاق الذي يختاره المالك أو المشرف المخوّل.', 'From reading tasks to full access, within the scope an owner or authorized admin chooses.'))}${cta}</div>
         <figure class="editor" aria-label="${t('مثال توضيحي لإعداد عميل', 'An illustrative client configuration')}">
           <figcaption><span class="editor__dots"><i></i><i></i><i></i></span><span dir="ltr">mcp.json</span><span class="editor__tag">${t('مثال', 'Example')}</span></figcaption>
           <pre dir="ltr"><code><span class="c-p">{</span>
@@ -154,7 +154,7 @@ const pages = {
       </header>
 
       ${seam('dots')}
-      <section class="scopes">${h2(title(0), t('قراءة المهام، أو إنشاؤها وتعديلها.', 'Read tasks, or create and update them.'))}<div>${scopes.map(([key, value], i) => `<article><header><code dir="ltr">${esc(key.code)}</code><span class="scopes__verb scopes__verb--${i ? 'write' : 'read'}">${i ? t('كتابة', 'Write') : t('قراءة', 'Read')}</span></header><p>${L(value)}</p></article>`).join('')}</div></section>
+      <section class="scopes">${h2(title(0), t('المهام والمستندات، أو وصول كامل إلى دير.', 'Tasks and docs, or full access to Deer.'))}<div>${scopes.map(([key, value], i) => `<article><header><code dir="ltr">${esc(key.code)}</code><span class="scopes__verb scopes__verb--${key.verb || (i ? 'write' : 'read')}">${key.verb === 'full' ? t('كامل', 'Full') : key.verb === 'both' ? t('قراءة وكتابة', 'Read and write') : i ? t('كتابة', 'Write') : t('قراءة', 'Read')}</span></header><p>${L(value)}</p></article>`).join('')}</div></section>
 
       ${seam('hatch')}
       <section class="runbook">${h2(title(1), t('من الإعدادات إلى العميل، ثم المراجعة.', 'From settings to the client, then review.'))}<ol>${items(1).map((item, i) => `<li><span dir="ltr">$ ${i + 1}</span><div><h3>${L(item.title)}</h3><p>${L(item.body)}</p></div></li>`).join('')}</ol></section>
@@ -192,7 +192,7 @@ const pages = {
       <section class="layers">${h2(title(1), t('الفهرسة، ثم الصلاحيات، ثم المشاركة.', 'Indexing, then access, then sharing.'))}<ol>${items(1).map((item, i) => `<li style="--i:${i}"><h3>${L(item.title)}</h3><p>${L(item.body)}</p>${i === 0 ? `<p class="layers__types">${types.map((x) => `<span dir="ltr">${x}</span>`).join('')}</p>` : ''}</li>`).join('')}</ol></section>
 
       ${seam('dots')}
-      <section class="fp-scene fp-scene--wide"><div>${h2(t('إذا لم يجد AI ما طلبت', 'When a detail cannot be found'))}<p>${t('ابدأ باسم الملف وصلاحية قراءته، ثم تحقّق من حالة الفهرسة. قد يحتاج المستند الممسوح ضوئياً إلى نسخة بنص قابل للاستخراج.', 'Start with the filename and your access, then check indexing. A scanned document may need a version with extractable text.')}</p></div>${shot('ai_scene_library', t('مستندات الإطلاق في مكتبة دير', 'Launch documents in the Deer library'))}</section>
+      <section class="fp-scene fp-scene--wide"><div>${h2(t('إذا لم يجد AI ما طلبت', 'When a detail cannot be found'))}<p>${t('ابدأ باسم الملف وصلاحية قراءته، ثم تحقّق من حالة الفهرسة. قد يحتاج المستند الممسوح ضوئياً إلى نسخة بنص قابل للاستخراج.', 'Start with the filename and your access, then check indexing. A scanned document may need a version with extractable text.')}</p></div>${capture('products/library', t('المستندات الأخيرة وأصحابها', 'Recent documents and their owners'), locale, 'light', false, 'fp-shot')}</section>
     </div>`;
   },
 
@@ -220,7 +220,7 @@ const pages = {
         </div></section>
 
       ${seam('cross')}
-      <section class="fp-scene fp-scene--wide"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${shot('workspace_skills', t('قائمة المهارات في مساحة تجريبية', 'Skills in a demo workspace'))}</section>
+      <section class="fp-scene fp-scene--wide"><div>${h2(title(1))}<p>${L(blocks[1]?.body)}</p></div>${capture('products/skills', t('قائمة المهارات في مساحة تجريبية', 'Skills in a demo workspace'), locale, 'light', false, 'fp-shot')}</section>
       ${seam('dash')}
       <section class="split-faq">${h2(title(2), t('حين تتكرّر الصيغة، أو تتغيّر طريقة العمل.', 'When a format repeats, or the way of working changes.'))}${items(2).map((q) => `<div><h3>${L(q.title)}</h3><p>${L(q.body)}</p></div>`).join('')}</section>
     </div>`;

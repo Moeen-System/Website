@@ -68,6 +68,9 @@ function blocks(visual) {
 }
 
 function visualHtml(visual) {
+  if (visual?.type === 'shot' && visual.src.startsWith('public/assets/app_shots/')) {
+    return `<div class="visual visual--product"><img src="${fileUrl(visual.src)}" alt=""></div>`;
+  }
   if (visual?.type === 'shot') return `<div class="visual visual--shot"><div class="window"><img src="${fileUrl(visual.src)}" alt=""></div></div>`;
   if (visual?.type === 'blocks') return `<div class="visual visual--blocks">${blocks(visual)}</div>`;
   return `<div class="visual visual--icon">${iconArt(visual?.name ?? 'docs')}</div>`;
@@ -115,6 +118,9 @@ function card({ locale, eyebrow, title, description, visual, url }) {
   :lang(ar) .address { text-align: right; }
 
   .visual { position: absolute; top: 72px; bottom: 72px; inset-inline-end: 112px; width: 424px; display: flex; align-items: center; justify-content: center; }
+  .visual--product { inset-inline-end: 52px; width: 530px; }
+  .visual--product img { width: 100%; height: auto; mix-blend-mode: lighten; }
+  body:has(.visual--product) .eyebrow i { background: #D4D4D4; box-shadow: none; }
   /* Screenshots bleed past the guide and off the card's far edge. */
   .visual--shot { top: 0; bottom: 0; inset-inline-end: -150px; width: 690px; justify-content: flex-start; }
   .window { width: 100%; height: 430px; overflow: hidden; border-radius: 14px; border: 1px solid #333; background: #191919;
@@ -139,8 +145,9 @@ function card({ locale, eyebrow, title, description, visual, url }) {
   .releases .block__note { grid-column: 1 / -1; font-size: 19px; color: #D4D4D4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .block__date { font: 500 15px/1 "Inter", sans-serif; color: #6B6B6B; justify-self: end; }
   .pill { justify-self: start; font: 600 15px/1 "Inter", sans-serif; padding: 7px 10px; border-radius: 999px; border: 1px solid #333; color: #D4D4D4; }
-  .block--latest { border-color: #266DF0AA; box-shadow: 0 0 0 4px #266DF01F; }
-  .block--latest .pill { border-color: #266DF0; color: #FAFAFA; background: #266DF033; }
+  body:has(.releases) .eyebrow i { background: #D4D4D4; box-shadow: none; }
+  .block--latest { border-color: #505050; background: #202020; }
+  .block--latest .pill { border-color: #555; color: #FAFAFA; background: #333; }
   .upcoming { grid-template-columns: 1fr 1fr; }
   .chip { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border: 1px dashed #3D3D3D; border-radius: 14px; background: #171717; font-size: 20px; font-weight: 500; }
   .chip i { flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #8F8F8F; }

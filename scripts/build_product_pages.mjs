@@ -5,7 +5,7 @@ import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, 
 import { blogPosts, plannedModules, sitePages } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
-import { article, englishChrome, faqPage, lastModified, noindex, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
+import { article, englishChrome, faqPage, iconLinks, lastModified, noindex, themeColor, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
 
 const pageTypes = { about: 'AboutPage', support: 'ContactPage', blog: 'CollectionPage' };
 // Every page shares the copy modules; the release and roadmap pages also follow their feeds.
@@ -16,17 +16,24 @@ export function productFeatures(locale) {
   return Object.values(sitePages).filter(entry => entry.teaser).map(entry => `${entry.label[locale]}: ${entry.teaser[locale]}`);
 }
 
+function imagePath(image, locale, theme) {
+  const path = image.path ?? `shots2/${image.shot}`;
+  return `assets/${path}_${locale}_${theme}.${image.extension ?? 'png'}`;
+}
+
 function structuredData(page, locale, { contactEmail, version }) {
   const entry = sitePages[page];
   const path = entry.path;
   const title = documentTitle(page, locale);
   const description = pageDescription(page, locale);
   const post = blogPosts.includes(page);
-  const image = entry.image && `${ORIGIN}/assets/shots2/${entry.image.shot}_${locale}_light.png`;
+  const image = entry.image && `${ORIGIN}/${imagePath(entry.image, locale, 'light')}`;
   const home = [copy(locale).brand, '/'];
   const crumbs = post ? [home, [pageTitle('blog', locale), sitePages.blog.path], [pageTitle(page, locale), path]] : [home, [pageTitle(page, locale), path]];
   const graph = [organization(contactEmail), website(), ...webPage(locale, path, { title, description, type: pageTypes[page] ?? 'WebPage', crumbs, image })];
   if (post) graph.push(article(locale, path, { type: 'BlogPosting', title: entry.label[locale], description, image, section: entry.topic?.[locale] }));
+  // Module pages carry their own questions (site_content.js), shown on the page and marked up here.
+  if (entry.faq) graph.push(faqPage(locale, path, entry.faq.map(([question, answer]) => ({ question: question[locale], answer: answer[locale] }))));
   if (page === 'pricing') {
     graph.push(softwareApplication(locale, { plans, lifetimePrice, features: productFeatures(locale), version }));
     graph.push(faqPage(locale, path, pricingQuestions.items.map(item => ({ question: item.title[locale], answer: item.body[locale] }))));
@@ -40,14 +47,12 @@ const cardSections = {
   product: { ar: 'المنتج', en: 'Product' }, ai: { ar: 'الذكاء الاصطناعي', en: 'AI' },
   company: { ar: 'الشركة', en: 'Company' }, blog: { ar: 'المدوّنة', en: 'Blog' },
 };
-const cardShots = { mcp: 'assets/app_shots/arch_mcp_{locale}_dark.webp', skills: 'assets/shots2/workspace_skills_{locale}_dark.png' };
 const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card', status: 'check', privacy: 'lock', terms: 'docs', refund: 'card' };
 const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents / 100).toFixed(2)}`;
 
 function cardVisual(page, locale, feed) {
   const entry = sitePages[page];
-  const shot = entry.image ? `assets/shots2/${entry.image.shot}_{locale}_dark.png` : cardShots[page];
-  if (shot) return { type: 'shot', src: 'public/' + shot.replace('{locale}', locale) };
+  if (entry.image) return { type: 'shot', src: 'public/' + imagePath(entry.image, locale, 'dark') };
   const ar = locale === 'ar';
   if (page === 'pricing') return { type: 'blocks', kind: 'plans', items: plans.map(plan => ({
     title: plan.title[locale],
@@ -89,9 +94,8 @@ function pageDocument(page, locale, context, symbols, fontScript, seo, rendered)
 ${fontScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${seoHead({ locale, path, ...meta, preview: cardFor(page, locale, context.feed) })}
-<meta name="theme-color" content="${dark ? '#000000' : '#fafafa'}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=deer_2">
-<link rel="apple-touch-icon" href="/apple_touch_icon.png">
+${themeColor(dark)}
+${iconLinks}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
@@ -169,12 +173,14 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     const rendered = content[page][locale] = renderContent(page, locale, context);
     await writeFile(folder + 'index.html', pageDocument(page, locale, context, symbols, fontScript, seo, rendered));
   })));
-  // Preserve shared links to former paths on static hosts: the assistant, and Files before it became Storage.
-  const moved = [['ai/ai-moeen', '/ai/assistant/', 'AI'], ['product/data', '/product/storage/', 'Storage']];
-  await Promise.all(moved.map(async ([from, to, name]) => {
-    await mkdir(root + 'dist/' + from, { recursive: true });
-    await writeFile(root + 'dist/' + from + '/index.html', `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}<link rel="canonical" href="https://deerapp.co${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${name}</a></body></html>`);
-  }));
+  // Preserve shared links to former paths on static hosts, in both languages: the assistant, Files
+  // (once /product/data/ and then /product/storage/) and Projects (once /product/teams/).
+  const moved = [['ai/ai-moeen', '/ai/assistant/', 'AI'], ['product/data', '/product/files/', 'Files'], ['product/storage', '/product/files/', 'Files'], ['product/teams', '/product/projects/', 'Projects']];
+  await Promise.all(moved.flatMap(([from, to, name]) => [['', 'ar', 'rtl'], ['/en', 'en', 'ltr']].map(async ([prefix, lang, dir]) => {
+    const target = prefix + to;
+    await mkdir(root + 'dist' + prefix + '/' + from, { recursive: true });
+    await writeFile(root + 'dist' + prefix + '/' + from + '/index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}${iconLinks}<link rel="canonical" href="https://deerapp.co${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${name}</a></body></html>`);
+  })));
   console.log(`Built ${productPages.length} product, company, comparison and resource pages in Arabic and English.`);
   const shared = lastModified(root, contentFiles);
   const released = changelog?.releases[0]?.date;
