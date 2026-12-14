@@ -180,7 +180,7 @@ export function softwareApplication(locale, { plans, lifetimePrice, features, ve
     inLanguage: ['ar', 'en'],
     availableLanguage: ['Arabic', 'English'],
     featureList: features,
-    screenshot: `${ORIGIN}/assets/shots2/app_${locale}_light.png`,
+    screenshot: `${ORIGIN}/assets/app_shots/home/hero_${locale}_light.webp`,
     image: ORIGIN + CARD[locale].image,
     offers,
     areaServed,

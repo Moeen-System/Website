@@ -54,3 +54,43 @@
     root.classList.add('i18n-pending');
   }
 })();
+
+// Only the App authenticates people. This optional preference says the browser has
+// visited a signed-in workspace before. The App root handles active and expired sessions.
+(function () {
+  const signup = 'https://app.deerapp.co/signup';
+  const app = 'https://app.deerapp.co/';
+  const original = new WeakMap();
+
+  function accountLinks() {
+    let returning = false;
+    try {
+      returning = document.cookie.split(';').some(part => part.trim() === '__Secure-deer_returning=1');
+    } catch { /* Storage blocked. Keep the public sign-up path. */ }
+
+    for (const link of document.querySelectorAll('a[data-try-deer]')) {
+      const saved = original.get(link);
+      if (returning && !saved) {
+        const secondary = link.parentElement.querySelector(`:scope > a[href="${app}"]`);
+        const arrow = link.querySelector('.btn__arrow');
+        original.set(link, { nodes: [...link.childNodes], secondary });
+        if (secondary) secondary.style.display = 'none';
+        link.href = app;
+        link.replaceChildren(document.documentElement.lang === 'en' ? 'Sign in' : 'تسجيل الدخول');
+        if (arrow) link.append(arrow);
+      } else if (!returning && saved) {
+        link.href = signup;
+        link.replaceChildren(...saved.nodes);
+        if (saved.secondary) saved.secondary.style.removeProperty('display');
+        original.delete(link);
+      }
+    }
+  }
+
+  window.deerAccountLinks = accountLinks;
+  document.addEventListener('DOMContentLoaded', accountLinks);
+  window.addEventListener('pageshow', accountLinks);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) accountLinks();
+  });
+})();

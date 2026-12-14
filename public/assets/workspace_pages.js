@@ -39,7 +39,7 @@ export function capture(name, alt, locale, theme = 'light', eager = false, cls =
 export function layout(locale, theme = 'light') {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => esc(pair?.[locale] ?? '');
-  const cta = (label = t('جرّب دير', 'Try Deer')) => `<a class="btn btn--solid btn--lg" href="https://app.deerapp.co/signup"><span>${label}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>`;
+  const cta = (label = t('جرّب دير', 'Try Deer')) => `<a class="btn btn--solid btn--lg" data-try-deer href="https://app.deerapp.co/signup"><span>${label}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>`;
   const shot = (name, alt, eager) => capture(name, alt, locale, theme, eager);
   const hero = (page, image, alt) => `<header class="lp-hero">
       <p class="lp-eyebrow">${L(infoPages[page].label)}</p>
