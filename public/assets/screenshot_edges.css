@@ -17,3 +17,24 @@
   outline: var(--screenshot-edge-width) solid var(--screenshot-edge);
   outline-offset: calc(-1 * var(--screenshot-edge-width));
 }
+
+/* The artwork includes its own breathing room. Keep the existing card dimensions
+   and draw one hairline at the edge of the full canvas, including any letterbox. */
+:is(.work-chapter__details .work-detail figure, .lp-crop):has(> .deer-visual) {
+  padding: 0;
+  background: #fff;
+  outline: var(--screenshot-edge-width) solid var(--screenshot-edge);
+  outline-offset: calc(-1 * var(--screenshot-edge-width));
+}
+[data-theme="dark"] :is(.work-detail figure, .lp-crop):has(> .deer-visual) { background: #000; }
+[data-theme="dark"] :is(.work-detail figure, .lp-crop):has(> [data-app^="high_class/"]) { background: #0a0a0a; }
+:is(.work-chapter__details .work-detail figure, .lp-crop) > img.deer-visual {
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+}
+.shot:has(> .deer-visual) { align-items: center; justify-content: center; }
+.shot > img.deer-visual {
+  outline: var(--screenshot-edge-width) solid var(--screenshot-edge);
+  outline-offset: calc(-1 * var(--screenshot-edge-width));
+}
