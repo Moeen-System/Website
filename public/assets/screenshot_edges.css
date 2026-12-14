@@ -9,32 +9,20 @@
   img[data-shot]:not([data-shot="ask"], [data-shot^="mod_"], .stage__window img,
     .ai-scene__library img, .ai-scene__message img, .platform-tile__log img,
     .workspace-tools__screen img, .day__crop img, .day__wide img, .feature-visual img),
-  .stage__window, .work-stage > .deer-visual, .start-step__art > .deer-visual, .ai-scene__library, .ai-scene__message, .platform-tile__log,
+  .platform-tile__log,
   .workspace-tools__screen, .day__crop, .day__wide, .download__visual img,
-  .ch-window, .feature-visual, .release-image, .lp-frame .lp-img, .lp-crop .lp-img,
+  .ch-window, .feature-visual, .release-image, .lp-frame .lp-img, .lp-crop .lp-img:not(.deer-visual),
   .shot__frame img
 ) {
   outline: var(--screenshot-edge-width) solid var(--screenshot-edge);
   outline-offset: calc(-1 * var(--screenshot-edge-width));
 }
 
-/* The artwork includes its own breathing room. Keep the existing card dimensions
-   and draw one hairline at the edge of the full canvas, including any letterbox. */
-:is(.work-chapter__details .work-detail figure, .lp-crop):has(> .deer-visual) {
-  padding: 0;
-  background: #fff;
-  outline: var(--screenshot-edge-width) solid var(--screenshot-edge);
-  outline-offset: calc(-1 * var(--screenshot-edge-width));
-}
-[data-theme="dark"] :is(.work-detail figure, .lp-crop):has(> .deer-visual) { background: #000; }
-[data-theme="dark"] :is(.work-detail figure, .lp-crop):has(> [data-app^="high_class/"]) { background: #0a0a0a; }
-:is(.work-chapter__details .work-detail figure, .lp-crop) > img.deer-visual {
-  border-radius: 0;
-  outline: none;
-  box-shadow: none;
-}
-.shot:has(> .deer-visual) { align-items: center; justify-content: center; }
-.shot > img.deer-visual {
-  outline: var(--screenshot-edge-width) solid var(--screenshot-edge);
-  outline-offset: calc(-1 * var(--screenshot-edge-width));
+/* Older gallery exports have an opaque neutral background. Only feather their
+   empty margins. New homepage compositions already have transparent edges. */
+.deer-visual:is([data-app^="blocks/"], [data-app^="high_class/"], [data-app^="product_views/"]) {
+  mask-image: radial-gradient(ellipse closest-side, black 70%, transparent 135%),
+              linear-gradient(to right, transparent, black 8% 92%, transparent),
+              linear-gradient(to bottom, transparent, black 10% 90%, transparent);
+  mask-composite: intersect;
 }

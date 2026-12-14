@@ -1,3 +1,6 @@
+/* Export the composition on alpha so page patterns and gutters stay continuous. */
+html, body { background: transparent !important; }
+body > :not(#home-art) { display: none !important; }
 /* Only the demo controls carry color. Shadows follow every layer's own angle. */
 #home-art {
   --paper: #fff;
@@ -5,7 +8,6 @@
   --rim: rgb(0 0 0 / .085);
   --lift: 0 16px 40px -12px #0002, 0 3px 7px #00000006;
   --origin: left;
-  --halo: #ededed;
   --drift: to right;
   position: fixed;
   top: 0;
@@ -13,7 +15,6 @@
   z-index: 2147483647;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 43%, var(--halo), var(--backdrop) 69%);
   color: var(--foreground);
 }
 .dark #home-art {
@@ -21,7 +22,6 @@
   --backdrop: #0a0a0a;
   --rim: rgb(255 255 255 / .09);
   --lift: 0 23px 50px -13px #000b, 0 5px 10px #0003;
-  --halo: #202020;
 }
 #home-art:dir(rtl) { --origin: right; --drift: to left; }
 #home-art * { animation: none !important; transition: none !important; }
@@ -40,7 +40,6 @@
 #home-art .soft {
   mask-image: linear-gradient(black 44%, transparent 99%);
 }
-#home-art .distant { opacity: .55; }
 #home-art .deep {
   mask-image: linear-gradient(black 40%, transparent 96%), linear-gradient(var(--drift), black 68%, transparent 99%);
   mask-composite: intersect;
@@ -90,7 +89,10 @@
 #home-art .table-card :is(.truncate, td) { white-space: normal; text-overflow: unset; overflow: visible; }
 #home-art .project dl > div { min-height: 32px; }
 #home-art .project dl > div > dt { width: 108px; }
-#home-art .plain { padding: 0; overflow: hidden; }
+#home-art .deals { display: flex; gap: 12px; align-items: flex-start; }
+#home-art .deals article { background: var(--paper); border-color: var(--rim); box-shadow: none; }
+#home-art .team h1 { flex: none; }
+#home-art .editor { mask-image: radial-gradient(ellipse 71% 72%, black 67%, transparent 100%); }
 #home-art .workspace::after {
   content: '';
   position: absolute;
@@ -98,10 +100,8 @@
   background: radial-gradient(ellipse at 52% 58%, var(--backdrop), transparent 60%);
   opacity: .82;
 }
-#home-art .floating { border-radius: 14px; box-shadow: var(--lift); }
-#home-art .flat { background: var(--paper); height: 100%; padding: 16px 20px; display: grid; align-content: center; }
-#home-art[data-name^="ai_"] { background: var(--paper); }
-#home-art .document { height: 100%; padding: 24px; }
+#home-art .flat { height: 100%; padding: 16px 20px; display: grid; align-content: center; }
+#home-art .document { height: 100%; padding: 12px; mask-image: linear-gradient(black 32%, transparent 75%); }
 #home-art .document nav { margin-bottom: 14px; }
 #home-art .document td { padding-block: 10px; }
 #home-art .invite { margin-inline-start: auto; }

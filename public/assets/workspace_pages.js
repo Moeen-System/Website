@@ -13,7 +13,7 @@ const SIZES = {
   'high_class/board': [1440, 810], 'high_class/hiring': [1440, 810],
   'high_class/environments': [1440, 810], 'high_class/repositories': [1440, 810],
   'blocks/booking': [960, 600], 'blocks/issue_to_review': [1440, 810],
-  'product_views/angle_folders': [1200, 675], 'product_views/layer_issue': [1200, 675],
+  'blocks/doc_folders': [960, 600], 'product_views/layer_issue': [1200, 675],
   task_issues: [1112, 813],
   tasks_list: [1440, 900], tasks_board: [1192, 900], tasks_calendar: [1192, 900], tasks_detail: [376, 900],
   chat_channel: [1440, 900], chat_ai: [1192, 330], chat_dm: [1192, 900],
@@ -47,10 +47,10 @@ export function layout(locale, theme = 'light') {
       <h1>${L(infoPages[page].title)}</h1>
       <p class="lp-lead">${L(infoPages[page].lead)}</p>
       <div class="lp-actions">${cta()}<a class="btn btn--ghost btn--lg" href="https://app.deerapp.co/">${t('تسجيل الدخول', 'Sign in')}</a></div>
-      <figure class="lp-frame lp-frame--stage"><canvas class="lp-frame__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas>${shot(image, alt, true)}</figure>
+      <figure class="lp-frame">${shot(image, alt, true)}</figure>
     </header>`;
   const text = (title, body) => `<div class="lp-text"><h2>${title}</h2>${body ? `<p>${body}</p>` : ''}</div>`;
-  // A crop: the capture sits inside a soft panel and runs off its far edge.
+  // Fit the complete image in the space reserved by each section.
   const crop = (name, alt, kind = '') => `<figure class="${['lp-crop', ...kind.split(' ').filter(Boolean).map((k) => `lp-crop--${k}`)].join(' ')}">${shot(name, alt)}</figure>`;
   const split = (title, body, name, alt, kind = '', flip = false) => `<section class="lp-sec lp-split${flip ? ' lp-split--flip' : ''}">${text(title, body)}${crop(name, alt, kind)}</section>`;
   const wide = (title, body, name, alt, kind = 'wide') => `<section class="lp-sec">${text(title, body)}${crop(name, alt, kind)}</section>`;
@@ -247,7 +247,7 @@ const pages = {
     const { t, hero, split, list, faq, end } = layout(locale);
     return `<div class="lp">
       ${hero('documents', 'docs_recent', t('المستندات الأخيرة في مساحة عمل تجريبية مع أماكنها', 'Recent docs in a demo workspace, with where each one lives'))}
-      ${split(t('صفحات داخل المستند', 'Pages inside a doc'), t('قسّم المستند الطويل إلى صفحات تحته، واكتب بالعناوين والقوائم والجداول والشيفرة. وتصبح المستندات التي تضم صفحات مجلدات في عرض الشبكة.', 'Split a long doc into pages under it, and write with headings, lists, tables and code. Docs with pages show as folders in the grid view.'), 'product_views/angle_folders', t('عرض المجلدات والمستندات في شبكة', 'Folders and documents in grid view'))}
+      ${split(t('صفحات داخل المستند', 'Pages inside a doc'), t('قسّم المستند الطويل إلى صفحات تحته، واكتب بالعناوين والقوائم والجداول والشيفرة. وتصبح المستندات التي تضم صفحات مجلدات في عرض الشبكة.', 'Split a long doc into pages under it, and write with headings, lists, tables and code. Docs with pages show as folders in the grid view.'), 'blocks/doc_folders', t('مجلد فريق المنتج والمستندات التي يحتويها', 'The product team folder and its three documents'))}
       ${list(t('وأيضاً', 'Also in Docs'), [
         [t('المشاركة', 'Sharing'), t('مع أشخاص محددين، أو مع المشروع كله.', 'With chosen people, or the whole project.')],
         [t('التعليقات', 'Comments'), t('على مقطع محدد أو على المستند كله.', 'On a passage or on the whole doc.')],

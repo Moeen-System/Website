@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { englishSamples } from './english.mjs';
 import { makeScenes } from './scenes.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -21,6 +22,21 @@ async function collect(page, origin, locale, theme) {
     await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('main')?.innerText.trim().length > 50);
     await page.evaluate(() => document.fonts.ready);
+  }
+  // Also refresh the full English views in the product pages that show these
+  // same records. Retain the app's normal sidebar for the three hero captures.
+  async function workspace(name, mainOnly = false) {
+    if (locale !== 'en') return;
+    // Keep the demo-only administrator shortcut out of public screenshots.
+    await page.addStyleTag({ content: 'a[href="/settings/platform"] { display: none !important; }' });
+    await page.evaluate(englishSamples, 'body');
+    // The record panel is a sibling of main. Capture through its far edge.
+    const x = mainOnly ? (await page.locator('main').boundingBox()).x : 0;
+    const image = await page.screenshot({
+      animations: 'disabled',
+      clip: { x, y: 0, width: 1440 - x, height: 900 },
+    });
+    await saveCapture(page, image, name + '_en_' + theme, path.dirname(output));
   }
   const get = async (key, selector) => {
     const node = typeof selector === 'string' ? page.locator(selector).first() : selector;
@@ -53,7 +69,6 @@ async function collect(page, origin, locale, theme) {
   await visit('/projects/p_app');
   await get('project', '[data-page-section] dl');
   await get('projectTitle', 'main h1');
-  await get('activity', '[data-page-section] ol');
   await visit('/settings/members');
   await get('invite', '[data-page-actions] button');
   await get('members', 'main table');
@@ -61,9 +76,22 @@ async function collect(page, origin, locale, theme) {
   await get('mcp', 'main table');
   await visit('/settings/audit');
   await get('audit', 'main table');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await visit('/crm/deals');
+  await page.locator('main article').first().waitFor();
+  await page.waitForFunction(() => !document.querySelector('main img[src*=".example/"]'));
+  await get('pipeline', 'main [data-page-content]');
+  await workspace('crm_board');
+  if (locale === 'en') {
+    await page.locator('main article').filter({ hasText: 'UAE expansion' }).first().click();
+    await page.locator('[data-sheet-record]:visible').first().waitFor();
+    await page.waitForFunction(() => !document.querySelector('main img[src*=".example/"]'));
+    await workspace('crm_record', true);
+  }
   await visit('/crm/companies');
   await page.waitForFunction(() => !document.querySelector('main table img[src*=".example/"]'));
   await get('companies', 'main table');
+  await workspace('crm_companies', true);
   await visit('/hr/leave');
   await get('leave', 'main [data-page-section] section > div > div');
   await visit('/hr/overview');
@@ -77,15 +105,41 @@ async function collect(page, origin, locale, theme) {
   await page.locator('main .doc-prose').first().waitFor();
   await get('docPage', 'main header:has(+ .doc-editor)');
   await get('docBody', 'main .doc-editor');
+  if (locale === 'en') {
+    await visit('/docs/recent');
+    await page.locator('main table tbody tr').first().waitFor();
+    await workspace('docs_recent');
+  }
   await visit('/mail');
   await get('mailTitle', '[data-page-subject] h1');
   await get('mailButtons', 'main [data-page-toolbar] [role="group"]');
   await get('mail', 'main [data-page-content] article');
+  if (locale === 'en') {
+    const subject = 'Notes on the annual plan proposal';
+    await page.getByText(subject, { exact: true }).first().click();
+    await page.getByRole('heading', { name: subject, exact: true }).first().waitFor();
+    await workspace('mail_read');
+  }
+  await page.setViewportSize({ width: 1450, height: 960 });
   // The company knowledge editor is a cloud-only setting. Use the existing
   // localized screen rather than trying to open a customer's workspace.
   const source = path.join(root, 'public/assets/shots2/setup_company_' + locale + '_' + theme + '.png');
   parts.company = (await readFile(source)).toString('base64');
   return parts;
+}
+
+async function saveCapture(page, image, name, folder) {
+  const webp = await page.evaluate(async data => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + data;
+    await img.decode();
+    const surface = document.createElement('canvas');
+    surface.width = img.width;
+    surface.height = img.height;
+    surface.getContext('2d').drawImage(img, 0, 0);
+    return surface.toDataURL('image/webp', 0.96).split(',')[1];
+  }, image.toString('base64'));
+  await writeFile(path.join(folder, name + '.webp'), Buffer.from(webp, 'base64'));
 }
 
 async function render(browser, origin, locale, theme) {
@@ -119,19 +173,10 @@ async function render(browser, origin, locale, theme) {
       await document.fonts.ready;
       await Promise.all([...canvas.querySelectorAll('img')].map(image => image.decode()));
     }, { name, width, height, html });
+    if (locale === 'en') await page.evaluate(englishSamples, '#home-art');
     const canvas = page.locator('#home-art');
-    const image = await canvas.screenshot({ animations: 'disabled' });
-    const webp = await page.evaluate(async data => {
-      const img = new Image();
-      img.src = 'data:image/png;base64,' + data;
-      await img.decode();
-      const surface = document.createElement('canvas');
-      surface.width = img.width;
-      surface.height = img.height;
-      surface.getContext('2d').drawImage(img, 0, 0);
-      return surface.toDataURL('image/webp', 0.96).split(',')[1];
-    }, image.toString('base64'));
-    await writeFile(path.join(output, name + '_' + locale + '_' + theme + '.webp'), Buffer.from(webp, 'base64'));
+    const image = await canvas.screenshot({ animations: 'disabled', omitBackground: true });
+    await saveCapture(page, image, name + '_' + locale + '_' + theme, output);
     await canvas.evaluate(el => el.remove());
   }
   await page.close();

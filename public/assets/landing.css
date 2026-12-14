@@ -310,12 +310,12 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .hero__text { display: grid; justify-items: center; gap: 22px; max-inline-size: 840px; margin-inline: auto; text-align: center; }
 .hero .btn-row { justify-content: center; }
 .hero .btn-row { margin-block-start: 6px; }
-.hero__art { position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; block-size: 78%; display: block; }
+.hero__art { opacity: .32; position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; block-size: 78%; display: block; }
 .hero__fade { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 18%, color-mix(in srgb, var(--bg) 0%, transparent) 62%); }
 [data-theme="dark"] .hero__fade { background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 22%, color-mix(in srgb, var(--bg) 35%, transparent) 64%, transparent 90%); }
 .hero::before { z-index: 1; }
 .stage { position: relative; z-index: 1; margin-block-start: 64px; padding-inline: clamp(0px, 4vw, 56px); }
-.stage__window { display: block; position: relative; overflow: hidden; border-radius: 14px 14px 0 0; background: var(--panel); }
+.stage__window { display: block; }
 .stage__window img { inline-size: 100%; }
 @media (max-width: 639px) { .hero { padding-block-start: 48px; } .stage { margin-block-start: 40px; padding-block-start: 32px; } }
 
@@ -370,9 +370,6 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   position: relative;
   inline-size: min(62%, 490px);
   margin-inline: auto;
-  overflow: hidden;
-  border-radius: 13px;
-  background: var(--panel);
 }
 .ai-scene__library img, .ai-scene__message img { inline-size: 100%; }
 .ai-scene__signals { position: absolute; inset: 0; pointer-events: none; }
@@ -392,13 +389,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .ai-scene__signal--tasks { inset-block-start: 40%; inset-inline-start: 6%; }
 .ai-scene__signal--chat { inset-block-start: 15%; inset-inline-end: 9%; }
 .ai-scene__signal--calendar { inset-block-start: 34%; inset-inline-end: 4%; }
-.ai-scene__library, .ai-scene__message { box-shadow: 0 18px 48px -20px rgb(0 0 0 / .21); }
-.ai-scene__message {
-  position: absolute;
-  overflow: hidden;
-  border-radius: 11px;
-  background: var(--panel);
-}
+.ai-scene__message { position: absolute; }
 .ai-scene__message--request { inset-block-start: 55%; inset-inline-start: 3%; inline-size: min(43%, 350px); }
 .ai-scene__message--response { inset-block-end: 0; inset-inline-end: 3%; inline-size: min(49%, 400px); }
 .ai-feature__details {
@@ -486,13 +477,14 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 :dir(rtl) .bento__card:hover .bento__go { transform: translate(-2px, -2px); }
 .bento__stage { position: relative; min-block-size: 0; }
 
-/* Keep the capture inside its existing card so all four edges are visible. */
+/* The bento card itself provides the background. */
 .shot {
   position: absolute;
   inset-block: 0 16px;
   inset-inline: var(--bento-gutter);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
 }
 .shot img {
   display: block;
@@ -500,8 +492,10 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   block-size: auto;
   max-inline-size: 100%;
   max-block-size: 100%;
-  border-radius: 12px;
 }
+/* Earlier blocks were exported against white or black. Let the card show through. */
+.shot img[data-app^="blocks/"] { mix-blend-mode: darken; }
+[data-theme="dark"] .shot img[data-app^="blocks/"] { mix-blend-mode: lighten; }
 .bento kbd {
   display: inline-grid; place-items: center; min-inline-size: 22px; padding: 1px 6px; direction: ltr;
   border: 1px solid var(--line-2); border-block-end-width: 2px; border-radius: 6px; background: var(--bg);
@@ -690,8 +684,6 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   place-items: center;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   aspect-ratio: 8 / 5;
-  overflow: hidden;
-  border-radius: 10px;
   transition: opacity .22s var(--ease);
 }
 .start-step__art img {
@@ -699,7 +691,6 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   max-inline-size: 100%;
   max-block-size: 100%;
   block-size: auto;
-  border-radius: 8px;
 }
 [data-setup-rotation] .start-step:not([data-current]) .start-step__art { filter: grayscale(1); opacity: .58; }
 .start-step__copy { display: grid; gap: 6px; }
@@ -934,7 +925,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .work-detail h4 { margin: 0; font-size: 15px; font-weight: 500; }
 .work-detail p { color: var(--muted); font-size: 13px; }
 .work-detail figure { align-self: center; margin-block-start: 12px; }
-.work-detail img { inline-size: 100%; border-radius: 6px; }
+.work-detail img { inline-size: 100%; }
 .work-detail img[data-shot="ask"] { max-inline-size: 351px; }
 .work-chapter__visual:not(.work-chapter__visual--capture, .work-chapter__visual--isometric) { max-inline-size: 600px; }
 /* Trim the transparent margins baked into the illustrations without scaling the UI. */
@@ -1253,59 +1244,23 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 @media (max-width: 899px) { .steps3 { grid-template-columns: 1fr; } .step3 { min-block-size: 420px; } }
 @media (max-width: 640px) { .hero__art { block-size: 46%; } }
 
-/* Platform tour: each chapter shows a complete capture on the existing brand ground. */
-.work-stage {
-  position: relative;
-  margin: 0;
-  min-inline-size: 0;
-  overflow: hidden;
-  border-radius: 20px;
-  aspect-ratio: 16 / 10;
+/* Keep the chapter geometry. Show the entire illustration directly on the page. */
+.work-stage,
+.work-chapter__details .work-detail figure {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  padding: clamp(16px, 4%, 44px);
-  background: var(--sunken);
-  box-shadow: inset 0 0 0 1px var(--line);
+  min-inline-size: 0;
+  aspect-ratio: 16 / 10;
+  margin: 0;
 }
-.work-stage--dark { background: #0c0c0d; box-shadow: none; }
-.work-stage__art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: .5; mask-image: linear-gradient(to bottom, #000, transparent 75%); }
-.work-stage img {
-  position: relative;
+.work-chapter__details .work-detail figure { margin-block-start: 12px; }
+.work-stage img, .work-chapter__details .work-detail img {
   display: block;
   inline-size: auto;
   block-size: auto;
   max-inline-size: 100%;
   max-block-size: 100%;
-  border-radius: 12px;
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / .35);
-}
-[data-theme="dark"] .work-stage img { box-shadow: 0 24px 60px -20px rgb(0 0 0 / .7); }
-@media (max-width: 640px) { .work-stage { border-radius: 14px; } }
-/* Detail illustrations sit whole in one tile size, so each card reads the same. */
-.work-chapter__details .work-detail figure,
-.work-chapter__details .work-detail figure:has(> img[data-shot^="mod_"]) {
-  position: relative;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  align-self: stretch;
-  margin: 12px 0 0;
-  aspect-ratio: 16 / 10;
-  padding: clamp(12px, 6%, 24px);
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--sunken);
-}
-.work-chapter__details .work-detail img,
-.work-chapter__details .work-detail img[data-shot^="mod_"] {
-  position: static;
-  transform: none;
-  inline-size: auto;
-  block-size: auto;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  border-radius: 8px;
 }
 
 /* Pages that are not open yet carry a quiet Soon tag. */
