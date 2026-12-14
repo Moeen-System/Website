@@ -1,6 +1,5 @@
 /* Only loaded on the two architecture routes. Keep the shared navigation and page rails. */
 html[data-theme-lock="dark"] { --brand: #fafafa; --brand-soft: #191919; --line: #202020; }
-[data-theme-lock="dark"] .footer-group a.footer-featured { color: var(--ink-2); }
 [data-theme-lock] [data-theme-toggle] { display: none; }
 [data-product-page="architecture"] .section.product-page { padding-block: 0; }
 .arch {

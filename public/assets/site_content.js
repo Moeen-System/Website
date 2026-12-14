@@ -285,9 +285,10 @@ export const navigation = [
   { id: 'product', label: pair('المنتج', 'Product'),
     sections: [
       { label: pair('مساحة العمل', 'Workspace'),
-        tiles: [['tasks', 'tasks'], ['chat', 'chat'], ['teams', 'workspace'], ['documents', 'docs'], ['data', 'notes'], ['meetings', 'meetings'], ['mail', 'mail']] },
-      { label: pair('الأعمال', 'Business'),
-        tiles: [['crm', 'records'], ['people', 'people'], ['engineering', 'connections']] },
+        tiles: [
+          ['tasks', 'tasks'], ['chat', 'chat'], ['teams', 'workspace'], ['documents', 'docs'], ['data', 'notes'],
+          ['meetings', 'meetings'], ['mail', 'mail'], ['crm', 'records'], ['people', 'people'], ['engineering', 'connections'],
+        ] },
       { label: pair('الذكاء الاصطناعي', 'AI'),
         tiles: [['ai_moeen', 'ask'], ['mac_agent', 'download'], ['mcp', 'workflow'], ['knowledge_base', 'search'], ['skills', 'skills']] },
     ],
