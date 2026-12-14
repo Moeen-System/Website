@@ -89,6 +89,7 @@ html[data-theme-lock="dark"] { --brand: #fafafa; --brand-soft: #191919; --line: 
 .arch-kicker .arch-no::after { content: ""; width: 44px; height: 1px; background: var(--line-2); }
 .arch-head, .arch-split, .arch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
 .arch-head { margin-block-end: 52px; }
+.arch-prose p + p { margin-block-start: 1em; }
 .arch-fold { border-block: 1px solid var(--line); font-size: 14px; }
 .arch-fold summary, .arch-pair a { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding-block: 19px; color: var(--ink-2); }
 .arch-fold summary::-webkit-details-marker { display: none; }
