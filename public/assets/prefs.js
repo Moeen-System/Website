@@ -62,6 +62,30 @@
   const app = 'https://app.deerapp.co/';
   const original = new WeakMap();
 
+  let request = 0;
+  async function refreshGreeting(returning) {
+    const slots = document.querySelectorAll('.nav__welcome');
+    const id = ++request;
+    for (const slot of slots) {
+      slot.hidden = true;
+      slot.querySelector('bdi').textContent = '';
+    }
+    if (!returning || !slots.length || location.origin !== 'https://deerapp.co') return;
+    try {
+      const response = await fetch(app + 'api/website/greeting', {
+        credentials: 'include', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!response.ok) return;
+      const { firstName } = await response.json();
+      if (id !== request || typeof firstName !== 'string' || !firstName || firstName.length > 64) return;
+      for (const slot of slots) {
+        slot.querySelector('bdi').textContent = firstName;
+        slot.hidden = false;
+      }
+    } catch { /* A missing preference or a slow connection leaves the normal navigation. */ }
+  }
+
   function accountLinks() {
     let returning = false;
     try {
@@ -85,12 +109,14 @@
         original.delete(link);
       }
     }
+    return returning;
   }
 
   window.deerAccountLinks = accountLinks;
-  document.addEventListener('DOMContentLoaded', accountLinks);
-  window.addEventListener('pageshow', accountLinks);
+  const refresh = () => refreshGreeting(accountLinks());
+  document.addEventListener('DOMContentLoaded', refresh);
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) accountLinks();
+    if (!document.hidden) refresh();
   });
 })();
