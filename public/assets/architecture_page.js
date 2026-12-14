@@ -151,7 +151,7 @@ export function architecturePage(locale) {
     <header class="arch-hero">
       ${masthead()}
       <p class="arch-title">${t('بنية دير الهجينة', 'Hybrid agentic architecture')}</p>
-      <h1>${t('للبرمجيات', 'Software has a')} <span>${t('مستخدم جديد.', 'new kind of user.')}</span></h1>
+      <h1>${t('بعد ثلاثين عاماً، صار للبرمجيات', 'Software has a')} <span>${t('طريقة إستخدام مختلفة', 'new kind of user.')}</span></h1>
       <p class="arch-intro">${t('صُمّمت معظم التطبيقات على افتراض أن شخصًا سيختار الخطوة التالية. واليوم يستطيع وكيل ذكاء اصطناعي أن يختارها أيضًا. لذلك بنينا دير بحيث يواصل الوكيل ما بدأته، وتستطيع أنت أن تتولّى العمل من حيث توقّف.', 'Most applications assume a person will choose the next step. Now an AI agent can choose it, too. We built Deer so an agent can pick up where you left off, and you can do the same.')}</p>
       <div class="arch-actions"><a href="#arch-anatomy" class="btn btn--solid btn--lg">${t('استكشف البنية', 'Explore the architecture')}${icon('arrow')}</a></div>
     </header>

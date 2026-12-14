@@ -15,7 +15,7 @@ html[data-theme-lock="dark"] { --brand: #fafafa; --brand-soft: #191919; --line: 
 [data-density] .product-page .arch h1 { font-size: clamp(34px, 6.5vw, 76px); line-height: 1.03; letter-spacing: -.058em; }
 [data-density] .product-page .arch h2 { font-size: clamp(31px, 4.1vw, 52px); line-height: 1.08; letter-spacing: -.048em; }
 [data-density]:lang(ar) .product-page .arch :is(h1,h2) { line-height: 1.24; letter-spacing: 0; }
-[data-density]:lang(ar) .product-page .arch h1 { font-size: clamp(41px, 6vw, 70px); }
+[data-density]:lang(ar) .product-page .arch h1 { font-size: clamp(min(8.55vw, 41px), 6vw, 70px); }
 .arch h3 { font-size: 18px; }
 .arch p { text-wrap: pretty; }
 .arch code, .arch-no, .arch-title:lang(en), .arch-kicker:lang(en), .arch-example:lang(en) { font: 400 12px/1.6 var(--mono); }
