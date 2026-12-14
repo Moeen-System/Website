@@ -194,6 +194,7 @@ export function initNavigation() {
 
   return (locale, theme) => {
     renderMenuArt(theme);
+    window.deerAccountLinks?.();
     for (const [node, ar] of labels) node.textContent = locale === 'en' ? node.dataset.navEn : ar;
     for (const [node, ar] of ariaLabels) node.setAttribute('aria-label', locale === 'en' ? node.dataset.navEnLabel : ar);
     for (const [node, ar] of localizedLinks) node.href = locale === 'en' ? node.dataset.hrefEn : ar;

@@ -89,7 +89,7 @@ const HYBRID = {
     'يعمل AI وعملاء MCP باسم شخص، ولا يملكون أكثر مما يملكه.',
     'إذا طلب منفّذ غير بشري حذف شيء أو تنفيذ إجراء خارج مساحة العمل، يتوقف الطلب حتى يوافق عليه شخص.',
     'يحمل كل ما أنشأه AI أو MCP أو أتمتة أو عدّله علامة ظاهرة.',
-    'تتصل وكلاء البرمجة مثل Claude Code وCodex بدير عبر MCP بوصول إلى المهام أو المستندات أو وصول كامل. وفي تطبيق دير على Mac يستطيع الشخص أيضًا اختيار Claude Code أو Codex المثبت على جهازه ليجيب في محادثته الخاصة مع AI، دون استهلاك أرصدة AI في دير.',
+    'يتصل وكلاء البرمجة مثل Claude Code وCodex بدير عبر MCP بوصول إلى المهام أو المستندات أو وصول كامل. وفي تطبيق دير على Mac يستطيع الشخص أيضًا اختيار Claude Code أو Codex المثبت على جهازه ليجيب في محادثته الخاصة مع AI، دون استهلاك أرصدة AI في دير.',
   ],
 };
 
@@ -98,10 +98,10 @@ function facts(locale, { email, version }) {
   if (locale === 'en') return [
     `Website: ${localeUrl('/', 'en')} (English) and ${localeUrl('/', 'ar')} (Arabic)`,
     `Sign up: ${SIGNUP}`,
-    `Current release: ${version}, a public cloud beta`,
+    version ? `Current release: ${version}, a public cloud beta` : `Public cloud beta. Release history at ${localeUrl('/changelog/', 'en')}`,
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
     'Languages: Arabic (full right-to-left interface) and English',
-    `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} billed yearly`).join('; ')}; a one-time Lifetime offer of $${dollars(lifetimePrice)}. Prices are in USD before tax (${localeUrl('/pricing/', 'en')})`,
+    `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} per seat per month with annual billing`).join('; ')}; a one-time Lifetime offer of $${dollars(lifetimePrice)}. Prices are in USD before tax (${localeUrl('/pricing/', 'en')})`,
     'Plan limits: AI is included in Plus with 50 AI credits per seat each month and in Pro with 200, shared by the workspace, and Pro adds the company knowledge base; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro',
     'Data: the beta is hosted in Frankfurt; a choice of storage region is planned',
     `Contact: ${email}`,
@@ -109,10 +109,10 @@ function facts(locale, { email, version }) {
   return [
     `الموقع: ${localeUrl('/', 'ar')} (بالعربية) و${localeUrl('/', 'en')} (بالإنجليزية)`,
     `إنشاء حساب: ${SIGNUP}`,
-    `الإصدار الحالي: ${version}، نسخة تجريبية سحابية متاحة للجميع`,
+    version ? `الإصدار الحالي: ${version}، نسخة تجريبية سحابية متاحة للجميع` : `نسخة تجريبية سحابية متاحة للجميع. سجل الإصدارات على ${localeUrl('/changelog/', 'ar')}`,
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
-    `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} مع الفوترة السنوية`).join('؛ ')}؛ وعرض مدى الحياة بدفعة واحدة قدرها ${dollarsAr(lifetimePrice)}. الأسعار بالدولار الأمريكي قبل الضريبة (${localeUrl('/pricing/', 'ar')})`,
+    `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} لكل مقعد شهرياً عند الدفع السنوي`).join('؛ ')}؛ وعرض مدى الحياة بدفعة واحدة قدرها ${dollarsAr(lifetimePrice)}. الأسعار بالدولار الأمريكي قبل الضريبة (${localeUrl('/pricing/', 'ar')})`,
     'حدود الخطط: يأتي AI مع بلس بـ50 رصيدًا لكل مقعد شهرياً ومع برو بـ200، تتشاركها مساحة العمل، وتضيف برو قاعدة معرفة الشركة؛ والتخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو',
     'البيانات: تُستضاف النسخة التجريبية في فرانكفورت، واختيار منطقة التخزين مخطّط له',
     `التواصل: ${email}`,

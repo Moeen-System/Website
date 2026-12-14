@@ -104,7 +104,7 @@ export function buildNavigation(page = 'home') {
         <button type="button" class="icon-btn" data-language aria-label="Switch to English"><span aria-hidden="true" data-nav-en="ع">EN</span></button>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="التبديل إلى المظهر الداكن">${icon('moon', 'i i--moon')}${icon('sun', 'i i--sun')}</button>
         <a class="btn btn--ghost nav__login" href="https://app.deerapp.co/">${label(login)}</a>
-        <a class="btn btn--solid nav__cta" href="https://app.deerapp.co/signup">${label(cta)}<span class="btn__arrow" aria-hidden="true">${icon('arrow', 'i i--xs flip')}</span></a>
+        <a class="btn btn--solid nav__cta" data-try-deer href="https://app.deerapp.co/signup">${label(cta)}<span class="btn__arrow" aria-hidden="true">${icon('arrow', 'i i--xs flip')}</span></a>
         <button type="button" class="icon-btn nav__toggle" aria-expanded="false" aria-controls="sheet" ${aria({ ar: 'القائمة', en: 'Menu' })}><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
     </div>
@@ -113,7 +113,7 @@ export function buildNavigation(page = 'home') {
       <div class="wrap sheet__list">
         ${navigation.map(mobileItem).join('')}
         <a href="https://app.deerapp.co/">${label(login)}</a>
-        <a class="btn btn--solid" href="https://app.deerapp.co/signup">${label(cta)}</a>
+        <a class="btn btn--solid" data-try-deer href="https://app.deerapp.co/signup">${label(cta)}</a>
       </div>
     </nav>
   </header>`;

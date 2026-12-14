@@ -3,11 +3,12 @@ import { buildNavigation } from './build_navigation.mjs';
 import { buildProductPages } from './build_product_pages.mjs';
 import { buildDocs } from './build_docs.mjs';
 import { buildWebfonts } from './build_webfonts.mjs';
+import { checkDiscovery } from './check_discovery.mjs';
 import { buildDiscovery } from './build_discovery.mjs';
 import { swashHeaders } from '../public/assets/swash.js';
 import { EN, PAGE_DESCRIPTION, PAGE_TITLE } from '../public/assets/landing_copy.js';
 import { escape, lifetimePrice, plans } from '../public/assets/product_content.js';
-import { localizeLinks } from '../public/assets/locale_paths.js';
+import { docsUrl, localizeLinks } from '../public/assets/locale_paths.js';
 import { ICON_VERSION, checkIcons, englishChrome, faqPage, htmlLanguage, iconLinks, themeColor, lastModified, organization, seoHead, softwareApplication, webPage, website } from './seo.mjs';
 import { productFeatures } from './build_product_pages.mjs';
 import { draftPosts } from '../public/assets/site_content.js';
@@ -44,8 +45,9 @@ await writeFile(root + 'dist/checkout/index.html', checkout.replace('<!-- SITE_I
 const fontScript = production ? await buildWebfonts(root) : '';
 const seoMarker = /<!-- SITE_SEO\b[^>]*-->/;
 if (!seoMarker.test(landing)) throw Error('Missing site SEO marker.');
-// The release the docs describe is the App version the site presents.
-const version = JSON.parse(await readFile(root + 'content/docs/sync.json', 'utf8')).app_version;
+// Use the same validated public feed as the changelog. The docs sync can lag a release.
+const product = await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail);
+const version = product.feeds.changelog?.releases[0]?.version;
 const email = contactEmail ?? 'team@deerapp.co';
 
 // English landing copy is keyed by data-i18n names; Arabic is the static HTML.
@@ -88,14 +90,15 @@ const arabicHome = withIcons(htmlLanguage(publishable, 'ar'))
   .replace('<!-- SITE_NAVIGATION -->', buildNavigation())
   .replace('<!-- SITE_FOOTER -->', buildFooter())
   .replace('<!-- THMANYAH_WEBFONT -->', fontScript);
-await writeFile(root + 'dist/index.html', arabicHome);
+const directDocs = (html, locale) => html.replace(/href="(\/docs\/[^"]*)"/g, (_, path) => `href="${docsUrl(path, locale)}"`);
+await writeFile(root + 'dist/index.html', directDocs(arabicHome, 'ar'));
 const english = englishLanding(withIcons(htmlLanguage(publishable, 'en'))
   .replace(seoMarker, homeHead('en'))
   .replace('<!-- SITE_NAVIGATION -->', englishChrome(buildNavigation()))
   .replace('<!-- SITE_FOOTER -->', englishChrome(buildFooter()))
   .replace('<!-- THMANYAH_WEBFONT -->', fontScript));
 await mkdir(root + 'dist/en', { recursive: true });
-await writeFile(root + 'dist/en/index.html', localizeLinks(english.html, 'en'));
+await writeFile(root + 'dist/en/index.html', localizeLinks(directDocs(english.html, 'en'), 'en'));
 if(production){
   const styles=await readFile(root+'dist/assets/arabic_font.css','utf8');
   const previewFontFiles=/,\n    url\(\/assets\/fonts\/thmanyahsans-[A-Za-z]+\.woff2\) format\("woff2"\)/g;
@@ -172,7 +175,6 @@ for (const { path } of Object.values(draftPosts)) {
     await writeFile(root + 'dist' + prefix + path + 'index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${label}</title><meta name="robots" content="noindex">${iconLinks}<link rel="canonical" href="${blog}"><meta http-equiv="refresh" content="0; url=${blog}"></head><body><a href="${blog}">${label}</a></body></html>`);
   }
 }
-const product = await buildProductPages(root, endpoint.origin, landing, fontScript, contactEmail, version);
 const docs = await buildDocs(root, fontScript);
 const homeRoute = { path: '/', lastmod: lastModified(root, ['public/index.html', 'public/assets/landing_copy.js']) };
 // The docs are served from docs.deerapp.co, with their own sitemap (see build_discovery.mjs).
@@ -182,3 +184,4 @@ await writeCardList(root + '.cache/link_previews.json');
 if (english.missing.length) console.warn(`English landing copy falls back to Arabic for: ${english.missing.join(', ')}`);
 // Every page on both hosts must carry the current favicon links.
 await checkIcons([root + 'dist/', root + 'dist_docs/']);
+await checkDiscovery(root, version);

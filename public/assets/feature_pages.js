@@ -56,7 +56,7 @@ export function kit(page, locale) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => esc(pair?.[locale] ?? pair?.ar ?? '');
   const entry = infoPages[page], blocks = pageStories[page]?.blocks ?? [];
-  const cta = `<a class="btn btn--solid btn--lg" href="https://app.deerapp.co/signup"><span>${t('جرّب دير', 'Try Deer')}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>`;
+  const cta = `<a class="btn btn--solid btn--lg" data-try-deer href="https://app.deerapp.co/signup"><span>${t('جرّب دير', 'Try Deer')}</span><span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span></a>`;
   const heading = (tag, lead, rest) => {
     const ink = stop(lead);
     return `<${tag}><span>${ink}</span>${rest ? ` <span class="dim">${rest}</span>` : ''}</${tag}>`;
