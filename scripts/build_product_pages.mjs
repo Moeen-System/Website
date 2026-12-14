@@ -145,7 +145,7 @@ async function getFeed(page, url) {
   }
 }
 
-export async function buildProductPages(root, origin, landing, fontScript, contactEmail, version) {
+export async function buildProductPages(root, origin, landing, fontScript, contactEmail) {
   const [changelog, roadmap, productIcons, captureNames] = await Promise.all([
     getFeed('changelog', origin + '/changelog/releases.json'),
     getFeed('roadmap', origin + '/roadmap.json'),
@@ -163,6 +163,7 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
   const feeds = { roadmap, changelog, join: roadmap, about: activity };
   // The docs have their own builder: scripts/build_docs.mjs.
   const productPages = pages.filter(page => page !== 'docs');
+  const version = releases?.latest;
   const seo = { contactEmail: contactEmail ?? 'team@deerapp.co', version };
   const content = Object.fromEntries(productPages.map(page => [page, {}]));
   // Each page is published twice: Arabic at its path and English under /en/.
@@ -184,7 +185,11 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
   console.log(`Built ${productPages.length} product, company, comparison and resource pages in Arabic and English.`);
   const shared = lastModified(root, contentFiles);
   const released = changelog?.releases[0]?.date;
-  const routes = productPages.map(page => ({ path: sitePages[page].path, lastmod: page === 'changelog' && released ? released : shared }));
+  const legal = lastModified(root, ['public/assets/legal_content.js', 'public/assets/legal_page.js']);
+  const routes = productPages.map(page => ({
+    path: sitePages[page].path,
+    lastmod: page === 'changelog' && released ? released : ['privacy', 'terms', 'refund'].includes(page) ? legal : shared,
+  }));
   const pagesText = productPages.map(page => ({ id: page, path: sitePages[page].path, content: content[page] }));
   return { routes, pages: pagesText, feeds: { changelog, roadmap } };
 }

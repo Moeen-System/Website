@@ -296,9 +296,9 @@ function articlePage(page, order, sections, symbols, locale, modified) {
     ${previous ? `<a class="pager__link pager__link--prev" href="${previous.url}"><span class="pager__dir">${icon('arrow-end', 'i i--xs flip-back')}${escape(ui.previous[locale])}</span><strong>${escape(pageTitles(previous)[locale])}</strong></a>` : '<span></span>'}
     ${next ? `<a class="pager__link pager__link--next" href="${next.url}"><span class="pager__dir">${escape(ui.next[locale])}${icon('arrow-end', 'i i--xs flip')}</span><strong>${escape(pageTitles(next)[locale])}</strong></a>` : '<span></span>'}
   </nav>`;
-  const articles = LOCALES.map(locale => {
-    const { data, html } = page.rendered[locale];
-    return `<article class="article" data-locale="${locale}" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
+  // The language switch opens the alternate URL. Emit one article and one set of anchor IDs.
+  const { data, html, toc: items } = page.rendered[locale];
+  const body = `<article class="article" data-locale="${locale}" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
     <header class="article__head">
       <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="${sectionUrl}">${escape(page.section.label[locale])}</a></nav>
       <div class="article__title"><span class="article__icon" aria-hidden="true">${icon(page.icon)}</span><h1>${escape(data.title)}</h1></div>
@@ -312,12 +312,7 @@ function articlePage(page, order, sections, symbols, locale, modified) {
     </div>
     ${pager(locale)}
   </article>`;
-  }).join('\n');
-  const toc = LOCALES.map(locale => {
-    const items = page.rendered[locale].toc;
-    if (!items.length) return '';
-    return `<div class="toc__list" data-locale="${locale}"><p class="toc__label">${icon('list', 'i i--sm')}${escape(ui.onThisPage[locale])}</p><ul>${items.map(item => `<li class="toc__item toc__item--${item.level}"><a href="#${item.id}" data-toc="${item.id}">${escape(item.text)}</a></li>`).join('')}</ul></div>`;
-  }).join('');
+  const toc = items.length ? `<div class="toc__list" data-locale="${locale}"><p class="toc__label">${icon('list', 'i i--sm')}${escape(ui.onThisPage[locale])}</p><ul>${items.map(item => `<li class="toc__item toc__item--${item.level}"><a href="#${item.id}" data-toc="${item.id}">${escape(item.text)}</a></li>`).join('')}</ul></div>` : '';
   const title = Object.fromEntries(LOCALES.map(locale => [locale, `${titles[locale]} | ${ui.home[locale]}`]));
   const crumbs = [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)], [page.section.label[locale], docsUrl(sectionUrl, locale)], [titles[locale], docsUrl(page.url, locale)]];
   const hostPath = docsPath(page.url, 'ar');
@@ -335,7 +330,7 @@ function articlePage(page, order, sections, symbols, locale, modified) {
 ${sidebar(sections, page)}
 <main id="content" class="doc" tabindex="-1">
   <span class="guide guide--a" aria-hidden="true"></span><span class="guide guide--b" aria-hidden="true"></span>
-  ${articles}
+  ${body}
   ${footer()}
 </main>
 <aside class="toc" ${biAttr('aria-label', ui.onThisPage)}>${toc}</aside>

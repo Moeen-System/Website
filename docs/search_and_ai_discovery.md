@@ -61,7 +61,7 @@ Prices come from `plans` and `lifetimePrice` in `product_content.js`, the same s
 | `docs.deerapp.co/<section>/<slug>.md`, `docs.deerapp.co/en/<section>/<slug>.md` | Each docs page as clean Markdown with absolute links. |
 | `docs.deerapp.co/sitemap.xml`, `docs.deerapp.co/robots.txt` | The docs host's own sitemap (every docs page in both languages) and robots rules. `llms.txt` and the llms-full files are copied there too. |
 
-The facts in `llms.txt` come from the site's own data (plans, page copy, the docs release in `content/docs/sync.json`) and from the docs introduction. Keep them true: anything planned stays under Coming soon. The build fails if these files contain an en or em dash.
+The facts in `llms.txt` come from the site's own data (plans, page copy, the latest release in the validated public changelog) and from the docs introduction. When the feed is unavailable the build omits the version and points to the changelog. Keep them true. anything planned stays under Coming soon. The build fails if these files contain an en or em dash.
 
 ## The old moeen.dev address
 
