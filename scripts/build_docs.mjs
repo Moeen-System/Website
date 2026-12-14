@@ -118,7 +118,7 @@ function topbar() {
       <button type="button" class="icon-btn topbar__search" data-search-open ${biAttr('aria-label', ui.search)}>${icon('search')}</button>
       <button type="button" class="icon-btn" data-language ${biAttr('aria-label', ui.language)}>${icon('languages')}</button>
       <a class="btn btn--ghost topbar__signin" href="https://app.deerapp.co/">${bi(ui.signIn)}</a>
-      <a class="btn btn--solid" href="https://app.deerapp.co/signup">${bi(ui.cta)}</a>
+      <a class="btn btn--solid" data-try-deer href="https://app.deerapp.co/signup">${bi(ui.cta)}</a>
     </div>
   </div>
 </header>`;

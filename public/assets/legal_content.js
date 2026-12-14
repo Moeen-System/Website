@@ -7,6 +7,7 @@ const pair = (ar, en) => ({ ar, en });
 export const LEGAL_UPDATED = pair('3 ديسمبر 2026', 'December 3, 2026');
 
 export const PRIVACY = {
+  updated: pair('14 ديسمبر 2026', 'December 14, 2026'),
   intro: pair(
     'توضح هذه السياسة البيانات التي يجمعها دير، وكيف نستخدمها ونحميها، والخيارات المتاحة لك. وتشمل موقع deerapp.co والدليل وتطبيق دير على الويب وسطح المكتب.',
     'This policy explains what data Deer collects, how we use and protect it, and the choices you have. It covers deerapp.co, the docs, and the Deer app on the web and desktop.',
@@ -25,8 +26,8 @@ export const PRIVACY = {
         '<b>Calls and devices:</b> we ask for your microphone, camera or screen only when you use them, and you can withdraw permission in your browser or system settings.'),
       pair('<b>البيانات التقنية:</b> عنوان IP ونوع المتصفح وسجلات الطلبات والأخطاء، لتشغيل الخدمة وحمايتها.',
         '<b>Technical data:</b> IP address, browser type, and request and error logs, to run and protect the service.'),
-      pair('<b>الموقع:</b> لا يستخدم الموقع ملفات تعريف ارتباط ولا أدوات تحليل أو تتبع. يحفظ متصفحك لغة العرض والمظهر محلياً، ويطلب الموقع خطوطه من Google Fonts، وتقرأ <a href="/status/">صفحة حالة النظام</a> حالة الخدمات من دير.',
-        '<b>The website:</b> uses no cookies and no analytics or tracking tools. Your browser keeps your language and theme locally, the site loads its fonts from Google Fonts, and the <a href="/status/">system status page</a> reads service health from Deer.'),
+      pair('<b>الموقع:</b> بعد تسجيل الدخول، قد يحفظ تطبيق دير ملف تعريف ارتباط لمدة 90 يوماً ليتذكّر الموقع والدليل أنك سجّلت الدخول من هذا المتصفح من قبل. يغيّر ذلك زر «جرّب دير» إلى «تسجيل الدخول». لا يحتوي الملف على معرّف حساب أو بيانات جلسة، ويمكنك حذفه من إعدادات المتصفح. لا نستخدم أدوات تحليل أو تتبّع على الموقع. يحفظ متصفحك لغة العرض والمظهر محلياً، ويطلب الموقع خطوطه من Google Fonts، وتقرأ <a href="/status/">صفحة حالة النظام</a> حالة الخدمات من دير.',
+        '<b>The website:</b> after you sign in, the Deer app may set a 90-day cookie so the website and docs can show “Sign in” instead of “Try Deer” on this browser. It contains no account ID or session data. You can clear it in your browser settings. The site uses no analytics or tracking tools. Your browser keeps your language and theme locally, the site loads its fonts from Google Fonts, and the <a href="/status/">system status page</a> reads service health from Deer.'),
     ] },
     { id: 'use', title: pair('كيف نستخدم البيانات', 'How we use data'), list: [
       pair('لتقديم دير وتشغيل الميزات التي تستخدمها، وتسجيل دخولك والحفاظ على جلساتك.', 'To provide Deer and the features you use, sign you in and keep your sessions.'),

@@ -20,7 +20,7 @@ export function legalPage(page, locale, email = 'team@deerapp.co') {
     <header class="legal__head">
       <span class="eyebrow">${t('قانوني', 'Legal')}</span>
       <h1>${L(entry.title)}</h1>
-      <p class="legal__date">${t('آخر تحديث:', 'Last updated:')} <time>${L(LEGAL_UPDATED)}</time></p>
+      <p class="legal__date">${t('آخر تحديث:', 'Last updated:')} <time>${L(doc.updated ?? LEGAL_UPDATED)}</time></p>
       <p class="legal__intro">${L(doc.intro)}</p>
     </header>
     <div class="legal__body">
