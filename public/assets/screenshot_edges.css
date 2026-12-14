@@ -10,8 +10,8 @@
     .ai-scene__library img, .ai-scene__message img, .platform-tile__log img,
     .workspace-tools__screen img, .day__crop img, .day__wide img, .feature-visual img),
   .platform-tile__log,
-  .workspace-tools__screen, .day__crop, .day__wide, .download__visual img,
-  .ch-window, .feature-visual, .release-image, .lp-frame .lp-img, .lp-crop .lp-img:not(.deer-visual),
+  .workspace-tools__screen, .download__visual img,
+  .ch-window, .feature-visual, .release-image,
   .shot__frame img
 ) {
   outline: var(--screenshot-edge-width) solid var(--screenshot-edge);

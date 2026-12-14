@@ -68,6 +68,9 @@ function blocks(visual) {
 }
 
 function visualHtml(visual) {
+  if (visual?.type === 'shot' && visual.src.startsWith('public/assets/app_shots/')) {
+    return `<div class="visual visual--product"><img src="${fileUrl(visual.src)}" alt=""></div>`;
+  }
   if (visual?.type === 'shot') return `<div class="visual visual--shot"><div class="window"><img src="${fileUrl(visual.src)}" alt=""></div></div>`;
   if (visual?.type === 'blocks') return `<div class="visual visual--blocks">${blocks(visual)}</div>`;
   return `<div class="visual visual--icon">${iconArt(visual?.name ?? 'docs')}</div>`;
@@ -115,6 +118,9 @@ function card({ locale, eyebrow, title, description, visual, url }) {
   :lang(ar) .address { text-align: right; }
 
   .visual { position: absolute; top: 72px; bottom: 72px; inset-inline-end: 112px; width: 424px; display: flex; align-items: center; justify-content: center; }
+  .visual--product { inset-inline-end: 52px; width: 530px; }
+  .visual--product img { width: 100%; height: auto; mix-blend-mode: lighten; }
+  body:has(.visual--product) .eyebrow i { background: #D4D4D4; box-shadow: none; }
   /* Screenshots bleed past the guide and off the card's far edge. */
   .visual--shot { top: 0; bottom: 0; inset-inline-end: -150px; width: 690px; justify-content: flex-start; }
   .window { width: 100%; height: 430px; overflow: hidden; border-radius: 14px; border: 1px solid #333; background: #191919;

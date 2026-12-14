@@ -1,10 +1,11 @@
-// Render homepage art from the same demo and tokens as the App brand gallery.
-// DEER_APP_DIR=/path/to/App node scripts/home_visuals/capture.mjs
+// Render homepage or product art from the same demo and tokens as the App brand gallery.
+// DEER_APP_DIR=/path/to/App node scripts/home_visuals/capture.mjs [--products]
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { englishSamples } from './english.mjs';
+import { arabicSamples, collectProducts } from './products.mjs';
 import { makeScenes } from './scenes.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -12,7 +13,8 @@ const app = path.resolve(process.env.DEER_APP_DIR || path.join(root, '../App'));
 const requireApp = createRequire(path.join(app, 'package.json'));
 const { chromium } = requireApp('playwright-core');
 const { createServer } = await import(pathToFileURL(requireApp.resolve('vite')));
-const output = path.join(root, 'public/assets/app_shots/home');
+const products = process.argv.includes('--products');
+const output = path.join(root, 'public/assets/app_shots', products ? 'products' : 'home');
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
 
 async function collect(page, origin, locale, theme) {
@@ -26,7 +28,7 @@ async function collect(page, origin, locale, theme) {
   // Also refresh the full English views in the product pages that show these
   // same records. Retain the app's normal sidebar for the three hero captures.
   async function workspace(name, mainOnly = false) {
-    if (locale !== 'en') return;
+    if (products || locale !== 'en') return;
     // Keep the demo-only administrator shortcut out of public screenshots.
     await page.addStyleTag({ content: 'a[href="/settings/platform"] { display: none !important; }' });
     await page.evaluate(englishSamples, 'body');
@@ -42,6 +44,7 @@ async function collect(page, origin, locale, theme) {
     const node = typeof selector === 'string' ? page.locator(selector).first() : selector;
     parts[key] = await node.evaluate(e => {
       const clone = e.cloneNode(true);
+      for (const el of clone.querySelectorAll('input')) el.setAttribute('value', el.value);
       for (const el of clone.querySelectorAll('textarea')) el.textContent = el.value;
       return clone.outerHTML;
     });
@@ -82,7 +85,7 @@ async function collect(page, origin, locale, theme) {
   await page.waitForFunction(() => !document.querySelector('main img[src*=".example/"]'));
   await get('pipeline', 'main [data-page-content]');
   await workspace('crm_board');
-  if (locale === 'en') {
+  if (!products && locale === 'en') {
     await page.locator('main article').filter({ hasText: 'UAE expansion' }).first().click();
     await page.locator('[data-sheet-record]:visible').first().waitFor();
     await page.waitForFunction(() => !document.querySelector('main img[src*=".example/"]'));
@@ -105,7 +108,7 @@ async function collect(page, origin, locale, theme) {
   await page.locator('main .doc-prose').first().waitFor();
   await get('docPage', 'main header:has(+ .doc-editor)');
   await get('docBody', 'main .doc-editor');
-  if (locale === 'en') {
+  if (!products && locale === 'en') {
     await visit('/docs/recent');
     await page.locator('main table tbody tr').first().waitFor();
     await workspace('docs_recent');
@@ -114,13 +117,17 @@ async function collect(page, origin, locale, theme) {
   await get('mailTitle', '[data-page-subject] h1');
   await get('mailButtons', 'main [data-page-toolbar] [role="group"]');
   await get('mail', 'main [data-page-content] article');
-  if (locale === 'en') {
+  if (!products && locale === 'en') {
     const subject = 'Notes on the annual plan proposal';
     await page.getByText(subject, { exact: true }).first().click();
     await page.getByRole('heading', { name: subject, exact: true }).first().waitFor();
     await workspace('mail_read');
   }
   await page.setViewportSize({ width: 1450, height: 960 });
+  if (products) {
+    await collectProducts({ page, visit, get, t, locale });
+    return parts;
+  }
   // The company knowledge editor is a cloud-only setting. Use the existing
   // localized screen rather than trying to open a customer's workspace.
   const source = path.join(root, 'public/assets/shots2/setup_company_' + locale + '_' + theme + '.png');
@@ -147,7 +154,7 @@ async function render(browser, origin, locale, theme) {
     viewport: { width: 1450, height: 960 }, deviceScaleFactor: 2,
     reducedMotion: 'reduce', timezoneId: 'Asia/Amman',
   });
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(45000);
   await page.route(/^https?:\/\//, route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   await page.clock.setFixedTime(new Date('2026-11-21T08:00:00Z'));
   await page.addInitScript(({ locale, theme }) => {
@@ -160,7 +167,7 @@ async function render(browser, origin, locale, theme) {
     throw Error('Unexpected demo locale or theme');
   }
   await page.addStyleTag({ content: await read('./studio.css') });
-  const scenes = await page.evaluate(makeScenes, { parts, locale });
+  const scenes = await page.evaluate(makeScenes, { parts, locale, products });
   for (const [name, { width, height, html }] of Object.entries(scenes)) {
     await page.evaluate(async ({ name, width, height, html }) => {
       const canvas = document.createElement('div');
@@ -174,6 +181,7 @@ async function render(browser, origin, locale, theme) {
       await Promise.all([...canvas.querySelectorAll('img')].map(image => image.decode()));
     }, { name, width, height, html });
     if (locale === 'en') await page.evaluate(englishSamples, '#home-art');
+    else if (products) await page.evaluate(arabicSamples);
     const canvas = page.locator('#home-art');
     const image = await canvas.screenshot({ animations: 'disabled', omitBackground: true });
     await saveCapture(page, image, name + '_' + locale + '_' + theme, output);

@@ -16,13 +16,18 @@ export function productFeatures(locale) {
   return Object.values(sitePages).filter(entry => entry.teaser).map(entry => `${entry.label[locale]}: ${entry.teaser[locale]}`);
 }
 
+function imagePath(image, locale, theme) {
+  const path = image.path ?? `shots2/${image.shot}`;
+  return `assets/${path}_${locale}_${theme}.${image.extension ?? 'png'}`;
+}
+
 function structuredData(page, locale, { contactEmail, version }) {
   const entry = sitePages[page];
   const path = entry.path;
   const title = documentTitle(page, locale);
   const description = pageDescription(page, locale);
   const post = blogPosts.includes(page);
-  const image = entry.image && `${ORIGIN}/assets/shots2/${entry.image.shot}_${locale}_light.png`;
+  const image = entry.image && `${ORIGIN}/${imagePath(entry.image, locale, 'light')}`;
   const home = [copy(locale).brand, '/'];
   const crumbs = post ? [home, [pageTitle('blog', locale), sitePages.blog.path], [pageTitle(page, locale), path]] : [home, [pageTitle(page, locale), path]];
   const graph = [organization(contactEmail), website(), ...webPage(locale, path, { title, description, type: pageTypes[page] ?? 'WebPage', crumbs, image })];
@@ -42,14 +47,12 @@ const cardSections = {
   product: { ar: 'المنتج', en: 'Product' }, ai: { ar: 'الذكاء الاصطناعي', en: 'AI' },
   company: { ar: 'الشركة', en: 'Company' }, blog: { ar: 'المدوّنة', en: 'Blog' },
 };
-const cardShots = { mcp: 'assets/app_shots/arch_mcp_{locale}_dark.webp', skills: 'assets/shots2/workspace_skills_{locale}_dark.png' };
 const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card', status: 'check', privacy: 'lock', terms: 'docs', refund: 'card' };
 const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents / 100).toFixed(2)}`;
 
 function cardVisual(page, locale, feed) {
   const entry = sitePages[page];
-  const shot = entry.image ? `assets/shots2/${entry.image.shot}_{locale}_dark.png` : cardShots[page];
-  if (shot) return { type: 'shot', src: 'public/' + shot.replace('{locale}', locale) };
+  if (entry.image) return { type: 'shot', src: 'public/' + imagePath(entry.image, locale, 'dark') };
   const ar = locale === 'ar';
   if (page === 'pricing') return { type: 'blocks', kind: 'plans', items: plans.map(plan => ({
     title: plan.title[locale],

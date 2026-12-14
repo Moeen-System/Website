@@ -1,6 +1,7 @@
 /* Export the composition on alpha so page patterns and gutters stay continuous. */
 html, body { background: transparent !important; }
-body > :not(#home-art) { display: none !important; }
+/* Leave the live app sized so its resize observers stay idle while rendering. */
+body > :not(#home-art) { opacity: 0 !important; pointer-events: none !important; }
 /* Only the demo controls carry color. Shadows follow every layer's own angle. */
 #home-art {
   --paper: #fff;
@@ -124,3 +125,39 @@ body > :not(#home-art) { display: none !important; }
 #home-art[data-name="hero_compact"] .answer { padding: 10px 14px; }
 #home-art[data-name="hero_compact"] .answer article > .grid { margin-top: 4px; }
 #home-art[data-name="hero_compact"] .answer header { height: 23px; }
+
+/* Workspace pages. Keep the controls from the app, without its viewport or scrollbars. */
+#home-art .task-list :is([data-page-toolbar], .sticky),
+#home-art .agenda [data-page-toolbar] { background-color: transparent; }
+#home-art .task-list .sticky { position: static; }
+#home-art .task-list [class*="@container/task-list"] { overflow: visible; }
+#home-art .task-fields { display: grid; gap: 18px; }
+#home-art .activity section { margin-top: 0; }
+#home-art .large :is(td, th) { padding-block: 12px; }
+#home-art .approval > article { display: grid; gap: 4px; }
+#home-art .slim { padding: 5px; }
+#home-art .folders .library-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+#home-art .file-stack article { position: absolute; inset: 0 auto auto 0; width: 100%; background: var(--paper); box-shadow: var(--lift); }
+#home-art .file-stack article:nth-child(1) { transform: rotate(11deg) translate(23px, -24px); }
+#home-art .file-stack article:nth-child(2) { transform: rotate(4deg) translate(10px, -11px); }
+#home-art .file-stack article:last-child { transform: rotate(-5deg); }
+#home-art:dir(rtl) .file-stack { transform-origin: right top; }
+#home-art .requests section > .grid,
+#home-art .endpoint > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+#home-art .endpoint pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#home-art .deal-record aside { border: 0; background-color: transparent; }
+#home-art .dialog { display: grid; gap: 14px; }
+#home-art .letter h1 { font-size: 21px; }
+#home-art .letter > article { margin-block: 16px; }
+#home-art .letter > article > div { overflow-wrap: anywhere; }
+#home-art .month .grid-cols-7 > div { min-width: 0; }
+#home-art .month .truncate { white-space: normal; }
+#home-art[data-name="arch_audit"] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#home-art .column > h1 { flex: none; }
+#home-art .letter > article { padding-block: 0; }
+#home-art .letter > article > div > .flex { line-height: 1.55; }
+#home-art .approval article { gap: 0; }
+#home-art .approval dd { white-space: normal; }
+#home-art .month .grid-cols-7 > div { min-height: 92px; }
+#home-art[data-name="storage_list"] input { display: none; }
+#home-art[data-name="storage_list"] th, #home-art[data-name="storage_list"] td { white-space: nowrap; }

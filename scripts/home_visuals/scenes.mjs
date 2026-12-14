@@ -1,6 +1,6 @@
 // All coordinates run from the reading edge. Mirror the camera for Arabic,
 // leaving the direction of the demo's own controls and text untouched.
-export function makeScenes({ parts: s, locale }) {
+export function makeScenes({ parts: s, locale, products }) {
   const sign = locale === 'ar' ? -1 : 1;
   const scenes = {};
   const wrap = (classes, content) => '<div class="' + classes + '">' + content + '</div>';
@@ -31,6 +31,122 @@ export function makeScenes({ parts: s, locale }) {
       if (i < start || i >= start + limit) row.remove();
     });
     return list.outerHTML;
+  }
+
+  if (products) {
+    // Keep the same reading edge in both languages. Only context recedes.
+    const tile = (key, html) => scene(key, html, 960, 600);
+    const strip = (key, html) => scene(key, html, 1000, 440);
+    const first = (html, selector) => read(html).querySelector(selector).outerHTML;
+    const children = html => Array.from(read(html).children, el => el.outerHTML);
+    const stack = (...items) => wrap('column', items.join(''));
+    const dialog = (html, count) => {
+      const form = read(html);
+      form.removeAttribute('style');
+      form.className = 'dialog';
+      if (count) [...form.querySelector('form').children].slice(count).forEach(el => el.remove());
+      return form.outerHTML;
+    };
+    const section = html => Array.from(read(html).querySelectorAll('section'), el => el.outerHTML);
+
+    // The app sizes its charts once against the live viewport. Preserve all bars
+    // and their labels when the chart moves to a narrower composition.
+    function chartAtWidth(html) {
+      const node = read(html);
+      for (const chart of node.querySelectorAll('svg[role="img"][width][height]')) {
+        chart.parentElement.style.height = 'auto';
+        chart.setAttribute('viewBox', '0 0 ' + chart.getAttribute('width') + ' ' + chart.getAttribute('height'));
+        chart.setAttribute('width', '100%');
+        chart.setAttribute('height', 'auto');
+      }
+      return node.outerHTML;
+    }
+
+    // A full list, then the corresponding record at reading size.
+    const record = read(s.record).querySelector('aside > div > div');
+    const fields = record.children[0].outerHTML + record.children[1].outerHTML;
+    stage('tasks_list',
+      place('task-list soft', s.listTabs + s.list, 66, 148, 975, 1.01, -5, 8, -4) +
+      place('paper task-fields', fields, 594, 208, 355, 1.31, -5, 8, -4));
+    const month = read(s.calendar);
+    // Keep the two weeks containing the launch and their weekday headings.
+    const dates = month.querySelectorAll('.grid-cols-7')[1];
+    [...dates.children].filter((_, i) => i < 14 || i >= 28).forEach(el => el.remove());
+    tile('tasks_calendar', place('month', month.outerHTML, 55, 79, 884, .96));
+    tile('tasks_detail', place('task-fields', fields, 80, 72, 385, 1.24) +
+      place('paper', record.querySelectorAll('section')[1].outerHTML, 501, 185, 319, 1.18));
+
+    // Large conversation, separate live huddle, then the channel's AI response.
+    stage('chat_channel',
+      place('conversation column', wrap('title', s.chatTitle) + s.message1 + s.message3 + s.compose, 118, 160, 604, 1.5) +
+      place('paper slim', s.huddle, 357, 79, 526, 1.37));
+    strip('chat_ai', place('conversation', s.message4, 67, 43, 512, 1.27) +
+      place('conversation paper', s.message5, 204, 161, 583, 1.18));
+    tile('chat_dm', place('conversation column', s.direct1 + s.direct2 + s.directCompose, 92, 80, 493, 1.56));
+
+    const [properties, brief, activity] = children(s.summary);
+    stage('team_summary',
+      place('column project', s.projectTitle + s.projectTabs + properties + brief, 86, 77, 474, 1.14) +
+      place('paper soft activity', activity, 655, 119, 390, 1.17));
+    tile('team_tasks', place('task-list soft', stack(s.projectTitle, s.taskTabs, first(s.projectTasks, '[class*="@container/task-list"]')), 70, 69, 730, 1.13));
+    strip('teams_list', place('table-card large', table(s.projects, [1, 2, 3, 4], 4), 64, 39, 694, 1.25));
+
+    const files = read(s.files);
+    const folders = [...files.children].slice(0, 2).map(el => el.outerHTML).join('');
+    const documents = [...files.children].slice(2).map(el => el.outerHTML).join('');
+    stage('storage_explorer',
+      place('folders', stack(s.fileTabs, wrap('library-grid', folders)), 103, 123, 512, 1.24) +
+      place('file-stack', documents, 736, 226, 236, 1.28));
+    strip('storage_list', place('table-card', table(s.fileList, [1, 2, 3, 4], 5), 62, 53, 778, 1.13));
+
+    const [live, upcoming] = children(s.agenda);
+    stage('meetings_upcoming', place('column soft agenda', s.meetingTabs + live + upcoming, 95, 81, 695, 1.45));
+    tile('meetings_new', place('agenda soft', upcoming, 65, 115, 524, 1.24) +
+      place('paper', dialog(s.schedule, 2), 409, 60, 434, 1.08));
+
+    const letter = read(s.letter);
+    letter.querySelector('iframe')?.remove();
+    letter.querySelector(':scope > div > button')?.remove();
+    const note = letter.cloneNode(true);
+    if (locale === 'en') {
+      const body = note.querySelector('.whitespace-pre-wrap');
+      // Focus on the three numbered requests in the customer email.
+      for (const line of [...body.children]) if (!line.matches('div.flex')) line.remove();
+    }
+    stage('mail_read', place('column letter', s.subject + s.mailButtons + note.outerHTML + s.respond, 139, locale === 'ar' ? 185 : 121, 660, 1.39));
+    tile('mail_totask', place('letter soft column', s.subject + s.mailButtons + letter.outerHTML, 58, 66, 475, 1.12) +
+      place('paper', dialog(s.toTask), 382, 84, 502, .95));
+    tile('arch_approval', place('approval', s.approval, 174, 80, 526, 1.16));
+
+    const deals = section(s.pipeline);
+    const lanes = deals.slice(0, 3).join('');
+    stage('crm_board', place('deals', lanes, 77, 182, 898, 1.105, -5, 11, -3));
+    tile('crm_record', place('deals soft', deals[0], 91, 106, 300, 1.19) +
+      place('paper soft deal-record', s.deal, 428, 57, 396, 1.12));
+    strip('crm_companies', place('table-card large', table(s.companies, [1, 2, 3], 4), 72, 39, 667, 1.28));
+
+    const [attention, interviews, departments, , funnel] = section(s.people);
+    stage('people_overview', place('tall soft', attention + interviews, 90, 97, 433, 1.38) +
+      place('paper tall', departments + funnel, 690, 99, 342, 1.19));
+    tile('people_leave', place('requests', s.requests, 75, 145, 572, 1.42));
+    const [run, , chart] = children(s.payroll);
+    tile('people_payroll', place('column', run + chartAtWidth(chart), 69, 110, 623, 1.32));
+    const [reviews, , trend, , repos] = section(s.engineering);
+    stage('eng_overview',
+      place('tall soft', chartAtWidth(trend) + repos, 85, 113, 691, 1.39) +
+      place('paper', reviews, 465, 409, 496, 1.27));
+
+    // Documents and AI features retain their own text and native controls.
+    stage('docs_recent', place('table-card soft large', stack(s.docNav, table(s.docs, [1, 2, 3], 9)), 84, 97, 734, 1.4));
+    strip('skills', place('table-card large', table(s.skills, [1, 2, 3], 3), 68, 51, 689, 1.25));
+    strip('library', place('table-card', stack(s.docNav,table(s.docs, [1, 2], 4)), 72, 43, 644, 1.32));
+    const result = read(s.created);
+    result.querySelectorAll(':scope > :not(header, .grid)').forEach(el => el.remove());
+    tile('plan', place('question paper', s.request, 95, 104, 371, 1.6) +
+      place('answer paper', result.outerHTML, 139, 232, 439, 1.63));
+    strip('arch_mcp', place('endpoint', s.endpoint, 52, 62, 835, 1.07));
+    strip('arch_audit', place('table-card', stack(s.metrics, table(s.audit, [2, 3, 6], 4)), 59, 41, 734, 1.2));
+    return scenes;
   }
 
   // Hero. Give the task board room, and bring the actual AI receipt forward.

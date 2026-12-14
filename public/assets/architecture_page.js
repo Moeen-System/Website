@@ -131,7 +131,7 @@ export function architecturePage(locale) {
       <ol class="arch-steps">${steps.map(([head, line, chip], i) => `<li><span class="arch-steps__n" dir="ltr">${String(i + 1).padStart(2, '0')}</span><h3>${head}</h3><p>${line}</p>${code(chip)}</li>`).join('')}</ol>
     </section>
 
-    ${split(t('بعض الإجراءات تنتظر شخصاً', 'Some actions wait for a person'), t('حين يطلب AI أو عميل MCP حذف شيء، أو عملاً يخرج من مساحة العمل مثل إرسال بريد، يتوقّف الطلب حتى يوافق عليه شخص. وترتبط الموافقة بالمحتوى الذي رآه، فإن تغيّر قبلها احتاج الطلب إلى موافقة جديدة.', 'When AI or an MCP client asks to delete something, or to act outside the workspace such as sending email, the request stops until a person approves it. The approval is tied to the content they saw, so if it changes first, the request needs a new approval.'), 'arch_approval', t('رسالة صاغها AI بانتظار الموافقة', 'An email drafted by AI, waiting for approval'), 'tall')}
+    ${split(t('بعض الإجراءات تنتظر شخصاً', 'Some actions wait for a person'), t('حين يطلب AI أو عميل MCP حذف شيء، أو عملاً يخرج من مساحة العمل مثل إرسال بريد، يتوقّف الطلب حتى يوافق عليه شخص. وترتبط الموافقة بالمحتوى الذي رآه، فإن تغيّر قبلها احتاج الطلب إلى موافقة جديدة.', 'When AI or an MCP client asks to delete something, or to act outside the workspace such as sending email, the request stops until a person approves it. The approval is tied to the content they saw, so if it changes first, the request needs a new approval.'), 'products/arch_approval', t('رسالة صاغها AI بانتظار الموافقة', 'An email drafted by AI, waiting for approval'), 'tall')}
 
     <section class="lp-sec arch-sec">
       <div class="lp-text"><h2>${t('أربع درجات، وقاعدة واحدة', 'Four risk levels, one rule')}</h2>
@@ -168,9 +168,9 @@ export function architecturePage(locale) {
       <p class="arch-region">${icon('globe')}${t('تُحفظ كل مساحة عمل في منطقة واحدة: فرانكفورت حالياً، والسعودية والإمارات قيد الإعداد.', 'Each workspace is stored in one region: Frankfurt today, with Saudi Arabia and the UAE being prepared.')}</p>
     </section>
 
-    ${wide(t('اربط وكيلك الخارجي عبر MCP', 'Connect an external agent with MCP'), t('أضف عنوان دير إلى عميل يدعم MCP، مثل Claude Code أو Codex. يعمل كل اتصال باسم صاحبه ضمن نطاقه، من قراءة المهام إلى الوصول الكامل لإجراءات دير، وتُسجَّل أفعاله في سجل التدقيق.', 'Add the Deer endpoint to an MCP-capable client such as Claude Code or Codex. Each connection acts as its owner within its scope, from reading tasks to full access to Deer actions, and its actions are written to the audit log.'), 'arch_mcp', t('عنوان خادم MCP وإعداد العميل', 'The MCP server endpoint and client configuration'), 'strip')}
+    ${wide(t('اربط وكيلك الخارجي عبر MCP', 'Connect an external agent with MCP'), t('أضف عنوان دير إلى عميل يدعم MCP، مثل Claude Code أو Codex. يعمل كل اتصال باسم صاحبه ضمن نطاقه، من قراءة المهام إلى الوصول الكامل لإجراءات دير، وتُسجَّل أفعاله في سجل التدقيق.', 'Add the Deer endpoint to an MCP-capable client such as Claude Code or Codex. Each connection acts as its owner within its scope, from reading tasks to full access to Deer actions, and its actions are written to the audit log.'), 'products/arch_mcp', t('عنوان خادم MCP وإعداد العميل', 'The MCP server endpoint and client configuration'), 'strip')}
 
-    ${wide(t('سجل لكل محاولة', 'A record of every attempt'), t('يذكر سجل التدقيق من طلب ومن نفّذ وما الذي تغيّر، ومنها الطلبات التي رُفضت أو ما زالت تنتظر.', 'The audit log shows who asked, who ran it and what changed, including requests that were denied or are still waiting.'), 'arch_audit', t('سجل التدقيق في مساحة عمل تجريبية', 'The audit log in a demo workspace'))}
+    ${wide(t('سجل لكل محاولة', 'A record of every attempt'), t('يذكر سجل التدقيق من طلب ومن نفّذ وما الذي تغيّر، ومنها الطلبات التي رُفضت أو ما زالت تنتظر.', 'The audit log shows who asked, who ran it and what changed, including requests that were denied or are still waiting.'), 'products/arch_audit', t('سجل التدقيق في مساحة عمل تجريبية', 'The audit log in a demo workspace'))}
 
     ${end(t('اعمل مع وكلاء الذكاء الاصطناعي ضمن قواعد فريقك.', 'Work with AI agents under your team’s rules.'))}
   </div>`;

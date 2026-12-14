@@ -1,6 +1,7 @@
 // The affiliate, support, careers, about and pricing pages. Each has its own signature piece: a
 // share picker, a help palette, an open-roles board, a letter and a savings calculator. Nothing
 // on these pages is sent anywhere: copy buttons write to the visitor's own clipboard.
+import { capture } from './workspace_pages.js';
 import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
 import { ic, kit } from './feature_pages.js';
@@ -24,11 +25,11 @@ const pages = {
     const { t, L, cta, h1, h2, items, title } = kit('affiliate', locale);
     const teams = [[t('فريق التصميم', 'Design team'), 'a', 'b'], [t('فريق المبيعات', 'Sales team'), 'c', 'd'], [t('فريق الدعم', 'Support team'), 'e', 'f']];
     const problems = [
-      ['chat', t('تضيع القرارات وسط الرسائل', 'Decisions get lost in messages'), 'mod_chat'],
-      ['tasks', t('لا يعرف الفريق من يتابع المهمة', 'Nobody knows who owns a task'), 'mod_tasks'],
-      ['data', t('ملفات العمل متفرّقة', 'Work files are scattered'), 'ai_scene_library'],
-      ['mail', t('متابعات العملاء عالقة في البريد', 'Client follow-ups are stuck in email'), 'mod_mail'],
-      ['ai_moeen', t('يتكرّر الطلب نفسه كل أسبوع', 'The same request comes up every week'), 'ai_scene_response'],
+      ['chat', t('تضيع القرارات وسط الرسائل', 'Decisions get lost in messages'), 'home/conversation'],
+      ['tasks', t('لا يعرف الفريق من يتابع المهمة', 'Nobody knows who owns a task'), 'products/tasks_detail'],
+      ['data', t('ملفات العمل متفرّقة', 'Work files are scattered'), 'products/storage_explorer'],
+      ['mail', t('متابعات العملاء عالقة في البريد', 'Client follow-ups are stuck in email'), 'products/mail_totask'],
+      ['ai_moeen', t('يتكرّر الطلب نفسه كل أسبوع', 'The same request comes up every week'), 'products/plan'],
     ];
     const states = [
       [t('التقديم', 'Applications'), t('لم يُفتح بعد', 'Not open yet')],
@@ -53,7 +54,7 @@ const pages = {
       <section class="share" data-share>${h2(t('ابدأ من مشكلة الفريق', 'Start with the team’s problem'), t('واعرف الصفحة التي تشرح له الحل.', 'Find the page that explains the answer.'))}
         <div class="share__stage"><div class="share__list" role="group" aria-label="${t('مشكلة الفريق', 'The team’s problem')}">${problems.map(([, name], i) => `<button type="button" data-share-pick="${i}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
         ${problems.map(([id, , image], i) => { const entry = infoPages[id], url = `deerapp.co${entry.path}`; return `<article class="share__card" data-share-card="${i}"${i ? ' hidden' : ''}>
-          <div class="share__art"><img data-shot="${image}" src="/assets/shots2/${image}_${locale}_light.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="share__art">${capture(image, '', locale, 'light', false, 'share__image')}</div>
           <div class="share__text"><h3>${L(entry.title)}</h3><p>${L(entry.lead)}</p>
             <div class="share__link"><bdi dir="ltr">${url}</bdi><button type="button" data-copy="https://${url}" data-copied="${t('نُسخ الرابط', 'Link copied')}">${t('انسخ الرابط', 'Copy link')}</button></div>
             <a class="link" href="${entry.path}">${t('افتح الصفحة', 'Open the page')}${arrow}</a></div>
@@ -118,7 +119,6 @@ const pages = {
     const widths = [[62, 44, 38, 50], [48, 56, 46, 50], [70, 36, 40, 50], [54, 48, 34, 50], [60, 40, 44, 50]];
     const next = (feed?.items ?? []).filter((item) => item.status === 'in_progress' || item.status === 'planned').slice(0, 4);
     const stage = { in_progress: ['status-progress', t('نعمل عليها الآن', 'In progress')], planned: ['status-todo', t('التالي', 'Planned')] };
-    const capture = (name, key, cls) => `<img class="${cls}" data-shot="${name}"${key ? ` data-locale="${key}"` : ''} src="/assets/shots2/${name}_${key ?? locale}_light.png" alt="" loading="lazy" decoding="async">`;
     const vision = [
       ['globe', t('تجربة متقنة في تفاصيلها', 'Polish you notice every day'), t('نعتني بسرعة الاستجابة ووضوح الواجهة، ليبقى التركيز على العمل حتى في أكثر الأيام ازدحاماً.', 'We make the interface responsive and clear so your team can stay focused on the work, even on busy days.')],
       ['rings', t('إصدارات بلا أخطاء', 'A goal of zero bugs'), t('هدفنا أن يصلك كل إصدار خالياً من الأخطاء. لذلك نختبر المسارات التي يعتمد عليها فريقك ونعطي الأولوية لإصلاح الأعطال.', 'We aim for every release to reach you bug-free. We test the workflows teams depend on and prioritize fixing defects.')],
@@ -136,8 +136,8 @@ const pages = {
       ${seam('dots')}
       <section class="co-section">${h2(title(0), t('واجهة بلغتين، ووكلاء تراجع عملهم.', 'One interface in two languages, and agents you can review.'))}
         <div class="build">
-          <article class="build__tile"><header><h3>${L(items(0)[0].title)}</h3><p>${L(items(0)[0].body)}</p></header><div class="build__art build__art--pair">${capture('app', locale === 'ar' ? 'en' : 'ar', 'is-back')}${capture('app', locale, 'is-front')}</div></article>
-          <article class="build__tile"><header><h3>${L(items(0)[1].title)}</h3><p>${L(items(0)[1].body)}</p></header><div class="build__art build__art--log">${capture('audit', null, 'is-log')}</div></article>
+          <article class="build__tile"><header><h3>${L(items(0)[0].title)}</h3><p>${L(items(0)[0].body)}</p></header><div class="build__art build__art--pair">${capture('products/tasks_list', '', locale, 'light', false, 'is-back')}${capture('high_class/board', '', locale, 'light', false, 'is-front')}</div></article>
+          <article class="build__tile"><header><h3>${L(items(0)[1].title)}</h3><p>${L(items(0)[1].body)}</p></header><div class="build__art build__art--log">${capture('home/audit', '', locale, 'light', false, 'is-log')}</div></article>
           ${next.length ? `<ul class="build__next">${next.map((item) => `<li data-tone="${item.status}"><small><svg class="i" aria-hidden="true"><use href="#i-${stage[item.status][0]}"/></svg>${stage[item.status][1]}</small><h3>${L(item.title)}</h3><p>${L(item.summary)}</p></li>`).join('')}</ul>` : ''}
         </div></section>
 
