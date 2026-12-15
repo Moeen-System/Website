@@ -1,4 +1,4 @@
-// Runs in <head> before the first paint: applies the saved language and theme so the
+// Runs in <head> before the first paint: applies the saved language and page theme so the
 // page never flashes the wrong one. The docs share these keys.
 (function () {
   // deerapp.co replaced moeen.dev. Render still answers the old name from this same site, so
@@ -8,13 +8,11 @@
     location.replace('https://deerapp.co' + location.pathname + location.search + location.hash);
     return;
   }
-  var root = document.documentElement, locale = 'ar', theme = 'light', KEY = 'moeen.landing.locale';
+  var root = document.documentElement, locale = 'ar', KEY = 'moeen.landing.locale';
   var savedLocale = null;
   try {
     savedLocale = localStorage.getItem(KEY);
-    var savedTheme = localStorage.getItem('moeen.landing.theme');
     if (savedLocale === 'en' || savedLocale === 'ar') locale = savedLocale;
-    if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
   } catch (error) {}
   // A shared link can ask for a language: deerapp.co/?lang=en
   var asked = new URLSearchParams(location.search).get('lang');
@@ -44,9 +42,7 @@
     if (path) location.replace(path + location.hash);
     locale = pageLocale;
   }
-  // A page can hold one look whatever the saved theme: the architecture page is always black.
-  if (root.dataset.themeLock) theme = root.dataset.themeLock;
-  root.dataset.theme = theme;
+  root.dataset.theme = root.dataset.themeLock ?? 'light';
   root.classList.add('js');
   if (locale === 'en' && !pageLocale) {
     root.lang = 'en';

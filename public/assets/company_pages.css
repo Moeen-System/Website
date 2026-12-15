@@ -81,8 +81,8 @@
 .mailto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); margin: var(--flush) var(--bleed); }
 .mailto__copy { display: grid; align-content: center; gap: 18px; padding: 40px var(--pad); }
 .mailto__subjects { display: flex; flex-wrap: wrap; gap: 6px; }
-.mailto__subjects a { padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); font-size: 12.5px; text-decoration: none; transition: border-color .2s, color .2s; }
-.mailto__subjects a:hover { border-color: var(--ink); color: var(--ink); }
+.mailto__subjects a { padding: 5px 13px; background: var(--panel-2); border-radius: 999px; color: var(--ink-2); font-size: 12.5px; text-decoration: none; transition: background .2s, color .2s; }
+.mailto__subjects a:hover { background: var(--line); color: var(--ink); }
 .mailto__card { position: relative; display: grid; align-content: center; justify-items: start; gap: 4px; padding: 40px var(--pad); border-inline-start: 1px solid var(--line); background: radial-gradient(ellipse at 50% 120%, var(--brand-soft), transparent 70%), url(/assets/patterns/light/dots.svg) center / 14px; }
 [data-theme="dark"] .mailto__card { background: radial-gradient(ellipse at 50% 120%, var(--brand-soft), transparent 70%), url(/assets/patterns/dark/dots.svg) center / 14px; }
 .mailto__card > small { color: var(--muted); font-size: 12px; }
@@ -170,8 +170,8 @@
 .pr-plan__cost p { display: flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 12.5px; }
 .pr-plan__cost strong { color: var(--ink); font: 500 34px/1.15 var(--font); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .pr-plan__cost small { display: block; min-block-size: 18px; margin-block-start: 2px; color: var(--muted); font-size: 12px; }
-.fp .pr-btn { inline-size: 100%; justify-self: stretch; padding-inline: 12px; border-color: var(--line-2); background: var(--panel); color: var(--ink); }
-.fp .pr-btn:hover { background: var(--panel-2); }
+.fp .pr-btn { inline-size: 100%; justify-self: stretch; padding-inline: 12px; background: var(--panel-2); color: var(--ink); }
+.fp .pr-btn:hover { background: var(--line); }
 .fp .pr-plan--plus .pr-btn, .fp .pr-plan--pro .pr-btn { border-color: transparent; background: var(--tint); color: var(--on-tint); }
 .fp .pr-plan--plus .pr-btn:hover, .fp .pr-plan--pro .pr-btn:hover { background: color-mix(in srgb, var(--tint) 88%, #000); }
 .pr-buy { display: grid; gap: 10px; }
@@ -405,7 +405,7 @@
 .fp .ch-pin { padding-block: 32px; } .fp .ch-pin blockquote { font-size: 20px; } .fp .ch-cta { padding-block: 9px; font-size: 14px; border-radius: 14px; } .fp .ch-cta__send { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
 .fp .explorer__preview { padding: 26px; gap: 10px; } .fp .inbox__letter { padding: 20px var(--pad); gap: 10px; } .fp .inbox__list li { padding-block: 10px; }
 .fp .runbook li { padding-block: 14px; } .fp .sequence__chart { --row: 46px; }
-.fp .letters__pair article { padding-block: 22px 30px; gap: 10px; } .fp .letters__pair blockquote { font-size: 14.5px; } .fp .recipe__card > div { padding-block: 20px; gap: 8px; } .fp .layers li { padding-block: 18px; } .fp .directory__grid li { padding-block: 14px; gap: 7px; font-size: 12px; } .fp .directory__grid img { block-size: 24px; }
+.fp .letters__pair article { padding-block: 22px 30px; gap: 10px; } .fp .letters__pair blockquote { font-size: 14.5px; } .fp .recipe__card > div { padding-block: 20px; gap: 8px; } .fp .layers li { padding-block: 18px; }
 .fp .routes img { inline-size: 26px; } .fp .ruler li { padding-block-end: 20px; } .fp .handoff img, .fp .handoff .fp-shot { max-block-size: 330px; object-fit: cover; object-position: top; }
 .fp .aff-hero { margin-block-start: calc(-1 * var(--page-top)); } .aff-hero__copy { padding-block: 44px; gap: 14px; } .aff-map { min-block-size: 300px; } .aff-states > div { padding-block: 13px !important; } .co-iso { inline-size: 92px; block-size: 70px; margin-block-end: 10px; }
 .share__art { block-size: 230px; } .share__art img { max-block-size: 190px; } .share__list button { padding-block: 12px !important; font-size: 13px; } .fp .share__text h3 { font-size: 15px !important; }
@@ -417,8 +417,7 @@
 [data-density="compact"] .product-page .release .release-meta h2, [data-density="compact"]:lang(ar) .product-page .release .release-meta h2 { font: 500 12.5px/1.5 var(--mono); } .release > .release-meta, .release > .release-body { padding-block: 20px 24px; }
 [data-density="compact"] .product-page .posts h2, [data-density="compact"]:lang(ar) .product-page .posts h2 { font-size: 15px; line-height: 1.6; } [data-density="compact"] .product-page .post .story-section h2 { font-size: 17px; }
 [data-density="compact"] .product-page .pr-plan h2, [data-density="compact"]:lang(ar) .product-page .pr-plan h2 { font-size: 15px; }
-/* The integrations directory opens on its own centered badge. */
-.fp .directory { justify-items: center; text-align: center; } .fp .directory__head { display: grid; justify-items: center; gap: 10px; } .fp .directory__head .fp-tag { order: -1; justify-self: center; } .fp .directory__filters { justify-content: center; } .fp .directory__grid { justify-self: stretch; }
+.fp .directory { justify-items: center; text-align: center; } .fp .directory__filters { justify-content: center; }
 @media (max-width: 1023px) { .fp .fp-scene, .fp .review { grid-template-columns: minmax(0, 1fr); } .fp .views__frame { padding-inline: var(--pad); } }
 @media (max-width: 639px) { .product-page { --page-top: 32px; } .product-page h1, [data-density="compact"] .product-page h1, [data-density="compact"]:lang(ar) .product-page h1 { font-size: 27px; } .product-page h2, [data-density="compact"] .product-page h2, [data-density="compact"]:lang(ar) .product-page h2 { font-size: 20px; } .fp .review { gap: 20px; padding: 0; } }
 .fp .letters__pair blockquote { padding-inline-end: 56px; } .fp .cal__ev { padding-block: 5px; gap: 0; line-height: 1.35; } .fp .cal__ev--main svg { display: none; }

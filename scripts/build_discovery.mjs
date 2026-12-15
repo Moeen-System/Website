@@ -127,7 +127,7 @@ function siteSections(locale) {
     if (typeof group === 'string') continue;
     if (group.sections) {
       for (const section of group.sections) sections.push([`${group.label[locale]}: ${section.label[locale]}`, section.tiles.map(([id]) => id)]);
-      sections.push([locale === 'ar' ? 'المنتج: البنية والتكاملات' : 'Product: Architecture and integrations', [group.featured, group.bottom[0]]]);
+      sections.push([locale === 'ar' ? 'بنية دير والتكاملات وتطبيق الجوال' : 'Architecture, integrations and mobile', [group.featured, ...group.bottom.map(([id]) => id)]]);
     } else if (group.tiles) {
       sections.push([group.label[locale], group.tiles.map(([id]) => id).filter(id => id !== 'docs')]);
     }

@@ -149,7 +149,7 @@ function pageTitles(page, short = false) {
 
 function head({ title, description, path, locale, graph, markdown, preview }) {
   return `<!doctype html>
-<html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}" data-page-locale="${locale}" class="docs">
+<html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}" data-page-locale="${locale}" data-theme="dark" data-theme-lock="dark" class="docs">
 <head>
 <meta charset="utf-8">
 <!-- THMANYAH_WEBFONT -->
