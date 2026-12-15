@@ -105,6 +105,13 @@ export const infoPages = {
       [pair('هل يحتفظ دير بالنسخ السابقة؟', 'Does Deer keep earlier versions?'), pair('نعم، حتى 500 نسخة لكل مستند، ويمكنك استعادة أي نسخة منها.', 'Yes, up to 500 versions of each doc, and you can restore any of them.')],
     ],
   },
+  mobile: {
+    path: '/product/mobile/', label: pair('تطبيق الجوال', 'Mobile app'),
+    teaser: pair('مهامك وبريدك وعملاؤك على جوّالك', 'Tasks, email and CRM on your phone'),
+    seo: { title: pair('تطبيق دير للجوال، المهام والبريد وإدارة العملاء', 'Deer mobile app – Tasks, email and CRM') },
+    title: pair('مساحة عملك في جيبك.', 'Your workspace, in your pocket.'),
+    lead: pair('اقرأ ملخّص يومك، وتابع مهامك، وردّ على فريقك وعملائك من جوّالك.', 'Catch up on your day, check what’s due and reply to your team and clients from your phone.'),
+  },
   architecture: {
     seo: { title: pair('كيف تجمع بنية دير الهجينة بين البشر ووكلاء الذكاء الاصطناعي؟', 'Hybrid software architecture for people and AI agents') },
     path: '/product/architecture/', label: pair('بنية دير الهجينة', 'Hybrid architecture'), teaser: pair('إجراءات وصلاحيات مشتركة للفريق ووكلاء الذكاء الاصطناعي', 'Shared actions and permissions'),
@@ -157,7 +164,7 @@ export const infoPages = {
   integrations: {
     path: '/ai/integrations/', label: pair('التكاملات', 'Integrations'), teaser: pair('البريد والتقويم وZoom وGitHub وGitLab', 'Mail, calendars, Zoom, GitHub and GitLab'),
     title: pair('أبقِ أدواتك مرتبطة بدير.', 'Keep your tools connected to Deer.'),
-    lead: pair('استخدم دليل التكاملات لمعرفة ما يتيحه كل تطبيق، ثم اربط الحسابات التي يحتاج إليها فريقك.', 'Use the integrations directory to see what each app supports, then connect the accounts your team needs.'),
+    lead: pair('اربط بريدك وتقويمك وأدواتك بدير.', 'Connect your mail, calendar and tools.'),
     image: productImage('integrations', 'تطبيقات متصلة بدير', 'Apps connected to Deer', true),
     related: ['mail', 'engineering', 'mcp'],
   },
@@ -292,7 +299,7 @@ export const navigation = [
       { label: pair('الذكاء الاصطناعي', 'AI'),
         tiles: [['ai_moeen', 'ask'], ['mac_agent', 'download'], ['mcp', 'workflow'], ['knowledge_base', 'search'], ['skills', 'skills']] },
     ],
-    featured: 'architecture', bottom: ['integrations', 'workflow'] },
+    featured: 'architecture', bottom: [['integrations', 'workflow'], ['mobile', 'download']] },
   { id: 'use_cases', label: pair('حالات الاستخدام', 'Use cases'),
     upcoming: useCases },
   { id: 'resources', label: pair('الموارد', 'Resources'),

@@ -10,7 +10,7 @@ import { article, englishChrome, faqPage, iconLinks, lastModified, noindex, them
 const pageTypes = { about: 'AboutPage', support: 'ContactPage', blog: 'CollectionPage' };
 // Every page shares the copy modules; the release and roadmap pages also follow their feeds.
 const contentFiles = ['public/assets/site_content.js', 'public/assets/page_story_content.js', 'public/assets/product_content.js',
-  'public/assets/feature_pages.js', 'public/assets/workspace_pages.js', 'public/assets/company_pages.js', 'public/assets/architecture_page.js'];
+  'public/assets/feature_pages.js', 'public/assets/workspace_pages.js', 'public/assets/company_pages.js', 'public/assets/architecture_page.js', 'public/assets/mobile_page.js'];
 
 export function productFeatures(locale) {
   return Object.values(sitePages).filter(entry => entry.teaser).map(entry => `${entry.label[locale]}: ${entry.teaser[locale]}`);
@@ -52,6 +52,7 @@ const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents 
 
 function cardVisual(page, locale, feed) {
   const entry = sitePages[page];
+  if (page === 'mobile') return { type: 'shot', src: `public/assets/mobile/brief-${locale}.jpg` };
   if (entry.image) return { type: 'shot', src: 'public/' + imagePath(entry.image, locale, 'dark') };
   const ar = locale === 'ar';
   if (page === 'pricing') return { type: 'blocks', kind: 'plans', items: plans.map(plan => ({
@@ -83,8 +84,7 @@ function pageDocument(page, locale, context, symbols, fontScript, seo, rendered)
   const data = JSON.stringify(context).replaceAll('<', '\\u003c');
   const path = sitePages[page].path;
   const meta = structuredData(page, locale, seo);
-  // The architecture page is always black.
-  const dark = page === 'architecture';
+  const dark = page === 'architecture' || page === 'mobile';
   const chrome = html => (locale === 'en' ? englishChrome(html) : html);
   const roadmapFeed = locale === 'ar' ? 'خريطة الطريق بصيغة JSON' : 'The roadmap as JSON';
   const document = `<!doctype html>
@@ -107,7 +107,8 @@ ${iconLinks}
 <link rel="stylesheet" href="/assets/workspace_pages.css">
 <link rel="stylesheet" href="/assets/company_pages.css">
 ${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/comparison_page.css">' : ''}
-${dark ? '<link rel="stylesheet" href="/assets/architecture_page.css">' : ''}
+${dark ? `<link rel="stylesheet" href="/assets/${page}_page.css">` : ''}
+${page === 'mobile' ? '<script type="module" src="/assets/mobile_film.js"></script>' : ''}
 <script type="module" src="/assets/product_pages.js"></script>
 <script type="module" src="/assets/status_pill.js"></script>
 <script type="module" src="/assets/smooth_details.js"></script>

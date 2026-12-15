@@ -68,7 +68,7 @@ function groupContents(group, page) {
       <div class="mega__list">${tiles(section.tiles)}</div>
     </div>`).join('')}
     ${featureTile(group.featured, page)}
-    <div class="product-menu__bottom">${tile(...group.bottom, page, { description: true, trailing: icon('arrow', 'i flip') })}</div>
+    <div class="product-menu__bottom">${group.bottom.map(item => tile(...item, page, { description: true, trailing: icon('arrow', 'i flip') })).join('')}</div>
   </div>`;
 }
 
@@ -79,7 +79,7 @@ export function buildNavigation(page = 'home') {
     if (typeof entry === 'string') return link(entry, page, 'nav__item');
     const active = entry.tiles?.some(([id]) => id === page) ||
       entry.sections?.some(section => section.tiles.some(([id]) => id === page)) ||
-      entry.featured === page || entry.bottom?.[0] === page;
+      entry.featured === page || entry.bottom?.some(([id]) => id === page);
     return `<button type="button" class="nav__item" data-mega="${entry.id}" aria-expanded="false" aria-controls="mega"${active ? ' data-active-group' : ''}>${label(entry.label)}${icon('chev', 'i i--xs')}</button>`;
   };
   const panel = group => `<section class="mega__view mega__view--${group.id}" tabindex="-1" data-view="${group.id}" ${aria(group.label)} inert>
@@ -103,7 +103,6 @@ export function buildNavigation(page = 'home') {
       <nav class="nav__menu" ${aria(controls)}>${navigation.map(navItem).join('')}</nav>
       <div class="nav__end">
         <button type="button" class="icon-btn" data-language aria-label="Switch to English"><span aria-hidden="true" data-nav-en="ع">EN</span></button>
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="التبديل إلى المظهر الداكن">${icon('moon', 'i i--moon')}${icon('sun', 'i i--sun')}</button>
         ${greeting}
         <a class="btn btn--ghost nav__login" href="https://app.deerapp.co/">${label(login)}</a>
         <a class="btn btn--solid nav__cta" data-try-deer href="https://app.deerapp.co/signup">${label(cta)}<span class="btn__arrow" aria-hidden="true">${icon('arrow', 'i i--xs flip')}</span></a>

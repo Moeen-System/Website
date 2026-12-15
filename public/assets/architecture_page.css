@@ -1,6 +1,5 @@
 /* Only loaded on the two architecture routes. Keep the shared navigation and page rails. */
 html[data-theme-lock="dark"] { --brand: #fafafa; --brand-soft: #191919; --line: #202020; }
-[data-theme-lock] [data-theme-toggle] { display: none; }
 [data-product-page="architecture"] .section.product-page { padding-block: 0; }
 .arch {
   --edge: calc(1px - var(--pad));
@@ -225,7 +224,6 @@ html[data-theme-lock="dark"] { --brand: #fafafa; --brand-soft: #191919; --line: 
   z-index: calc(6 - var(--plane));
 }
 .arch-plane::before { content: ""; position: absolute; inset: 10px; border-radius: 6px; border: 1px dashed #454545; }
-.arch-stack label:hover .arch-plane { border-color: #eee; }
 .arch-stack :checked ~ .arch-plane { background: #e1e1e1 url(/assets/patterns/light/dots.svg); border-color: white; box-shadow: 6px 6px #999, 7px 7px white; transform: translateY(-6px) scaleY(.5) rotate(45deg); }
 .arch-region { display: flex; align-items: baseline; gap: 12px; }
 .arch-region .i { align-self: flex-start; margin-block-start: 3px; }

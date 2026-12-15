@@ -1,8 +1,8 @@
 import { isoPose } from './iso/iso_motion.js';
 
 const ui = {
-  ar: { language: 'Switch to English', dark: 'التبديل إلى المظهر الداكن', light: 'التبديل إلى المظهر الفاتح' },
-  en: { language: 'التبديل إلى العربية', dark: 'Switch to dark theme', light: 'Switch to light theme' },
+  ar: { language: 'Switch to English' },
+  en: { language: 'التبديل إلى العربية' },
 };
 
 export function initNavigation() {
@@ -12,7 +12,6 @@ export function initNavigation() {
   const ariaLabels = [...document.querySelectorAll('[data-nav-en-label]')].map(node => [node, node.getAttribute('aria-label')]);
   const localizedLinks = [...document.querySelectorAll('[data-href-en]')].map(node => [node, node.href]);
   const language = nav.querySelector('[data-language]');
-  const themeButton = nav.querySelector('[data-theme-toggle]');
   const mega = nav.querySelector('.mega');
   const frame = mega.querySelector('.mega__frame');
   const triggers = [...nav.querySelectorAll('[data-mega]')];
@@ -200,8 +199,6 @@ export function initNavigation() {
     for (const [node, ar] of localizedLinks) node.href = locale === 'en' ? node.dataset.hrefEn : ar;
     language.title = ui[locale].language;
     language.setAttribute('aria-label', language.title);
-    themeButton.title = ui[locale][theme === 'dark' ? 'light' : 'dark'];
-    themeButton.setAttribute('aria-label', themeButton.title);
     if (current) sizeMenu(triggers.find(button => button.dataset.mega === current));
   };
 }

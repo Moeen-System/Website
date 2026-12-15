@@ -90,7 +90,7 @@ export const iconLinks = [
 /** The browser bar colour: black on dark-only pages, otherwise light or black with the system theme. */
 export const themeColor = dark => (dark
   ? '<meta name="theme-color" content="#000000">'
-  : '<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">');
+  : '<meta name="theme-color" content="#fafafa">');
 /** Fails the build when a built page lacks the current icon links. */
 export async function checkIcons(folders) {
   const { readdir, readFile } = await import('node:fs/promises');
@@ -244,8 +244,7 @@ export function englishChrome(html) {
     .replace(/(<([a-z0-9]+)\b[^>]*\sdata-nav-en="([^"]*)"[^>]*>)[^<]*(<\/\2>)/g, '$1$3$4')
     .replace(/aria-label="[^"]*"( data-nav-en-label="([^"]*)")/g, 'aria-label="$2"$1')
     .replace(/href="[^"]*"([^>]*?) data-href-en="([^"]*)"/g, 'href="$2"$1 data-href-en="$2"')
-    .replace('data-language aria-label="Switch to English"', 'data-language aria-label="التبديل إلى العربية"')
-    .replace('data-theme-toggle aria-label="التبديل إلى المظهر الداكن"', 'data-theme-toggle aria-label="Switch to dark theme"');
+    .replace('data-language aria-label="Switch to English"', 'data-language aria-label="التبديل إلى العربية"');
 }
 
 // Language attributes on <html>: the address decides the language (see prefs.js).

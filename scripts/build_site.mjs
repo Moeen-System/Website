@@ -55,6 +55,7 @@ function englishLanding(html) {
   const missing = new Set();
   const swap = (key, value) => (EN[key] === undefined ? (missing.add(key), value) : escape(EN[key]));
   html = html
+    .replace('/assets/mobile/hand-ar.webp', '/assets/mobile/hand-en.webp')
     .replace(/(<([a-z0-9]+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (match, open, tag, key, text, close) => open + swap(key, text) + close)
     .replace(/<[a-z0-9]+\b[^>]*\sdata-i18n-label="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/aria-label="([^"]*)"/, (attribute, text) => `aria-label="${swap(key, text)}"`))
     .replace(/<img\b[^>]*\sdata-i18n-alt="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/\salt="([^"]*)"/, (attribute, text) => ` alt="${swap(key, text)}"`))

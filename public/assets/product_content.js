@@ -6,6 +6,7 @@ import { blogPosts, infoPages, sitePages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
 import { featurePage, featurePageIds } from './feature_pages.js';
 import { workspacePage, workspacePageIds } from './workspace_pages.js';
+import { mobilePage } from './mobile_page.js';
 import { architecturePage } from './architecture_page.js';
 import { statusPage } from './status_page.js';
 import { legalPage } from './legal_page.js';
@@ -294,6 +295,7 @@ function pageComposition(page, locale, feed, contactEmail) {
   if (workspacePageIds.includes(page)) return workspacePage(page, locale);
   if (featurePageIds.includes(page)) return featurePage(page, locale);
   if (companyPageIds.includes(page)) return companyPage(page, locale, { questions: pricingQuestions.items, feed, contactEmail });
+  if (page === 'mobile') return mobilePage(locale);
   if (page === 'architecture') return architecturePage(locale);
   return post(page, locale);
 }

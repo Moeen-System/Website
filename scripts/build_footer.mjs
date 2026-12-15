@@ -30,7 +30,7 @@ export function buildFooter(page = 'home') {
       const [workspace, ai] = item.sections;
       const architecture = sitePages[item.featured];
       const architectureLink = `<a class="footer-link--badged" href="${architecture.path}"${page === item.featured ? ' aria-current="page"' : ''}>${label(architecture.label)}<small class="footer-link__badge" dir="ltr">AI</small></a>`;
-      return group(item.label, menuLinks(workspace.tiles) + architectureLink + link(item.bottom[0], page)) +
+      return group(item.label, menuLinks(workspace.tiles) + architectureLink + menuLinks(item.bottom)) +
         group(ai.label, menuLinks(ai.tiles));
     }
     return group(item.label, item.upcoming ? upcomingList(item) : menuLinks(item.tiles));
