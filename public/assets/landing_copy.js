@@ -11,7 +11,7 @@ export const EN = {
   p3: "One knowledge base for AI.", p3s: "AI can draw on the work documents you’re allowed to see.",
   p4: "Connect the tools you already use.", p4s: "Connect Gmail or Outlook, your calendar, Zoom, and GitHub or GitLab as your team needs them.",
   p5: "Built for Arabic from the start.", p5s: "A right-to-left interface you can switch to English at any time.",
-  hybrid_title: "In Deer, your team and AI agents work together under the same permission rules.",
+  hybrid_title: "For thirty years, software was built for the person at the keyboard. In Deer, AI agents can pick up where your team leaves off.",
   hybrid_architecture: "Agentic architecture",
   feedback_title: "Client feedback",
   feedback_copy: "“Deer made it easy for my team to manage its tasks. What I liked was having everything I needed in one place.”",
