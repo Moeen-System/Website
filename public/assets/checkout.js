@@ -62,7 +62,7 @@ function showSummary(data) {
   const seats = items.reduce((total, item) => total + item.quantity, 0);
   const cycle = items[0]?.billing_cycle;
   const rows = [
-    ...(items[0] ? [row(creditPack ? t('الشراء', 'Purchase') : t('الخطة', 'Plan'), items[0].product.name)] : []),
+    ...(items[0] ? [row(creditPack ? t('الشراء', 'Purchase') : t('الخطة', 'Plan'), creditPack ? (items[0].price_name || items[0].product.name) : items[0].product.name)] : []),
     ...(!creditPack ? [row(t('المقاعد', 'Seats'), new Intl.NumberFormat(locale).format(seats))] : []),
     row(t('المجموع الفرعي', 'Subtotal'), money(totals.subtotal, currency)),
     ...(totals.discount > 0 ? [row(t('الخصم', 'Discount'), money(totals.discount, currency))] : []),
