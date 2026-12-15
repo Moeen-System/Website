@@ -11,7 +11,7 @@ export const EN = {
   p3: "One knowledge base for AI.", p3s: "AI can draw on the work documents you’re allowed to see.",
   p4: "Connect the tools you already use.", p4s: "Connect Gmail or Outlook, your calendar, Zoom, and GitHub or GitLab as your team needs them.",
   p5: "Built for Arabic from the start.", p5s: "A right-to-left interface you can switch to English at any time.",
-  hybrid_title: "For thirty years, most software has assumed that a person chooses the next step. In a hybrid agentic architecture, an AI agent can choose, too. Both use the same records and actions. The system checks permissions and records who did what. As decisions pass between people and agents, the work, its rules, and its history stay in one system.",
+  hybrid_title: "After thirty years, the way we use software is changing. Work can start with a conversation. You describe what needs doing, and an AI agent can act inside the system. It can draw on what your team has shared about the company, including who does what and how the team works. That context helps it understand a request to follow up.",
   hybrid_architecture: "Agentic architecture",
   feedback_title: "Client feedback",
   feedback_copy: "“Deer made it easy for my team to manage its tasks. What I liked was having everything I needed in one place.”",
