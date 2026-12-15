@@ -5,6 +5,7 @@ import { capture } from './workspace_pages.js';
 import { seam } from './frame.js';
 import { infoPages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
+import { integrationCatalog, integrationCategories } from './integration_catalog.js';
 
 export const featurePageIds = ['ai_moeen', 'mcp', 'knowledge_base', 'skills', 'integrations'];
 
@@ -228,31 +229,39 @@ const pages = {
 
   // ---- Integrations: a constellation and a directory -------------------------------------------
   integrations(locale) {
-    const { t, L, cta, h1, items, title, h2 } = kit('integrations', locale);
-    const ring = ['gmail', 'outlook', 'google_calendar', 'zoom', 'google_drive', 'slack', 'github', 'notion', 'google_sheets', 'figma', 'jira', 'hubspot'];
-    const directory = [
-      ['gmail', 'Gmail', 'mail'], ['outlook', 'Outlook', 'mail'], ['google_calendar', 'Google Calendar', 'calendar'], ['zoom', 'Zoom', 'meetings'],
-      ['google_drive', 'Google Drive', 'files'], ['google_sheets', 'Google Sheets', 'files'], ['slack', 'Slack', 'work'], ['notion', 'Notion', 'work'],
-      ['github', 'GitHub', 'work'], ['jira', 'Jira', 'work'], ['figma', 'Figma', 'work'], ['hubspot', 'HubSpot', 'work'],
-    ];
-    const filters = [['all', t('الكل', 'All')], ['mail', t('البريد', 'Mail')], ['calendar', t('التقويم', 'Calendar')], ['meetings', t('الاجتماعات', 'Meetings')], ['files', t('الملفات', 'Files')], ['work', t('أدوات العمل', 'Work tools')]];
+    const { t, L, hero, items, title, h2 } = kit('integrations', locale);
+    const ring = ['gmail', 'outlook', 'google_calendar', 'zoom', 'google_drive', 'google_meet', 'github', 'gitlab', 'google_sheets', 'one_drive', 'calendly', 'google_docs'];
+    const filters = [['all', t('الكل', 'All')], ...Object.entries(integrationCategories).map(([key, labels]) => [key, t(...labels)])];
+    const search = t('ابحث عن تطبيق', 'Find an app');
     return `<div class="fp fp--int">
-      <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>
+      <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${hero()}
+        <p class="int-lead">${L(infoPages.integrations.lead)}</p>
+        <a class="btn btn--solid btn--lg" href="#apps">${t('استعرض التطبيقات', 'Browse apps')}<span class="btn__arrow">${arrow}</span></a>
+      </header>
       <div class="sky" aria-hidden="true">
         <span class="sky__ring sky__ring--1"></span><span class="sky__ring sky__ring--2"></span>
         <span class="sky__core"><img class="theme-img" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt=""></span>
         ${ring.map((name, i) => `<span class="sky__logo" style="--a:${(i * 360) / ring.length}deg;--r:${i % 2 ? 1 : 0}">${logo(name, 24)}</span>`).join('')}
       </div>
 
-      ${seam('dots')}
-      <section class="routes">${h2(t('ابدأ من العمل الذي بين يديك', 'Start with the job you need to do'), t('ثم اختر التطبيق الذي تحتاج إلى ربطه.', 'Then choose the app to connect.'))}
-        <ul>${items(0).map((item) => `<li>${logo(item.logo, 32)}<div><h3>${L(item.title)}</h3><p>${L(item.body)}</p></div></li>`).join('')}</ul></section>
-
       ${seam('hatch')}
-      <section class="directory" data-directory><div class="directory__head">${h2(t('دليل التكاملات', 'Integrations directory'), t('صفِّه بحسب نوع العمل.', 'Filter it by the kind of work.'))}<span class="fp-tag">${t('معاينة', 'Preview')}</span></div>
-        <p>${t('تختلف الإمكانات من تطبيق إلى آخر، وتتوقّف على الأذونات التي يمنحها الحساب المتصل.', 'What each app supports varies, and depends on the permissions the connected account grants.')}</p>
-        <div class="directory__filters" role="group" aria-label="${t('تصفية التطبيقات', 'Filter apps')}">${filters.map(([key, name], i) => `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
-        <ul class="directory__grid">${directory.map(([key, name, kind]) => `<li data-kind="${kind}">${logo(key, 30)}<b>${name}</b></li>`).join('')}</ul></section>
+      <section class="directory" id="apps" data-directory>
+        <h2>${t('دليل التطبيقات', 'App directory')}</h2>
+        <p>${t('تعرض صفحة التكاملات في مساحة عملك إمكانات الربط والأذونات لكل تطبيق.', 'Check Integrations in your workspace for connection availability and permissions.')}</p>
+        <div class="directory__tools">
+          <label class="directory__search">${ic('search')}<input type="search" data-directory-search placeholder="${search}" aria-label="${search}"></label>
+          <div class="directory__filters" role="group" aria-label="${t('تصفية التطبيقات', 'Filter apps')}">${filters.map(([key, name], i) => `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
+        </div>
+        <ul class="directory__grid" role="list">${integrationCatalog.map(([id, name, kind, icon, ar, en]) => `<li data-app-id="${id}" data-kind="${kind}" data-app-name="${name}" data-category="${integrationCategories[kind].join(' ')}">
+          ${logo(icon, 32)}<h3><bdi lang="en">${name}</bdi></h3><p>${t(ar, en)}</p>
+        </li>`).join('')}</ul>
+        <p class="directory__empty" data-directory-empty role="status" hidden>${t('لم نجد تطبيقًا بهذا الاسم.', 'No matching apps.')}</p>
+        <a class="link link--quiet" href="https://app.deerapp.co/integrations">${t('افتح التكاملات في دير', 'Open Integrations in Deer')} ${arrow}</a>
+      </section>
+
+      ${seam('dots')}
+      <section class="routes">${h2(t('اختر التطبيق الذي تحتاج إليه', 'Choose the app for the job'))}
+        <ul>${items(0).map((item) => `<li>${logo(item.logo, 32)}<div><h3>${L(item.title)}</h3><p>${L(item.body)}</p></div></li>`).join('')}</ul></section>
 
       ${seam('cross')}
       <section class="track">${h2(title(1), t('افتح التفاصيل، وراجع، ثم ارجع إلى عملك.', 'Open the details, review, then return to work.'))}<ol>${items(1).map((item, i) => `<li><span class="track__n">${i + 1}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
@@ -267,6 +276,22 @@ export function featurePage(page, locale) {
 /** Interactions for the signature pieces, delegated on the content element so they survive
  *  the re-render that follows a language change. */
 export function initFeaturePage(content) {
+  function filterApps(directory) {
+    const category = directory.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
+    const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{Mark}/gu, '');
+    const words = normalize(directory.querySelector('[data-directory-search]').value.trim()).split(/\s+/);
+    let matches = 0;
+    for (const app of directory.querySelectorAll('.directory__grid li')) {
+      const terms = normalize(`${app.dataset.appName} ${app.dataset.category} ${app.dataset.appId}`);
+      app.hidden = (category !== 'all' && app.dataset.kind !== category) || !words.every(word => terms.includes(word));
+      if (!app.hidden) matches++;
+    }
+    directory.querySelector('[data-directory-empty]').hidden = matches > 0;
+  }
+
+  content.addEventListener('input', event => {
+    if (event.target.matches('[data-directory-search]')) filterApps(event.target.closest('[data-directory]'));
+  });
   content.addEventListener('click', (event) => {
     const target = event.target;
 
@@ -304,7 +329,7 @@ export function initFeaturePage(content) {
     if (filter) {
       const directory = filter.closest('[data-directory]');
       directory.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === filter)));
-      directory.querySelectorAll('.directory__grid li').forEach((li) => { li.hidden = filter.dataset.filter !== 'all' && li.dataset.kind !== filter.dataset.filter; });
+      filterApps(directory);
     }
   });
 

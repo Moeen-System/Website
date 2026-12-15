@@ -3,7 +3,7 @@ import { swashHeading } from './swash.js';
 import { EN, PAGE_TITLE } from './landing_copy.js';
 
 // Landing page. Arabic is the static HTML at / and the build pre-renders English at /en/
-// from landing_copy.js. The theme switch swaps artwork and the real product captures.
+// from landing_copy.js.
 // Menus and answers animate; everything rests under reduced motion.
 
 const root = document.documentElement;
@@ -14,7 +14,7 @@ document.querySelectorAll('[data-i18n-label]').forEach((node) => { AR.label[node
 document.querySelectorAll('[data-i18n-alt]').forEach((node) => { AR.alt[node.dataset.i18nAlt] ??= node.alt; });
 
 let locale = root.lang === 'en' ? 'en' : 'ar';
-let theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+const theme = 'light';
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const pick = (key, store) => (locale === 'en' ? EN[key] ?? store[key] : store[key]);
 
@@ -23,7 +23,6 @@ function render() {
   root.dir = locale === 'en' ? 'ltr' : 'rtl';
   root.dataset.theme = theme;
   document.title = PAGE_TITLE[locale];
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e0e0f' : '#fafafa';
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     const text = pick(node.dataset.i18n, AR.text);
     if (node.textContent !== text) node.textContent = text;
@@ -45,13 +44,12 @@ function render() {
   renderNavigation(locale, theme);
   root.classList.remove('i18n-pending');
 }
-// Language and theme changes crossfade where the browser supports view transitions.
+// Language changes crossfade where the browser supports view transitions.
 const change = (update) => { if (document.startViewTransition && !still.matches) document.startViewTransition(() => { update(); render(); }); else { update(); render(); } };
 // The landing page has an English twin at /en/: the switch opens it, and prefs.js saves the choice.
 const switchLanguage = () => { if (!window.deerLanguage?.(locale === 'ar' ? 'en' : 'ar')) change(() => { locale = locale === 'ar' ? 'en' : 'ar'; save('moeen.landing.locale', locale); }); };
 document.querySelector('[data-language]').addEventListener('click', switchLanguage);
 document.querySelector('[data-language-footer]').addEventListener('click', switchLanguage);
-document.querySelector('[data-theme-toggle]').addEventListener('click', () => change(() => { theme = theme === 'dark' ? 'light' : 'dark'; save('moeen.landing.theme', theme); }));
 
 const renderNavigation = initNavigation();
 

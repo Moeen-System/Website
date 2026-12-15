@@ -1,11 +1,11 @@
 // The 404 page is one file for every missing address. It speaks English for /en/ addresses or a saved
-// English choice, Arabic otherwise, and the site navigation's language and theme buttons work as elsewhere.
+// English choice, Arabic otherwise, and its language switch works as elsewhere.
 import { initNavigation } from './navigation.js';
 
-const root = document.documentElement, KEY = 'moeen.landing.locale', THEME = 'moeen.landing.theme';
+const root = document.documentElement, KEY = 'moeen.landing.locale';
 const render = initNavigation();
 let locale = location.pathname.startsWith('/en/') || root.lang === 'en' ? 'en' : 'ar';
-let theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+const theme = 'light';
 const path = decodeURI(location.pathname);
 for (const item of document.querySelectorAll('[data-path]')) item.textContent = path.length > 80 ? path.slice(0, 77) + '…' : path;
 
@@ -23,9 +23,4 @@ function toggleLanguage() {
 }
 document.querySelector('[data-language]')?.addEventListener('click', toggleLanguage);
 document.querySelector('[data-language-footer]')?.addEventListener('click', toggleLanguage);
-document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-  theme = theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(THEME, theme); } catch {}
-  apply();
-});
 apply();

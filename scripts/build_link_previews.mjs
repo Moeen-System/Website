@@ -68,7 +68,7 @@ function blocks(visual) {
 }
 
 function visualHtml(visual) {
-  if (visual?.type === 'shot' && visual.src.startsWith('public/assets/app_shots/')) {
+  if (visual?.type === 'shot' && /^public\/assets\/(app_shots|mobile)\//.test(visual.src)) {
     return `<div class="visual visual--product"><img src="${fileUrl(visual.src)}" alt=""></div>`;
   }
   if (visual?.type === 'shot') return `<div class="visual visual--shot"><div class="window"><img src="${fileUrl(visual.src)}" alt=""></div></div>`;

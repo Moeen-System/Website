@@ -10,12 +10,11 @@ const root = document.documentElement;
 const page = root.dataset.productPage;
 const content = document.querySelector('[data-product-content]');
 const language = document.querySelector('[data-language]');
-const themeButton = document.querySelector('[data-theme-toggle]');
 const renderNavigation = initNavigation();
 const context = JSON.parse(document.getElementById('product-data').textContent);
 let locale = root.lang === 'en' ? 'en' : 'ar';
 const themeLock = root.dataset.themeLock;
-let theme = themeLock ?? (root.dataset.theme === 'dark' ? 'dark' : 'light');
+const theme = themeLock ?? 'light';
 let cadence = 'annual';
 const currencyKey = 'moeen.landing.currency';
 let manualCurrency = null;
@@ -34,13 +33,13 @@ function store(key, value) {
 function applyTheme() {
   root.dataset.theme = theme;
   renderNavigation(locale, theme);
-  document.querySelector('meta[name="theme-color"]').content = themeLock ? '#000000' : theme === 'dark' ? '#000000' : '#fafafa';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#000000' : '#fafafa';
   for (const image of document.querySelectorAll('img[data-shot]')) {
     const src = `/assets/shots2/${image.dataset.shot}_${image.dataset.locale ?? locale}_${theme}.png`;
     if (image.getAttribute('src') !== src) image.src = src;
   }
   for (const image of document.querySelectorAll('img[data-app]')) {
-    const src = `/assets/app_shots/${image.dataset.app}_${locale}_${themeLock ?? theme}.webp`;
+    const src = `/assets/app_shots/${image.dataset.app}_${locale}_${theme}.webp`;
     if (image.getAttribute('src') !== src) image.src = src;
   }
   for (const image of document.querySelectorAll('img[data-light]')) {
@@ -104,12 +103,6 @@ function toggleLanguage() {
 language.addEventListener('click', toggleLanguage);
 document.querySelector('[data-language-footer]').addEventListener('click', toggleLanguage);
 
-themeButton.addEventListener('click', () => {
-  if (themeLock) return;
-  theme = theme === 'dark' ? 'light' : 'dark';
-  store('moeen.landing.theme', theme);
-  applyTheme();
-});
 
 if (page === 'pricing') {
   content.addEventListener('change', event => {
