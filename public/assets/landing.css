@@ -1133,6 +1133,11 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   max-inline-size: 720px;
   text-align: center;
 }
+.hybrid h2 { max-inline-size: 640px; text-wrap: pretty; }
+:lang(ar) .hybrid h2 { max-inline-size: 528px; }
+@media (max-width: 639px) {
+  .section .hybrid h2 { font-size: 22px; }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
     .hybrid h2 {
