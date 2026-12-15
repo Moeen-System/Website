@@ -1133,7 +1133,24 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   max-inline-size: 720px;
   text-align: center;
 }
-.hybrid .lead { max-inline-size: 64ch; text-wrap: pretty; }
+.hybrid h2 { max-inline-size: 640px; text-wrap: pretty; }
+:lang(ar) .hybrid h2 { max-inline-size: 528px; }
+@media (max-width: 639px) {
+  .section .hybrid h2 { font-size: 22px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
+    .hybrid h2 {
+      animation: hybrid-title-color auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes hybrid-title-color {
+  from { color: var(--muted); }
+  to { color: var(--ink); }
+}
 
 @media (max-width: 639px) {
   [data-density="compact"] { --pad: 16px; }
