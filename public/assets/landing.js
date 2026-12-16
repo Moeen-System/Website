@@ -41,6 +41,15 @@ function render() {
     const attribute = node.tagName === 'SOURCE' ? 'srcset' : 'src';
     if (node.getAttribute(attribute) !== src) node.setAttribute(attribute, src);
   });
+  // Match the shortcuts shown in the desktop app, including after a locale change.
+  if (/Macintosh/.test(navigator.userAgent)) {
+    document.querySelector('[data-modifier]').textContent = '⌘';
+    document.querySelectorAll('.bento__card--search p, .bento__card--undo p').forEach(node => {
+      // Keep the modifier first in Arabic and keep the entire chord on one line.
+      node.textContent = node.textContent.replace(/Ctrl \+ ([KZ])/, '\u2066⌘\u00a0+\u00a0$1\u2069');
+    });
+  }
+  prepareArchitecture();
   renderNavigation(locale, theme);
   root.classList.remove('i18n-pending');
 }
@@ -53,7 +62,44 @@ document.querySelector('[data-language-footer]').addEventListener('click', switc
 
 const renderNavigation = initNavigation();
 
-// ---- Workspace setup: keep each step in focus for five seconds ---------------------------
+// Reveal the paragraph in logical reading order, independent of line wrapping.
+const architecture = document.querySelector('.hybrid h2');
+let words = [], revealed = 0, pendingFrame = 0;
+function prepareArchitecture() {
+  const text = architecture.textContent;
+  const fragment = document.createDocumentFragment();
+  words = text.split(/\s+/).map((word, i) => {
+    const span = document.createElement('span');
+    span.className = 'hybrid-word';
+    span.textContent = word;
+    if (i) fragment.append(' ');
+    fragment.append(span);
+    return span;
+  });
+  architecture.replaceChildren(fragment);
+  if (locale === 'ar') swashHeading(architecture);
+  revealed = 0;
+  updateArchitecture();
+}
+function updateArchitecture() {
+  pendingFrame = 0;
+  const { top, height } = architecture.getBoundingClientRect();
+  const distance = innerHeight * .9 - top;
+  const range = innerHeight * .36 + height * .72;
+  const progress = still.matches ? 1 : Math.max(0, Math.min(1, distance / range));
+  const count = Math.round(words.length * progress);
+  while (revealed < count) words[revealed++].classList.add('is-read');
+  while (revealed > count) words[--revealed].classList.remove('is-read');
+}
+function queueArchitecture() {
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(updateArchitecture);
+}
+window.addEventListener('scroll', queueArchitecture, { passive: true });
+window.addEventListener('resize', queueArchitecture);
+still.addEventListener('change', queueArchitecture);
+document.fonts.ready.then(queueArchitecture);
+
+// ---- Workspace setup: keep each step in focus for three seconds ---------------------------
 const setup = document.getElementById('start');
 if (setup) {
   const track = setup.querySelector('.start-steps');
@@ -65,7 +111,7 @@ if (setup) {
   function scheduleStep() {
     clearTimeout(timer);
     if (playing && visible && !document.hidden && !track.matches(':focus-within')) {
-      timer = setTimeout(() => showStep((active + 1) % steps.length), 5000);
+      timer = setTimeout(() => showStep((active + 1) % steps.length), 3000);
     }
   }
   function setPlaying(value) {
@@ -85,7 +131,7 @@ if (setup) {
     });
     if (compact.matches && scroll) {
       const distance = leadingEdge(steps[index]) - leadingEdge(track);
-      track.scrollBy({ left: distance, behavior: 'auto' });
+      track.scrollBy({ left: distance, behavior: still.matches ? 'instant' : 'smooth' });
     }
     scheduleStep();
   }
@@ -100,9 +146,7 @@ if (setup) {
   playback.addEventListener('click', () => setPlaying(!playing));
   track.addEventListener('focusin', scheduleStep);
   track.addEventListener('focusout', () => queueMicrotask(scheduleStep));
-  track.addEventListener('pointerdown', event => {
-    if (compact.matches && event.pointerType === 'touch') setPlaying(false);
-  });
+  // Pause on a changed selection, so scrolling down the page keeps the loop running.
   track.addEventListener('scroll', () => {
     if (!compact.matches) return;
     clearTimeout(settleTimer);
