@@ -18,8 +18,10 @@ const transactionId = query.get('_ptxn') ?? '';
 const valid = /^txn_[a-z0-9]{26}$/.test(transactionId) && query.getAll('_ptxn').length === 1;
 const fromDesktop = query.get('from') === 'desktop';
 const cardUpdate = query.get('purpose') === 'payment_method';
+const creditPack = query.get('purpose') === 'ai_credits';
 const billing = APP + '/settings/billing';
-const back = fromDesktop ? DESKTOP : billing;
+const usage = APP + '/settings/usage';
+const back = fromDesktop ? DESKTOP : creditPack ? usage : billing;
 
 const $ = selector => document.querySelector(selector);
 const title = $('[data-title]'), note = $('[data-note]'), status = $('[data-status]'), summary = $('[data-summary]');
@@ -38,7 +40,7 @@ if (locale === 'en') for (const link of document.querySelectorAll('.checkout__fo
 document.title = (cardUpdate ? t('تغيير طريقة الدفع', 'Change payment method') : t('الدفع', 'Checkout')) + t(' · دير', ' · Deer');
 title.textContent = cardUpdate ? t('تغيير طريقة الدفع', 'Change payment method') : t('الدفع', 'Checkout');
 backLink.href = back;
-backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : t('العودة إلى الفوترة', 'Back to billing');
+backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : creditPack ? t('عرض استخدام AI', 'View AI usage') : t('العودة إلى الفوترة', 'Back to billing');
 
 const fail = () => {
   status.textContent = t('تعذّر فتح صفحة الدفع. افتح رابط الدفع مجددًا من إعدادات الفوترة في دير.', 'Could not open checkout. Open the payment link again from Billing settings in Deer.');
@@ -60,8 +62,8 @@ function showSummary(data) {
   const seats = items.reduce((total, item) => total + item.quantity, 0);
   const cycle = items[0]?.billing_cycle;
   const rows = [
-    ...(items[0] ? [row(t('الخطة', 'Plan'), items[0].product.name)] : []),
-    row(t('المقاعد', 'Seats'), new Intl.NumberFormat(locale).format(seats)),
+    ...(items[0] ? [row(creditPack ? t('الشراء', 'Purchase') : t('الخطة', 'Plan'), creditPack ? (items[0].price_name || items[0].product.name) : items[0].product.name)] : []),
+    ...(!creditPack ? [row(t('المقاعد', 'Seats'), new Intl.NumberFormat(locale).format(seats))] : []),
     row(t('المجموع الفرعي', 'Subtotal'), money(totals.subtotal, currency)),
     ...(totals.discount > 0 ? [row(t('الخصم', 'Discount'), money(totals.discount, currency))] : []),
     row(t('الضريبة', 'Tax'), money(totals.tax, currency)),
@@ -78,16 +80,17 @@ function finish(data) {
   summary.hidden = true;
   backLink.hidden = true;
   status.hidden = true;
-  title.textContent = cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : t('شكرًا لاشتراكك', 'Thank you for subscribing');
-  const destination = fromDesktop ? DESKTOP : cardUpdate ? billing : billing + '?checkout=complete';
+  title.textContent = cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : creditPack ? t('تم الدفع', 'Payment complete') : t('شكرًا لاشتراكك', 'Thank you for subscribing');
+  const destination = fromDesktop ? DESKTOP : creditPack ? usage : cardUpdate ? billing : billing + '?checkout=complete';
   const text = document.createElement('p');
   text.textContent = cardUpdate
     ? t('حفظنا بطاقتك الجديدة، وتُستخدم في الدفعات القادمة.', 'Your new card is saved and will be used for future payments.')
+    : creditPack ? t('يظهر رصيد AI في مساحة العمل بعد تأكيد الدفعة من Paddle.', 'AI credits appear in your workspace after Paddle confirms the payment.')
     : t('وصلتنا دفعتك. سنرسل الإيصال إلى بريدك، وتُفعَّل الخطة في مساحة العمل خلال لحظات.', 'We received your payment. Your receipt is on its way to your email, and the plan turns on in your workspace in a few moments.');
   const button = document.createElement('a');
   button.className = 'checkout__button';
   button.href = destination;
-  button.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Return to the Deer app') : cardUpdate ? t('العودة إلى الفوترة', 'Back to billing') : t('فتح مساحة العمل', 'Open your workspace');
+  button.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Return to the Deer app') : creditPack ? t('عرض استخدام AI', 'View AI usage') : cardUpdate ? t('العودة إلى الفوترة', 'Back to billing') : t('فتح مساحة العمل', 'Open your workspace');
   const hint = document.createElement('small');
   hint.textContent = fromDesktop
     ? t('يمكنك إغلاق هذه النافذة بعد العودة إلى التطبيق.', 'You can close this window once you are back in the app.')
