@@ -178,8 +178,8 @@ export const EN = {
   ai_response_alt: "A demo AI reply that summarizes what remains before launch and names the task it created",
   ai_context_title: "Shared knowledge the agent can draw on",
   ai_context_copy: "On Plus and Pro, AI can use Deer documents and conversations that you have permission to see, and Pro adds a knowledge base of your files.",
-  ai_actions_title: "Any action you can run",
-  ai_actions_copy: "AI can run any action you can run in Deer, with the same permissions. Or let Claude Code or Codex on your Mac answer instead, or work in Deer from a coding agent over MCP.",
+  ai_actions_title: "AI works within your permissions",
+  ai_actions_copy: "Ask AI to summarize a discussion or create a task using your permissions. Or let Claude Code or Codex on your Mac answer instead, or work in Deer from a coding agent over MCP.",
   ai_control_title: "Your team stays in control",
   ai_control_copy: "When an action needs approval, a person reviews its details before it runs. The audit log records who requested it and who carried it out.",
   audit_alt: 'The Deer audit log',
@@ -208,6 +208,9 @@ export const EN = {
   dl_mac: "macOS for Apple silicon", dl_mac_cta: "Download for macOS", dl_win: "Windows, 64-bit", dl_win_cta: "Download for Windows",
   dl_web_cta: "Open Deer in your browser",
   faq_a: 'Questions about the beta.', faq_b: 'What works today, and what comes later.',
+  fq0: 'What is Deer?', fa0: 'Deer is a team workspace in Arabic and English. You can turn a chat message into a task, assign it to a teammate and keep the original conversation, project files and decisions together.',
+  fq8: 'Is Deer free for small teams?', fa8: 'Yes. The Free plan includes up to three seats per workspace. The owner, members and pending invitations each use a seat. Plus and Pro include AI, and Pro adds the company knowledge base.',
+  fq9: 'Can Deer AI read or send my email?', fa9: 'In a private AI chat, Deer AI can search your connected mailbox and ask for your approval to send a message. It cannot use mail actions in a shared channel.',
   fq1: 'When can I use Deer?', fa1: 'Now. Create your Deer account, then set up your team’s workspace and invite your colleagues.',
   fq2: "What works in the beta?", fa2: "Tasks, projects, conversations, docs, files, CRM and HR records are saved in the workspace. Mail, calendar and Engineering work with supported connected accounts. AI is part of the Plus and Pro plans.",
   fq6: "Which modules are available now?", fa6: "Tasks, chat, calls, projects, docs, files, mail, meetings, CRM, HR and engineering. The owner decides which modules are on in the workspace, and Home shows sections for the modules you use.",
@@ -220,11 +223,10 @@ export const EN = {
   legal: '© 2026 Deer', trademarks: 'Product names and logos are trademarks of their owners.', footer_lang: 'العربية',
 };
 export const PAGE_TITLE = {
-  ar: 'دير | مساحة عمل متكاملة لفريقك ووكلاء الذكاء الاصطناعي',
-  en: 'Deer | The all-in-one AI workspace for teams and AI agents',
+  ar: 'دير | إدارة مهام الفريق ومحادثاته بالذكاء الاصطناعي',
+  en: 'Deer | Team chat, tasks and AI in Arabic and English',
 };
-// The search result and link preview text for the home page.
 export const PAGE_DESCRIPTION = {
-  ar: 'دير مساحة عمل متكاملة تبدأ بالعربية: المهام والمحادثات والمستندات والبريد والاجتماعات والعملاء والموارد البشرية والهندسة في مكان واحد، ويعمل فيها AI ووكلاء الذكاء الاصطناعي ضمن صلاحيات فريقك.',
-  en: 'Deer is the Arabic-first, all-in-one AI workspace: tasks, chat, docs, mail, meetings, CRM, HR and engineering in one place, with AI agents working within your team’s permissions.',
+  ar: 'اجمع محادثات الفريق ومهامه ومشاريعه ومستنداته في دير بالعربية والإنجليزية. حوّل الرسائل إلى مهام وتابع تنفيذها. ابدأ مجاناً بثلاثة مقاعد.',
+  en: 'Bring team chat, tasks, projects and docs together in Deer. Turn messages into assigned tasks in Arabic or English. Start free with up to three seats.',
 };

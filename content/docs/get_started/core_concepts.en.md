@@ -46,7 +46,7 @@ The same action list powers:
 - AI and AI agents,
 - MCP clients.
 
-So if you can do something with a button, AI can do it in conversation and an MCP client can do it as a tool, within the same permissions. Developers can read the full list in the [actions reference](/docs/developers/actions_reference/).
+For example, you can create a task with a button, in an AI conversation or through an MCP tool. The same permissions apply, but each tool supports a different set of actions. Developers can read the full list in the [actions reference](/docs/developers/actions_reference/).
 
 ## Actors {#actors}
 
@@ -55,7 +55,7 @@ The **actor** is who performed an action. Deer records one for every change and 
 | Actor | Who it is |
 | --- | --- |
 | **Person** | A member using the interface. |
-| **AI** | The built-in AI that every workspace has, acting for the person who asked. |
+| **AI** | The built-in agent on Plus and Pro, acting for the person who asked. |
 | **AI agent** | An agent a person creates with a name, instructions and skills. It works with that person's permissions. |
 | **MCP** | An external AI client connected through MCP, acting for the person who set it up. |
 | **Automation** {{badge:Soon}} | A workflow that runs when an event happens. Running automations is on the [roadmap](/roadmap/). |
@@ -99,7 +99,7 @@ Every workspace has its own plan:
 | Plan | What it includes |
 | --- | --- |
 | **Free** | Workspace tools for up to three seats. |
-| **Plus** | Everything in Free, with more seats. |
-| **Pro** | Everything in Plus, with AI and the knowledge base. |
+| **Plus** | Everything in Free, more seats and AI with 50 credits per seat each month. |
+| **Pro** | Everything in Plus, with 200 AI credits per seat each month and the company knowledge base. |
 
 Seats count members and pending invitations. Changing one workspace's plan does not change another. Online payment is not available in the beta yet {{badge:Soon}}. See [Pricing](/pricing/) and [Billing](/docs/admin/billing/).

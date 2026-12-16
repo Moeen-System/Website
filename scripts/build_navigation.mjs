@@ -26,13 +26,13 @@ export function link(id, page, classes = '') {
 }
 
 function illustration(drawing) {
-  return `<span class="tile__art"><img src="/assets/iso/light/${drawing}.svg" data-light="/assets/iso/light/${drawing}.svg" data-dark="/assets/iso/dark/${drawing}.svg" alt=""></span>`;
+  return `<span class="tile__art"><img loading="lazy" decoding="async" src="/assets/iso/light/${drawing}.svg" data-light="/assets/iso/light/${drawing}.svg" data-dark="/assets/iso/dark/${drawing}.svg" alt=""></span>`;
 }
 
-function tile(id, drawing, page, { description = false, trailing = '' } = {}) {
+function tile(id, drawing, page, { title, description = false, trailing = '' } = {}) {
   const entry = sitePages[id];
   return `<a class="tile" ${target(entry)}${current(id, page)}>
-    ${illustration(drawing)}<span class="tile__text">${label(entry.label, 'strong')}${description && entry.teaser ? label(entry.teaser, 'small') : ''}</span>${id === 'ai_moeen' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}${entry.soon ? `<span class="tile__tag tile__tag--soon">${label({ ar: 'قريباً', en: 'Soon' })}</span>` : ''}${trailing}
+    ${illustration(drawing)}<span class="tile__text">${label(title ?? entry.label, 'strong')}${description && entry.teaser ? label(entry.teaser, 'small') : ''}</span>${id === 'ai_moeen' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}${entry.soon ? `<span class="tile__tag tile__tag--soon">${label({ ar: 'قريباً', en: 'Soon' })}</span>` : ''}${trailing}
   </a>`;
 }
 
@@ -47,20 +47,10 @@ function featureTile(id, page) {
   </a>`;
 }
 
-// Use cases: one with a page links to it, the rest are marked Coming soon.
-export function upcomingList(group, illustrated = false) {
-  const soon = { ar: 'قريباً', en: 'Coming soon' };
-  const available = { ar: 'متاح الآن', en: 'Available' };
-  return `<ul class="upcoming-list${illustrated ? ' upcoming-list--illustrated' : ''}">${group.upcoming.map(([name, drawing, page]) => page
-    ? `
-    <li class="upcoming-list__live"><a href="${sitePages[page].path}">${illustrated ? illustration(drawing) : ''}<span class="upcoming-list__text">${label(name)}${label(available, 'small')}</span></a></li>`
-    : `
-    <li>${illustrated ? illustration(drawing) : ''}<span class="upcoming-list__text">${label(name)}${label(soon, 'small')}</span></li>`).join('')}</ul>`;
-}
-
 function groupContents(group, page) {
-  if (group.upcoming) return upcomingList(group, true);
-  const tiles = items => items.map(([id, drawing]) => tile(id, drawing, page)).join('');
+  const tiles = items => items.map(([id, drawing]) => tile(id, drawing, page, {
+    title: group.id === 'use_cases' ? sitePages[id].title : undefined,
+  })).join('');
   if (!group.sections) return `<div class="mega__list">${tiles(group.tiles)}</div>`;
   return `<div class="product-menu">
     ${group.sections.map(section => `<div class="product-menu__section">

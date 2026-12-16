@@ -1,6 +1,6 @@
 import { comparisonPages } from '../public/assets/comparison_content.js';
 import { navigation, sitePages } from '../public/assets/site_content.js';
-import { appIcon, aria, label, link, textWordmark, upcomingList } from './build_navigation.mjs';
+import { appIcon, aria, label, link, textWordmark } from './build_navigation.mjs';
 import { STATUS_OVERALL, statusFeedUrl } from '../public/assets/status_content.js';
 import { SOCIAL_PROFILES } from '../public/assets/social_links.js';
 
@@ -33,7 +33,7 @@ export function buildFooter(page = 'home') {
       return group(item.label, menuLinks(workspace.tiles) + architectureLink + menuLinks(item.bottom)) +
         group(ai.label, menuLinks(ai.tiles));
     }
-    return group(item.label, item.upcoming ? upcomingList(item) : menuLinks(item.tiles));
+    return group(item.label, menuLinks(item.tiles));
   };
   const extras = [
     ['/#security', text('الأمان', 'Security')], ['/#download', text('التنزيل', 'Download')], ['/#faq', text('الأسئلة الشائعة', 'FAQ')],

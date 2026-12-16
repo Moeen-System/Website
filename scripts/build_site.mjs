@@ -67,7 +67,7 @@ function englishLanding(html) {
   return { html, missing: [...missing] };
 }
 
-const faq = locale => [1, 2, 3, 4, 5, 6, 7].map(index => {
+const faq = locale => Array.from(publishable.matchAll(/data-i18n="fq(\d+)"/g), ([, index]) => {
   const arabic = key => publishable.match(new RegExp(`data-i18n="${key}">([^<]*)<`))?.[1];
   const read = key => (locale === 'en' ? EN[key] : arabic(key));
   return { question: read('fq' + index), answer: read('fa' + index) };
@@ -77,11 +77,11 @@ function homeHead(locale) {
   const graph = [
     organization(email), website(),
     softwareApplication(locale, { plans, lifetimePrice, features: productFeatures(locale), version }),
-    ...webPage(locale, '/', { title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale] }),
+    ...webPage(locale, '/', { mainEntity: '/#software', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale] }),
     faqPage(locale, '/', faq(locale)),
   ];
-  // The home page keeps the brand card (public/og_ar.png and og_en.png).
-  return seoHead({ locale, path: '/', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale], graph, home: true });
+  // Register the two logo cards at their established root PNG addresses.
+  return seoHead({ locale, path: '/', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale], graph, preview: {} });
 }
 
 const withIcons = html => html.replace('<!-- SITE_ICONS -->', themeColor(false) + '\n' + iconLinks);
@@ -179,7 +179,7 @@ for (const { path } of Object.values(draftPosts)) {
 const docs = await buildDocs(root, fontScript);
 const homeRoute = { path: '/', lastmod: lastModified(root, ['public/index.html', 'public/assets/landing_copy.js']) };
 // The docs are served from docs.deerapp.co, with their own sitemap (see build_discovery.mjs).
-await buildDiscovery(root, { routes: [homeRoute, ...product.routes], pages: product.pages, feeds: product.feeds, docs, email, version });
+await buildDiscovery(root, { routes: [homeRoute, ...product.routes], pages: product.pages, feeds: product.feeds, docs, email, version, faq });
 // The link preview cards the pages asked for; build_link_previews.mjs draws them from this list.
 await writeCardList(root + '.cache/link_previews.json');
 if (english.missing.length) console.warn(`English landing copy falls back to Arabic for: ${english.missing.join(', ')}`);

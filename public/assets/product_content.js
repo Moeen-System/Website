@@ -1,3 +1,4 @@
+import { guides } from './guide_pages.js';
 import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
 import { captureFilename } from './release_capture.js';
@@ -6,6 +7,7 @@ import { blogPosts, infoPages, sitePages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
 import { featurePage, featurePageIds } from './feature_pages.js';
 import { workspacePage, workspacePageIds } from './workspace_pages.js';
+import { teamPage } from './team_page.js';
 import { mobilePage } from './mobile_page.js';
 import { architecturePage } from './architecture_page.js';
 import { statusPage } from './status_page.js';
@@ -61,8 +63,8 @@ export const pageTitle = (page, locale) => sitePages[page].title?.[locale] ?? si
 // A page can give search results its own title and description (`seo`) without changing the page.
 export const documentTitle = (page, locale) => {
   const { label, teaser, seo } = sitePages[page];
-  if (seo?.title) return `${seo.title[locale]} | ${strings[locale].brand}`;
-  return `${teaser ? `${label[locale]}: ${teaser[locale]}` : pageTitle(page, locale)} | ${strings[locale].brand}`;
+  const title = seo?.title?.[locale] ?? (teaser ? `${label[locale]}: ${teaser[locale]}` : pageTitle(page, locale));
+  return /(?:^|[^\p{L}])(?:Deer|دير)(?!\p{L})/iu.test(title) ? title : `${title} | ${strings[locale].brand}`;
 };
 export const pageLead = (page, locale) => sitePages[page].lead?.[locale] ?? copy(locale)[page + 'Lead'] ?? '';
 export const pageDescription = (page, locale) => sitePages[page].seo?.description?.[locale] ?? pageLead(page, locale);
@@ -292,6 +294,7 @@ function post(page, locale) {
 }
 
 function pageComposition(page, locale, feed, contactEmail) {
+  if (Object.hasOwn(guides, page)) return guides[page](locale, { questions: pricingQuestions.items, contactEmail });
   if (workspacePageIds.includes(page)) return workspacePage(page, locale);
   if (featurePageIds.includes(page)) return featurePage(page, locale);
   if (companyPageIds.includes(page)) return companyPage(page, locale, { questions: pricingQuestions.items, feed, contactEmail });
@@ -314,12 +317,13 @@ function information(page, locale, feed, contactEmail) {
     </aside>` : ''}`;
 }
 
-export function renderContent(page, locale, { feed, origin, status, activity, captureNames, contactEmail } = {}) {
+export function renderContent(page, locale, { feed, origin, status, activity, captureNames, contactEmail, workflow } = {}) {
   const html = page === 'pricing' ? pricing(locale, contactEmail)
     : page === 'roadmap' ? roadmap(locale, feed, status)
     : page === 'changelog' ? changelog(locale, feed, origin, activity, captureNames)
     : page === 'status' ? statusPage(locale, origin)
     : ['privacy', 'terms', 'refund'].includes(page) ? legalPage(page, locale, contactEmail)
+    : workflow ? teamPage(page, locale, workflow, { escape, icon })
     : Object.hasOwn(comparisonPages, page) ? comparisonPage(page, locale, plans)
     : information(page, locale, feed, contactEmail);
   return locale === 'ar' ? swashHeaders(html) : html;

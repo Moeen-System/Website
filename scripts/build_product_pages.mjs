@@ -1,3 +1,8 @@
+import { LEGAL_UPDATED, PRIVACY } from '../public/assets/legal_content.js';
+import { moduleIds } from '../public/assets/workspace_pages.js';
+import { guides } from '../public/assets/guide_pages.js';
+import { teamPages } from '../public/assets/team_content.js';
+import { teamWorkflows } from './team_workflows.mjs';
 import { comparisonPages } from '../public/assets/comparison_content.js';
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -5,13 +10,9 @@ import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, 
 import { blogPosts, plannedModules, sitePages } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
-import { article, englishChrome, faqPage, iconLinks, lastModified, noindex, themeColor, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
+import { article, englishChrome, faqPage, iconLinks, noindex, themeColor, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
 
 const pageTypes = { about: 'AboutPage', support: 'ContactPage', blog: 'CollectionPage' };
-// Every page shares the copy modules; the release and roadmap pages also follow their feeds.
-const contentFiles = ['public/assets/site_content.js', 'public/assets/page_story_content.js', 'public/assets/product_content.js',
-  'public/assets/feature_pages.js', 'public/assets/workspace_pages.js', 'public/assets/company_pages.js', 'public/assets/architecture_page.js', 'public/assets/mobile_page.js'];
-
 export function productFeatures(locale) {
   return Object.values(sitePages).filter(entry => entry.teaser).map(entry => `${entry.label[locale]}: ${entry.teaser[locale]}`);
 }
@@ -44,6 +45,8 @@ function structuredData(page, locale, { contactEmail, version }) {
 // ---- Link preview cards ---------------------------------------------------------------
 // Each page's card shows its own screenshot, a block drawn from the page's data, or its icon.
 const cardSections = {
+  compare: { ar: 'مقارنة', en: 'Compare' },
+  'use-cases': { ar: 'حالات الاستخدام', en: 'Use cases' },
   product: { ar: 'المنتج', en: 'Product' }, ai: { ar: 'الذكاء الاصطناعي', en: 'AI' },
   company: { ar: 'الشركة', en: 'Company' }, blog: { ar: 'المدوّنة', en: 'Blog' },
 };
@@ -52,12 +55,11 @@ const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents 
 
 function cardVisual(page, locale, feed) {
   const entry = sitePages[page];
-  if (page === 'mobile') return { type: 'shot', src: `public/assets/mobile/brief-${locale}.jpg` };
-  if (entry.image) return { type: 'shot', src: 'public/' + imagePath(entry.image, locale, 'dark') };
+  if (entry.image) return { type: 'shot', src: 'public/' + imagePath(entry.image, locale, 'light') };
   const ar = locale === 'ar';
   if (page === 'pricing') return { type: 'blocks', kind: 'plans', items: plans.map(plan => ({
     title: plan.title[locale],
-    value: plan.monthly ? price(plan.monthly) : (ar ? 'مجاناً' : 'Free'),
+    value: price(plan.monthly ?? 0),
     note: plan.monthly ? (ar ? 'لكل مقعد شهرياً' : 'per seat / month') : (ar ? `حتى ${plan.seats} مقاعد` : `Up to ${plan.seats} seats`),
   })) };
   if (page === 'roadmap') return { type: 'blocks', kind: 'upcoming', label: ar ? 'قريباً' : 'Coming soon', items: plannedModules.map(name => ({ title: name[locale] })) };
@@ -75,7 +77,6 @@ function cardFor(page, locale, feed) {
     description: pageDescription(page, locale),
     eyebrow: [copy(locale).brand, ...(section ? [section[locale]] : []), entry.label[locale]],
     visual: cardVisual(page, locale, feed),
-    alt: entry.image?.alt[locale],
   };
 }
 
@@ -106,6 +107,10 @@ ${iconLinks}
 <link rel="stylesheet" href="/assets/feature_pages.css">
 <link rel="stylesheet" href="/assets/workspace_pages.css">
 <link rel="stylesheet" href="/assets/company_pages.css">
+${moduleIds.includes(page) ? '<link rel="stylesheet" href="/assets/module_pages.css">\n<script type="module" src="/assets/guide_actions.js"></script>' : ''}
+${page === 'tasks' ? '<link rel="stylesheet" href="/assets/tasks_page.css">\n<script type="module" src="/assets/tasks_page.js"></script>' : ''}
+${Object.hasOwn(teamPages, page) ? '<link rel="stylesheet" href="/assets/team_page.css">\n<script type="module" src="/assets/team_prompt.js"></script>' : ''}
+${Object.hasOwn(comparisonPages, page) || Object.hasOwn(guides, page) ? '<link rel="stylesheet" href="/assets/guide_pages.css">\n<script type="module" src="/assets/guide_actions.js"></script>' : ''}
 ${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/comparison_page.css">' : ''}
 ${dark ? `<link rel="stylesheet" href="/assets/${page}_page.css">` : ''}
 ${page === 'mobile' ? '<script type="module" src="/assets/mobile_film.js"></script>' : ''}
@@ -147,16 +152,26 @@ async function getFeed(page, url) {
 }
 
 export async function buildProductPages(root, origin, landing, fontScript, contactEmail) {
-  const [changelog, roadmap, productIcons, captureNames] = await Promise.all([
+  const [changelog, roadmap, productIcons, captureNames, docsIcons] = await Promise.all([
     getFeed('changelog', origin + '/changelog/releases.json'),
     getFeed('roadmap', origin + '/roadmap.json'),
     readFile(root + 'scripts/product_status_icons.svg', 'utf8'),
     readdir(root + 'public/assets/changelog_captures/'),
+    readFile(root + 'scripts/docs_icons.svg', 'utf8'),
   ]);
   // The architecture page also uses the bolt, shield, audit, language, desktop, mail, docs and globe glyphs.
   const common = [...landing.matchAll(/<symbol id="i-(?:moon|sun|arrow|check|plus|minus|chev|menu|bolt|shield|audit|lang|desktop|mail|docs|globe)"[\s\S]*?<\/symbol>/g)].map(([symbol]) => symbol);
   if (common.length !== 16) throw new Error('Missing product page icons in the landing sprite');
   const symbols = common.join('') + productIcons;
+  for (const page of Object.keys(teamPages)) {
+    const { examples } = teamWorkflows[page];
+    const ids = new Set(examples.map(example => example.id));
+    if (ids.size !== examples.length || examples.filter(example => example.visual.items).length !== 1) {
+      throw new Error(`Expected unique workflow anchors and one checklist for ${page}`);
+    }
+  }
+  const teamIcons = docsIcons.match(/<symbol id="d-(?:board|chat|docs|code|tasks|folder|hr|mail|meetings|database|copy|agents)"[\s\S]*?<\/symbol>/g).join('');
+  const moduleIcons = docsIcons.match(/<symbol id="d-(?:tasks|arrow-up-right|board|list|calendar|folder|history|chat|mail|code|close|chevron-end|database|meetings|hr|docs|users|check|hash|link|inbox|edit|rocket|grid|book)"[\s\S]*?<\/symbol>/g).join('');
   // About and Changelog share the App contribution record.
   const releases = changelog && { count: changelog.releases.length, latest: changelog.releases[0].version };
   const commits = JSON.parse(await readFile(root + 'scripts/commit_log.json', 'utf8'));
@@ -172,8 +187,10 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     const folder = root + 'dist' + localePath(sitePages[page].path, locale);
     await mkdir(folder, { recursive: true });
     const context = { origin, contactEmail, feed: feeds[page] ?? null, ...(page === 'changelog' ? { activity, captureNames } : {}) };
+    if (Object.hasOwn(teamPages, page)) context.workflow = teamWorkflows[page];
     const rendered = content[page][locale] = renderContent(page, locale, context);
-    await writeFile(folder + 'index.html', pageDocument(page, locale, context, symbols, fontScript, seo, rendered));
+    const pageIcons = context.workflow ? teamIcons : moduleIds.includes(page) ? moduleIcons : '';
+    await writeFile(folder + 'index.html', pageDocument(page, locale, context, symbols + pageIcons, fontScript, seo, rendered));
   })));
   // Preserve shared links to former paths on static hosts, in both languages: the assistant, Files
   // (once /product/data/ and then /product/storage/) and Projects (once /product/teams/).
@@ -184,12 +201,12 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     await writeFile(root + 'dist' + prefix + '/' + from + '/index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}${iconLinks}<link rel="canonical" href="https://deerapp.co${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${name}</a></body></html>`);
   })));
   console.log(`Built ${productPages.length} product, company, comparison and resource pages in Arabic and English.`);
-  const shared = lastModified(root, contentFiles);
+  // Shared copy bundles cannot reliably date individual routes. Use explicit release and policy dates.
   const released = changelog?.releases[0]?.date;
-  const legal = lastModified(root, ['public/assets/legal_content.js', 'public/assets/legal_page.js']);
+  const legal = { privacy: PRIVACY.updated, terms: LEGAL_UPDATED, refund: LEGAL_UPDATED };
   const routes = productPages.map(page => ({
     path: sitePages[page].path,
-    lastmod: page === 'changelog' && released ? released : ['privacy', 'terms', 'refund'].includes(page) ? legal : shared,
+    lastmod: page === 'changelog' ? released : legal[page] ? new Date(legal[page].en + ' UTC').toISOString().slice(0, 10) : null,
   }));
   const pagesText = productPages.map(page => ({ id: page, path: sitePages[page].path, content: content[page] }));
   return { routes, pages: pagesText, feeds: { changelog, roadmap } };

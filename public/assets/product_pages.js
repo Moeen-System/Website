@@ -2,7 +2,7 @@ import { copy, documentTitle, pageDescription, renderContent, validFeed } from '
 import { initNavigation } from './navigation.js';
 import { localizeLinks } from './locale_paths.js';
 import { contributionCalendar, initContributionCalendar, showLatestContributions } from './contribution_calendar.js';
-import { initFeaturePage, mountFeaturePage } from './feature_pages.js';
+import { initFeaturePage } from './feature_pages.js';
 import { applyPricingCurrency, initCompanyPage, refreshSeatPickers } from './company_pages.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, detectPricingCurrency } from './pricing_currency.js';
 
@@ -63,7 +63,6 @@ function openLinkedRelease() {
 
 function updateContent() {
   content.innerHTML = localizeLinks(renderContent(page, locale, context), locale);
-  mountFeaturePage(content);
   showLatestContributions(content);
   if (page === 'pricing') {
     applyCadence();
@@ -177,7 +176,6 @@ if (page === 'about' || page === 'changelog') {
 initFeaturePage(content);
 initCompanyPage(content);
 initContributionCalendar(content);
-mountFeaturePage(content);
 // The static page is already in its address's language; rebuild only after a ?lang= switch.
 applyLanguage(locale !== (root.dataset.pageLocale ?? 'ar'));
 

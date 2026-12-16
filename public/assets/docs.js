@@ -30,8 +30,9 @@
     if (window.deerLanguage?.(next)) return;
     try { localStorage.setItem(KEY, next); } catch {}
     const url = new URL(location.href);
-    if (url.searchParams.has('lang')) { url.searchParams.set('lang', next); history.replaceState(null, '', url); }
-    applyLocale(next);
+    url.searchParams.delete('lang');
+    url.pathname = (next === 'en' ? '/en' : '') + url.pathname.replace(/^\/en\//, '/');
+    location.assign(url);
   }));
   document.querySelectorAll('[data-mod]').forEach(node => { node.textContent = mac ? '⌘' : 'Ctrl'; });
 
@@ -39,7 +40,7 @@
   if (!reduced) { setTimeout(() => body.classList.add('filled'), 400); setTimeout(() => body.classList.remove('filled'), 2600); }
 
   // Mobile menu
-  const sidebar = document.getElementById('sidebar');
+  const sidebar = document.getElementById('docs-sidebar');
   const opener = document.querySelector('[data-sidebar-open]');
   function setSidebar(open) {
     body.classList.toggle('sidebar-open', open);
@@ -119,7 +120,7 @@
   spy();
 
   // Search
-  const dialog = document.getElementById('search');
+  const dialog = document.getElementById('docs-search');
   const input = document.getElementById('search-input');
   const results = document.getElementById('search-results');
   let searchIndex = null, loading = null, items = [], active = 0, returnFocus = null;

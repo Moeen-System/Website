@@ -1,4 +1,4 @@
-// The five AI pages (the workspace pages are in workspace_pages.js). Each page has its own concept and signature piece, built
+// MCP, Skills and Integrations (the workspace pages are in workspace_pages.js). Each page has its own concept and signature piece, built
 // from live HTML and the real product captures; the copy comes from site_content.js and
 // page_story_content.js. Examples on these pages are illustrations: they never touch a workspace.
 import { capture } from './workspace_pages.js';
@@ -7,7 +7,7 @@ import { infoPages } from './site_content.js';
 import { pageStories } from './page_story_content.js';
 import { integrationCatalog, integrationCategories } from './integration_catalog.js';
 
-export const featurePageIds = ['ai_moeen', 'mcp', 'knowledge_base', 'skills', 'integrations'];
+export const featurePageIds = ['mcp', 'skills', 'integrations'];
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -45,14 +45,6 @@ export const avatar = (seed, size = '') => `<span class="fp-av fp-av--${seed}${s
 const stop = (text) => (/[.؟?!]$/.test(text) ? text : `${text}.`);
 export const logo = (name, size = 28) => `<img src="/assets/logos/${name}.svg" alt="" width="${size}" height="${size}" loading="lazy">`;
 
-/** What AI answers once the owner or the date is crossed out of the request. */
-const markupReply = (owner, due, t) => {
-  if (owner && due) return t('أنشأتُ المهمة وأسندتُها إلى سارة، وموعدها الخميس.', 'I created the task and assigned it to Sara, due Thursday.');
-  if (owner) return t('أنشأتُ المهمة وأسندتُها إلى سارة. لم تذكر موعداً، فتركتُها بلا موعد.', 'I created the task and assigned it to Sara. You gave no date, so I left it without one.');
-  if (due) return t('أنشأتُ المهمة وموعدها الخميس. لم تذكر مسؤولاً، فتركتُها بلا مسؤول.', 'I created the task, due Thursday. You named no owner, so I left it unassigned.');
-  return t('أنشأتُ المهمة. لم تذكر مسؤولاً ولا موعداً، فتركتُهما لك.', 'I created the task. You gave no owner or date, so I left both to you.');
-};
-
 export function kit(page, locale) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => esc(pair?.[locale] ?? pair?.ar ?? '');
@@ -71,65 +63,6 @@ export function kit(page, locale) {
 }
 
 const pages = {
-  // ---- AI: a marked-up request ---------------------------------------------------------------
-  ai_moeen(locale) {
-    const { t, L, cta, h1, blocks, h2 } = kit('ai_moeen', locale);
-    const mark = (key, text) => (key === 'owner' || key === 'due' ? `<button type="button" class="mk mk--${key}" data-mark="${key}" aria-pressed="true">${text}</button>` : `<span class="mk mk--${key}">${text}</span>`);
-    const field = (key, name, value, empty) => `<div class="slip__row" data-field="${key}"><dt>${name}</dt><dd><span class="mk mk--${key}">${value}</span>${empty ? `<em>${empty}</em>` : ''}</dd></div>`;
-    const ask = t(
-      `أنشئ مهمة ${mark('title', 'لمراجعة شاشة الترحيب')} في مشروع ${mark('team', 'إطلاق التطبيق')}، وأسنِدها إلى ${mark('owner', 'سارة')}، على أن تنتهي <span class="mk-end">${mark('due', 'يوم الخميس')}.</span>`,
-      `Create a task to ${mark('title', 'review the welcome screen')} in the ${mark('team', 'App launch')} project, assign it to ${mark('owner', 'Sara')}, and make it due <span class="mk-end">${mark('due', 'Thursday')}.</span>`,
-    );
-    const image = (name, alt) => capture(name, alt, locale, 'light', false, 'day__image');
-    const day = [
-      ['09:10', t('لخّص النقاش', 'Sum up the discussion'), t('ذكره خالد في القناة، فكتب ما بقي قبل الإطلاق وأنشأ المهمة الناقصة.', 'Khalid mentioned it in the channel. It wrote what was left and created the missing task.'),
-        `<div class="day__chat">${image('home/ai_question', t('خالد يطلب من AI تلخيص ما بقي قبل الإطلاق', 'Khalid asks AI to summarize what is left'))}${image('home/ai_answer', t('رد AI يذكر المهمة التي أنشأها', 'The AI reply names the task it created'))}</div>`],
-      ['11:30', t('أنشئ مهمة لغد', 'Create a task for tomorrow'), t('لم يذكر الطلب مسؤولاً، فبقيت المهمة بلا مسؤول. لا يخمّن من يتولّاها.', 'The request named no owner, so the task stayed unassigned. It doesn’t guess.'),
-        `<div class="day__crop">${image('products/plan', t('طلب إنشاء مهمة والنتيجة', 'A task request and the task AI created'))}</div>`],
-      ['14:05', t('شارك خطة الإطلاق', 'Share the launch plan'), t('تغيير المشاركة ينتظر صاحب الطلب. يرى الملف ومن سيطّلع عليه، ثم يقرّر.', 'A sharing change waits for the person who asked. They see the file and who will open it, then decide.'),
-        `<div class="permit" data-permit><header>${ic('shield')}<b>${t('موافقتك مطلوبة', 'Your approval is needed')}</b></header><div class="permit__body"><h4>${t('مشاركة ملف', 'Share a file')}</h4><dl><div><dt>${t('الملف', 'File')}</dt><dd>${t('خطة الإطلاق التجريبي', 'Beta launch plan')}.md</dd></div><div><dt>${t('سيطّلع عليه', 'Shared with')}</dt><dd>${t('فريق التسويق', 'Marketing team')}</dd></div></dl></div><footer data-permit-ask><button type="button" data-permit-answer="yes">${ic('check')}${t('موافقة وتنفيذ', 'Approve and run')}</button><button type="button" data-permit-answer="no">${t('رفض', 'Reject')}</button></footer><p class="permit__done" data-permit-done aria-live="polite" hidden data-yes="${t('وافقت، فشُورك الملف مع فريق التسويق.', 'You approved it. The file is now shared with Marketing.')}" data-no="${t('رفضت الطلب، ولم تتغيّر المشاركة.', 'You rejected it. Nothing changed.')}"></p></div>`],
-      ['16:40', t('اكتب ملخّص اليوم بصيغة فريقك', 'Write today’s recap your team’s way'), t('أرفق مهارة محفوظة مع الطلب، فيكتب بالصيغة التي اتفق عليها الفريق.', 'Attach a saved skill to the request and it follows the format your team agreed on.'),
-        `<div class="day__wide">${image('products/skills', t('المهارات المحفوظة في دير', 'Saved skills in Deer'))}</div>`],
-    ];
-    const bounds = [
-      [t('ينفّذه ضمن صلاحياتك', 'Runs within your permissions'), [t('أي إجراء يحق لك تشغيله في دير', 'Any action you may run in Deer'), t('المهام والمستندات والاجتماعات والعملاء', 'Tasks, docs, meetings and CRM'), t('بريدك وإجازاتك في محادثتك الخاصة', 'Your mail and leave, in your private chat'), t('خطة وخطوات يمكنك التراجع عنها', 'A plan, and steps you can undo')]],
-      [t('ينتظر موافقتك', 'Waits for your approval'), [t('الحذف', 'Deletion'), t('مشاركة الملفات ونقلها', 'Sharing and moving files'), t('تغيير أعضاء القنوات والمشاريع', 'Changing channel and project members'), t('دعوة الأعضاء وإزالتهم', 'Inviting and removing members')]],
-      [t('يبقى للأشخاص وحدهم', 'Stays with people'), [t('كلمات المرور والجلسات', 'Passwords and sessions'), t('الفوترة والخطط', 'Billing and plans'), t('حذف الحسابات ومساحات العمل', 'Deleting accounts and workspaces'), t('الانضمام إلى المكالمات', 'Joining calls')]],
-    ];
-    const places = [
-      [t('في قناة', 'In a channel'), t('اذكر AI ليرى الفريق الطلب والرد. يعتمد الرد على ما يحقّ لأعضاء القناة الاطّلاع عليه.', 'Mention AI so the team sees the request and the reply. The reply uses what the channel’s members may see.')],
-      [t('في محادثة خاصة', 'In a private chat'), t('يرجع إلى المستندات والمحادثات المتاحة لك. راجع المصدر قبل أن تنقل الرد إلى قناة.', 'It uses the documents and conversations you can open. Check the source before moving a reply to a channel.')],
-      [t('خطتا بلس وبرو', 'The Plus and Pro plans'), `${L(blocks[2]?.items?.[1]?.body)} <a href="/pricing/">${t('قارن الخطط', 'Compare plans')}</a>`],
-    ];
-    return `<div class="fp fp--ai">
-      <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>
-      <section class="markup" data-markup aria-label="${t('طلب مكتوب والمهمة التي نتجت عنه', 'A written request and the task it became')}">
-        <div class="markup__thread">
-          <p class="markup__place">${ic('hash')}${t('المنتج', 'product')}</p>
-          <div class="markup__msg">${avatar('b')}<div><p class="markup__by"><b>${t('عمر الزهراني', 'Omar Al-Zahrani')}</b><time dir="ltr">09:20</time></p><p class="markup__text"><span class="markup__at">@AI</span> ${ask}</p></div></div>
-          <div class="markup__msg">${avatar('ai')}<div><p class="markup__by"><b>AI</b><time dir="ltr">09:21</time></p><p class="markup__text" data-markup-reply aria-live="polite">${markupReply(true, true, t)}</p></div></div>
-        </div>
-        <div class="markup__slip"><article class="slip"><header><span dir="ltr">APP-148</span><small>${t('أنشأها', 'Created by')} AI</small></header><dl>
-          ${field('title', t('المهمة', 'Task'), t('مراجعة شاشة الترحيب', 'Review the welcome screen'))}
-          ${field('team', t('الفريق', 'Team'), t('إطلاق التطبيق', 'App launch'))}
-          ${field('owner', t('المسؤول', 'Owner'), t('سارة العتيبي', 'Sara Al-Otaibi'), t('بلا مسؤول', 'Unassigned'))}
-          ${field('due', t('الموعد', 'Due'), t('الخميس', 'Thursday'), t('بلا موعد', 'No date'))}</dl></article></div>
-        <p class="markup__hint">${t('اضغط «سارة» أو «يوم الخميس» لتشطبها من الطلب، ولاحظ ما يتغيّر في المهمة.', 'Press “Sara” or “Thursday” to cross it out and see what changes in the task.')}</p>
-      </section>
-
-      ${seam('hatch')}
-      <section class="day">${h2(t('أربعة طلبات في يوم عادي', 'Four requests on an ordinary day'), t('أمثلة من مساحة عمل تجريبية.', 'Examples from a demo workspace.'))}
-        <ol>${day.map(([time, name, body, art]) => `<li><div class="day__copy"><h3>${name}</h3><time dir="ltr">${time}</time><p>${body}</p></div><div class="day__art">${art}</div></li>`).join('')}</ol></section>
-
-      ${seam('dots')}
-      <section class="bounds">${h2(t('ما ينفّذه، وما ينتظر موافقتك', 'What it runs, and what waits for you'), t('ويمكن لمشرف مساحة العمل أن يطلب موافقة قبل كل تعديل.', 'A workspace admin can also require approval before every change.'))}
-        <div class="bounds__cols">${bounds.map(([name, list], i) => `<div class="bounds__col bounds__col--${['run', 'wait', 'off'][i]}"><h3>${name}</h3><ul>${list.map((item) => `<li>${item}</li>`).join('')}</ul></div>`).join('')}</div></section>
-
-      ${seam('cross')}
-      <section class="split-faq">${h2(t('أين تكتب طلبك؟', 'Where do you ask?'), t('القناة للفريق، والمحادثة الخاصة لك.', 'A channel for the team, a private chat for you.'))}${places.map(([name, body]) => `<div><h3>${name}</h3><p>${body}</p></div>`).join('')}</section>
-    </div>`;
-  },
-
   // ---- MCP: an API reference -------------------------------------------------------------------
   mcp(locale) {
     const { t, L, cta, hero, items, title, blocks, h2 } = kit('mcp', locale);
@@ -167,33 +100,6 @@ const pages = {
           ${lanes.map((name, i) => `<b class="sequence__lane" style="--c:${i}">${name}</b>`).join('')}
           ${seq.map(([from, to, label], row) => `<span class="sequence__msg${to < from ? ' is-back' : ''}" style="--from:${Math.min(from, to)};--to:${Math.max(from, to)};--r:${row}"><i>${label}</i></span>`).join('')}
         </div></div></section>
-    </div>`;
-  },
-
-  // ---- Knowledge base: a reading room ----------------------------------------------------------
-  knowledge_base(locale) {
-    const { t, L, cta, h1, items, title, blocks, h2 } = kit('knowledge_base', locale);
-    const types = ['PDF', 'DOCX', 'XLSX', 'CSV', 'TXT', 'JSON', 'MD'];
-    return `<div class="fp fp--kb">
-      <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${h1}${cta}</header>
-      <div class="reading">
-        <div class="reading__q">${avatar('a', 'sm')}<p>${L(blocks[0]?.quote)}</p></div>
-        <article class="reading__paper">
-          <header>${ic('file')}<bdi dir="ltr">shipment_requirements.md</bdi></header>
-          <h3>${t('متطلبات تصدير الشحنات', 'Shipment export requirements')}</h3>
-          <p class="reading__dim">${t('يغطي هذا القسم تصدير بيانات الشحنات إلى أنظمة الشركاء.', 'This section covers exporting shipment data to partner systems.')}</p>
-          <p><mark>${t('يُقبل ملف التصدير إذا احتوى على رقم الشحنة وتاريخ التسليم.', 'An export is accepted when it includes the shipment number and delivery date.')}</mark><sup>1</sup> ${t('تُراجع الحقول الناقصة قبل الإرسال.', 'Missing fields are reviewed before submission.')}</p>
-          <p class="reading__dim">${t('تُحفظ نسخة من كل ملف مُرسل لمدة تسعين يوماً.', 'A copy of each sent file is kept for ninety days.')}</p>
-        </article>
-        <div class="reading__a"><span class="fp-av fp-av--ai"></span><div><p>${t('رقم الشحنة وتاريخ التسليم. لا يحدّد المقتطف من يراجع الحقول الناقصة.', 'The shipment number and delivery date. The excerpt does not say who reviews missing fields.')}</p><span class="reading__cite"><sup>1</sup><bdi dir="ltr">shipment_requirements.md</bdi></span></div></div>
-      </div>
-      <p class="fp-note">${L(blocks[0]?.note)}</p>
-
-      ${seam('dash')}
-      <section class="layers">${h2(title(1), t('الفهرسة، ثم الصلاحيات، ثم المشاركة.', 'Indexing, then access, then sharing.'))}<ol>${items(1).map((item, i) => `<li style="--i:${i}"><h3>${L(item.title)}</h3><p>${L(item.body)}</p>${i === 0 ? `<p class="layers__types">${types.map((x) => `<span dir="ltr">${x}</span>`).join('')}</p>` : ''}</li>`).join('')}</ol></section>
-
-      ${seam('dots')}
-      <section class="fp-scene fp-scene--wide"><div>${h2(t('إذا لم يجد AI ما طلبت', 'When a detail cannot be found'))}<p>${t('ابدأ باسم الملف وصلاحية قراءته، ثم تحقّق من حالة الفهرسة. قد يحتاج المستند الممسوح ضوئياً إلى نسخة بنص قابل للاستخراج.', 'Start with the filename and your access, then check indexing. A scanned document may need a version with extractable text.')}</p></div>${capture('products/library', t('المستندات الأخيرة وأصحابها', 'Recent documents and their owners'), locale, 'light', false, 'fp-shot')}</section>
     </div>`;
   },
 
@@ -237,12 +143,12 @@ const pages = {
       <header class="fp-hero fp-hero--center"><canvas class="fp-hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>${hero()}
         <p class="int-lead">${L(infoPages.integrations.lead)}</p>
         <a class="btn btn--solid btn--lg" href="#apps">${t('استعرض التطبيقات', 'Browse apps')}<span class="btn__arrow">${arrow}</span></a>
+        <div class="sky" aria-hidden="true">
+          <span class="sky__ring sky__ring--1"></span><span class="sky__ring sky__ring--2"></span>
+          <span class="sky__core"><img class="theme-img" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt=""></span>
+          ${ring.map((name, i) => `<span class="sky__logo" style="--a:${(i * 360) / ring.length}deg;--r:${i % 2 ? 1 : 0}">${logo(name, 24)}</span>`).join('')}
+        </div>
       </header>
-      <div class="sky" aria-hidden="true">
-        <span class="sky__ring sky__ring--1"></span><span class="sky__ring sky__ring--2"></span>
-        <span class="sky__core"><img class="theme-img" src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt=""></span>
-        ${ring.map((name, i) => `<span class="sky__logo" style="--a:${(i * 360) / ring.length}deg;--r:${i % 2 ? 1 : 0}">${logo(name, 24)}</span>`).join('')}
-      </div>
 
       ${seam('hatch')}
       <section class="directory" id="apps" data-directory>
@@ -295,27 +201,6 @@ export function initFeaturePage(content) {
   content.addEventListener('click', (event) => {
     const target = event.target;
 
-    const mark = target.closest('[data-mark="owner"], [data-mark="due"]');
-    if (mark) {
-      const markup = mark.closest('[data-markup]');
-      const on = mark.getAttribute('aria-pressed') !== 'true';
-      markup.classList.add('is-done');
-      mark.setAttribute('aria-pressed', String(on));
-      markup.querySelector(`[data-field="${mark.dataset.mark}"]`).classList.toggle('is-empty', !on);
-      const has = (key) => markup.querySelector(`[data-mark="${key}"]`).getAttribute('aria-pressed') === 'true';
-      markup.querySelector('[data-markup-reply]').textContent = markupReply(has('owner'), has('due'), (ar, en) => (document.documentElement.lang === 'en' ? en : ar));
-      return;
-    }
-
-    const answer = target.closest('[data-permit-answer]');
-    if (answer) {
-      const permit = answer.closest('[data-permit]'), done = permit.querySelector('[data-permit-done]');
-      permit.querySelector('[data-permit-ask]').hidden = true;
-      done.hidden = false;
-      done.textContent = done.dataset[answer.dataset.permitAnswer];
-      return;
-    }
-
     const deckNext = target.closest('[data-deck-next]');
     const card = deckNext ? (() => { const all = [...deckNext.closest('[data-deck]').querySelectorAll('[data-card]')]; return all.find((c) => c.style.getPropertyValue('--k') === '1') ?? all[1]; })() : target.closest('[data-card]');
     if (card) {
@@ -333,13 +218,4 @@ export function initFeaturePage(content) {
     }
   });
 
-}
-
-/** Starts the pen animation when the illustration scrolls into view. */
-export function mountFeaturePage(content) {
-  const markup = content.querySelector('[data-markup]');
-  if (!markup || !('IntersectionObserver' in window)) return;
-  markup.classList.add('can-run');
-  const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { markup.classList.add('is-run'); watch.disconnect(); } }, { threshold: 0.3 });
-  watch.observe(markup);
 }

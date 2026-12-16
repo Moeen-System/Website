@@ -20,7 +20,7 @@ The [pricing page](/pricing/) also lists a one-time Lifetime plan. To ask about 
 
 ### AI credits {#ai-tokens}
 
-AI and the knowledge base need the Pro plan. Pro includes 200 AI credits per seat each month, shared by the whole workspace. One credit is one US cent of AI model cost, and a typical request uses about 1 to 3 credits. Credits renew at the start of each calendar month (UTC) and do not carry over. Adding seats adds credits.
+Plus includes 50 AI credits per seat each month. Pro includes 200 and adds the company knowledge base. The workspace shares the credits. One credit is one US cent of AI model cost, and a typical request uses about 1 to 3 credits. Credits renew at the start of each calendar month (UTC) and do not carry over. Adding seats adds credits.
 
 Owners and admins can also set a lower monthly token limit, choose an alert threshold or pause AI for the workspace in **Settings**, then **AI control and usage**. See [Usage](/docs/ai/usage/).
 

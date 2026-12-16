@@ -101,20 +101,6 @@ export const pageStories = {
       scene(point('يمكنك مراجعة ما حدث', 'Review what happened', 'يعرف المسؤول من نفّذ الإجراء بالرجوع إلى سجل التدقيق. وتبقى الموافقات نافذة عند استخدام واجهة مختلفة أو اتصال MCP ضمن نطاقه.', 'An administrator can check who performed an action in the audit log. Approval requirements continue to apply across surfaces, including scoped MCP connections.'), images.audit),
     ],
   },
-  ai_moeen: {
-    blocks: [
-      example(pair('ابدأ بطلب يحدّد النتيجة', 'Start with the outcome you want'), 'راجع مهام إطلاق التطبيق. ما الذي بقي؟ أنشئ مهمة لمراجعة شاشة الترحيب وأسنِدها إلى سارة.', 'Review the app launch tasks. What’s still open? Create a task to review the welcome screen and assign it to Sara.', pair('مثال لطلب يمكن كتابته في محادثة خاصة.', 'An example request for a private AI conversation.')),
-      block('grid', pair('ماذا يمكنك أن تفوّض؟', 'What can you delegate?'), [
-        point('راجع عمل الفريق', 'Review team work', 'اسأل عن المهام المفتوحة أو لخّص ما اتفق عليه الفريق من محادثة متاحة لك.', 'Ask about open tasks or summarize what a team agreed to in a conversation you can access.'),
-        point('أنشئ متابعة', 'Create a follow-up', 'سمِّ الفريق والمسؤول، واذكر الموعد إن كان معروفًا. راجع نتيجة التنفيذ في المحادثة.', 'Name the team and owner, and include the due date if you have one. Review the result in the conversation.'),
-        point('أعد استخدام تعليمات الفريق', 'Use your team’s instructions', 'اختر مهارة لإضافة صيغة الملخّص أو طريقة العمل التي يتّبعها فريقك إلى الطلب.', 'Select a skill to add your team’s summary format or working instructions to the request.'),
-      ]),
-      block('faq', pair('التوفّر والصلاحيات', 'Access and availability'), [
-        point('متى أراجع الإجراء قبل تنفيذه؟', 'When do I review an action before it runs?', 'يعرض دير الإجراءات التي تحتاج إلى موافقة، مثل الحذف أو تغيير صلاحية المشاركة، حتى تراجع طلبك أولًا.', 'Deer shows actions that need your approval, such as deletion or a change to sharing access, so you can review your request first.'),
-        point('كيف يتوفّر AI؟', 'How do I get access to AI?', 'تحتاج مساحة العمل إلى خطة بلس أو برو مفعّلة: 50 رصيداً لكل مقعد شهرياً في بلس، و200 مع قاعدة المعرفة في برو.', 'The workspace needs an active Plus or Pro plan: 50 credits per seat each month on Plus, and 200 with the knowledge base on Pro.'),
-      ]),
-    ],
-  },
   mcp: {
     blocks: [
       {
@@ -134,16 +120,6 @@ export const pageStories = {
       ]),
       block('faq', pair('الموافقة على طلبات الحذف', 'Approving task deletion'), [
         point('ماذا يحدث عندما يطلب العميل حذف مهمة؟', 'What happens when the client requests a task deletion?', 'راجع الطلب في دير. بعد الموافقة، يعيد العميل إرسال الطلب نفسه مع معرّف الموافقة.', 'Review the request in Deer. After approval, the client retries the same request with its approval ID.'),
-      ]),
-    ],
-  },
-  knowledge_base: {
-    blocks: [
-      example(pair('اطلب تفصيلًا من مستند تعرفه', 'Ask for a detail from a document you know'), 'ما شروط قبول التصدير في ملف متطلبات الشحن؟', 'What are the export acceptance criteria in the shipment requirements file?', pair('ذكر اسم الملف يحصر البحث في المستندات المطابقة التي يمكنك قراءتها.', 'Naming the file narrows retrieval to matching documents you can access.')),
-      block('rows', pair('من رفع الملف إلى إجابة للفريق', 'From upload to an answer you can share'), [
-        point('تُفهرس الملفات المدعومة', 'Supported files are indexed', 'تبحث قاعدة المعرفة في ملفات PDF وDOCX وXLSX وCSV وملفات النص وJSON وMarkdown المدعومة بعد فهرستها. تحتاج ملفات PDF الممسوحة إلى نص قابل للاستخراج.', 'The knowledge base can search supported PDF, DOCX, XLSX, CSV, text, JSON, and Markdown files after indexing. Scanned PDFs need extractable text.'),
-        point('يراعي البحث صلاحياتك', 'Retrieval checks your access', 'يبحث AI في المحادثة الخاصة ضمن المستندات والمحادثات التي يمكنك الرجوع إليها. إذا تعذّر الوصول إلى ملف سمّيته، يبقى البحث محصورًا في الملف المطلوب.', 'In private chat, AI searches documents and conversations you can access. If a named file is unavailable, the search stays scoped to that file.'),
-        point('يراعي النشر أعضاء القناة', 'Sharing checks the channel audience', 'يتحقّق دير من صلاحيات من سيرى الرد. مشاركة رابط ملف خاص لا تمنح أعضاء القناة حق قراءته.', 'Deer checks access for the people who will see the reply. Sharing a private file link does not give channel members access to it.'),
       ]),
     ],
   },
@@ -181,18 +157,6 @@ export const pageStories = {
       scene(point('فريق بشري ووكيل يتشاركان السجلات', 'People and agents work on the same records', 'تجمع البنية الهجينة بين العمل من الواجهة وتفويضه إلى الوكيل. تبقى الصلاحيات والموافقات جزءًا من الإجراء، ويمكن للمسؤول مراجعة التنفيذ.', 'The hybrid architecture supports work from the interface and delegation to an agent. Permissions and approvals stay with the action, and administrators can review its execution.'), images.workspace),
     ],
   },
-  affiliate: {
-    blocks: [
-      block('rows', pair('هل يناسب البرنامج عملك؟', 'Who might the program suit?'), [
-        point('من يساعد الفرق على اختيار أدواتها', 'People who help teams choose tools', 'إذا كنت تساعد فرقًا على ترتيب المحادثات والمهام والملفات، تعرّف على طريقة جمعها في دير قبل التوصية به.', 'If you help teams organize their chat, tasks, and files, see how Deer brings them together before recommending it.'),
-        point('من يشرح أدوات العمل لجمهوره', 'People who explain work tools', 'يمكنك الاطّلاع على صفحات المنتج والأسعار لمعرفة الميزات المتاحة وما يحتاج إلى حساب أو خطة محدّدة.', 'Use the product and pricing pages to understand what’s available and what requires a connected account or a particular plan.'),
-      ]),
-      block('faq', pair('الشروط وتقديم الطلبات', 'Applications and terms'), [
-        point('هل باب التقديم مفتوح؟', 'Are applications open?', 'سننشر طريقة التقديم هنا عند فتح البرنامج.', 'We’ll publish application details here when the program opens.'),
-        point('أين أجد تفاصيل العمولة؟', 'Where will commission details be listed?', 'ستُنشر العمولة وشروطها في هذه الصفحة.', 'They’ll be published with the program terms when available.'),
-      ]),
-    ],
-  },
   support: {
     blocks: [
       {
@@ -206,7 +170,7 @@ export const pageStories = {
       },
       block('faq', pair('الوصول والصلاحيات', 'Access and permissions'), [
         point('لماذا لا يظهر لي ملف شاركه زميلي؟', 'Why can’t I open a file a teammate shared?', 'تحقّق من مساحة العمل التي فتحتها، واطلب من صاحب الملف مراجعة صلاحيات المجلد أو القناة التي أُرفق بها.', 'Check which workspace you’re in and ask the owner to review access to the folder or the channel where it was attached.'),
-        point('أين أراجع ما تغيّر في الإصدار؟', 'Where do I see what changed in a release?', 'يعرض سجل التحديثات الميزات والتحسينات والإصلاحات لكل إصدار منشور.', 'The changelog lists new features, improvements, and fixes for each published release.'),
+        { href: '/changelog/', ...point('أين أراجع ما تغيّر في الإصدار؟', 'Where do I see what changed in a release?', 'يعرض سجل التحديثات الميزات والتحسينات والإصلاحات لكل إصدار منشور.', 'The changelog lists new features, improvements, and fixes for each published release.') },
       ]),
     ],
   },
