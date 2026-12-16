@@ -6,7 +6,7 @@ nav: Introduction
 
 Deer is an Arabic-first workspace for teams. Tasks, chat, meetings, mail, files and people live in one place, in Arabic and English.
 
-Deer is also **hybrid**. Everything you do in the interface, AI, an MCP client or an automation can do too, through the same action. Each one passes the same permission check and leaves the same record in the audit log.
+Deer is **hybrid**. For example, you can create a task in the interface, ask AI to create it or use an MCP tool. All three use the same permission checks and audit log. The available actions depend on the tool and its access.
 
 ![Tasks in a sample Deer workspace, with AI open beside them](shot:app)
 
@@ -53,7 +53,7 @@ Deer is in a cloud beta. Your work is saved in the cloud and shared with your wo
 Some areas are not available yet. Automations, spreadsheets, presentations and finance are on the [roadmap](/roadmap/) {{badge:Soon}}. On a phone, open Deer in the browser and add it to your Home Screen; native apps for iOS and Android are planned {{badge:Soon}}. A [desktop app](/docs/get_started/desktop_app/) for macOS and Windows is available now.
 
 > [!NOTE]
-> AI and the knowledge base need the Pro plan. Everything else in the table is available on every plan. See [Pricing](/pricing/).
+> Plus and Pro include AI and AI agents. Pro also includes the company knowledge base. See [Pricing](/pricing/).
 
 ## How the docs are organized {#how-the-docs-are-organized}
 

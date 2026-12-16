@@ -1,6 +1,6 @@
 ---
 title: MCP tools
-description: Reference for every tool Deer's MCP server exposes, with inputs, required scope and risk, and the approval retry for task deletion.
+description: Explore the task and document tools in Deer MCP, their inputs, access requirements and approval steps for deleting a task.
 nav: MCP tools
 ---
 
@@ -13,7 +13,7 @@ Each MCP tool is a Deer action, and the tool name is the action id, for example 
 - the connection's scope: `tasks:read` or `tasks:write`, and `docs:read` or `docs:write` when the connection has Docs access, or full access, which offers every action Deer AI may run, and
 - the current permissions of the person who created the connection.
 
-Each tool also carries standard MCP annotations: `readOnlyHint` is `true` for `tasks.list`, `destructiveHint` is `true` for `tasks.delete`, and `openWorldHint` is `false` for all of them because they only touch your workspace.
+This reference covers task and document connections. A [full access connection](/docs/connect/mcp/#what-it-can-do) can expose additional tools. For the current list, use `tools/list`.
 
 ## Tool summary {#tool-summary}
 
@@ -173,7 +173,7 @@ After a timeout, repeat the same call with the same key and arguments from the s
 
 ## Approval flow {#approval-flow}
 
-`tasks.delete` is the only MCP tool that needs a person's approval. The person who approves is the one who created the connection.
+For task and document connections, `tasks.delete` requires the connection owner’s approval. Full access connections also require approval for other sensitive actions, such as sending email.
 
 :::steps
 #### The client asks

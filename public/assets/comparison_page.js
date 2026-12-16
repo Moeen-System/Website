@@ -1,65 +1,77 @@
 import { comparisonPages } from './comparison_content.js';
 import { formatUsdPrice } from './pricing_currency.js';
+import { docsUrl } from './locale_paths.js';
+import { seam } from './frame.js';
+
+const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
 
 export function comparisonPage(page, locale, plans) {
-  const { name, label, lead, plan, cents, source, differences } = comparisonPages[page];
+  const entry = comparisonPages[page];
+  const { name, label, lead, plan, cents, source, differences, image, fit, note } = entry;
   const t = (ar, en) => locale === 'ar' ? ar : en;
   const deer = t('دير', 'Deer');
-  const nameMarkup = `<bdi>${name}</bdi>`;
-  const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
-  const prices = [
-    ...plans.map(({ id, title, annual, seats }) => ({
-      name: id === 'free' ? t('دير المجانية', 'Deer Free') : `${deer} ${title[locale]}`, rate: annual, pro: id === 'pro',
-      detail: seats && t(`حتى ${seats} مقاعد`, `Up to ${seats} seats`),
-    })),
-    { name: `<bdi>${name} Free</bdi>`, rate: 0 },
-    { name: `<bdi>${name} ${plan}</bdi>`, rate: cents },
-  ];
-
-  return `<div class="fp comparison">
-    <div class="comparison__intro">
-      <header class="fp-hero comparison__hero">
-        <h1 data-plain>${label[locale]}</h1>
-        <p>${lead[locale]}</p>
-        <a class="btn btn--solid" href="/pricing/#calculator">${t('احسب تكلفة فريقك', 'Estimate your team’s cost')}${arrow}</a>
-      </header>
-      <section class="comparison__prices" aria-labelledby="comparison-prices">
-        <h2 id="comparison-prices" data-plain>${t('الأسعار', 'Pricing')}</h2>
-        <p>${t('بالدولار الأمريكي لكل مقعد شهريًا عند الدفع سنويًا، قبل الضريبة.', 'USD per seat per month, billed yearly, before tax.')}</p>
-        <table aria-labelledby="comparison-prices">
-          <thead class="page-sr"><tr><th scope="col">${t('الخطة', 'Plan')}</th><th scope="col">${t('سعر المقعد', 'Seat price')}</th></tr></thead>
-          <tbody>${prices.map(({ name: title, rate, detail, pro }) => `<tr${pro ? ' class="comparison__pro"' : ''}><th scope="row">${title}${detail ? ` <small>${detail}</small>` : ''}</th><td><bdi>${formatUsdPrice(rate)}</bdi></td></tr>`).join('')}</tbody>
-        </table>
-        <div class="comparison__links">
-          <a href="/pricing/">${t('خطط دير', 'Deer plans')}</a>
-          <a href="${source}">${t(`أسعار ${nameMarkup}`, `${nameMarkup} pricing`)}</a>
-        </div>
-      </section>
-    </div>
-
-    <section class="comparison__features" aria-labelledby="comparison-features">
-      <h2 id="comparison-features" data-plain>${t('كيف يختلف العمل في دير؟', 'How work differs in Deer')}</h2>
-      ${differences.map(({ topic, deer: ours, other }) => `<section class="comparison__feature">
+  const priceRows = plans.filter(p => p.annual).map(p => ({
+    name: deer + ' ' + p.title[locale], rate: p.annual,
+    detail: p.id === 'plus' ? t('50 رصيد AI للمقعد شهريًا', '50 AI credits per seat each month') :
+      t('قاعدة المعرفة و200 رصيد AI للمقعد شهريًا', 'Knowledge base and 200 AI credits per seat each month'),
+  }));
+  const vendor = `<bdi>${name} ${plan}</bdi>`;
+  priceRows.splice(1, 0, { name: vendor, rate: cents, detail: `<a href="${source}">${t('راجع تفاصيل الخطة', 'View plan details')} ${arrow}</a>` });
+  const seats = 10;
+  const difference = cents - plans.find(p => p.id === 'plus').annual;
+  const cheaper = difference > 0 ? t('دير بلس', 'Deer Plus') : vendor;
+  const higher = difference > 0 ? vendor : t('دير بلس', 'Deer Plus');
+  const delta = Math.abs(difference) * 12;
+  const amount = `<bdi data-delta="${delta}">${formatUsdPrice(delta * seats)}</bdi>`;
+  const ceiling = Math.max(...priceRows.map(row => row.rate));
+  const tryDeer = `<a class="btn btn--solid btn--lg" data-try-deer href="https://app.deerapp.co/signup">${t('جرّب دير', 'Try Deer')}${arrow}</a>`;
+  return `<article class="guide compare">
+    <header class="g-band g-split compare-hero">
+      <div><h1 data-plain>${label[locale]}</h1><p>${lead[locale]}</p>
+        <div class="btn-row">${tryDeer}<a class="btn btn--ghost" href="#cost">${t('احسب التكلفة', 'Compare costs')}</a></div>
+      </div>
+      <figure class="g-stage"><canvas data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>
+        <img src="/assets/${image.path}_${locale}_light.webp" alt="" fetchpriority="high">
+      </figure>
+    </header>
+    ${seam('hatch')}
+    <section class="g-band compare-work">
+      <h2>${t('كيف يختلف العمل اليومي؟', 'How does the work get done?')}</h2>
+      <div class="compare-head"><span></span><strong>${deer}</strong><strong>${name}</strong></div>
+      ${differences.map(({ topic, deer: ours, other, guide }) => `<div class="compare-row">
         <h3>${topic[locale]}</h3>
-        <dl>
-          <div><dt>${deer}</dt><dd>${ours[locale]}</dd></div>
-          <div><dt>${nameMarkup}</dt><dd>${other[locale]}</dd></div>
-        </dl>
-      </section>`).join('')}
+        <div><b>${deer}</b><p>${ours[locale]}</p><a href="${docsUrl('/docs/' + guide + '/',locale)}">${t('خطوات التنفيذ', 'See the steps')}${arrow}</a></div>
+        <div><b>${name}</b><p>${other[locale]}</p></div>
+      </div>`).join('')}
+      <p class="g-note">${t('تشمل بلس وبرو ميزات AI، وتختص برو بقاعدة المعرفة. للاطّلاع على مزايا الخطط الأخرى، راجع', 'Deer AI requires Plus or Pro. Knowledge base requires Pro. For feature availability by tier, see')} <a href="${source}">${t('خطط', 'plans from')} <bdi>${name}</bdi></a>.</p>
     </section>
-
-    <section class="comparison__details">
-      <div>
-        <h2 data-plain>${t('واجهة تبدأ بالعربية', 'Arabic-first by design')}</h2>
-        <p>${t('صُمّمت واجهة دير بالعربية ومن اليمين إلى اليسار. ويمكن لكل عضو اختيار العربية أو الإنجليزية والعمل على المهام والمحادثات نفسها.',
-          'Deer is designed for Arabic and right-to-left reading. Each team member can choose Arabic or English and work in the same tasks and conversations.')}</p>
+    ${seam('dots')}
+    <section class="g-band g-split compare-cost" id="cost" data-cost>
+      <div><h2>${t('كم يدفع فريقك سنويًا؟', 'What would your team pay per year?')}</h2>
+        <label for="seat-range">${t('عدد المقاعد', 'Paid seats')} <output for="seat-range">${seats}</output></label>
+        <input id="seat-range" type="range" min="1" max="100" value="${seats}" aria-label="${t('عدد المقاعد', 'Paid seats')}">
+        <p class="compare-delta" aria-live="polite">${t(`تقلّ تكلفة ${cheaper} عن ${higher} بمقدار ${amount} سنويًا.`, `${cheaper} costs ${amount} less per year than ${higher}.`)}</p>
+        <p class="g-note">${t('سعر المقعد الشهري بالدولار × 12 × عدد المقاعد، قبل الضريبة. هذا تقدير يفترض الدفع السنوي. قد تختلف الفاتورة بحسب شرائح المقاعد والعروض.', 'Monthly USD rate × 12 × seats, before tax. Estimates assume annual billing. Seat bundles and promotions can change the invoice.')}</p>
       </div>
-      <div>
-        <h2 data-plain>${t('AI يعمل بصلاحيات واضحة', 'AI with clear permissions')}</h2>
-        <p>${t('في خطتي بلس وبرو، ينفّذ AI إجراءات دير ضمن الصلاحيات الممنوحة له. ويتوقف للموافقة قبل تنفيذ إجراء خارجي أو إجراء لا يمكن التراجع عنه. وما ينفّذه يظهر في سجل التدقيق.',
-          'On Plus and Pro, AI runs Deer actions within its granted permissions. External or destructive actions require human approval, and the audit log records what AI does.')}</p>
-        <a href="/product/architecture/">${t('كيف يعمل AI في دير؟', 'See how AI works in Deer')}${arrow}</a>
+      <div class="compare-bars" aria-live="polite">
+        ${priceRows.map(row => `<div data-rate="${row.rate}">
+          <h3>${row.name}<bdi data-annual>${formatUsdPrice(row.rate * 12 * seats)}</bdi></h3>
+          <div class="compare-meter"><i style="width:${100 * row.rate / ceiling}%"></i></div>
+          <small><bdi>${formatUsdPrice(row.rate)}</bdi> ${t('للمقعد شهريًا', 'per seat/month')} · ${row.detail}</small>
+        </div>`).join('')}
+      </div>
+      <div class="compare-sources g-note">
+        ${note ? `<p>${note[locale]}</p>` : ''}
+        ${t('راجعنا الأسعار في 17 ديسمبر 2026.', 'Prices checked December 17, 2026.')}
+        <a href="/pricing/">${t('أسعار دير', 'Deer pricing')}</a> · <a href="${source}">${t('أسعار', '')} <bdi>${name}</bdi> ${t('', 'pricing')}</a>
       </div>
     </section>
-  </div>`;
+    <section class="g-band g-split compare-choice">
+      <div><h2>${t('متى تختار دير؟', 'When to choose Deer')}</h2><p>${entry.strength[locale]}</p><p class="g-note">${t('جرّب العمل مع زميلين مجانًا بالعربية أو الإنجليزية. يتطلّب AI اشتراكًا مدفوعًا.', 'Try the workspace free with two teammates in Arabic or English. AI requires a paid plan.')}</p>${tryDeer}</div>
+      <div><h2>${t('متى تختار', 'When to choose')} <bdi>${name}</bdi>${t('؟','')}</h2><p>${fit[locale]}</p><a href="${source}">${t('استعرض الخطط', 'Explore plans')}${arrow}</a></div>
+    </section>
+    <nav class="g-band compare-more" aria-label="${t('مقارنات أخرى', 'Other comparisons')}">
+      ${Object.values(comparisonPages).filter(other => other !== entry).map(other => `<a href="${other.path}">${other.label[locale]}${arrow}</a>`).join('')}
+    </nav>
+  </article>`;
 }

@@ -1,0 +1,154 @@
+/* The outer rails, dividers and button styles come from the public site. */
+.product-page:has(.team-guide) { --page-top: 0px; }
+.team-guide { --gutter: calc(1px - var(--pad)); }
+.team-hero, .team-case {
+  display: grid;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  align-items: center;
+}
+.team-hero { padding-block: clamp(44px, 5vw, 72px); }
+.team-intro { padding-inline-end: 5%; }
+[data-density] .product-page .team-intro h1 {
+  font-size: clamp(38px, 4.1vw, 58px);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+[data-density] .product-page .team-intro h1:lang(ar) { line-height: 1.28; }
+.team-intro p {
+  margin-block: 20px 26px;
+  max-width: 45ch;
+  text-wrap: pretty;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.team-hero figure { position: relative; isolation: isolate; margin-inline-end: var(--gutter); }
+.team-hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: .34;
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 75%);
+}
+.team-hero img { width: 100%; }
+.team-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin-inline: var(--gutter);
+}
+.team-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px var(--pad);
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.team-index a + a { border-inline-start: 1px solid var(--line); }
+.team-index a:hover { background: var(--sunken); }
+.team-index .i { transform: rotate(90deg); color: var(--muted); }
+.team-case {
+  margin-inline: var(--gutter);
+  padding: clamp(54px, 6vw, 86px) var(--pad);
+  gap: 5%;
+}
+.team-case + .team-case { border-block-start: 1px solid var(--line); }
+.team-case:nth-of-type(even) { grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); }
+.team-case:nth-of-type(even) figure { grid-column: 1; grid-row: 1; }
+.team-case figure { display: grid; place-items: center; }
+.team-case img { width: 100%; height: auto; }
+.team-case img[data-app^="home/"] { max-width: 440px; }
+[data-density] .product-page .team-case h2 {
+  font-size: clamp(25px, 2.35vw, 32px);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+[data-density] .product-page .team-case h2:lang(ar) { line-height: 1.45; }
+.team-case ol { margin-block-start: 26px; }
+.team-case li { position: relative; padding-inline-start: 36px; }
+.team-case li:not(:last-child) { padding-block-end: 20px; }
+.team-case li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 10px;
+  inset-block: 28px 6px;
+  border-inline-start: 1px dashed var(--line-2);
+}
+.team-case li a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.team-case li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.team-case li .i { position: absolute; inset-inline-start: 0; inline-size: 21px; block-size: 21px; }
+.team-case li p { color: var(--ink-2); font-size: 15px; text-wrap: pretty; margin-block-start: 3px; }
+.team-checklist {
+  inline-size: min(100%, 450px);
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 12px 48px #00000009, 0 4px 8px #00000004;
+}
+.team-checklist h3, .team-checklist label { display: flex; gap: 12px; }
+.team-checklist h3 { align-items: center; font-size: 18px; font-weight: 500; margin-block-end: 12px; }
+.team-checklist label {
+  padding-block: 11px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.team-checklist label + label { border-block-start: 1px solid var(--line); }
+.team-checklist input {
+  flex: none;
+  margin-block-start: 3px;
+  inline-size: 16px;
+  block-size: 16px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.team-checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+.team-checklist button { margin-block-start: 12px; background: var(--panel-2); }
+.team-prompt {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 32px;
+  margin-inline: var(--gutter);
+  padding: clamp(42px, 6vw, 72px) var(--pad);
+  background: #101010;
+  color: white;
+}
+.team-prompt img { filter: invert(1); margin-block-end: 16px; }
+.team-prompt a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #bdbdbd; margin-block-start: 8px; }
+.team-prompt a:hover { color: white; }
+.team-prompt blockquote { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; text-wrap: pretty; }
+.team-prompt button { background: #292929; color: white; margin-block-start: 20px; }
+.team-prompt button:hover { background: #383838; }
+.team-guide button[hidden] { display: none; }
+@media (max-width: 800px) {
+  .team-hero, .team-case, .team-case:nth-of-type(even), .team-prompt { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .team-hero { padding-block: 46px 16px; }
+  .team-intro { padding: 0; text-align: center; }
+  .team-intro p { margin: 16px auto 20px; font-size: 16px; }
+  .team-hero figure { margin-inline: var(--gutter); }
+  .team-hero img { max-width: 540px; margin-inline: auto; }
+  .team-case, .team-prompt { padding-block: 42px; }
+  .team-case:nth-of-type(even) figure { grid-column: auto; grid-row: auto; }
+  .team-case figure { width: min(100%, 540px); margin-inline: auto; }
+  .team-index a { font-size: 14px; padding-block: 17px; }
+}
+@media (max-width: 580px) {
+  .team-index { grid-template-columns: 1fr; }
+  .team-index a { padding-block: 12px; }
+  .team-index a + a { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}

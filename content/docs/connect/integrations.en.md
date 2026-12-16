@@ -104,7 +104,7 @@ Your connections are also removed when you leave or are removed from the workspa
 
 ## AI, MCP and integrations {#ai-and-mcp}
 
-In the current beta, AI cannot use your connected apps, their tools, your mail or your provider calendars. MCP clients cannot reach integrations either: MCP offers task tools only. See [MCP tools](/docs/connect/mcp_tools/).
+In your private AI chat, you can ask Deer AI to use supported tools from connected apps, search your mail or sync your calendar. These actions are unavailable in shared channels. An MCP connection limited to tasks and docs cannot use integrations. See [MCP access](/docs/connect/mcp/#what-it-can-do).
 
 The approval rule is already part of every integration action. `integrations.connect` and `integrations.run_tool` are **External**. When an AI agent, an MCP client or an automation asks to run an External action, it stops for a person's approval. See [Approvals](/docs/ai/approvals/).
 

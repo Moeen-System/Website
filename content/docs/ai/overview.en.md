@@ -32,7 +32,7 @@ To answer a question AI asked you in a shared conversation, choose **Reply to me
 
 ## What AI can do {#what-ai-can-do}
 
-AI can run any action in Deer that you are allowed to run, the same actions people use in the interface. Every action checks your permissions and the workspace rules, so AI can never do more than you can. Anything that deletes, sends outside Deer or changes access still waits for your approval.
+AI can run supported actions such as creating tasks or searching documents. Every action checks your permissions and the workspace rules, so AI can never do more than you can. Anything that deletes, sends outside Deer or changes access still waits for your approval.
 
 | Area | Examples |
 | --- | --- |

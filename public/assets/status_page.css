@@ -12,16 +12,21 @@
 .status-banner[data-state="outage"] { box-shadow: inset 0 0 0 1px var(--status-down); }
 .status-banner[data-state="degraded"] { box-shadow: inset 0 0 0 1px var(--status-warn); }
 
+.status-history { display: grid; gap: 10px; }
+.status-history__meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.status-history__meta p, .status-coverage { color: var(--muted); font-size: 13px; }
+.status-history__meta button { padding: 4px 8px; border: 0; border-radius: 6px; background: var(--sunken); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.status-history__meta button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .status-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.status-ranges { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
-.status-ranges button { padding: 6px 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; }
+.status-ranges { display: inline-grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-inline-size: 100%; padding: 3px; border-radius: 12px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
+.status-ranges button { min-block-size: 36px; padding: 6px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; }
 .status-ranges button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .status-ranges button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .status-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 12.5px; }
 .status-legend span { display: inline-flex; align-items: center; gap: 6px; }
 
 .status-group { border-radius: 16px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-/* Each group starts closed: its header gives the state and size, and opens to every service. */
+/* Each group can be opened to inspect its services. */
 .status-group > summary { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-radius: 16px; cursor: pointer; list-style: none; }
 .status-group > summary::-webkit-details-marker { display: none; }
 .status-group > summary:hover { background: var(--sunken); }
@@ -33,32 +38,36 @@
 [dir="rtl"] .status-group__chev { transform: rotate(45deg); }
 [dir="rtl"] .status-group[open] .status-group__chev { transform: rotate(-45deg); }
 .status-group h2 { margin: 0; font-size: 16px; font-weight: 500; }
-.status-group__count { color: var(--muted); font-size: 13px; }
 .status-group__state { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; color: var(--muted); font-size: 13px; }
 .status-group ul { margin: 0; padding: 0; list-style: none; }
-.status-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 72px; grid-template-areas: "name state uptime" "bars bars bars"; align-items: center; gap: 10px 16px; padding: 16px 22px; }
+.status-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name result" "bars bars"; align-items: center; gap: 10px 16px; padding: 16px 22px; }
 .status-row + .status-row { border-block-start: 1px solid var(--line); }
 .status-row__name { grid-area: name; display: grid; gap: 2px; min-inline-size: 0; }
 .status-row__name b { font-size: 14.5px; font-weight: 500; }
 .status-row__name small { color: var(--muted); font-size: 12.5px; }
-.status-row__state { grid-area: state; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
-.status-row__uptime { grid-area: uptime; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; text-align: end; }
-.status-row[data-state="not_configured"] { opacity: .6; }
-.status-bars { grid-area: bars; display: flex; gap: 2px; block-size: 28px; }
-.status-bars i { flex: 1; min-inline-size: 2px; border-radius: 2px; background: var(--line); }
+.status-row__result { grid-area: result; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 18px; }
+.status-row__state { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.status-row__uptime { color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; text-align: end; }
+.status-row__checks { grid-area: bars; color: var(--muted); font-size: 12px; }
+.status-row--shared { row-gap: 4px; }
+.status-bars[hidden], .status-row__uptime[hidden] { display: none; }
+.status-bars { grid-area: bars; display: flex; gap: clamp(1px, .2vw, 2px); block-size: 26px; }
+.status-bars i { flex: 1; min-inline-size: 0; border-radius: 2px; background: var(--line); }
 .status-bars i[data-state="operational"] { background: var(--status-ok); }
 .status-bars i[data-state="degraded"] { background: var(--status-warn); }
 .status-bars i[data-state="outage"] { background: var(--status-down); }
 .status-bars i:hover { opacity: .7; }
-.status-axis { display: flex; justify-content: space-between; padding: 0 22px 16px; color: var(--dim, var(--muted)); font-size: 12px; }
 
 .status-notes { display: grid; gap: 10px; padding-block-start: 8px; }
 .status-notes h2 { font-size: 16px; font-weight: 500; }
 .status-notes ul { display: grid; gap: 8px; margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 
 @media (max-width: 639px) {
-  .status-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name uptime" "state state" "bars bars"; padding: 14px 16px; }
-  .status-group > summary, .status-axis { padding-inline: 16px; }
+  .status-ranges { inline-size: 100%; }
+  .status-ranges button { min-block-size: 42px; padding-inline: 4px; }
+  .status-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "result" "bars"; padding: 14px 16px; }
+  .status-row__result { justify-content: space-between; }
+  .status-group > summary { padding-inline: 16px; }
   .status-hero__art { display: none; }
   .status-banner small { margin-inline-start: 0; inline-size: 100%; }
 }
@@ -68,8 +77,5 @@
 .status-tip[hidden] { display: none; }
 .status-tip b { font-weight: 500; }
 .status-tip__state { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
-.status-tip dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 0; padding-block-start: 8px; border-block-start: 1px solid var(--line); }
-.status-tip dt { color: var(--muted); }
-.status-tip dd { margin: 0; font-variant-numeric: tabular-nums; text-align: end; }
 .status-bars i { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .status-group__chev { transition: none; } }

@@ -137,9 +137,9 @@ Unread conversations in your **Focus** inbox also appear in the **For you** list
 
 ## AI, MCP and approvals {#ai-and-approvals}
 
-In the current beta, AI cannot read, send or change your mail. Mail is not among the actions AI can use, and MCP clients cannot reach Mail either. Sending, replying and organising mail is done by you, in the interface.
+In a private AI chat, Deer AI can search your connected mailbox and ask for your approval to send a message. It cannot use mail actions in a shared channel.
 
-The rule for the future is already built into every Mail action. Sending a message and changing a message in your mailbox are **External** actions. When anyone other than a person, such as an AI agent, an MCP client or an automation, asks to run an External action, it stops and waits for a person's approval. See [Approvals](/docs/ai/approvals/).
+An MCP connection limited to tasks and docs has no mail tools. With [full access](/docs/connect/mcp/#what-it-can-do), the client can use supported mail actions within your permissions. Sending mail is an **External** action and requires [approval](/docs/ai/approvals/).
 
 ## Mail actions {#mail-actions}
 
