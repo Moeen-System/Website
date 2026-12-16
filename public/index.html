@@ -55,7 +55,6 @@
 <main id="top">
   <section class="section hero">
     <canvas class="hero__art" data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>
-    <div class="hero__fade" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero__text">
         <a class="badge reveal" href="https://app.deerapp.co/signup"><span class="badge__dot" aria-hidden="true"></span><span data-i18n="badge">النسخة التجريبية متاحة الآن</span><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -65,11 +64,15 @@
           <a class="btn btn--ghost btn--lg" href="#download" data-i18n="hero_download">نزّل تطبيق سطح المكتب</a>
         </div>
       </div>
-      <div class="stage reveal reveal--late">
+      <div class="stage">
         <picture class="stage__window">
-          <source media="(max-width: 639px)" data-app="home/hero_compact" srcset="/assets/app_shots/home/hero_compact_ar_light.webp">
-          <img class="deer-visual" width="2880" height="1800" data-app="home/hero" src="/assets/app_shots/home/hero_ar_light.webp" alt="لوحة مهام دير ونتيجة طلب إنشاء مهمة لمراجعة ملاحظات الإطلاق" data-i18n-alt="app_alt" fetchpriority="high">
+          <source media="(max-width: 639px)" width="1228" height="1076" data-app="home/workspace_compact" srcset="/assets/app_shots/home/workspace_compact_ar_light.webp">
+          <img width="2910" height="1754" data-app="home/workspace_board" src="/assets/app_shots/home/workspace_board_ar_light.webp" alt="لوحة المهام في دير مرتبة حسب حالة كل مهمة، مع الأولوية والمسؤول والموعد" data-i18n-alt="app_alt" fetchpriority="high">
         </picture>
+        <div class="stage__question">
+          <img width="64" height="64" src="/assets/brand/ai_bot.svg" alt="">
+          <img width="840" height="212" data-app="home/launch_question" src="/assets/app_shots/home/launch_question_ar_light.webp" alt="سؤال موجّه إلى AI عن المهام المتبقية قبل الإطلاق" data-i18n-alt="hero_question_alt">
+        </div>
       </div>
     </div>
   </section>
@@ -103,32 +106,32 @@
       <ol class="start-steps reveal" id="setup-steps">
         <li class="start-step" data-current>
           <figure class="start-step__art" aria-hidden="true">
-            <img class="deer-visual" width="1280" height="800" data-app="home/invite" src="/assets/app_shots/home/invite_ar_light.webp" alt="" loading="lazy">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/company" src="/assets/app_shots/high_class/company_ar_light.webp" alt="" loading="lazy">
           </figure>
           <div class="start-step__copy">
             <span class="start-step__number" aria-hidden="true">01</span>
-            <h3><button class="start-step__select" type="button" aria-pressed="true" data-i18n="s1">أضف زملاءك.</button></h3>
-            <p data-i18n="s1s">ادعُ زملاءك إلى مساحة العمل، وحدّد دور كل شخص عند إرسال الدعوة.</p>
+            <h3><button class="start-step__select" type="button" aria-pressed="true" data-i18n="s1">عرّف «عقل دير» بشركتك.</button></h3>
+            <p data-i18n="s1s">في خطة برو، اشرح طبيعة عمل شركتك ومسؤوليات كل فريق ليأخذها «عقل دير» في الحسبان عند الإجابة.</p>
           </div>
         </li>
         <li class="start-step">
           <figure class="start-step__art" aria-hidden="true">
-            <img class="deer-visual" width="1280" height="800" data-app="home/knowledge" src="/assets/app_shots/home/knowledge_ar_light.webp" alt="" loading="lazy">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/modules" src="/assets/app_shots/high_class/modules_ar_light.webp" alt="" loading="lazy">
           </figure>
           <div class="start-step__copy">
             <span class="start-step__number" aria-hidden="true">02</span>
-            <h3><button class="start-step__select" type="button" aria-pressed="false" data-i18n="s2">عرّف AI بشركتك.</button></h3>
-            <p data-i18n="s2s">في خطة Pro، أضف نبذة عن الشركة ومسؤوليات الفرق وطريقة العمل، ليرجع إليها AI.</p>
+            <h3><button class="start-step__select" type="button" aria-pressed="false" data-i18n="s2">اختر وحدات العمل.</button></h3>
+            <p data-i18n="s2s">ابدأ بالمحادثات والمهام والبريد، وفعّل وحدات أخرى متى احتجت إليها.</p>
           </div>
         </li>
         <li class="start-step">
           <figure class="start-step__art" aria-hidden="true">
-            <img class="deer-visual" width="1280" height="800" data-app="home/project" src="/assets/app_shots/home/project_ar_light.webp" alt="" loading="lazy">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/invitation" src="/assets/app_shots/high_class/invitation_ar_light.webp" alt="" loading="lazy">
           </figure>
           <div class="start-step__copy">
             <span class="start-step__number" aria-hidden="true">03</span>
-            <h3><button class="start-step__select" type="button" aria-pressed="false" data-i18n="s3">أنشئ مشاريعك.</button></h3>
-            <p data-i18n="s3s">اجمع لكل مشروع أعضاءه وقناته ومهامه ومستنداته في مكان واحد.</p>
+            <h3><button class="start-step__select" type="button" aria-pressed="false" data-i18n="s3">ادعُ فريقك وابدؤوا العمل.</button></h3>
+            <p data-i18n="s3s">أرسل الدعوات بالبريد الإلكتروني، وحدّد دور كل زميل، ثم أسند أول مهمة.</p>
           </div>
         </li>
       </ol>
@@ -399,56 +402,106 @@
     <div class="seam" data-seam="dots" aria-hidden="true"></div>
     <div class="wrap">
       <header class="platform-head reveal">
-        <h2 id="platform-title" data-i18n="platform_title">تفاصيل داخل دير توفّر وقت فريقك</h2>
+        <h2 id="platform-title" data-i18n="platform_title">تفاصيل توفّر وقت فريقك</h2>
         <a class="btn btn--solid btn--lg" data-try-deer href="https://app.deerapp.co/signup">
           <span data-i18n="cta">جرّب دير</span>
           <span class="btn__arrow" aria-hidden="true"><svg class="i i--xs flip"><use href="#i-arrow"/></svg></span>
         </a>
       </header>
       <div class="bento reveal">
-        <article class="bento__card bento__card--wide bento__card--mcp">
-          <header class="bento__head">
-            <h3><b>MCP</b> <span data-i18n="bt_mcp_b">يربط Claude Code وCodex وغيرهما من عملاء MCP بدير، بالصلاحية التي تختارها لكل اتصال</span></h3>
-            <a class="bento__go" href="/docs/connect/mcp/" aria-label="دليل MCP" data-i18n-label="bt_mcp_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <article class="bento__card bento__card--mcp">
+          <header>
+            <h3><a href="/docs/connect/mcp/"><span data-i18n="bt_mcp_a">اربط أدوات الذكاء الاصطناعي</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_mcp_b">اربط Claude Code أو Codex بدير عبر MCP، وحدّد صلاحيات كل اتصال.</p>
           </header>
-          <div class="bento__stage">
-            <div class="shot"><img class="deer-visual" width="1488" height="668" data-app="home/clients" src="/assets/app_shots/home/clients_ar_light.webp" alt="اتصالات MCP في إعدادات دير، ولكل اتصال صلاحياته" data-i18n-alt="bt_mcp_alt" loading="lazy"></div>
+          <div class="bento__art">
+            <div class="bento-network" dir="ltr" aria-hidden="true">
+              <svg viewBox="0 0 360 216" fill="none" stroke="currentColor">
+                <path id="client-paths" d="M-8 54H68C130 54 108 108 168 108H192C252 108 230 54 292 54H368M-8 162H68C130 162 108 108 168 108H192C252 108 230 162 292 162H368"/>
+                <use href="#client-paths" class="bento-pulses"/>
+              </svg>
+              <span><img src="/assets/logos/claude.svg" width="26" height="26" alt="" loading="lazy"></span>
+              <span><img src="/assets/logos/chatgpt.svg" width="26" height="26" alt="" loading="lazy"></span>
+              <span><img src="/assets/brand/mark_white.svg" width="30" height="40" alt="" loading="lazy"></span>
+              <span><svg class="i"><use href="#i-tasks"/></svg></span>
+              <span><svg class="i"><use href="#i-docs"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="bento__card bento__card--wide bento__card--teams">
-          <header class="bento__head">
-            <h3><b data-i18n="bt_teams_a">المشاريع</b> <span data-i18n="bt_teams_b">لكل مشروع رمز مهامه وأعضاؤه وقناته</span></h3>
-            <a class="bento__go" href="/docs/admin/members_and_teams/" aria-label="دليل الأعضاء والمشاريع" data-i18n-label="bt_teams_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <article class="bento__card bento__card--search">
+          <header>
+            <h3><a href="/docs/resources/keyboard_shortcuts/"><span data-i18n="bt_keys_a">انتقل إلى أي مهمة</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_keys_b">اضغط على Ctrl + K للبحث عن مهمة باسمها أو رقمها، أو لتنفيذ إجراء.</p>
           </header>
-          <div class="bento__stage">
-            <div class="shot"><img class="deer-visual" width="1488" height="668" data-app="home/team" src="/assets/app_shots/home/team_ar_light.webp" alt="صفحة مشروع في دير برمز المهام والأعضاء والقناة" data-i18n-alt="bt_teams_alt" loading="lazy"></div>
-          </div>
-        </article>
-        <article class="bento__card bento__card--palette">
-          <header class="bento__head">
-            <h3><b><kbd>Ctrl</kbd> <kbd>K</kbd></b> <span data-i18n="bt_k_b">للبحث والانتقال وتنفيذ أي إجراء من لوحة المفاتيح</span></h3>
-            <a class="bento__go" href="/docs/resources/keyboard_shortcuts/" aria-label="اختصارات لوحة المفاتيح" data-i18n-label="bt_keys_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </header>
-          <div class="bento__stage">
-            <div class="shot"><img class="deer-visual" width="1920" height="1200" data-app="blocks/command_search" src="/assets/app_shots/blocks/command_search_ar_light.webp" alt="البحث عن مهمة برقمها في دير" data-i18n-alt="bt_k_alt" loading="lazy"></div>
+          <div class="bento__art">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/finder" src="/assets/app_shots/high_class/finder_ar_light.webp" alt="نتائج البحث عن مهام برقمها في دير" data-i18n-alt="bt_keys_alt" loading="lazy">
           </div>
         </article>
         <article class="bento__card bento__card--undo">
-          <header class="bento__head">
-            <h3><b><kbd>Ctrl</kbd> <kbd>Z</kbd></b> <span data-i18n="bt_z_b">يتراجع عن آخر تغيير، في أي مكان داخل دير</span></h3>
-            <a class="bento__go" href="/docs/get_started/navigation/#undo" aria-label="التراجع عن التغييرات" data-i18n-label="bt_undo_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <header>
+            <h3><a href="/docs/get_started/navigation/#undo"><span data-i18n="bt_undo_a">تراجع عن آخر تغيير</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_undo_b">اضغط على Ctrl + Z للتراجع عن تعديل أجريته بالخطأ.</p>
           </header>
-          <div class="bento__stage">
-            <div class="shot"><img class="deer-visual" width="1920" height="1200" data-app="blocks/undo" src="/assets/app_shots/blocks/undo_ar_light.webp" alt="التراجع عن حذف مهمة" data-i18n-alt="bt_z_alt" loading="lazy"></div>
+          <div class="bento__art">
+            <div class="bento-keys" dir="ltr" aria-hidden="true">
+              <kbd data-modifier>Ctrl</kbd><kbd>Z</kbd>
+            </div>
+          </div>
+        </article>
+        <article class="bento__card bento__card--project">
+          <header>
+            <h3><a href="/docs/admin/members_and_teams/"><span data-i18n="bt_teams_a">اجمع فريق المشروع</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_teams_b">خصّص لكل مشروع رمزًا لمهامه، وأضف أعضاءه واربطه بقناة للنقاش.</p>
+          </header>
+          <div class="bento__art">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/launch_project" src="/assets/app_shots/high_class/launch_project_ar_light.webp" alt="رمز المهام وأعضاء مشروع إطلاق تطبيق العملاء" data-i18n-alt="bt_teams_alt" loading="lazy">
           </div>
         </article>
         <article class="bento__card bento__card--rules">
-          <header class="bento__head">
-            <h3><b data-i18n="bt_rules_a">المالك يقرّر</b> <span data-i18n="bt_rules_b">من يحذف، ومن يصدّر، ومن يعدّل عمل غيره</span></h3>
-            <a class="bento__go" href="/docs/admin/roles_and_permissions/" aria-label="الأدوار والصلاحيات" data-i18n-label="bt_rules_go"><svg class="i i--xs flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <header>
+            <h3><a href="/docs/admin/roles_and_permissions/"><span data-i18n="bt_rules_a">حدّد الصلاحيات</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_rules_b">حدّد من يحق له الحذف والتصدير وتعديل عمل الآخرين.</p>
           </header>
-          <div class="bento__stage">
-            <div class="shot"><img class="deer-visual" width="1920" height="1200" data-app="blocks/owner_rules" src="/assets/app_shots/blocks/owner_rules_ar_light.webp" alt="صلاحيات الفريق في إدارة المشكلات والنشر وتجاوز الفحوص" data-i18n-alt="bt_rules_alt" loading="lazy"></div>
+          <div class="bento__art">
+            <div class="bento-shield" aria-hidden="true">
+              <svg class="i"><use href="#i-shield"/></svg>
+            </div>
+          </div>
+        </article>
+        <article class="bento__card bento__card--priority">
+          <header>
+            <h3><a href="/docs/workspace/tasks/#task-fields"><span data-i18n="bt_priority_a">حدّد أولوية المهمة</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_priority_b">ميّز المهام العاجلة ليعرف فريقك من أين يبدأ.</p>
+          </header>
+          <div class="bento__art">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/priority" src="/assets/app_shots/high_class/priority_ar_light.webp" alt="قائمة الأولويات في مهمة إعداد خطة الإطلاق" data-i18n-alt="bt_priority_alt" loading="lazy">
+          </div>
+        </article>
+        <article class="bento__card bento__card--calendar">
+          <header>
+            <h3><a href="/docs/workspace/meetings/"><span data-i18n="bt_calendar_a">اجمع مواعيدك</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_calendar_b">اعرض مواعيد تقويم Google واجتماعات دير في جدول واحد.</p>
+          </header>
+          <div class="bento__art">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/calendar" src="/assets/app_shots/high_class/calendar_ar_light.webp" alt="مزامنة تقويم Google مع تقويم دير" data-i18n-alt="bt_calendar_alt" loading="lazy">
+          </div>
+        </article>
+        <article class="bento__card bento__card--billable">
+          <header>
+            <h3><a href="/docs/workspace/tasks/#track-time"><span data-i18n="bt_billable_a">تابع ساعات العمل</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_billable_b">سجّل الوقت الذي تقضيه في كل مهمة وحدّد الساعات التي تحاسب العميل عليها.</p>
+          </header>
+          <div class="bento__art">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/billable" src="/assets/app_shots/high_class/billable_ar_light.webp" alt="إجمالي ساعات العمل والوقت القابل للفوترة وغير القابل لها" data-i18n-alt="bt_billable_alt" loading="lazy">
+          </div>
+        </article>
+        <article class="bento__card bento__card--approval">
+          <header>
+            <h3><a href="/docs/ai/approvals/"><span data-i18n="bt_approval_a">راجع طلبات الموافقة</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+            <p data-i18n="bt_approval_b">إذا طلب الوكيل حذف مهمة، راجع تفاصيلها ثم وافق على الحذف أو ارفضه.</p>
+          </header>
+          <div class="bento__art">
+            <img class="deer-visual" width="2880" height="1620" data-app="high_class/approval" src="/assets/app_shots/high_class/approval_ar_light.webp" alt="طلب موافقة من وكيل الذكاء الاصطناعي لحذف مهمة" data-i18n-alt="bt_approval_alt" loading="lazy">
           </div>
         </article>
       </div>
