@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile, access, cp } from 'node:fs/promise
 import { escape, render } from './docs_markdown.mjs';
 import { DOCS_ORIGIN, ORIGIN, docsPath, docsUrl, isDocsPath, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { article, iconLinks, lastModified, noindex, themeColor, organization, seoHead, webPage, website } from './seo.mjs';
+import { sitePages } from '../public/assets/site_content.js';
 import { arabicWordmark, swashHeaders } from '../public/assets/swash.js';
 
 // The App release the docs describe; the docs update records it in content/docs/sync.json.
@@ -55,7 +56,7 @@ const ui = {
 };
 
 const icon = (name, classes = 'i') => `<svg class="${classes}" aria-hidden="true"><use href="#d-${name}"/></svg>`;
-// Both languages ship in the page; the stylesheet shows the one on <html lang>.
+// Shared templates emit label pairs. Keep only the requested language in the static response.
 const bi = (text, tag = 'span', attrs = '') => LOCALES.map(locale => `<${tag} data-locale="${locale}"${attrs}>${escape(text[locale])}</${tag}>`).join('');
 const biAttr = (name, text) => `${name}="${escape(text.ar)}" data-${name}-ar="${escape(text.ar)}" data-${name}-en="${escape(text.en)}"`;
 const noDashes = /[\u2013\u2014]/;
@@ -70,7 +71,11 @@ function toDocsHost(html) {
     return HOST_FILES.test(path) ? match : `${attribute}="${ORIGIN}${path}"`;
   });
 }
-const forLocale = (html, locale) => toDocsHost(locale === 'en' ? englishAttributes(localizeLinks(html, 'en')) : html);
+function forLocale(html, locale) {
+  const localized = html.replace(/<span data-locale="(ar|en)"[^>]*>[^<]*<\/span>/g,
+    (label, language) => language === locale ? label : '');
+  return toDocsHost(locale === 'en' ? englishAttributes(localizeLinks(localized, 'en')) : localized);
+}
 
 async function exists(path) { try { await access(path); return true; } catch { return false; } }
 
@@ -106,7 +111,7 @@ function brand() {
 function topbar() {
   return `<header class="topbar">
   <div class="topbar__inner">
-    <button type="button" class="icon-btn topbar__menu" data-sidebar-open aria-controls="sidebar" aria-expanded="false" ${biAttr('aria-label', ui.menu)}>${icon('sidebar')}</button>
+    <button type="button" class="icon-btn topbar__menu" data-sidebar-open aria-controls="docs-sidebar" aria-expanded="false" ${biAttr('aria-label', ui.menu)}>${icon('sidebar')}</button>
     ${brand()}
     <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog">${icon('search', 'i i--sm')}<span class="search-trigger__text">${bi(ui.search)}</span><span class="search-trigger__keys" aria-hidden="true"><kbd data-mod>⌘</kbd><kbd>K</kbd></span></button>
     <nav class="topbar__links" ${biAttr('aria-label', pair('روابط دير', 'Deer links'))}>
@@ -133,7 +138,7 @@ function sidebar(sections, current) {
       return `<li><a href="${page.url}"${current === page ? ' aria-current="page"' : ''}>${bi(titles)}</a></li>`;
     }).join('')}</ul>
   </details>`).join('');
-  return `<aside class="sidebar" id="sidebar" ${biAttr('aria-label', ui.menu)}>
+  return `<aside class="sidebar" id="docs-sidebar" ${biAttr('aria-label', ui.menu)}>
   <div class="sidebar__head"><span>${bi(ui.menu)}</span><button type="button" class="icon-btn" data-sidebar-close ${biAttr('aria-label', ui.close)}>${icon('close')}</button></div>
   <nav class="sidebar__scroll">
     <a class="sidebar__home" href="/docs/"${current ? '' : ' aria-current="page"'}>${icon('home', 'i i--sm')}${bi(ui.home)}</a>
@@ -170,7 +175,7 @@ ${iconLinks}
 }
 
 function searchDialog() {
-  return `<div class="search" id="search" role="dialog" aria-modal="true" ${biAttr('aria-label', ui.search)} hidden>
+  return `<div class="search" id="docs-search" role="dialog" aria-modal="true" ${biAttr('aria-label', ui.search)} hidden>
   <div class="search__backdrop" data-search-close></div>
   <div class="search__panel">
     <label class="search__field">${icon('search')}<input type="search" id="search-input" autocomplete="off" spellcheck="false" ${biAttr('placeholder', pair('ابحث عن صفحة أو موضوع', 'Search for a page or topic'))} aria-controls="search-results"><kbd class="search__esc">Esc</kbd></label>
@@ -242,7 +247,7 @@ function homePage(sections, symbols, locale) {
   </article>`).join('');
   const description = pair(ui.lead.ar, ui.lead.en);
   const title = pair('دليل دير', 'Deer documentation');
-  const graph = [organization(CONTACT), website(), ...webPage(locale, docsPath('/docs/', 'ar'), { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)]] })];
+  const graph = [organization(CONTACT), website(DOCS_ORIGIN), ...webPage(locale, docsPath('/docs/', 'ar'), { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)]] })];
   const preview = { eyebrow: [ui.brand[locale], ui.docs[locale]], visual: { type: 'icon', name: 'book' } };
   return head({ title, description, path: '/docs/', locale, graph, preview }) + shell(symbols, `
 <div class="shell shell--home">
@@ -298,6 +303,9 @@ function articlePage(page, order, sections, symbols, locale, modified) {
   </nav>`;
   // The language switch opens the alternate URL. Emit one article and one set of anchor IDs.
   const { data, html, toc: items } = page.rendered[locale];
+  // Return from a module guide to the corresponding product overview in the same language.
+  const product = page.section.id === 'workspace' && Object.values(sitePages).find(item => item.path === `/product/${page.slug}/`);
+  const overview = product && (locale === 'ar' ? `تعرّف إلى ${product.label.ar} في دير` : `Explore Deer ${product.label.en}`);
   const body = `<article class="article" data-locale="${locale}" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
     <header class="article__head">
       <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="${sectionUrl}">${escape(page.section.label[locale])}</a></nav>
@@ -307,6 +315,7 @@ function articlePage(page, order, sections, symbols, locale, modified) {
     </header>
     <div class="prose">${html}</div>
     <div class="article__meta">
+      ${product ? `<a href="${product.path}">${escape(overview)}</a>` : ''}
       <a class="article__edit" href="${EDIT}${page.section.id}/${page.slug}.${locale}.md" target="_blank" rel="noopener">${icon('edit', 'i i--sm')}${escape(ui.edit[locale])}</a>
       <a class="article__top" href="#content">${escape(ui.top[locale])}</a>
     </div>
@@ -314,16 +323,16 @@ function articlePage(page, order, sections, symbols, locale, modified) {
   </article>`;
   const toc = items.length ? `<div class="toc__list" data-locale="${locale}"><p class="toc__label">${icon('list', 'i i--sm')}${escape(ui.onThisPage[locale])}</p><ul>${items.map(item => `<li class="toc__item toc__item--${item.level}"><a href="#${item.id}" data-toc="${item.id}">${escape(item.text)}</a></li>`).join('')}</ul></div>` : '';
   const title = Object.fromEntries(LOCALES.map(locale => [locale, `${titles[locale]} | ${ui.home[locale]}`]));
-  const crumbs = [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)], [page.section.label[locale], docsUrl(sectionUrl, locale)], [titles[locale], docsUrl(page.url, locale)]];
+  const crumbs = [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)], ...(sectionUrl === page.url ? [] : [[page.section.label[locale], docsUrl(sectionUrl, locale)]]), [titles[locale], docsUrl(page.url, locale)]];
   const hostPath = docsPath(page.url, 'ar');
-  const graph = [organization(CONTACT), website(),
-    ...webPage(locale, hostPath, { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], crumbs }),
+  const graph = [organization(CONTACT), website(DOCS_ORIGIN),
+    ...webPage(locale, hostPath, { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], crumbs, mainEntity: '#article' }),
     article(locale, hostPath, { origin: DOCS_ORIGIN, type: 'TechArticle', title: titles[locale], description: description[locale], modified, section: page.section.label[locale] })];
   // The card shows the page's first screenshot, or its icon when it has none.
   const shot = page.rendered[locale].shots[0];
   const preview = {
     title: titles[locale], eyebrow: [ui.brand[locale], ui.docs[locale], page.section.label[locale]],
-    visual: shot ? { type: 'shot', src: `public/assets/shots2/${shot}_${locale}_dark.png` } : { type: 'icon', name: page.icon },
+    visual: shot ? { type: 'shot', src: `public/assets/shots2/${shot}_${locale}_light.png` } : { type: 'icon', name: page.icon },
   };
   return head({ title, description, path: page.url, locale, graph, markdown: markdownPath(page, locale), preview }) + shell(symbols, `
 <div class="shell">
@@ -427,7 +436,9 @@ export async function buildDocs(root, fontScript = '') {
   const out = root + 'dist_docs';
   await mkdir(out, { recursive: true });
   const withFont = html => swashHeaders(html).replace('<!-- THMANYAH_WEBFONT -->', fontScript);
-  for (const page of order) page.modified = lastModified(root, LOCALES.map(locale => `content/docs/${page.section.id}/${page.slug}.${locale}.md`));
+  for (const page of order) page.modified = Object.fromEntries(LOCALES.map(locale => [
+    locale, lastModified(root, [`content/docs/${page.section.id}/${page.slug}.${locale}.md`]),
+  ]));
   // Every docs page is published twice: Arabic at the root and English under /en/.
   // Both carry both languages for the in-page search; the address decides which one shows.
   await Promise.all(LOCALES.map(async locale => {
@@ -437,7 +448,7 @@ export async function buildDocs(root, fontScript = '') {
     await Promise.all(order.map(async page => {
       const folder = out + docsPath(page.url, locale);
       await mkdir(folder, { recursive: true });
-      await writeFile(folder + 'index.html', withFont(forLocale(articlePage(page, order, sections, symbols, locale, page.modified), locale)));
+      await writeFile(folder + 'index.html', withFont(forLocale(articlePage(page, order, sections, symbols, locale, page.modified[locale]), locale)));
       await writeFile(out + markdownPath(page, locale), markdownExport(page, locale));
     }));
     // Section roots open their first page.
@@ -453,8 +464,7 @@ export async function buildDocs(root, fontScript = '') {
   for (const problem of problems) console.warn(`docs: ${problem}`);
   if (process.env.DOCS_STRICT && problems.length) throw new Error(`${problems.length} docs problems`);
   console.log(`Built ${order.length} docs pages in ${sections.length} sections, in Arabic and English, with Markdown copies.`);
-  const newest = order.map(page => page.modified).filter(Boolean).sort().at(-1) ?? null;
-  const routes = [{ path: '/docs/', lastmod: newest }, ...order.map(page => ({ path: page.url, lastmod: page.modified }))];
+  const routes = [{ path: '/docs/' }, ...order.map(page => ({ path: page.url, lastmod: page.modified }))];
   const entries = order.map(page => ({
     url: page.url, section: page.section.label, modified: page.modified,
     title: pageTitles(page), description: Object.fromEntries(LOCALES.map(locale => [locale, page.rendered[locale].data.description || ''])),

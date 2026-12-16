@@ -12,7 +12,7 @@ Yes. Deer is written in Arabic first, with a full right-to-left layout, and ever
 
 ### What does "hybrid" mean in Deer? {#what-is-hybrid}
 
-Everything you can do in the interface, AI and MCP clients can do through the same action, with the same permission check and the same audit record. Non-human work always carries a visible mark. See [Core concepts](/docs/get_started/core_concepts/).
+People, AI and MCP clients use the same permissions and audit log for supported actions. For example, you can create a task yourself or ask AI to do it. Mail actions are available in your private AI chat and sending requires your approval. See [Core concepts](/docs/get_started/core_concepts/) and [Mail](/docs/workspace/mail/#ai-and-approvals).
 
 ### Is Deer finished? {#is-it-finished}
 
@@ -22,7 +22,7 @@ No. Deer is in a cloud beta. Your work is saved and shared with your workspace, 
 
 ### Which plan includes AI? {#which-plan-ai}
 
-AI, AI agents and the knowledge base are part of the Pro plan. On Free and Plus, the rest of the workspace works normally, including file storage. See [Pricing](/pricing/) and [AI overview](/docs/ai/overview/).
+Plus and Pro include AI and AI agents. Plus includes 50 AI credits per seat each month. Pro includes 200 and adds the company knowledge base. Everyone in the workspace shares the credits. See [Pricing](/pricing/) and [AI usage](/docs/ai/usage/).
 
 ### Can AI change things without asking me? {#ai-without-asking}
 

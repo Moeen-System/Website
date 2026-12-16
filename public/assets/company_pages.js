@@ -1,116 +1,20 @@
-// The affiliate, support, careers, about and pricing pages. Each has its own signature piece: a
-// share picker, a help palette, an open-roles board, a letter and a savings calculator. Nothing
-// on these pages is sent anywhere: copy buttons write to the visitor's own clipboard.
 import { capture } from './workspace_pages.js';
 import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
 import { ic, kit } from './feature_pages.js';
 import { infoPages, sitePages, upcomingModules } from './site_content.js';
-import { pageStories } from './page_story_content.js';
 import { comparisonPages } from './comparison_content.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, formatPrice, formatUsdPrice, wholePrice } from './pricing_currency.js';
 
-export const companyPageIds = ['affiliate', 'support', 'join', 'about'];
+export const companyPageIds = ['join', 'about'];
 
 const defaultTeamEmail = 'team@deerapp.co';
 
-const iso = (name) => `<img class="co-iso" alt="" src="/assets/iso/light/${name}.svg" data-light="/assets/iso/light/${name}.svg" data-dark="/assets/iso/dark/${name}.svg">`;
 const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const check = '<svg class="i i--sm" aria-hidden="true"><use href="#i-check"/></svg>';
 const mark = (alt = '') => `<img src="/assets/brand/mark_black.svg" data-light="/assets/brand/mark_black.svg" data-dark="/assets/brand/mark_white.svg" alt="${alt}" width="26" height="20">`;
 
 const pages = {
-  // ---- Affiliate: choose the page that answers the team's problem ---------------------------------
-  affiliate(locale) {
-    const { t, L, cta, h1, h2, items, title } = kit('affiliate', locale);
-    const teams = [[t('فريق التصميم', 'Design team'), 'a', 'b'], [t('فريق المبيعات', 'Sales team'), 'c', 'd'], [t('فريق الدعم', 'Support team'), 'e', 'f']];
-    const problems = [
-      ['chat', t('تضيع القرارات وسط الرسائل', 'Decisions get lost in messages'), 'home/conversation'],
-      ['tasks', t('لا يعرف الفريق من يتابع المهمة', 'Nobody knows who owns a task'), 'products/tasks_detail'],
-      ['data', t('ملفات العمل متفرّقة', 'Work files are scattered'), 'products/storage_explorer'],
-      ['mail', t('متابعات العملاء عالقة في البريد', 'Client follow-ups are stuck in email'), 'products/mail_totask'],
-      ['ai_moeen', t('يتكرّر الطلب نفسه كل أسبوع', 'The same request comes up every week'), 'products/plan'],
-    ];
-    const states = [
-      [t('التقديم', 'Applications'), t('لم يُفتح بعد', 'Not open yet')],
-      [t('الشروط', 'Terms'), t('ستُنشر في هذه الصفحة', 'To be published on this page')],
-      [t('العمولة', 'Commission'), t('تُعلن مع الشروط', 'Announced with the terms')],
-    ];
-    const reads = [
-      ['pricing', t('الخطط وما تشمله كل واحدة منها.', 'The plans and what each one includes.')],
-      ['roadmap', t('ما نعمل عليه الآن وما يأتي بعده.', 'What we’re building now and what comes next.')],
-      ['changelog', t('ما وصل إلى دير في كل إصدار.', 'What reached Deer in each release.')],
-    ];
-    return `<div class="fp fp--aff">
-      <header class="aff-hero"><div class="aff-hero__copy">${h1}${cta}</div>
-        <div class="aff-map" aria-hidden="true">
-          <svg viewBox="0 0 520 380" preserveAspectRatio="none"><path d="M110 190C230 190 230 74 360 74"/><path d="M110 190H360"/><path d="M110 190C230 190 230 306 360 306"/></svg>
-          <span class="aff-map__you"><b>${t('توصيتك', 'Your referral')}</b>${mark}</span>
-          ${teams.map(([name, one, two], i) => `<span class="aff-map__team" style="--i:${i}"><i class="fp-av fp-av--sm fp-av--${one}"></i><i class="fp-av fp-av--sm fp-av--${two}"></i><b>${name}</b></span>`).join('')}
-        </div></header>
-      <dl class="co-cells co-cells--3 aff-states">${states.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
-
-      ${seam('hatch')}
-      <section class="share" data-share>${h2(t('ابدأ من مشكلة الفريق', 'Start with the team’s problem'), t('واعرف الصفحة التي تشرح له الحل.', 'Find the page that explains the answer.'))}
-        <div class="share__stage"><div class="share__list" role="group" aria-label="${t('مشكلة الفريق', 'The team’s problem')}">${problems.map(([, name], i) => `<button type="button" data-share-pick="${i}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
-        ${problems.map(([id, , image], i) => { const entry = infoPages[id], url = `deerapp.co${entry.path}`; return `<article class="share__card" data-share-card="${i}"${i ? ' hidden' : ''}>
-          <div class="share__art">${capture(image, '', locale, 'light', false, 'share__image')}</div>
-          <div class="share__text"><h3>${L(entry.title)}</h3><p>${L(entry.lead)}</p>
-            <div class="share__link"><bdi dir="ltr">${url}</bdi><button type="button" data-copy="https://${url}" data-copied="${t('نُسخ الرابط', 'Link copied')}">${t('انسخ الرابط', 'Copy link')}</button></div>
-            <a class="link" href="${entry.path}">${t('افتح الصفحة', 'Open the page')}${arrow}</a></div>
-        </article>`; }).join('')}</div></section>
-
-      ${seam('dots')}
-      <section class="co-section">${h2(title(0))}
-        <div class="co-cells co-cells--2">${items(0).map((item, i) => `<article class="aff-who">${iso(['people', 'chat'][i])}<h3>${L(item.title)}</h3><p>${L(item.body)}</p></article>`).join('')}</div></section>
-
-      ${seam('cross')}
-      <section class="co-section">${h2(t('قبل أن توصي بدير', 'Before you recommend Deer'), t('راجع ما يعمل اليوم وما سيأتي.', 'Check what works today and what’s coming.'))}
-        <div class="co-cells co-cells--3">${reads.map(([id, body]) => `<a class="co-link" href="${sitePages[id].path}"><h3>${L(sitePages[id].label)}</h3><p>${body}</p>${arrow}</a>`).join('')}</div></section>
-
-      ${seam('dash')}
-      <section class="split-faq">${h2(title(1))}${items(1).map((q) => `<div><h3>${L(q.title)}</h3><p>${L(q.body)}</p></div>`).join('')}</section>
-    </div>`;
-  },
-
-  // ---- Support: a help palette, then the team's address -----------------------------------------------
-  support(locale, { questions, contactEmail = defaultTeamEmail }) {
-    const { t, L, h1, h2, items } = kit('support', locale);
-    const from = (page, index) => pageStories[page].blocks[index].items;
-    const groups = [
-      [t('البدء', 'Getting started'), 'key', items(0)],
-      [t('الوصول والصلاحيات', 'Access and permissions'), 'lock', items(1)],
-      [t('المهام', 'Tasks'), 'task', from('tasks', 2)],
-      [t('الاجتماعات', 'Meetings'), 'video', from('meetings', 2)],
-      ['AI', 'spark', from('ai_moeen', 2)],
-      [t('الاشتراك', 'Billing'), 'file', questions],
-    ];
-    let n = 0;
-    const topics = groups.map(([name, icon, list]) => [name, list.map((item) => ({ ...item, icon, id: n++ }))]);
-    const all = topics.flatMap(([, list]) => list);
-    const subjects = [t('سؤال عن الحساب', 'An account question'), t('مشكلة تقنية', 'A technical problem'), t('اقتراح للفريق', 'A suggestion for the team')];
-    return `<div class="fp fp--help">
-      <header class="fp-hero fp-hero--center">${h1}</header>
-      <section class="help" data-help aria-label="${t('مواضيع الدعم', 'Help topics')}">
-        <div class="help__window">
-          <label class="help__search">${ic('search')}<input type="search" data-help-search autocomplete="off" aria-label="${t('ابحث في مواضيع الدعم', 'Search help topics')}" placeholder="${t('ابحث في مواضيع الدعم', 'Search help topics')}"></label>
-          <div class="help__body">
-            <div class="help__list">${topics.map(([name, list]) => `<div data-help-group><p>${name}</p>${list.map((item) => `<button type="button" data-help-topic="${item.id}" aria-pressed="${item.id === 0}">${ic(item.icon)}<span>${L(item.title)}</span></button>`).join('')}</div>`).join('')}
-              <p class="help__empty" data-help-empty role="status" hidden>${t('لا توجد مواضيع مطابقة.', 'No matching topics.')}</p></div>
-            <div class="help__pane" aria-live="polite">${all.map((item) => `<article data-help-answer="${item.id}"${item.id ? ' hidden' : ''}><span class="help__icon">${ic(item.icon)}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p>${item.href ? `<a class="btn btn--ghost" href="${item.href}">${t('افتح الصفحة', 'Open the page')}${arrow}</a>` : ''}</article>`).join('')}</div>
-          </div>
-        </div>
-      </section>
-
-      ${seam('hatch')}
-      <section class="mailto"><div class="mailto__copy">${h2(t('راسل فريق دير', 'Write to the Deer team'), t('إن لم تجد جوابك هنا.', 'If your answer isn’t here.'))}
-          <p class="mailto__subjects">${subjects.map((name) => `<a href="mailto:${contactEmail}?subject=${encodeURIComponent(name)}">${name}</a>`).join('')}</p></div>
-        <div class="mailto__card"><span class="mailto__stamp" aria-hidden="true">${mark()}</span><small>${t('إلى', 'To')}</small><a href="mailto:${contactEmail}" dir="ltr">${contactEmail}</a><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <div><button type="button" class="btn btn--solid" data-copy="${contactEmail}" data-copied="${t('نُسخ العنوان', 'Address copied')}">${t('انسخ العنوان', 'Copy the address')}</button><a class="btn btn--ghost" href="mailto:${contactEmail}">${t('اكتب رسالة', 'Write an email')}</a></div></div>
-      </section>
-    </div>`;
-  },
-
   // ---- Join us: the open-roles board, then what the team is building ----------------------------------
   join(locale, { feed }) {
     const { t, L, h1, h2, items, title } = kit('join', locale);
@@ -211,11 +115,11 @@ const TOOLS = [
   competitorTool('slack', 'chat', { selected: true }),
   competitorTool('pumble', 'chat', { logo: null }),
   { id: 'jira', name: 'Jira', category: 'tasks', cents: 791, selected: true },
-  { id: 'asana', name: 'Asana Starter', category: 'tasks', cents: 1099 },
-  { id: 'trello', name: 'Trello Standard', category: 'tasks', cents: 500 },
+  competitorTool('asana', 'tasks'),
+  competitorTool('trello', 'tasks'),
   competitorTool('linear', 'tasks'),
   competitorTool('notion', 'docs', { selected: true }),
-  { id: 'google_workspace', name: 'Google Workspace Starter', category: 'mail', cents: 700, logo: 'gmail' },
+  competitorTool('google_workspace', 'mail', { logo: 'gmail' }),
   { id: 'zoom', name: 'Zoom', category: 'meetings', cents: 1333 },
   { id: 'chatgpt', name: 'ChatGPT Business', category: 'ai', cents: 2000, selected: true },
   { id: 'claude', name: 'Claude Team', category: 'ai', cents: 2000 },
@@ -340,7 +244,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     <p class="pr-terms">${text.priceTerms}</p>
 
     ${seam('hatch')}
-    <section class="calc" id="calculator" data-calc data-currency="${DEFAULT_CURRENCY}" data-plans="${plans.map((plan) => `${plan.id}:${plan.annual}`).join(',')}">
+    <section class="calc" data-nosnippet id="calculator" data-calc data-currency="${DEFAULT_CURRENCY}" data-plans="${plans.map((plan) => `${plan.id}:${plan.annual}`).join(',')}">
       <div class="calc__tools"><h2><span>${t('احسب ما توفّره مع دير.', 'See what you save with Deer.')}</span> <span class="dim">${t('ضع علامة على ما تدفعه اليوم.', 'Tick what you pay for today.')}</span></h2>
         <ul>${TOOLS.map(({ id, name, category, cents, selected, logo = id }) => {
           const compared = comparisonPages[id];
@@ -381,13 +285,6 @@ async function copyText(button, value) {
   button.textContent = button.dataset.copied;
   clearTimeout(Number(button.dataset.timer));
   button.dataset.timer = String(setTimeout(() => { button.textContent = button.dataset.label; }, 1800));
-}
-
-const fold = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[أإآ]/g, 'ا').toLocaleLowerCase();
-
-function showTopic(help, id) {
-  help.querySelectorAll('[data-help-topic]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.helpTopic === id)));
-  help.querySelectorAll('[data-help-answer]').forEach((a) => { a.hidden = a.dataset.helpAnswer !== id; });
 }
 
 function updateSavings(calc) {
@@ -444,17 +341,8 @@ function updateEditedPrice(input, currency) {
 export function initCompanyPage(content) {
   content.addEventListener('click', (event) => {
     const { target } = event;
-    const pick = target.closest('[data-share-pick]');
-    if (pick) {
-      const share = pick.closest('[data-share]');
-      share.querySelectorAll('[data-share-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b === pick)));
-      share.querySelectorAll('[data-share-card]').forEach((card) => { card.hidden = card.dataset.shareCard !== pick.dataset.sharePick; });
-      return;
-    }
     const copy = target.closest('[data-copy]');
     if (copy) { void copyText(copy, copy.dataset.copy); return; }
-    const topic = target.closest('[data-help-topic]');
-    if (topic) { showTopic(topic.closest('[data-help]'), topic.dataset.helpTopic); return; }
     const step = target.closest('[data-seat-step]');
     if (step) {
       const input = step.closest('[data-seat-picker]').querySelector('[data-seat-count]');
@@ -472,19 +360,6 @@ export function initCompanyPage(content) {
   content.addEventListener('input', (event) => {
     const { target } = event;
     if (target.matches('[data-seat-count]')) { refreshSeatPickers(content); return; }
-    if (target.matches('[data-help-search]')) {
-      const help = target.closest('[data-help]'), query = fold(target.value.trim());
-      const topics = [...help.querySelectorAll('[data-help-topic]')];
-      for (const topic of topics) {
-        const answer = help.querySelector(`[data-help-answer="${topic.dataset.helpTopic}"]`);
-        topic.hidden = !fold(`${topic.textContent} ${answer.textContent}`).includes(query);
-      }
-      help.querySelectorAll('[data-help-group]').forEach((group) => { group.hidden = ![...group.querySelectorAll('[data-help-topic]')].some((topic) => !topic.hidden); });
-      const first = topics.find((topic) => !topic.hidden);
-      help.querySelector('[data-help-empty]').hidden = Boolean(first);
-      if (first) showTopic(help, first.dataset.helpTopic);
-      return;
-    }
     const calc = target.closest('[data-calc]');
     if (!calc) return;
     if (target.matches('[data-calc-price]')) updateEditedPrice(target, calc.dataset.currency);
@@ -495,18 +370,5 @@ export function initCompanyPage(content) {
     const input = event.target;
     if (!input.matches('[data-calc-price]')) return;
     input.value = updateEditedPrice(input, input.closest('[data-calc]').dataset.currency);
-  });
-
-  // Arrow keys walk the help topics from the search field.
-  content.addEventListener('keydown', (event) => {
-    if (!event.target.matches('[data-help-search]') || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
-    event.preventDefault();
-    const help = event.target.closest('[data-help]');
-    const visible = [...help.querySelectorAll('[data-help-topic]')].filter((topic) => !topic.hidden);
-    if (!visible.length) return;
-    const at = visible.findIndex((topic) => topic.getAttribute('aria-pressed') === 'true');
-    const next = visible[(at + (event.key === 'ArrowDown' ? 1 : -1) + visible.length) % visible.length];
-    showTopic(help, next.dataset.helpTopic);
-    next.scrollIntoView({ block: 'nearest' });
   });
 }

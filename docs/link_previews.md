@@ -1,38 +1,27 @@
-# Link previews
+# Deer link previews
 
-Every page has its own 1200 x 630 card in Arabic and English, shown when a deerapp.co or docs.deerapp.co link is shared in WhatsApp, Slack, X, LinkedIn, iMessage or a search result. Each address shows the card in its own language.
+The website and documentation share a generator for English and Arabic Open Graph and Twitter cards. Each page uses a 1200 × 630 image in its own language. Both sites serve preview images from deerapp.co.
 
-## The cards
+- The homepage uses a centered Deer lockup framed by two halftone waves. It keeps the established paths `public/og_ar.png` and `public/og_en.png`.
+- Hybrid agentic architecture uses the white lockup and a continuous line drawing on black.
+- The remaining cards use the approved Chat composition, with a short headline, the localized lockup and a focused light product capture, illustration or icon. Pricing, roadmap and changelog use live build inputs for plans, upcoming modules and releases.
+- The standard and architecture cards live in `public/og/<page>_<locale>.jpg`. The manifest in `public/og/cards.json` covers both the JPEG and PNG files.
 
-| Page | Card |
-| --- | --- |
-| Home | The brand card, `public/og_ar.png` and `public/og_en.png`, generated in Moeen-System/App with `pnpm preview_cards`. Copy both files here after regenerating them. |
-| Product and AI pages | The headline and lead beside the complete dark artwork selected in `site_content.js`. Mac and Integrations use the matching blocks from the visual library. |
-| Blog articles | The article headline and lead beside its screenshot. |
-| Pricing | The Free, Plus and Pro plans with their seat prices, from `plans` in `product_content.js`. |
-| Roadmap | The upcoming modules, marked Coming soon. |
-| Changelog | The three latest releases from the App changelog feed. |
-| Company pages and Blog | The page's icon in the brand construction frame. |
-| Docs pages | The page title and description with the page's first screenshot, or its icon. |
+## Drawing cards
 
-Every card uses the brand card's construction: the dark ground, the dot grid, the guide rules and crosses, Inter and IBM Plex Sans Arabic. The address at the bottom names the page.
-
-Cards live in `public/og/` as `<page>_<language>.jpg` (for example `product_tasks_ar.jpg`, `docs_workspace_tasks_en.jpg`) and are served from `https://deerapp.co/og/` for both hosts. `public/og/cards.json` records what each card was drawn from.
-
-## Drawing them
+Use Google Chrome and the App checkout’s `playwright-core` (`../App`, `../Moeen` or `DEER_APP_DIR`). For Arabic cards, install the licensed Thmanyah Sans Medium and Bold fonts on the rendering machine. Never copy them into the repository. The generator uses the local Inter font from Deer Brand with its OFL license.
 
 ```sh
-node scripts/build_link_previews.mjs            # draws new and changed cards
-node scripts/build_link_previews.mjs --all      # redraws every card
-node scripts/build_link_previews.mjs --only=pricing,docs_ai
+node scripts/build_link_previews.mjs
+node scripts/build_link_previews.mjs --all
+node scripts/build_link_previews.mjs --only=product_chat,pricing,docs_ai
+npm run build
 ```
 
-The script builds the site, reads the list of cards the pages asked for (`.cache/link_previews.json`), draws the ones that changed with Google Chrome, removes cards for pages that no longer exist and builds again so the pages point to the new files. The Website has no dependencies, so drawing borrows `playwright-core` from the App checkout beside this one (`../Moeen` or `../App`, or set `DEER_APP_DIR`).
+The first command draws missing and changed cards. Use `--all` for a complete redraw or `--only` to match filenames or page keys. The generator builds the site, reads `.cache/link_previews.json`, draws the selected cards, removes retired JPEGs and builds again. Review the files at full size and at 360 × 189. Commit the rendered files and manifest alongside the source. A regular website build can use the committed images without Chrome or local fonts.
 
-A card changes when its page's title, description, section or screenshot changes, or when the drawing changes (bump `CARD_TEMPLATE` in `scripts/link_previews.mjs`). The build then warns `Link preview cards: … out of date`; draw them and commit `public/og/` with the change. Until a card is drawn, its page keeps the site card, so a missing card never breaks a page.
+## Editing a card
 
-## Where the code is
-
-- `scripts/link_previews.mjs`: card names, what each card shows and whether it is current. `seoHead()` in `scripts/seo.mjs` asks it for the page's card through its `preview` option.
-- `scripts/build_product_pages.mjs` (`cardFor`) and `scripts/build_docs.mjs` describe the website and docs cards.
-- `scripts/build_link_previews.mjs`: the drawing.
+1. In `scripts/preview_content.mjs`, choose a short English and Arabic headline. Use a vertical bar for an intentional line break. The optional third field selects a localized light capture. Pages without an override inherit the title and artwork from the page builder.
+2. Use `scripts/preview_layout.mjs` for the composition. Its fingerprint and each card’s content, lockup and capture automatically determine which cards need redrawing. The supplied lockups, mobile cutouts, Chat block and Inter font in `scripts/preview_art` come from Deer Brand.
+3. In `scripts/link_previews.mjs`, `previewCard` records the spec and returns the image and localized alt text for `seoHead`. Both documentation and website routes register cards through this function. A new page falls back to an existing visual until its own card is rendered.

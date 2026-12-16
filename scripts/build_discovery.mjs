@@ -1,8 +1,9 @@
 // Files that help search engines and AI assistants find, read and cite Deer:
 // sitemap.xml, robots.txt, llms.txt and llms-full.txt. See docs/search_and_ai_discovery.md.
 import { mkdir, writeFile } from 'node:fs/promises';
+import { comparisonPages } from '../public/assets/comparison_content.js';
 import { blogPosts, navigation, sitePages, upcomingModules } from '../public/assets/site_content.js';
-import { copy, lifetimePrice, pageLead, pageTitle, plans } from '../public/assets/product_content.js';
+import { copy, lifetimePrice, pageDescription, plans } from '../public/assets/product_content.js';
 import { DOCS_ORIGIN, LOCALES, docsUrl, localeUrl, ORIGIN } from '../public/assets/locale_paths.js';
 
 const SIGNUP = 'https://app.deerapp.co/signup';
@@ -15,9 +16,10 @@ const xml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').
 // `urlFor` gives a route's address on its host: deerapp.co, or docs.deerapp.co for the docs.
 function sitemap(routes, urlFor = localeUrl) {
   const urls = routes.flatMap(({ path, lastmod }) => LOCALES.map(locale => {
+    const date = typeof lastmod === 'string' ? lastmod : lastmod?.[locale];
     const links = [...LOCALES.map(other => [other, urlFor(path, other)]), ['x-default', urlFor(path, 'en')]]
       .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xml(href)}"/>`).join('\n');
-    return `  <url>\n    <loc>${xml(urlFor(path, locale))}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${links}\n  </url>`;
+    return `  <url>\n    <loc>${xml(urlFor(path, locale))}</loc>\n${date ? `    <lastmod>${date}</lastmod>\n` : ''}${links}\n  </url>`;
   }));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -78,14 +80,14 @@ const SUMMARY = {
 
 const HYBRID = {
   en: [
-    'Deer is hybrid: everything a person does in the interface, AI, an MCP client or an automation can do through the same action. Each one passes the same permission check and leaves the same record in the audit log.',
+    'People, AI and MCP clients share permission checks and an audit log for supported actions. In a private AI chat, Deer AI can search your connected mailbox and ask for your approval to send a message. It cannot use mail actions in a shared channel.',
     'AI and MCP clients act on behalf of a person and never hold more access than that person.',
     'Deleting something or acting outside the workspace stops for a person’s approval when a non-human actor asks for it.',
     'Anything created or changed by AI, MCP or an automation carries a visible mark.',
     'Coding agents such as Claude Code and Codex connect to Deer over MCP with tasks, docs or full access. In the Deer app for Mac, a person can also choose the Claude Code or Codex installed on their computer to answer their private AI conversation, with no Deer AI credits used.',
   ],
   ar: [
-    'دير هجين: كل ما يفعله الشخص في الواجهة يستطيع AI أو عميل MCP أو أتمتة أن يفعله عبر الإجراء نفسه، فيمرّ بفحص الصلاحيات نفسه ويُسجَّل بالطريقة نفسها في سجل التدقيق.',
+    'يتحقق دير من الصلاحيات ويسجّل الإجراءات المدعومة في سجل التدقيق سواء نفّذها شخص أو AI أو عميل MCP. يمكنك أن تطلب من AI في محادثتك الخاصة البحث في بريدك المتصل بدير. وقبل إرسال أي رسالة يطلب موافقتك. لا يستطيع AI استخدام إجراءات البريد في القنوات المشتركة.',
     'يعمل AI وعملاء MCP باسم شخص، ولا يملكون أكثر مما يملكه.',
     'إذا طلب منفّذ غير بشري حذف شيء أو تنفيذ إجراء خارج مساحة العمل، يتوقف الطلب حتى يوافق عليه شخص.',
     'يحمل كل ما أنشأه AI أو MCP أو أتمتة أو عدّله علامة ظاهرة.',
@@ -119,7 +121,7 @@ function facts(locale, { email, version }) {
   ];
 }
 
-const pageLink = (id, locale) => `- [${sitePages[id].label[locale]}](${localeUrl(sitePages[id].path, locale)}): ${pageLead(id, locale) || sitePages[id].teaser?.[locale] || ''}`;
+const pageLink = (id, locale) => `- [${sitePages[id].label[locale]}](${localeUrl(sitePages[id].path, locale)}): ${pageDescription(id, locale) || sitePages[id].teaser?.[locale] || ''}`;
 
 function siteSections(locale) {
   const sections = [];
@@ -132,6 +134,7 @@ function siteSections(locale) {
       sections.push([group.label[locale], group.tiles.map(([id]) => id).filter(id => id !== 'docs')]);
     }
   }
+  sections.push([locale === 'ar' ? 'مقارنات دير' : 'Compare Deer', Object.keys(comparisonPages)]);
   sections.push([locale === 'ar' ? 'الأسعار وخريطة الطريق' : 'Pricing and roadmap', ['pricing', 'roadmap']]);
   if (blogPosts.length) sections.push([locale === 'ar' ? 'المدوّنة' : 'Blog posts', blogPosts]);
   sections.push([locale === 'ar' ? 'الحالة والخصوصية والشروط' : 'Status, privacy and terms', ['status', 'privacy', 'terms', 'refund']]);
@@ -151,7 +154,7 @@ function llms(docs, details) {
 
 > ${SUMMARY.en}
 
-Use ${ORIGIN}/ as the official source about Deer the workspace. Its Arabic name is دير. Features listed as coming soon are not available yet.
+Use [Deer in English](${localeUrl('/', 'en')}) and [دير بالعربية](${ORIGIN}/) as the official sources about Deer the workspace. Its Arabic name is دير. Features listed as coming soon are not available yet.
 
 ## Key facts
 
@@ -188,7 +191,7 @@ ${docsIndex(docs, 'ar')}
 - [llms-full.txt](${ORIGIN}/llms-full.txt): the product pages, changelog, roadmap and full documentation in English, as one plain-text file
 - [llms-full.ar.txt](${ORIGIN}/llms-full.ar.txt): the same in Arabic
 - [Sitemap](${ORIGIN}/sitemap.xml): every public page in both languages
-- [Documentation](${docsUrl('/docs/', 'en')}): the Deer docs on their own address, in English and Arabic (${docsUrl('/docs/', 'ar')}), with the sitemap at ${DOCS_ORIGIN}/sitemap.xml
+- [Documentation](${docsUrl('/docs/', 'en')}): the Deer docs in English and [Arabic](${docsUrl('/docs/', 'ar')}), with the sitemap at ${DOCS_ORIGIN}/sitemap.xml
 - [Changelog](${localeUrl('/changelog/', 'en')}): every Deer release
 `;
 }
@@ -198,8 +201,10 @@ ${docsIndex(docs, 'ar')}
 const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
 function htmlToText(html) {
   return html
-    .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/g, '')
-    .replace(/<h([1-6])\b[^>]*>/g, (match, level) => `\n\n${'#'.repeat(Math.min(6, Number(level) + 1))} `)
+    // The interactive demos and pricing calculator contain illustrative data, not product facts.
+    .replace(/<section\b[^>]*\bdata-nosnippet\b[^>]*>[\s\S]*?<\/section>/g, '')
+    .replace(/<(script|style|svg|noscript|button|dialog|form)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<h([1-6])\b[^>]*>/g, (match, level) => `\n\n${'#'.repeat(Math.min(6, Number(level) + 2))} `)
     .replace(/<li\b[^>]*>/g, '\n- ')
     .replace(/<\/(p|h[1-6]|li|dt|dd|tr|figcaption|blockquote|summary)>/g, '\n')
     .replace(/<br\s*\/?>/g, '\n')
@@ -237,18 +242,21 @@ ${ar
 ${facts(locale, details).map(line => `- ${line}`).join('\n')}
 
 ${HYBRID[locale].map(line => `- ${line}`).join('\n')}`];
+  const source = ar ? 'المصدر' : 'Source';
+  const answers = details.faq(locale).map(item => `### ${item.question}\n\n${item.answer}`);
+  parts.push(`## ${ar ? 'أسئلة عن دير' : 'Questions about Deer'}\n\n${source}: ${localeUrl('/', locale)}\n\n${answers.join('\n\n')}`);
   parts.push(ar ? '# صفحات المنتج' : '# Product pages');
   for (const page of pages) {
     const text = feedText(page.id, locale, feeds) ?? htmlToText(page.content[locale]);
     if (text) parts.push(`## ${sitePages[page.id].label[locale]}\n\n${ar ? 'المصدر' : 'Source'}: ${localeUrl(page.path, locale)}\n\n${text}`);
   }
-  parts.push(ar ? '# الدليل' : '# Documentation');
+  parts.push(`# ${ar ? 'الدليل' : 'Documentation'}\n\n${source}: ${docsUrl('/docs/', locale)}`);
   for (const page of docs.pages) parts.push(page.body[locale].replace(/^# /, '## ').replace(/\n(#{2,5}) /g, '\n#$1 '));
   return parts.join('\n\n---\n\n') + '\n';
 }
 
-export async function buildDiscovery(root, { routes, pages, feeds, docs, email, version }) {
-  const details = { email, version };
+export async function buildDiscovery(root, { routes, pages, feeds, docs, email, version, faq }) {
+  const details = { email, version, faq };
   const llmsFiles = {
     'llms.txt': llms(docs, details),
     'llms-full.txt': llmsFull('en', pages, feeds, docs, details),

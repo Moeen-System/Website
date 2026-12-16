@@ -1,15 +1,15 @@
 // Search and answer-engine metadata shared by every page builder: titles, canonical and
 // hreflang links, social cards, structured data, and the switch of shared chrome to English.
 import { execFileSync } from 'node:child_process';
-import { ORIGIN, localePath, localeUrl } from '../public/assets/locale_paths.js';
+import { DOCS_ORIGIN, ORIGIN, localePath, localeUrl } from '../public/assets/locale_paths.js';
 import { escape } from '../public/assets/product_content.js';
 import { previewCard } from './link_previews.mjs';
 import { SOCIAL_PROFILES, X_HANDLE } from '../public/assets/social_links.js';
 
 export const SITE_NAME = 'دير · Deer';
 const CARD = {
-  ar: { image: '/og_ar.png', alt: 'دير: حقبة جديدة في صناعة البرمجيات', og: 'ar_AR' },
-  en: { image: '/og_en.png', alt: 'Deer: A new era of software building', og: 'en_US' },
+  ar: { image: '/og_ar.png', alt: 'دير', og: 'ar_AR' },
+  en: { image: '/og_en.png', alt: 'Deer', og: 'en_US' },
 };
 const ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
@@ -20,8 +20,8 @@ const VERIFICATION = [
   ['msvalidate.01', 'BING_SITE_VERIFICATION'],
   ['yandex-verification', 'YANDEX_VERIFICATION'],
 ];
-const verification = () => VERIFICATION
-  .map(([name, key]) => [name, process.env[key]?.trim()])
+const verification = origin => VERIFICATION
+  .map(([name, key]) => [name, process.env[origin === DOCS_ORIGIN ? 'DOCS_' + key : key]?.trim()])
   .filter(([, value]) => value && /^[\w-]{6,120}$/.test(value))
   .map(([name, value]) => `<meta name="${name}" content="${value}">`).join('\n');
 
@@ -32,7 +32,7 @@ const json = data => JSON.stringify(data).replaceAll('<', '\\u003c');
  * twin is derived from it. Pages with `twin: false` exist in one address only (no hreflang).
  * `preview` describes the page's own link preview card (see link_previews.mjs).
  */
-export function seoHead({ locale, path, title, description, type = 'website', image, imageAlt, graph = [], twin = true, home = false, markdown, origin = ORIGIN, preview }) {
+export function seoHead({ locale, path, title, description, type = 'website', image, imageAlt, graph = [], twin = true, markdown, origin = ORIGIN, preview }) {
   const card = CARD[locale];
   const address = (route, lang) => origin + (twin ? localePath(route, lang) : route);
   const url = address(path, locale);
@@ -47,11 +47,11 @@ export function seoHead({ locale, path, title, description, type = 'website', im
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}">`,
     `<meta name="robots" content="${ROBOTS}">`,
-    home ? verification() : '',
+    path === '/' ? verification(origin) : '',
     `<link rel="canonical" href="${url}">`,
     alternates,
     markdown ? `<link rel="alternate" type="text/markdown" href="${origin}${markdown}" title="Markdown">` : '',
-    `<link rel="alternate" type="text/plain" href="${ORIGIN}/llms.txt" title="llms.txt">`,
+    `<link rel="describedby" type="text/plain" href="${origin}/llms.txt" title="llms.txt">`,
     `<meta property="og:type" content="${type}">`,
     `<meta property="og:site_name" content="${SITE_NAME}">`,
     `<meta property="og:title" content="${escape(title)}">`,
@@ -110,7 +110,7 @@ export const noindex = '<meta name="robots" content="noindex, follow">';
 
 // ---- Structured data ------------------------------------------------------------------
 
-const ID = { org: ORIGIN + '/#organization', site: ORIGIN + '/#website', app: ORIGIN + '/#software' };
+const ID = { org: ORIGIN + '/#organization', app: ORIGIN + '/#software' };
 const ref = id => ({ '@id': id });
 
 // Deer is a web product open to teams everywhere, written first for the Arabic-speaking region.
@@ -128,17 +128,18 @@ export function organization(email) {
     url: ORIGIN + '/',
     logo: { '@type': 'ImageObject', url: ORIGIN + '/apple_touch_icon.png', width: 180, height: 180 },
     email,
-    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email, availableLanguage: ['Arabic', 'English'] }],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email, availableLanguage: ['ar', 'en'] }],
     areaServed,
     knowsLanguage: ['ar', 'en'],
     sameAs: SOCIAL_PROFILES.map(profile => profile.url),
   };
 }
 
-export function website() {
+export function website(origin = ORIGIN) {
   return {
-    '@type': 'WebSite', '@id': ID.site, url: ORIGIN + '/',
-    name: 'Deer', alternateName: ['دير', 'Deer App'],
+    '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/',
+    name: origin === ORIGIN ? 'Deer' : 'Deer Docs',
+    alternateName: origin === ORIGIN ? ['دير', 'Deer App'] : ['دليل دير'],
     inLanguage: ['ar', 'en'], publisher: ref(ID.org),
   };
 }
@@ -178,23 +179,22 @@ export function softwareApplication(locale, { plans, lifetimePrice, features, ve
     installUrl: 'https://app.deerapp.co/signup',
     ...(version ? { softwareVersion: version } : {}),
     inLanguage: ['ar', 'en'],
-    availableLanguage: ['Arabic', 'English'],
     featureList: features,
     screenshot: `${ORIGIN}/assets/app_shots/home/workspace_board_${locale}_light.webp`,
     image: ORIGIN + CARD[locale].image,
     offers,
-    areaServed,
     publisher: ref(ID.org),
     provider: ref(ID.org),
   };
 }
 
 // Crumb paths are site paths, or absolute addresses for crumbs on another host.
-export function webPage(locale, path, { title, description, type = 'WebPage', crumbs, image, twin = true, origin = ORIGIN } = {}) {
+export function webPage(locale, path, { title, description, type = 'WebPage', crumbs, mainEntity, image, twin = true, origin = ORIGIN } = {}) {
   const url = origin + (twin ? localePath(path, locale) : path);
   const page = {
     '@type': type, '@id': url + '#webpage', url, name: title, description,
-    inLanguage: locale, isPartOf: ref(ID.site), about: ref(ID.app), publisher: ref(ID.org),
+    inLanguage: locale, isPartOf: ref(origin + '/#website'), about: ref(ID.app), publisher: ref(ID.org),
+    ...(mainEntity ? { mainEntity: ref(new URL(mainEntity, url).href) } : {}),
     ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image } } : {}),
   };
   const graph = [page];
@@ -258,13 +258,25 @@ export function htmlLanguage(html, locale) {
 // ---- Dates ----------------------------------------------------------------------------
 
 const dates = new Map();
-/** The last commit date (YYYY-MM-DD) touching any of `files`, or null outside a Git checkout. */
+const checkouts = new Map();
+/** Report a source date only for clean files with complete Git history. */
 export function lastModified(root, files) {
-  const key = files.join('\n');
+  const key = [root, ...files].join('\n');
   if (!dates.has(key)) {
     let date = null;
     try {
-      date = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
+      // A shallow checkout can make every file look as fresh as the deployment.
+      const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      if (!checkouts.has(root)) {
+        checkouts.set(root, null);
+        if (git(['rev-parse', '--is-shallow-repository']) === 'false') {
+          checkouts.set(root, new Set(git(['ls-files', '-z', '--modified', '--others', '--exclude-standard']).split('\0')));
+        }
+      }
+      const changed = checkouts.get(root);
+      if (changed && files.every(file => !changed.has(file))) {
+        date = git(['log', '-1', '--format=%cs', '--', ...files]) || null;
+      }
     } catch {}
     dates.set(key, date);
   }

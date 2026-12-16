@@ -1,59 +1,103 @@
-// Fills the system status page from the App's live feed (GET /api/public/status?range=…).
-// It redraws when the period changes, refreshes every minute, and draws again from the data it
-// already has when the page content is rebuilt for the other language.
-import { STATUS_OVERALL, STATUS_RANGES, STATUS_STATES } from './status_content.js';
+import { STATUS_COMPONENTS, STATUS_OVERALL, STATUS_RANGES, STATUS_STATES } from './status_content.js';
 
-const content = document.querySelector('[data-product-content]') ?? document;
-let range = '24h', feed, failed = false, loading;
-
-const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
+const content = document.querySelector('[data-product-content]');
+const page = () => content.querySelector('[data-status-feed]');
+const lang = () => document.documentElement.lang === 'en' ? 'en' : 'ar';
+const t = (ar, en) => lang() === 'ar' ? ar : en;
 const word = pair => pair[lang()];
-const time = (value, withDate) => new Intl.DateTimeFormat(lang() === 'ar' ? 'ar-u-nu-latn' : 'en', withDate
-  ? { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }
-  : { hour: '2-digit', minute: '2-digit' }).format(new Date(value));
-const day = value => new Intl.DateTimeFormat(lang() === 'ar' ? 'ar-u-nu-latn' : 'en', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(value));
-const percent = value => (value === null ? '-' : `${Number.isInteger(value) ? value : value.toFixed(2)}%`);
+const formatDate = value => new Intl.DateTimeFormat(t('ar-u-nu-latn', 'en'), {
+  day: 'numeric', month: 'short', year: 'numeric',
+}).format(new Date(value));
+const formatTime = value => new Intl.DateTimeFormat(t('ar-u-nu-latn', 'en'), {
+  day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+}).format(new Date(value));
+const percent = value => new Intl.NumberFormat(t('ar-u-nu-latn', 'en'), {
+  style: 'percent', maximumFractionDigits: 3,
+}).format(value / 100);
+
+const rangeParameter = new URLSearchParams(location.search).get('range');
+const ranges = new Map(STATUS_RANGES.map(item => [item.id, item]));
+const rangeKey = 'deer.status.range';
+function savedRange() {
+  try { return sessionStorage.getItem(rangeKey); } catch { return null; }
+}
+let range = [rangeParameter, savedRange()].find(id => ranges.has(id)) ?? STATUS_RANGES[0].id;
+const histories = new Map();
+let latest, pending, failed = false;
+const componentsOf = data => new Map((data?.groups ?? []).flatMap(group => group.components).map(item => [item.id, item]));
+
+function worstOf(states) {
+  if (states.includes('outage')) return 'outage';
+  if (states.includes('degraded')) return 'degraded';
+  if (!states.length || states.includes('unknown')) return 'unknown';
+  if (states.every(state => state === 'not_configured')) return 'not_configured';
+  return states.includes('not_configured') ? 'unknown' : 'operational';
+}
 
 function draw() {
-  const page = content.querySelector('[data-status-feed]');
-  if (!page) return;
-  for (const button of page.querySelectorAll('[data-range]')) button.setAttribute('aria-pressed', String(button.dataset.range === range));
-  const banner = page.querySelector('[data-status-banner]');
-  const span = word(STATUS_RANGES.find(item => item.id === range).span);
-  if (failed && !feed) {
-    banner.dataset.state = 'unknown';
-    banner.querySelector('[data-status-overall]').textContent = word(STATUS_OVERALL.unknown);
-    banner.querySelector('[data-status-updated]').textContent = lang() === 'ar' ? 'حاول مرة أخرى بعد قليل.' : 'Try again in a moment.';
-    for (const row of page.querySelectorAll('[data-component]')) {
-      row.dataset.state = 'unknown';
-      row.querySelector('[data-state-label]').textContent = word(STATUS_STATES.unknown);
-    }
-    return;
+  const root = page();
+  if (!root) return;
+  hideTip();
+  const selected = histories.get(range);
+  const activeRange = ranges.get(range);
+  for (const button of root.querySelectorAll('[data-range]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.range === range));
   }
-  if (!feed) return;
-  banner.dataset.state = feed.overall;
-  banner.querySelector('[data-status-overall]').textContent = word(STATUS_OVERALL[feed.overall]);
-  banner.querySelector('[data-status-updated]').textContent = (lang() === 'ar' ? 'آخر تحديث ' : 'Updated ') + time(feed.generatedAt);
-  for (const group of feed.groups) {
-    const section = page.querySelector(`[data-group="${group.id}"]`);
-    if (!section) continue;
-    const live = group.components.filter(item => item.state !== 'not_configured');
-    const worst = live.some(item => item.state === 'outage') ? 'outage' : live.some(item => item.state === 'degraded') ? 'degraded'
-      : live.every(item => item.state === 'operational') && live.length ? 'operational' : 'unknown';
-    const groupState = section.querySelector('[data-group-state]');
-    groupState.dataset.state = worst;
-    groupState.querySelector('[data-group-label]').textContent = word(STATUS_STATES[worst]);
-    section.querySelector('[data-axis-start]').textContent = span.charAt(0).toUpperCase() + span.slice(1);
-    for (const item of group.components) {
-      const row = section.querySelector(`[data-component="${item.id}"]`);
-      if (!row) continue;
-      row.dataset.state = item.state;
-      row.querySelector('[data-state-label]').textContent = word(STATUS_STATES[item.state]);
-      row.querySelector('[data-uptime]').textContent = percent(item.uptime);
+
+  const banner = root.querySelector('[data-status-banner]');
+  const overall = latest?.overall ?? (failed ? 'unknown' : 'loading');
+  banner.dataset.state = failed ? 'unknown' : overall;
+  banner.querySelector('[data-status-overall]').textContent = word(STATUS_OVERALL[failed ? 'unknown' : overall]);
+  banner.querySelector('[data-status-updated]').textContent = latest
+    ? (failed ? t('آخر تحديث ناجح ', 'Last successful update ') : t('آخر تحديث ', 'Updated ')) + formatTime(latest.generatedAt)
+    : failed ? '' : t('يجري التحقق…', 'Checking…');
+
+  const historyNote = root.querySelector('[data-history-note]');
+  const historyWindow = selected && `${formatTime(selected.start)} – ${formatTime(selected.generatedAt)} · ${word(activeRange.interval)}`;
+  const historyStart = selected?.historySince && Date.parse(selected.historySince) > Date.parse(selected.start)
+    ? t(` · تتوفر نتائج منذ ${formatDate(selected.historySince)}`, ` · Results available from ${formatDate(selected.historySince)}`)
+    : '';
+  historyNote.textContent = failed
+    ? selected
+      ? t(`تعذّر التحديث. آخر سجل متاح: ${historyWindow}`, `Couldn’t refresh. Last available history: ${historyWindow}`)
+      : t('تعذّر جلب سجل هذه الفترة.', 'Couldn’t load history for this range.')
+    : historyWindow ? historyWindow + historyStart : t('يجري جلب سجل التشغيل…', 'Loading uptime history…');
+  root.querySelector('[data-status-retry]').hidden = !failed;
+  root.querySelector('[data-status-since]').textContent = latest?.historySince
+    ? t(`يبدأ السجل في ${formatDate(latest.historySince)}.`, `The record starts on ${formatDate(latest.historySince)}.`)
+    : '';
+
+  const current = componentsOf(latest);
+  const previous = componentsOf(selected);
+  for (const section of root.querySelectorAll('[data-group]')) {
+    const states = [];
+    for (const row of section.querySelectorAll('[data-component]')) {
+      const id = row.dataset.component;
+      const { checks } = STATUS_COMPONENTS[id];
+      const state = checks
+        ? checks.length ? worstOf(checks.map(key => current.get(key)?.state ?? 'unknown')) : 'unmonitored'
+        : current.get(id)?.state ?? 'unknown';
+      const label = !latest && pending && state !== 'unmonitored'
+        ? t('يجري التحقق…', 'Checking…') : word(STATUS_STATES[state]);
+      row.dataset.state = state;
+      row.querySelector('.status-dot').dataset.state = state;
+      if (state !== 'unmonitored') states.push(state);
+      row.querySelector('[data-state-label]').textContent = checks?.length
+        ? t(`الفحوص المشتركة: ${label}`, `Shared checks: ${label}`) : label;
+
       const bars = row.querySelector('[data-bars]');
-      bars.setAttribute('aria-label', item.uptime === null
-        ? `${word(STATUS_STATES.none)}, ${span}`
-        : (lang() === 'ar' ? `نسبة التشغيل ${percent(item.uptime)} خلال ${span}` : `${percent(item.uptime)} uptime over ${span}`));
+      if (!bars) continue;
+      const item = previous.get(id);
+      const uptime = row.querySelector('[data-uptime]');
+      uptime.hidden = !selected;
+      uptime.textContent = item?.uptime == null ? word(STATUS_STATES.none) : percent(item.uptime);
+      bars.hidden = !item;
+      if (!item) {
+        bars.replaceChildren();
+        continue;
+      }
+      const description = t(`نسبة التشغيل: ${uptime.textContent}`, `Uptime: ${uptime.textContent}`);
+      bars.setAttribute('aria-label', `${description} · ${historyWindow}`);
       bars.replaceChildren(...item.buckets.map((bucket, index) => {
         const bar = document.createElement('i');
         bar.dataset.state = bucket.state;
@@ -61,82 +105,133 @@ function draw() {
         return bar;
       }));
     }
+    const groupState = section.querySelector('[data-group-state]');
+    const relevant = states.filter(state => state !== 'not_configured');
+    const state = relevant.length ? worstOf(relevant) : 'not_configured';
+    groupState.dataset.state = state;
+    section.querySelector('[data-group-label]').textContent = !latest && pending
+      ? t('يجري التحقق…', 'Checking…') : state === 'operational'
+        ? t('الفحوص سليمة', 'Checks operational') : word(STATUS_STATES[state]);
   }
-  const since = page.querySelector('[data-status-since]');
-  since.textContent = feed.historySince
-    ? (lang() === 'ar' ? `يبدأ السجل في ${day(feed.historySince)}.` : `The record starts on ${day(feed.historySince)}.`)
-    : '';
 }
 
 async function load() {
-  const page = content.querySelector('[data-status-feed]');
-  if (!page) return;
-  const asked = range;
-  loading = fetch(`${page.dataset.statusFeed}?range=${asked}`, { headers: { Accept: 'application/json' } })
-    .then(response => { if (!response.ok) throw new Error('status unavailable'); return response.json(); })
-    .then(data => { if (asked === range && data?.version === 1) { feed = data; failed = false; } })
-    .catch(() => { if (asked === range) { failed = true; feed = undefined; } })
-    .finally(() => { loading = undefined; draw(); });
-  return loading;
+  const root = page();
+  if (!root) return;
+  pending?.abort();
+  const controller = new AbortController();
+  pending = controller;
+  const requested = range;
+  const url = new URL(root.dataset.statusFeed);
+  url.searchParams.set('range', requested);
+  const timeout = setTimeout(() => controller.abort(), 12_000);
+  failed = false;
+  draw();
+  try {
+    const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error('Status feed unavailable');
+    const data = await response.json();
+    if (data?.version !== 1 || data.range !== requested || !Object.hasOwn(STATUS_OVERALL, data.overall)
+      || !Array.isArray(data.groups) || !Number.isFinite(Date.parse(data.start))
+      || !Number.isFinite(Date.parse(data.generatedAt)) || !(data.bucketSeconds > 0)) {
+      throw new Error('Unexpected status feed');
+    }
+    if (pending !== controller) return;
+    histories.set(requested, data);
+    if (!latest || Date.parse(data.generatedAt) >= Date.parse(latest.generatedAt)) latest = data;
+  } catch {
+    if (pending === controller) failed = true;
+  } finally {
+    clearTimeout(timeout);
+    if (pending === controller) {
+      pending = undefined;
+      draw();
+    }
+  }
 }
 
-// ---- The tooltip for one bar: its time span, state, uptime and checks ----------------------------
 const tip = () => content.querySelector('#status-tip');
-function span(index) {
-  const step = feed.bucketSeconds * 1000, from = Date.parse(feed.start) + index * step, to = from + step;
-  const daily = feed.bucketSeconds >= 86_400;
-  const format = value => (daily ? day(value) : time(value, true));
-  const ar = lang() === 'ar';
-  if (daily) return format(from);
-  if (to > Date.parse(feed.generatedAt)) return ar ? `${format(from)} حتى الآن` : `${format(from)} until now`;
-  return ar ? `${format(from)} إلى ${time(to)}` : `${format(from)} to ${time(to)}`;
+let activeBar;
+function hideTip() {
+  activeBar = undefined;
+  const box = tip();
+  if (box) box.hidden = true;
 }
+
+function positionTip() {
+  const box = tip(), rect = activeBar?.getBoundingClientRect();
+  if (!box || !rect) return;
+  if (!rect.width || rect.bottom < 0 || rect.top > innerHeight) return hideTip();
+  const width = box.offsetWidth, height = box.offsetHeight;
+  box.style.left = `${Math.min(Math.max(8, rect.left + rect.width / 2 - width / 2), innerWidth - width - 8)}px`;
+  box.style.top = `${rect.top - height - 10 < 8 ? rect.bottom + 10 : rect.top - height - 10}px`;
+}
+
 function showTip(bar) {
-  const box = tip(), row = bar.closest('[data-component]');
+  const feed = histories.get(range), box = tip(), row = bar.closest('[data-component]');
   if (!box || !feed || !row) return;
-  const item = feed.groups.flatMap(group => group.components).find(entry => entry.id === row.dataset.component);
-  const bucket = item?.buckets[Number(bar.dataset.index)];
+  const index = Number(bar.dataset.index);
+  const bucket = componentsOf(feed).get(row.dataset.component)?.buckets[index];
   if (!bucket) return;
-  const ar = lang() === 'ar', passed = bucket.checks - bucket.outage;
-  const lines = bucket.checks ? [
-    [ar ? 'نسبة التشغيل' : 'Uptime', percent(Math.round(passed / bucket.checks * 10_000) / 100)],
-    [ar ? 'الفحوص الناجحة' : 'Checks passed', ar ? `${passed} من ${bucket.checks}` : `${passed} of ${bucket.checks}`],
-    ...(bucket.degraded ? [[ar ? 'أداء متأثر' : 'Degraded', String(bucket.degraded)]] : []),
-  ] : [];
-  box.innerHTML = '';
-  const head = document.createElement('b'); head.textContent = span(Number(bar.dataset.index));
-  const state = document.createElement('span'); state.className = 'status-tip__state'; state.dataset.state = bucket.state;
-  const dot = document.createElement('i'); dot.className = 'status-dot'; dot.dataset.state = bucket.state;
+
+  const step = feed.bucketSeconds * 1000;
+  const from = Date.parse(feed.start) + index * step;
+  const to = Math.min(from + step, Date.parse(feed.generatedAt));
+  const head = document.createElement('b');
+  head.textContent = `${formatTime(from)} – ${formatTime(to)}`;
+  const state = document.createElement('span');
+  state.className = 'status-tip__state';
+  const dot = document.createElement('i');
+  dot.className = 'status-dot';
+  dot.dataset.state = bucket.state;
   state.append(dot, word(STATUS_STATES[bucket.state]));
-  const list = document.createElement('dl');
-  for (const [term, value] of lines) {
-    const dt = document.createElement('dt'); dt.textContent = term;
-    const dd = document.createElement('dd'); dd.textContent = value;
-    list.append(dt, dd);
+  box.replaceChildren(head, state);
+  if (bucket.checks) {
+    const passed = bucket.checks - bucket.outage;
+    const details = document.createElement('span');
+    details.textContent = t(`${passed} من ${bucket.checks} فحصًا دون انقطاع`, `${passed} of ${bucket.checks} checks without an outage`);
+    box.append(details);
   }
-  box.append(head, state, ...(lines.length ? [list] : []));
+  activeBar = bar;
   box.hidden = false;
-  const rect = bar.getBoundingClientRect(), width = box.offsetWidth, height = box.offsetHeight;
-  const left = Math.min(Math.max(8, rect.left + rect.width / 2 - width / 2), innerWidth - width - 8);
-  const top = rect.top - height - 10 < 8 ? rect.bottom + 10 : rect.top - height - 10;
-  box.style.left = `${left}px`; box.style.top = `${top}px`;
+  positionTip();
 }
-const hideTip = () => { const box = tip(); if (box) box.hidden = true; };
-content.addEventListener('pointerover', event => { const bar = event.target.closest?.('.status-bars i'); if (bar) showTip(bar); });
-content.addEventListener('pointerout', event => { if (event.target.closest?.('.status-bars i')) hideTip(); });
-addEventListener('scroll', hideTip, { passive: true });
+
+content.addEventListener('pointerover', event => {
+  const bar = event.target.closest?.('[data-bars] i');
+  if (bar && event.pointerType !== 'touch') showTip(bar);
+});
+content.addEventListener('pointerout', event => {
+  if (event.target.closest?.('[data-bars] i')) hideTip();
+});
+addEventListener('scroll', positionTip, { passive: true });
+addEventListener('resize', positionTip);
+content.addEventListener('keydown', event => { if (event.key === 'Escape') hideTip(); });
 
 content.addEventListener('click', event => {
+  const bar = event.target.closest?.('[data-bars] i');
+  if (bar) showTip(bar);
+  else hideTip();
   const button = event.target.closest?.('[data-range]');
-  if (!button || button.dataset.range === range) return;
-  range = button.dataset.range;
-  feed = undefined;
-  draw();
-  void load();
+  if (button && ranges.has(button.dataset.range) && button.dataset.range !== range) {
+    range = button.dataset.range;
+    try { sessionStorage.setItem(rangeKey, range); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('range', range);
+    window.history.replaceState(null, '', url);
+    void load();
+  } else if (event.target.closest?.('[data-status-retry]')) {
+    void load();
+  }
 });
-// The page content is rebuilt when the language changes; draw again from the data in hand.
-new MutationObserver(() => { if (content.querySelector('[data-status-feed]:not([data-drawn])')) { content.querySelector('[data-status-feed]').dataset.drawn = ''; draw(); } })
-  .observe(content, { childList: true });
-content.querySelector('[data-status-feed]')?.setAttribute('data-drawn', '');
+
+// The product page can rebuild its content for a different language.
+new MutationObserver(() => {
+  const root = page();
+  if (!root || root.hasAttribute('data-status-ready')) return;
+  root.setAttribute('data-status-ready', '');
+  draw();
+}).observe(content, { childList: true });
+page()?.setAttribute('data-status-ready', '');
 void load();
-setInterval(() => { if (!document.hidden && !loading) void load(); }, 60_000);
+setInterval(() => { if (!document.hidden && !pending) void load(); }, 60_000);

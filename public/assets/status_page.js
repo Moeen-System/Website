@@ -1,7 +1,6 @@
-// The system status page. The build renders every group and service with empty history; the browser
-// script (status_client.js) reads the App's live feed and fills in the state, uptime and bars.
-// Nothing here claims a state before the feed answers.
-import { STATUS_COMPONENTS, STATUS_GROUPS, STATUS_OVERALL, STATUS_RANGES, statusFeedUrl } from './status_content.js';
+// The statically rendered list is useful while the live feed loads. Only rows
+// with direct checks have a history chart.
+import { STATUS_COMPONENTS, STATUS_GROUPS, STATUS_OVERALL, STATUS_RANGES, STATUS_STATES, statusFeedUrl } from './status_content.js';
 import { sitePages } from './site_content.js';
 
 export function statusPage(locale, origin) {
@@ -9,8 +8,23 @@ export function statusPage(locale, origin) {
   const L = pair => pair[locale];
   const entry = sitePages.status;
   const feed = statusFeedUrl(origin);
-  // Group sizes are two to six services: خدمتان for two, خدمات for three to ten.
-  const services = count => (locale === 'ar' ? (count === 2 ? 'خدمتان' : `${count} خدمات`) : `${count} services`);
+
+  function row(id) {
+    const item = STATUS_COMPONENTS[id];
+    const shared = item.checks !== undefined;
+    const checks = item.checks?.map(check => L(STATUS_COMPONENTS[check].label));
+    const checkList = checks?.length ? new Intl.ListFormat(locale, { style: 'short', type: 'conjunction' }).format(checks) : '';
+    const coverage = shared ? (checkList ? t('يعتمد على فحوص مشتركة', 'Uses shared checks') : L(STATUS_STATES.unmonitored)) : '';
+    return `<li class="status-row${shared ? ' status-row--shared' : ''}" data-component="${id}" data-state="${shared && !checkList ? 'unmonitored' : 'loading'}">
+      <div class="status-row__name"><b>${L(item.label)}</b><small>${L(item.note)}</small></div>
+      <div class="status-row__result">
+        <span class="status-row__state"><i class="status-dot" aria-hidden="true"></i><span data-state-label>${coverage}</span></span>
+        ${shared ? '' : '<span class="status-row__uptime" data-uptime hidden></span>'}
+      </div>
+      ${shared ? (checkList ? `<small class="status-row__checks">${checkList}</small>` : '') : '<div class="status-bars" data-bars role="img" hidden></div>'}
+    </li>`;
+  }
+
   return `<div class="status-page" data-status-feed="${feed}">
     <div class="status-tip" role="tooltip" id="status-tip" hidden></div>
     <header class="status-hero">
@@ -18,48 +32,45 @@ export function statusPage(locale, origin) {
       <span class="eyebrow">${L(entry.label)}</span>
       <h1>${L(entry.title)}</h1>
       <p>${L(entry.lead)}</p>
-      <div class="status-banner" data-status-banner data-state="loading" role="status" aria-live="polite">
+      <div class="status-banner" data-status-banner data-state="loading" role="status">
         <span class="status-dot" aria-hidden="true"></span>
         <strong data-status-overall>${L(STATUS_OVERALL.loading)}</strong>
         <small data-status-updated>${t('يجري التحقق…', 'Checking…')}</small>
       </div>
     </header>
 
-    <div class="status-toolbar">
-      <div class="status-ranges" role="group" aria-label="${t('الفترة', 'Period')}">
-        ${STATUS_RANGES.map((range, index) => `<button type="button" data-range="${range.id}" aria-pressed="${index === 0}">${L(range.label)}</button>`).join('')}
+    <div class="status-history">
+      <div class="status-toolbar">
+        <div class="status-ranges" role="group" aria-label="${t('فترة سجل التشغيل', 'Uptime history range')}">
+          ${STATUS_RANGES.map((range, index) => `<button type="button" data-range="${range.id}" aria-pressed="${index === 0}">${L(range.label)}</button>`).join('')}
+        </div>
+        <p class="status-legend">
+          ${['operational', 'degraded', 'outage', 'none'].map(state => `<span><i class="status-dot" data-state="${state}" aria-hidden="true"></i>${L(STATUS_STATES[state])}</span>`).join('')}
+        </p>
       </div>
-      <p class="status-legend">
-        <span><i class="status-dot" data-state="operational"></i>${t('يعمل', 'Operational')}</span>
-        <span><i class="status-dot" data-state="degraded"></i>${t('أداء متأثر', 'Degraded')}</span>
-        <span><i class="status-dot" data-state="outage"></i>${t('متوقف', 'Outage')}</span>
-        <span><i class="status-dot" data-state="none"></i>${t('لا توجد بيانات', 'No data')}</span>
-      </p>
+      <div class="status-history__meta">
+        <p data-history-note role="status">${t('يجري جلب سجل التشغيل…', 'Loading uptime history…')}</p>
+        <button type="button" data-status-retry hidden>${t('إعادة المحاولة', 'Retry')}</button>
+      </div>
+      <p class="status-coverage">${t('تظهر نسبة التشغيل للخدمات التي نفحصها مباشرةً. وتعرض التطبيقات ووحدات العمل حالة الخدمات المشتركة التي تعتمد عليها، حيث تتوفر نتائجها.', 'Uptime is shown for services we check directly. Apps and modules also show the health of the shared services they rely on where results are available.')}</p>
     </div>
 
-    ${STATUS_GROUPS.map(group => `<details class="status-group" data-group="${group.id}">
+    ${STATUS_GROUPS.map(group => `<details class="status-group" data-group="${group.id}"${group.id === 'apps' ? ' open' : ''}>
       <summary>
         <span class="status-group__chev" aria-hidden="true"></span>
         <h2 data-plain>${L(group.label)}</h2>
-        <small class="status-group__count">${services(group.components.length)}</small>
         <span class="status-group__state" data-group-state><i class="status-dot" aria-hidden="true"></i><span data-group-label></span></span>
       </summary>
-      <ul role="list">${group.components.map(id => `<li class="status-row" data-component="${id}" data-state="loading">
-        <div class="status-row__name"><b>${L(STATUS_COMPONENTS[id].label)}</b><small>${L(STATUS_COMPONENTS[id].note)}</small></div>
-        <span class="status-row__state"><i class="status-dot" aria-hidden="true"></i><span data-state-label></span></span>
-        <span class="status-row__uptime" dir="ltr" data-uptime>-</span>
-        <div class="status-bars" data-bars role="img"></div>
-      </li>`).join('')}</ul>
-      <div class="status-axis" aria-hidden="true"><span data-axis-start></span><span>${t('الآن', 'Now')}</span></div>
+      <ul role="list">${group.components.map(row).join('')}</ul>
     </details>`).join('')}
 
     <section class="status-notes">
       <h2 data-plain>${t('كيف نتحقق', 'How we check')}</h2>
       <ul role="list">
-        <li>${t('يتحقق دير من كل خدمة بنفسه: كل دقيقة لخدماته، وكل 5 دقائق لمزوّدي الخدمات الخارجية، وكل 15 دقيقة لتحديثات سطح المكتب.', 'Deer checks every service itself: each minute for its own services, every 5 minutes for outside providers and every 15 minutes for desktop updates.')}</li>
-        <li>${t('لا تُرسل فحوص المزوّدين أي مفاتيح أو بيانات من مساحات العمل، وتتأكد فقط من أن المزوّد يستجيب.', 'Provider checks send no keys and no workspace data. They only confirm the provider answers.')}</li>
-        <li>${t('نحتفظ بالنتائج 91 يوماً.', 'Results are kept for 91 days.')} <span data-status-since></span></li>
-        <li>${t('إذا تعذّر الوصول إلى دير كلياً، فلن تستطيع هذه الصفحة جلب الحالة، وذلك وحده علامة على انقطاع.', 'If Deer can’t be reached at all, this page can’t load the status, which is itself a sign of an outage.')}</li>
+        <li>${t('نفحص خدمات دير عادةً كل دقيقة، والمزوّدين الخارجيين كل 5 دقائق، وتحديثات Mac كل 15 دقيقة.', 'We usually check Deer services every minute, outside providers every 5 minutes and Mac updates every 15 minutes.')}</li>
+        <li>${t('تفحص دير استجابة المزوّد دون إرسال مفاتيح أو بيانات من مساحات العمل.', 'Provider checks confirm reachability without sending keys or workspace data.')}</li>
+        <li>${t('نحتفظ بالنتائج 91 يومًا. تُحسب نسبة التشغيل من الفحوص المسجّلة فقط.', 'Results are kept for 91 days. Uptime uses recorded checks only.')} <span data-status-since></span></li>
+        <li>${t('تغطي الفحوص المشتركة خدمات دير السحابية. ويتطلب قياس الأداء ووصول الإشعارات فحصًا على الجهاز.', 'Shared checks cover Deer’s cloud services. Device performance and notification delivery require separate checks.')}</li>
       </ul>
       <noscript><p>${t('تحتاج هذه الصفحة إلى JavaScript لعرض الحالة. ', 'This page needs JavaScript to show the status. ')}<a href="${feed}">${t('اقرأ البيانات بصيغة JSON', 'Read the data as JSON')}</a></p></noscript>
     </section>

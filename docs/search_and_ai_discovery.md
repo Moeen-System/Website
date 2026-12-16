@@ -33,19 +33,19 @@ Crawlers read the page without running scripts, so the English text has to be in
 - a link to `/llms.txt`, and on docs pages a link to the page's Markdown copy;
 - structured data (JSON-LD), described below.
 
-Product pages use the name and short description as the title (`Tasks: Status, owner, and due date | Deer`), shared with the browser through `documentTitle()` in `product_content.js`. The home page title and description are in `landing_copy.js`.
+The browser and the static page share `documentTitle()` in `product_content.js`. It uses the localized SEO title when available, falls back to the page copy, and includes the brand once. The home page title and description are in `landing_copy.js`.
 
 ## Structured data
 
-Every page carries a schema.org graph with the Deer `Organization` (Arabic and English names, contact, the Middle East and North Africa and worldwide as areas served) and the `WebSite`, plus:
+Every page carries a schema.org graph with the Deer `Organization` (Arabic and English names, contact, the Middle East and North Africa and worldwide as areas served) and the `WebSite` for the current host. Each page also carries the types below.
 
 | Page | Added types |
 | --- | --- |
 | Home | `SoftwareApplication` (platforms, version, plans and prices, features) and `FAQPage` from the landing questions |
 | Pricing | `SoftwareApplication` and `FAQPage` from the billing questions |
 | Blog posts | `BlogPosting` |
-| Docs pages | `TechArticle` with the last change date |
-| All pages | `WebPage` (or `AboutPage`, `ContactPage`, `CollectionPage`) and a `BreadcrumbList` |
+| Docs pages | `TechArticle` with a language-specific change date when available |
+| All pages | `WebPage` (or `AboutPage`, `ContactPage`, `CollectionPage`) and a `BreadcrumbList` where applicable |
 
 Prices come from `plans` and `lifetimePrice` in `product_content.js`, the same source as the pricing page, so they cannot drift apart. Do not add ratings, reviews or customer counts unless they are real and published.
 
@@ -53,10 +53,10 @@ Prices come from `plans` and `lifetimePrice` in `product_content.js`, the same s
 
 | File | What it holds |
 | --- | --- |
-| `/sitemap.xml` | Every page in both languages, with `hreflang` alternates and the date of the last commit to its source. |
+| `/sitemap.xml` | Every page in both languages, with `hreflang` alternates and a `lastmod` only where there is a reliable source. The build uses published policy and release dates, or complete Git history for clean source files. Shared bundles and shallow clones supply no Git dates. |
 | `/robots.txt` | Allows every crawler, names the main AI search, answer and training crawlers explicitly, and points to the sitemap and `llms.txt`. |
 | `/llms.txt` | A summary of Deer in English and Arabic following [llmstxt.org](https://llmstxt.org/): key facts, pricing, how AI works in Deer, coming soon, and links to every page and docs Markdown copy. |
-| `/llms-full.txt` | The product pages, changelog, roadmap and full documentation in English, as plain text. |
+| `/llms-full.txt` | Homepage answers, product pages, changelog, roadmap and documentation in English, with canonical source links. The export omits sample data from interactive demos and the pricing calculator. |
 | `/llms-full.ar.txt` | The same in Arabic. |
 | `docs.deerapp.co/<section>/<slug>.md`, `docs.deerapp.co/en/<section>/<slug>.md` | Each docs page as clean Markdown with absolute links. |
 | `docs.deerapp.co/sitemap.xml`, `docs.deerapp.co/robots.txt` | The docs host's own sitemap (every docs page in both languages) and robots rules. `llms.txt` and the llms-full files are copied there too. |
@@ -78,16 +78,18 @@ A server-side 301 is stronger, because crawlers that do not run scripts see it t
 
 ## After a production deploy
 
-1. **Search Console and Bing Webmaster Tools.** Verify the site once, then submit `https://deerapp.co/sitemap.xml` in both. Add `docs.deerapp.co` as its own property (or verify the whole `deerapp.co` domain with a DNS record, which covers every subdomain) and submit `https://docs.deerapp.co/sitemap.xml`. Put the HTML-tag tokens in Render as `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` and, if wanted, `YANDEX_VERIFICATION`; the build adds them to the home page. Bing's index also feeds ChatGPT search and Copilot.
+1. **Search Console and Bing Webmaster Tools.** Verify the site once, then submit `https://deerapp.co/sitemap.xml` in both. Add `docs.deerapp.co` as its own property (or verify the whole `deerapp.co` domain with a DNS record, which covers every subdomain) and submit `https://docs.deerapp.co/sitemap.xml`. Put the HTML-tag tokens in Render as `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` and, if wanted, `YANDEX_VERIFICATION`. For separate docs verification, set `DOCS_GOOGLE_SITE_VERIFICATION`, `DOCS_BING_SITE_VERIFICATION` or `DOCS_YANDEX_VERIFICATION` on the docs service. Each host emits its own tags on both home addresses.
 2. **IndexNow.** Run `node scripts/indexnow.mjs` to ask Bing, Yandex, Naver and Seznam to recrawl every address. `--dry-run` lists the addresses without sending. The public key file is `public/121c9a1c85be44e0c61570758364c789.txt`.
 3. **Headers.** `render.yaml` serves `.txt` and `.md` files as UTF-8 so Arabic reads correctly. The service was created by hand, so apply the same two headers on Render's Headers page.
 
-## Why a search shows app.deerapp.co, and how sitelinks appear
+## Measuring visibility
 
-Until deerapp.co is indexed, a search for دير or Deer can show the App's sign-in page at app.deerapp.co, because it was the only Deer address Google had crawled. Once the sitemap is submitted and the site deployed, the home page (whose structured data names the brand دير, Deer and Deer App) should take its place as the main result.
+Track Arabic and English separately for the public site and docs. In Search Console and Bing Webmaster Tools, review indexed URLs, crawl errors, the canonical selected by the search engine, and clicks and impressions by query and landing page. Compare equivalent date ranges after publication. Separate branded searches for Deer and دير from searches about tasks, team chat, integrations and alternatives. Inspect the new team and comparison pages directly before attributing changes to their copy.
 
-Sitelinks, the page links under a result, are chosen by Google; no tag requests them. They appear once Google trusts the site's structure: a crawlable navigation, a sitemap, consistent titles, breadcrumbs and enough searches for the brand. This site provides all of the first four. Keep page titles short and distinct (`Tasks: Status, owner, and due date | Deer`), keep the navigation in the HTML, and give it time after the first crawl.
+Sitemap coverage, crawler access and structured data do not guarantee rankings, sitelinks or citations. Treat the text exports as an optional way to read the site. Keep each answer in the visible page and check the current product before changing plan, permission or availability claims. See [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [OpenAI's crawler documentation](https://developers.openai.com/api/docs/bots).
 
 ## Checking a change
 
-After `node scripts/build_site.mjs`, open both addresses of a changed page and confirm the language, the title and the canonical and `hreflang` links. Paste a page into Google's [Rich Results Test](https://search.google.com/test/rich-results) or the [Schema Markup Validator](https://validator.schema.org/) after large changes to the structured data.
+Run `DOCS_STRICT=1 npm run build` with the normal build environment. The build compares both sitemaps with the generated HTML, verifies canonicals and language variants, checks structured data and preview assets, and follows page links from the homepages. It also verifies local anchors, Markdown sources, and the coverage of each language in the text exports.
+
+Inspect both languages in a browser. After release, verify responses on both hosts and check a representative page in the [Schema Markup Validator](https://validator.schema.org/) and [Rich Results Test](https://search.google.com/test/rich-results). Compare the live sitemaps with the verified build before submitting any new URLs.
