@@ -82,7 +82,12 @@
 .pr-plan { position: relative; display: grid; grid-template-rows: auto auto auto auto auto 1fr; align-content: start; min-inline-size: 0; padding: 22px var(--pad) 28px; }
 .pr-plan + .pr-plan { border-inline-start: 1px solid var(--line); }
 /* Brand: one ground, blue once. Plus is drawn in ink, Pro carries the brand blue, and no plan glows. */
-.pr-plan--plus { --tint: var(--ink); --on-tint: var(--bg); } .pr-plan--pro { --tint: #266DF0; --on-tint: #fff; }
+.pr-plan--plus { --tint: var(--plan-plus); --on-tint: #fff; } .pr-plan--pro { --tint: var(--plan-pro); --on-tint: #fff; }
+/* Plan names: Plus is a blue pill and Pro a purple pill with white text, matching PlanBadge in the app. */
+.fp { --plan-plus: #1757d6; --plan-pro: #7008e7; }
+.fp .pr-name--plus, .fp .pr-name--pro { display: inline-block; justify-self: start; inline-size: fit-content; padding: 1px 10px; border-radius: 999px; color: #fff; font-weight: 600; }
+.fp .pr-name--plus { background: var(--plan-plus); } .fp .pr-name--pro { background: var(--plan-pro); }
+.pr-table thead b:is(.pr-name--plus, .pr-name--pro) { display: block; inline-size: fit-content; margin-block-end: 4px; }
 .pr-plan--pro { background: var(--sunken); }
 .pr-plan--plus::before, .pr-plan--pro::before { content: ""; position: absolute; inset-block-start: -1px; inset-inline: 0; block-size: 2px; background: var(--tint); }
 .pr-plan__art { inline-size: auto; block-size: 76px; margin-block-end: 14px; justify-self: start; object-fit: contain; }
