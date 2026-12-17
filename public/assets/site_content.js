@@ -2,6 +2,7 @@ import { teamPages } from './team_content.js';
 import { comparisonPages } from './comparison_content.js';
 
 const pair = (ar, en) => ({ ar, en });
+export const customOfferTitle = pair('امتلك نسختك من دير', 'Own your Deer');
 const image = (shot, width, height, ar, en) => ({ shot, width, height, alt: pair(ar, en) });
 
 const productImage = (name, ar, en, block = false) => ({
@@ -298,7 +299,7 @@ const primaryPages = {
   },
   pricing: {
     path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing'),
-    seo: { title: pair('أسعار دير: الخطة المجانية وبلس وبرو', 'Deer pricing: Free, Plus and Pro plans'), description: pair('قارن خطط دير المجانية وبلس وبرو، وسعر المقعد في كل خطة وما تتضمنه، وعرض الاشتراك مدى الحياة.', 'Compare Deer’s Free, Plus and Pro plans, the seat price and what each plan includes, and the one-time Lifetime offer.') },
+    seo: { title: pair('أسعار دير: الخطة المجانية وبلس وبرو', 'Deer pricing: Free, Plus and Pro plans'), description: pair('قارن أسعار خطط دير المجانية وبلس وبرو وما تشمله كل خطة. ويمكنك طلب عرض سعر لنسخة مخصّصة تحمل هوية شركتك.', 'Compare Deer’s Free, Plus and Pro plans, or request a quote for your own branded version of Deer.') },
   },
   privacy: {
     path: '/privacy/', label: pair('سياسة الخصوصية', 'Privacy policy'), title: pair('سياسة الخصوصية', 'Privacy policy'),

@@ -2,7 +2,7 @@ import { capture } from './workspace_pages.js';
 import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
 import { ic, kit } from './feature_pages.js';
-import { infoPages, sitePages, upcomingModules } from './site_content.js';
+import { customOfferTitle, infoPages, sitePages, upcomingModules } from './site_content.js';
 import { comparisonPages } from './comparison_content.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, formatPrice, formatUsdPrice, wholePrice } from './pricing_currency.js';
 
@@ -155,7 +155,7 @@ export function refreshSeatPickers(content) {
   }
 }
 
-export function pricingPage(locale, { plans, lifetimePrice, questions, text, title, lead, label, contactEmail = defaultTeamEmail }) {
+export function pricingPage(locale, { plans, questions, text, title, lead, label, contactEmail = defaultTeamEmail }) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   const L = (pair) => pair[locale];
   const cta = `<a class="btn pr-btn" data-try-deer href="https://app.deerapp.co/signup">${text.trial}</a>`;
@@ -180,6 +180,14 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t('AI مع 50 رصيدًا لكل مقعد شهريًا', 'AI with 50 credits per seat/month'), t('مساعد AI والكتابة مع AI والملخص اليومي', 'AI assistant, Write with AI and the Daily Brief'), t('5 غ.ب تخزين لكل مقعد، والملف حتى 25 م.ب', '5 GB storage per seat, files up to 25 MB'), t('النقل من تطبيق آخر', 'Move from another app'), `${privateSupport}${supportChannels}`]],
     pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t('200 رصيد AI لكل مقعد شهريًا', '200 AI credits per seat/month'), text.knowledge, t('10 غ.ب تخزين لكل مقعد، والملف حتى 50 م.ب', '10 GB storage per seat, files up to 50 MB'), featureRequestLink]],
   };
+  const customFeatures = [
+    ['spark', t('شعارك وهويتك البصرية', 'Your logo and branding')],
+    ['terminal', t('الدخول عبر <bdi dir="ltr">SSH</bdi>', 'SSH access')],
+    ['layers', t('استضافة ذاتية أو سحابية', 'Self-hosted or cloud-hosted')],
+    ['plus', t('نضيف لك أي ميزة تحتاجها', 'Add any feature you need')],
+    ['clock', t('تحديثات مدى الحياة', 'Lifetime updates')],
+    ['users', t('دعم لمدة سنة', 'One year of support')],
+  ];
   // Paid plans choose a seat count here and continue to Plans in the app, which opens Paddle checkout for that quote.
   const buy = (plan) => !plan.monthly ? `<div class="pr-buy">
       <p class="pr-seats pr-seats--fixed"><span>${t('المقاعد', 'Seats')}</span><b>${t('حتى 3', 'Up to 3')}</b></p>
@@ -232,13 +240,15 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
       <div class="pr-plan__list">${intro ? `<p>${intro}</p>` : ''}<ul>${list.map((item) => `<li>${check}<span>${item}</span></li>`).join('')}</ul></div>
       ${plan.monthly ? modules : ''}
     </article>`; }).join('')}
-      <article class="pr-plan pr-plan--lifetime">
-        <header>
-          <h2>${t('مدى الحياة', 'Lifetime')}</h2>
-          <p class="pr-plan__for">${t('تحديثات ودعم مدى الحياة.', 'Lifetime updates and support.')}</p>
+      <article class="pr-custom" aria-labelledby="pr-custom-title">
+        <header class="pr-custom__head">
+          <h2 id="pr-custom-title">${L(customOfferTitle)}</h2>
+          <p>${t('دفعة واحدة', 'One-time purchase')}</p>
         </header>
-        <div class="pr-plan__cost"><p><strong>${money(lifetimePrice)}</strong><span>${t('دفعة واحدة', 'one-time payment')}</span></p></div>
-        <a class="btn pr-btn" href="mailto:${contactEmail}?subject=${encodeURIComponent(t('خطة دير مدى الحياة', 'Deer Lifetime plan'))}">${t('استفسر عن الخطة', 'Ask about Lifetime')}</a>
+        <ul class="pr-custom__features" role="list">
+          ${customFeatures.map(([glyph, feature]) => `<li>${ic(glyph)}<span>${feature}</span></li>`).join('')}
+        </ul>
+        <a class="btn btn--solid btn--lg pr-custom__cta" href="mailto:${contactEmail}?subject=${encodeURIComponent(t('عرض سعر لنسخة مخصّصة من دير', 'Own your Deer quote request'))}">${t('اطلب عرض سعر', 'Request a quote')}${arrow}</a>
       </article>
     </section>
     <p class="pr-terms">${text.priceTerms}</p>
