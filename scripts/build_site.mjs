@@ -7,7 +7,7 @@ import { checkDiscovery } from './check_discovery.mjs';
 import { buildDiscovery } from './build_discovery.mjs';
 import { swashHeaders } from '../public/assets/swash.js';
 import { EN, PAGE_DESCRIPTION, PAGE_TITLE } from '../public/assets/landing_copy.js';
-import { escape, lifetimePrice, plans } from '../public/assets/product_content.js';
+import { escape, plans } from '../public/assets/product_content.js';
 import { docsUrl, localizeLinks } from '../public/assets/locale_paths.js';
 import { ICON_VERSION, checkIcons, englishChrome, faqPage, htmlLanguage, iconLinks, themeColor, lastModified, organization, seoHead, softwareApplication, webPage, website } from './seo.mjs';
 import { productFeatures } from './build_product_pages.mjs';
@@ -76,7 +76,7 @@ const faq = locale => Array.from(publishable.matchAll(/data-i18n="fq(\d+)"/g), (
 function homeHead(locale) {
   const graph = [
     organization(email), website(),
-    softwareApplication(locale, { plans, lifetimePrice, features: productFeatures(locale), version }),
+    softwareApplication(locale, { plans, features: productFeatures(locale), version }),
     ...webPage(locale, '/', { mainEntity: '/#software', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale] }),
     faqPage(locale, '/', faq(locale)),
   ];

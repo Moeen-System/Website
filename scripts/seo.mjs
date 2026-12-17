@@ -158,7 +158,7 @@ const APP_COPY = {
 };
 
 /** `plans` mirror the App's seat prices in USD cents. */
-export function softwareApplication(locale, { plans, lifetimePrice, features, version }) {
+export function softwareApplication(locale, { plans, features, version }) {
   const text = APP_COPY[locale];
   const usd = cents => (cents / 100).toFixed(2);
   const offers = plans.map(plan => ({
@@ -166,7 +166,6 @@ export function softwareApplication(locale, { plans, lifetimePrice, features, ve
     url: localeUrl('/pricing/', locale), availability: 'https://schema.org/InStock',
     ...(plan.monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: usd(plan.monthly), priceCurrency: 'USD', unitText: locale === 'ar' ? 'لكل مقعد شهرياً' : 'per seat per month', billingDuration: 'P1M' } } : {}),
   }));
-  if (lifetimePrice) offers.push({ '@type': 'Offer', name: locale === 'ar' ? 'مدى الحياة' : 'Lifetime', price: usd(lifetimePrice), priceCurrency: 'USD', url: localeUrl('/pricing/', locale) });
   return {
     '@type': 'SoftwareApplication', '@id': ID.app,
     name: 'Deer', alternateName: 'دير',
