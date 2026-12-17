@@ -164,7 +164,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     plus: t('لفريق يكبر ويريد AI في عمله اليومي.', 'For a growing team that wants AI in its daily work.'),
     pro: t('لفريق يفوّض عملاً أكثر إلى AI.', 'For a team that delegates more work to AI.'),
   };
-  const base = [t('المشاريع والمهام', 'Projects and tasks'), t('المحادثات والاجتماعات', 'Chat and meetings'), t('الملفات والبريد', 'Files and email'), t('التكاملات', 'Integrations')];
+  const base = [t('المشاريع والمهام', 'Projects and tasks'), t('المحادثات والمكالمات والاجتماعات', 'Chat, calls and meetings'), t('المستندات والملفات والبريد والتقويم', 'Docs, files, mail and calendar'), t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), t('التكاملات وMCP ووكلاء البرمجة', 'Integrations, MCP and coding agents'), t('تطبيق الويب وسطح المكتب والهاتف', 'Web, desktop and phone apps'), t('100 م.ب تخزين، والملف حتى 10 م.ب', '100 MB storage, files up to 10 MB')];
   const privateSupport = t('دعم في مجموعة خاصة 7 أيام في الأسبوع', 'Private group support 7 days a week');
   const featureRequest = t('اطلب أي ميزة تحتاجها', 'Request any feature you’d like');
   const featureRequestLink = `<a href="mailto:${contactEmail}?subject=${encodeURIComponent(t('اقتراح ميزة لدير', 'Deer feature request'))}">${featureRequest}</a>`;
@@ -177,8 +177,8 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     <ul class="upcoming-list">${upcomingModules.map(name => `<li><span>${L(name)}</span><small>${t('قريبًا', 'Soon')}</small></li>`).join('')}</ul></div>`;
   const includes = {
     free: [null, [text.freeSeats(3), ...base]],
-    plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t('AI مع 50 رصيدًا لكل مقعد شهريًا', 'AI with 50 credits per seat/month'), `${privateSupport}${supportChannels}`]],
-    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t('200 رصيد AI لكل مقعد شهريًا', '200 AI credits per seat/month'), text.knowledge, featureRequestLink]],
+    plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t('AI مع 50 رصيدًا لكل مقعد شهريًا', 'AI with 50 credits per seat/month'), t('مساعد AI والكتابة مع AI والملخص اليومي', 'AI assistant, Write with AI and the Daily Brief'), t('5 غ.ب تخزين لكل مقعد، والملف حتى 25 م.ب', '5 GB storage per seat, files up to 25 MB'), t('النقل من تطبيق آخر', 'Move from another app'), `${privateSupport}${supportChannels}`]],
+    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t('200 رصيد AI لكل مقعد شهريًا', '200 AI credits per seat/month'), text.knowledge, t('10 غ.ب تخزين لكل مقعد، والملف حتى 50 م.ب', '10 GB storage per seat, files up to 50 MB'), featureRequestLink]],
   };
   // Paid plans choose a seat count here and continue to Plans in the app, which opens Paddle checkout for that quote.
   const buy = (plan) => !plan.monthly ? `<div class="pr-buy">
@@ -200,13 +200,13 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
   const save = (plan) => Math.round((1 - plan.annual / plan.monthly) * 100);
   const yes = `<span class="pr-yes">${check}</span><span class="page-sr">${t('مشمول', 'Included')}</span>`;
   const no = `<span class="pr-no" aria-hidden="true"></span><span class="page-sr">${t('غير مشمول', 'Not included')}</span>`;
-  const every = plans.map(() => yes), pro = plans.map((plan) => (plan.id === 'pro' ? yes : no));
+  const every = plans.map(() => yes), pro = plans.map((plan) => (plan.id === 'pro' ? yes : no)), paidOnly = plans.map((plan) => (plan.id === 'free' ? no : yes));
   const table = [
-    [t('الفريق', 'Team'), [[t('المقاعد', 'Seats'), plans.map((plan) => (plan.seats ? text.freeSeats(plan.seats) : text.paidSeats))], [t('المشاريع', 'Projects'), every]]],
-    [t('العمل', 'Work'), [[t('المهام', 'Tasks'), every], [t('المحادثات', 'Chat'), every], [t('الاجتماعات', 'Meetings'), every], [t('البريد', 'Email'), every], [t('الملفات', 'Files'), every], [t('التكاملات', 'Integrations'), every]]],
+    [t('الفريق', 'Team'), [[t('المقاعد', 'Seats'), plans.map((plan) => (plan.seats ? text.freeSeats(plan.seats) : text.paidSeats))], [t('الأدوار والصلاحيات وقواعد المالك', 'Roles, permissions and owner rules'), every], [t('سجل التدقيق وتصدير مساحة العمل', 'Audit log and workspace export'), every]]],
+    [t('العمل', 'Work'), [[t('المشاريع', 'Projects'), every], [t('المهام', 'Tasks'), every], [t('المحادثات والمكالمات', 'Chat and calls'), every], [t('الاجتماعات', 'Meetings'), every], [t('المستندات والملفات', 'Docs and files'), every], [t('البريد والتقويم', 'Mail and calendar'), every], [t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), every], [t('التكاملات وMCP ووكلاء البرمجة', 'Integrations, MCP and coding agents'), every], [t('تطبيق الويب وسطح المكتب والهاتف', 'Web, desktop and phone apps'), every]]],
     [t('التخزين', 'Storage'), [[t('تخزين مساحة العمل', 'Workspace storage'), plans.map(plan => ({ free: t('100 م.ب', '100 MB'), plus: t('5 غ.ب لكل مقعد', '5 GB per seat'), pro: t('10 غ.ب لكل مقعد', '10 GB per seat') })[plan.id])], [t('حجم الملف', 'File size'), plans.map(plan => ({ free: t('حتى 10 م.ب', 'Up to 10 MB'), plus: t('حتى 25 م.ب', 'Up to 25 MB'), pro: t('حتى 50 م.ب', 'Up to 50 MB') })[plan.id])]]],
-    [t('الذكاء الاصطناعي', 'AI'), [['AI', plans.map(plan => plan.id === 'free' ? no : yes)], [t('رصيد AI الشهري', 'Monthly AI credits'), plans.map(plan => ({ plus: t('50 لكل مقعد', '50 per seat'), pro: t('200 لكل مقعد', '200 per seat') })[plan.id] ?? no)], [text.knowledge, pro]]],
-    [t('الدعم', 'Support'), [[privateSupport, plans.map(plan => plan.id === 'free' ? no : yes)], [featureRequest, pro]]],
+    [t('الذكاء الاصطناعي', 'AI'), [[t('رصيد AI الشهري', 'Monthly AI credits'), plans.map(plan => ({ plus: t('50 لكل مقعد', '50 per seat'), pro: t('200 لكل مقعد', '200 per seat') })[plan.id] ?? no)], [t('مساعد AI ومحادثاته', 'AI assistant and AI chats'), paidOnly], [t('الكتابة مع AI', 'Write with AI'), paidOnly], [t('الملخص اليومي', 'Daily Brief'), paidOnly], [t('طلبات صوتية إلى AI', 'Voice requests to AI'), paidOnly], [t('شراء رصيد AI إضافي', 'Extra AI credit packs'), paidOnly], [text.knowledge, pro]]],
+    [t('الانتقال والدعم', 'Moving and support'), [[t('النقل من تطبيق آخر', 'Move from another app'), paidOnly], [privateSupport, paidOnly], [featureRequest, pro]]],
   ];
   const paid = plans.filter((plan) => plan.monthly);
   const start = savings(TOOLS.filter(tool => tool.selected).map(({ id, cents }) => [id, cents]), 10, Object.fromEntries(plans.map((plan) => [plan.id, plan.annual])));
@@ -225,7 +225,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
     </header>
     <section class="pr-plans" aria-label="${t('الخطط', 'Plans')}">${plans.map((plan) => { const [intro, list] = includes[plan.id]; return `<article class="pr-plan pr-plan--${plan.id}">
       <img class="pr-plan__art" alt="" width="96" height="76" src="/assets/iso/light/plan_${plan.id}.svg" data-light="/assets/iso/light/plan_${plan.id}.svg" data-dark="/assets/iso/dark/plan_${plan.id}.svg">
-      <header><h2>${L(plan.title)}</h2>${plan.id !== 'free' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}</header>
+      <header><h2 class="pr-name pr-name--${plan.id}">${L(plan.title)}</h2>${plan.id !== 'free' ? '<span class="tile__tag" dir="ltr">AI</span>' : ''}</header>
       <p class="pr-plan__for">${about[plan.id]}</p>
       <div class="pr-plan__cost">${['annual', 'monthly'].map((id) => `<div data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><p><strong>${money(plan[id])}</strong><span>${plan.monthly ? text.perSeat : ''}</span></p><small>${plan.monthly ? (id === 'annual' ? text.annualNote(money(plan.annual * 12)) : text.monthlyNote) : text.freeNote}</small></div>`).join('')}</div>
       ${buy(plan)}
@@ -268,7 +268,7 @@ export function pricingPage(locale, { plans, lifetimePrice, questions, text, tit
 
     ${seam('dots')}
     <section class="pr-table"><table><caption><span>${t('قارن الخطط حسب المقعد.', 'Compare seat-based plans.')}</span></caption>
-      <thead><tr><td></td>${plans.map((plan) => `<th scope="col"><b>${L(plan.title)}</b>${['annual', 'monthly'].map((id) => `<small data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}>${money(plan[id])}${plan.monthly ? ` ${text.perSeat}` : ''}</small>`).join('')}</th>`).join('')}</tr></thead>
+      <thead><tr><td></td>${plans.map((plan) => `<th scope="col"><b class="pr-name pr-name--${plan.id}">${L(plan.title)}</b>${['annual', 'monthly'].map((id) => `<small data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}>${money(plan[id])}${plan.monthly ? ` ${text.perSeat}` : ''}</small>`).join('')}</th>`).join('')}</tr></thead>
       ${table.map(([name, rows]) => `<tbody><tr><th colspan="4" scope="rowgroup">${name}</th></tr>${rows.map(([row, cells]) => `<tr><th scope="row">${row}</th>${cells.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}
     </table></section>
 
