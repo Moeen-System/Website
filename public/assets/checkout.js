@@ -19,9 +19,12 @@ const valid = /^txn_[a-z0-9]{26}$/.test(transactionId) && query.getAll('_ptxn').
 const fromDesktop = query.get('from') === 'desktop';
 const cardUpdate = query.get('purpose') === 'payment_method';
 const creditPack = query.get('purpose') === 'ai_credits';
+// A new Free workspace adds a card here at no charge, then goes back to setup in the App.
+const cardCheck = query.get('purpose') === 'card_check';
 const billing = APP + '/settings/billing';
 const usage = APP + '/settings/usage';
-const back = fromDesktop ? DESKTOP : creditPack ? usage : billing;
+const setup = APP + '/';
+const back = fromDesktop ? DESKTOP : cardCheck ? setup : creditPack ? usage : billing;
 
 const $ = selector => document.querySelector(selector);
 const title = $('[data-title]'), note = $('[data-note]'), status = $('[data-status]'), summary = $('[data-summary]');
@@ -37,10 +40,11 @@ const words = {
 };
 for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(...words[node.dataset.t]);
 if (locale === 'en') for (const link of document.querySelectorAll('.checkout__foot a, [data-home]')) link.href = '/en' + new URL(link.href).pathname;
-document.title = (cardUpdate ? t('تغيير طريقة الدفع', 'Change payment method') : t('الدفع', 'Checkout')) + t(' · دير', ' · Deer');
-title.textContent = cardUpdate ? t('تغيير طريقة الدفع', 'Change payment method') : t('الدفع', 'Checkout');
+const heading = cardCheck ? t('أضف بطاقة للتحقق', 'Add a card to verify') : cardUpdate ? t('تغيير طريقة الدفع', 'Change payment method') : t('الدفع', 'Checkout');
+document.title = heading + t(' · دير', ' · Deer');
+title.textContent = heading;
 backLink.href = back;
-backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : creditPack ? t('عرض استخدام AI', 'View AI usage') : t('العودة إلى الفوترة', 'Back to billing');
+backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : cardCheck ? t('العودة إلى الإعداد', 'Back to setup') : creditPack ? t('عرض استخدام AI', 'View AI usage') : t('العودة إلى الفوترة', 'Back to billing');
 
 const fail = () => {
   status.textContent = t('تعذّر فتح صفحة الدفع. افتح رابط الدفع مجددًا من إعدادات الفوترة في دير.', 'Could not open checkout. Open the payment link again from Billing settings in Deer.');
@@ -57,7 +61,7 @@ const row = (label, value) => {
 };
 
 function showSummary(data) {
-  if (cardUpdate || !data?.totals) return;
+  if (cardUpdate || cardCheck || !data?.totals) return;
   const { totals, currency_code: currency, items = [], recurring_totals: recurring } = data;
   const seats = items.reduce((total, item) => total + item.quantity, 0);
   const cycle = items[0]?.billing_cycle;
@@ -80,24 +84,26 @@ function finish(data) {
   summary.hidden = true;
   backLink.hidden = true;
   status.hidden = true;
-  title.textContent = cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : creditPack ? t('تم الدفع', 'Payment complete') : t('شكرًا لاشتراكك', 'Thank you for subscribing');
-  const destination = fromDesktop ? DESKTOP : creditPack ? usage : cardUpdate ? billing : billing + '?checkout=complete';
+  title.textContent = cardCheck ? t('تحققنا من بطاقتك', 'Your card is verified') : cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : creditPack ? t('تم الدفع', 'Payment complete') : t('شكرًا لاشتراكك', 'Thank you for subscribing');
+  const destination = fromDesktop ? DESKTOP : cardCheck ? setup : creditPack ? usage : cardUpdate ? billing : billing + '?checkout=complete';
   const text = document.createElement('p');
-  text.textContent = cardUpdate
+  text.textContent = cardCheck
+    ? t('تحققنا من بطاقتك ولم نخصم أي مبلغ. أكمل إعداد مساحة العمل.', 'Your card is verified and nothing was charged. Finish setting up your workspace.')
+    : cardUpdate
     ? t('حفظنا بطاقتك الجديدة، وتُستخدم في الدفعات القادمة.', 'Your new card is saved and will be used for future payments.')
     : creditPack ? t('يظهر رصيد AI في مساحة العمل بعد تأكيد الدفعة من Paddle.', 'AI credits appear in your workspace after Paddle confirms the payment.')
     : t('وصلتنا دفعتك. سنرسل الإيصال إلى بريدك، وتُفعَّل الخطة في مساحة العمل خلال لحظات.', 'We received your payment. Your receipt is on its way to your email, and the plan turns on in your workspace in a few moments.');
   const button = document.createElement('a');
   button.className = 'checkout__button';
   button.href = destination;
-  button.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Return to the Deer app') : creditPack ? t('عرض استخدام AI', 'View AI usage') : cardUpdate ? t('العودة إلى الفوترة', 'Back to billing') : t('فتح مساحة العمل', 'Open your workspace');
+  button.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Return to the Deer app') : cardCheck ? t('متابعة الإعداد', 'Continue setup') : creditPack ? t('عرض استخدام AI', 'View AI usage') : cardUpdate ? t('العودة إلى الفوترة', 'Back to billing') : t('فتح مساحة العمل', 'Open your workspace');
   const hint = document.createElement('small');
   hint.textContent = fromDesktop
     ? t('يمكنك إغلاق هذه النافذة بعد العودة إلى التطبيق.', 'You can close this window once you are back in the app.')
     : t('سننقلك إلى دير تلقائيًا بعد لحظات.', 'Taking you back to Deer in a few seconds.');
   done.replaceChildren(text, button, hint);
   done.hidden = false;
-  showSummary(data);
+  if (!cardCheck) showSummary(data);
   // Browsers block a custom scheme without a click, so the desktop return is never automatic.
   if (!fromDesktop) setTimeout(() => location.assign(destination), 8000);
 }
@@ -115,6 +121,10 @@ function loadPaddle() {
 
 async function start() {
   if (!valid) return fail();
+  if (cardCheck) {
+    note.textContent = t('لن نخصم منك أي مبلغ. هذه الخطوة فقط للتأكد من أنك شخص حقيقي.', 'We won’t charge you anything. This just confirms you’re a real person.');
+    note.hidden = false;
+  }
   if (cardUpdate) {
     note.textContent = t('أدخل البطاقة الجديدة. لن نخصم أي مبلغ الآن، وتُستخدم البطاقة في الدفعات القادمة.', 'Enter your new card. Nothing is charged now; future payments use this card.');
     note.hidden = false;
