@@ -128,7 +128,7 @@ export const EN = {
   mega_skills: 'Skills', mega_skills_s: 'Instructions AI reuses', mega_search: 'Search', mega_search_s: 'Find or run anything from anywhere',
   mega_plan: 'AI creates a task', mega_plan_s: 'One request, and a step that carries its mark.',
   badge: 'The beta is open now',
-  h1_a: "A workspace shared by your team and its AI agents.", h1_b: "Tasks, conversations, and files stay together, giving AI context when you delegate work.",
+  h1_a: "Your coding agent and your team, in one workspace.", h1_b: "Connect Claude Code or Codex to your team’s tasks, pull requests and chats.",
   platform_title: "Small details that save time",
   bt_mcp_a: "Connect your AI tools",
   bt_mcp_b: "Connect Claude Code or Codex through MCP. Choose what each can access in Deer.",
@@ -223,10 +223,10 @@ export const EN = {
   legal: '© 2026 Deer', trademarks: 'Product names and logos are trademarks of their owners.', footer_lang: 'العربية',
 };
 export const PAGE_TITLE = {
-  ar: 'دير | إدارة مهام الفريق ومحادثاته بالذكاء الاصطناعي',
-  en: 'Deer | Team chat, tasks and AI in Arabic and English',
+  ar: 'دير | وكيل البرمجة وفريقك في مساحة عمل واحدة',
+  en: 'Deer | Your coding agent and your team in one workspace',
 };
 export const PAGE_DESCRIPTION = {
-  ar: 'اجمع محادثات الفريق ومهامه ومشاريعه ومستنداته في دير بالعربية والإنجليزية. حوّل الرسائل إلى مهام وتابع تنفيذها. ابدأ مجاناً بثلاثة مقاعد.',
-  en: 'Bring team chat, tasks, projects and docs together in Deer. Turn messages into assigned tasks in Arabic or English. Start free with up to three seats.',
+  ar: 'اربط Claude Code أو Codex بمهام فريقك وطلبات الدمج والمحادثات والمستندات في دير، بالعربية والإنجليزية. ابدأ مجانًا بثلاثة مقاعد.',
+  en: 'Connect Claude Code or Codex to your team\'s tasks, pull requests, chat and docs in Deer, in Arabic and English. Start free with up to three seats.',
 };
