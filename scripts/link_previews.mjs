@@ -14,7 +14,7 @@ export const CARD_FOLDER = 'public/og/';
 export const CARD_SIZE = { width: 1200, height: 630 };
 // Include the drawing code in the fingerprint. Copy and captures are tracked per card.
 const template = createHash('sha256');
-for (const source of ['preview_layout.mjs', 'preview_art/inter-latin-wght-normal.woff2', 'docs_icons.svg']) {
+for (const source of ['preview_layout.mjs', 'preview_art/inter-latin-wght-normal.woff2']) {
   template.update(readFileSync(new URL(source, import.meta.url)));
 }
 const designHash = template.digest('hex');
@@ -37,12 +37,12 @@ export function cardKey(path) {
 }
 
 // Registration is also used during a normal site build, without Chrome or local fonts.
-export function previewCard({ path, locale, title, eyebrow, visual }) {
+export function previewCard({ path, locale, title, eyebrow }) {
   const key = cardKey(path);
-  const cover = coverFor({ key, locale, title, eyebrow, visual });
+  const cover = coverFor({ key, locale, title, eyebrow });
   const spec = { key, locale, ...cover };
   const file = key === 'home' ? `og_${locale}.png` : `${key}_${locale}.jpg`;
-  const lockup = `scripts/preview_art/lockup_${locale}_${cover.design === 'architecture' ? 'white' : 'black'}.svg`;
+  const lockup = `scripts/preview_art/lockup_${locale}_white.svg`;
   const digest = createHash('sha256').update(designHash).update(JSON.stringify(spec));
   digest.update(readFileSync(root + lockup));
   if (cover.visual?.type === 'shot') digest.update(readFileSync(root + cover.visual.src));
@@ -53,7 +53,7 @@ export function previewCard({ path, locale, title, eyebrow, visual }) {
   const heading = cover.title.replaceAll('|', ' ');
   const imageAlt = [locale === 'ar' ? 'دير' : 'Deer', cover.label, heading]
     .filter((part, i, all) => part && all.indexOf(part) === i).join(' · ');
-  return { image: ORIGIN + asset.slice('public'.length), imageAlt, ...CARD_SIZE };
+  return { image: ORIGIN + asset.slice('public'.length) + '?v=' + hash, imageAlt, ...CARD_SIZE };
 }
 
 /** Writes the list of cards the build asked for and reports any that need drawing. */
