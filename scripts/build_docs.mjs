@@ -248,7 +248,7 @@ function homePage(sections, symbols, locale) {
   const description = pair(ui.lead.ar, ui.lead.en);
   const title = pair('دليل دير', 'Deer documentation');
   const graph = [organization(CONTACT), website(DOCS_ORIGIN), ...webPage(locale, docsPath('/docs/', 'ar'), { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)]] })];
-  const preview = { eyebrow: [ui.brand[locale], ui.docs[locale]], visual: { type: 'icon', name: 'book' } };
+  const preview = { eyebrow: [ui.brand[locale], ui.docs[locale]] };
   return head({ title, description, path: '/docs/', locale, graph, preview }) + shell(symbols, `
 <div class="shell shell--home">
 ${sidebar(sections, null)}
@@ -328,12 +328,7 @@ function articlePage(page, order, sections, symbols, locale, modified) {
   const graph = [organization(CONTACT), website(DOCS_ORIGIN),
     ...webPage(locale, hostPath, { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], crumbs, mainEntity: '#article' }),
     article(locale, hostPath, { origin: DOCS_ORIGIN, type: 'TechArticle', title: titles[locale], description: description[locale], modified, section: page.section.label[locale] })];
-  // The card shows the page's first screenshot, or its icon when it has none.
-  const shot = page.rendered[locale].shots[0];
-  const preview = {
-    title: titles[locale], eyebrow: [ui.brand[locale], ui.docs[locale], page.section.label[locale]],
-    visual: shot ? { type: 'shot', src: `public/assets/shots2/${shot}_${locale}_light.png` } : { type: 'icon', name: page.icon },
-  };
+  const preview = { title: titles[locale], eyebrow: [ui.brand[locale], ui.docs[locale]] };
   return head({ title, description, path: page.url, locale, graph, markdown: markdownPath(page, locale), preview }) + shell(symbols, `
 <div class="shell">
 ${sidebar(sections, page)}

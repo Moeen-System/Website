@@ -7,7 +7,7 @@ import { comparisonPages } from '../public/assets/comparison_content.js';
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
-import { blogPosts, plannedModules, sitePages } from '../public/assets/site_content.js';
+import { blogPosts, sitePages } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
 import { article, englishChrome, faqPage, iconLinks, noindex, themeColor, organization, seoHead, softwareApplication, webPage, website, ORIGIN } from './seo.mjs';
@@ -43,40 +43,19 @@ function structuredData(page, locale, { contactEmail, version }) {
 }
 
 // ---- Link preview cards ---------------------------------------------------------------
-// Each page's card shows its own screenshot, a block drawn from the page's data, or its icon.
 const cardSections = {
   compare: { ar: 'مقارنة', en: 'Compare' },
   'use-cases': { ar: 'حالات الاستخدام', en: 'Use cases' },
   product: { ar: 'المنتج', en: 'Product' }, ai: { ar: 'الذكاء الاصطناعي', en: 'AI' },
   company: { ar: 'الشركة', en: 'Company' }, blog: { ar: 'المدوّنة', en: 'Blog' },
 };
-const cardIcons = { about: 'bulb', affiliate: 'link', support: 'help', join: 'users', blog: 'edit', changelog: 'history', roadmap: 'milestone', pricing: 'card', status: 'check', privacy: 'lock', terms: 'docs', refund: 'card' };
-const price = cents => `$${Number.isInteger(cents / 100) ? cents / 100 : (cents / 100).toFixed(2)}`;
-
-function cardVisual(page, locale, feed) {
-  const entry = sitePages[page];
-  if (entry.image) return { type: 'shot', src: 'public/' + imagePath(entry.image, locale, 'light') };
-  const ar = locale === 'ar';
-  if (page === 'pricing') return { type: 'blocks', kind: 'plans', items: plans.map(plan => ({
-    title: plan.title[locale],
-    value: price(plan.monthly ?? 0),
-    note: plan.monthly ? (ar ? 'لكل مقعد شهرياً' : 'per seat / month') : (ar ? `حتى ${plan.seats} مقاعد` : `Up to ${plan.seats} seats`),
-  })) };
-  if (page === 'roadmap') return { type: 'blocks', kind: 'upcoming', label: ar ? 'قريباً' : 'Coming soon', items: plannedModules.map(name => ({ title: name[locale] })) };
-  if (page === 'changelog' && feed?.releases?.length) return { type: 'blocks', kind: 'releases', items: feed.releases.slice(0, 3).map(release => ({
-    title: release.version, note: release.changes?.[0]?.title?.[locale] ?? '', value: release.date,
-  })) };
-  return { type: 'icon', name: cardIcons[page] ?? 'docs' };
-}
-
-function cardFor(page, locale, feed) {
+function cardFor(page, locale) {
   const entry = sitePages[page];
   const section = cardSections[entry.path.split('/')[1]];
   return {
     title: entry.title?.[locale] ?? pageTitle(page, locale),
     description: pageDescription(page, locale),
     eyebrow: [copy(locale).brand, ...(section ? [section[locale]] : []), entry.label[locale]],
-    visual: cardVisual(page, locale, feed),
   };
 }
 
@@ -94,7 +73,7 @@ function pageDocument(page, locale, context, symbols, fontScript, seo, rendered)
 <meta charset="utf-8">
 ${fontScript}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-${seoHead({ locale, path, ...meta, preview: cardFor(page, locale, context.feed) })}
+${seoHead({ locale, path, ...meta, preview: cardFor(page, locale) })}
 ${themeColor(dark)}
 ${iconLinks}
 <link rel="preconnect" href="https://fonts.googleapis.com">
