@@ -20,7 +20,11 @@
   --serif: "Newsreader", Georgia, serif; --serif-ar: "Noto Naskh Arabic", "Newsreader", serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1); --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --nav: 60px; --gut: 32px; --pad: 40px; --seam: 16px;
+  /* Keep the controls in the safe area while the page colors reach the display edges. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-row: 60px; --nav: calc(var(--nav-row) + var(--safe-top));
+  --gut: 32px; --pad: 40px; --seam: 16px;
   --content: min(100vw - 2 * var(--gut) - 2 * var(--pad), 1160px);
   --rail: calc((100% - var(--content)) / 2 - var(--pad));
   color-scheme: light;
@@ -36,12 +40,14 @@
   color-scheme: dark;
 }
 @media (max-width: 1023px) { :root { --gut: 16px; --pad: 24px; } }
-@media (max-width: 639px) { :root { --nav: 56px; --gut: 0px; --pad: 16px; } }
+@media (max-width: 639px) { :root { --nav-row: 56px; --gut: 0px; --pad: 16px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; }
+/* Match the footer in the canvas Safari exposes below the page. */
+html, body { margin: 0; background-color: var(--sunken); }
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 16px); }
-body { background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--font); font-feature-settings: 'cv11', 'ss03'; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { color: var(--ink); font: 400 15px/1.6 var(--font); font-feature-settings: 'cv11', 'ss03'; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+:where(.nav + main) { background-color: var(--bg); }
 :lang(ar) body { font-family: var(--font-ar); }
 html.i18n-pending main, html.i18n-pending .nav, html.i18n-pending .footer { visibility: hidden; }
 img { display: block; max-width: 100%; height: auto; }
@@ -183,7 +189,15 @@ h3 { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -0.00
 
 /* ---- Nav and the mega menu ---------------------------------------------------------- */
 
-.nav { position: sticky; z-index: 30; inset-block-start: 0; block-size: var(--nav); background: color-mix(in srgb, var(--bg) 97%, transparent); backdrop-filter: saturate(1.4) blur(14px); border-block-end: 1px solid var(--line); }
+.nav {
+  position: sticky; z-index: 30; inset-block-start: 0; block-size: var(--nav);
+  padding-block-start: var(--safe-top); background: color-mix(in srgb, var(--bg) 97%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px); border-block-end: 1px solid var(--line);
+}
+/* iOS Safari samples the solid header color for the area above the navigation. */
+@supports (-webkit-touch-callout: none) {
+  .nav { background: var(--bg); backdrop-filter: none; }
+}
 .nav__bar { display: flex; align-items: center; gap: 18px; block-size: 100%; }
 .nav__logo { display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; text-decoration: none; }
 .nav__logo img { block-size: 19px; inline-size: auto; }
@@ -312,7 +326,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .sheet { transition: opacity .18s var(--ease), translate .18s var(--ease), display .18s allow-discrete; }
 .sheet[hidden] { opacity: 0; translate: 0 -8px; }
 @starting-style { .sheet:not([hidden]) { opacity: 0; translate: 0 -8px; } }
-.sheet { position: absolute; inset-inline: 0; inset-block-start: 100%; max-block-size: calc(100dvh - var(--nav)); overflow: auto; overscroll-behavior: contain; background: var(--bg); border-block-end: 1px solid var(--line); }
+.sheet { position: absolute; inset-inline: 0; inset-block-start: 100%; max-block-size: calc(100dvh - var(--nav) - var(--safe-bottom)); overflow: auto; overscroll-behavior: contain; background: var(--bg); border-block-end: 1px solid var(--line); }
 .sheet__list { display: grid; padding-block: 8px 20px; }
 .sheet__list a:not(.btn), .sheet__group summary { display: flex; align-items: center; min-block-size: 48px; border-block-end: 1px solid var(--line); color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; }
 .sheet__group summary { justify-content: space-between; cursor: pointer; list-style: none; }
@@ -922,7 +936,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 }
 
 /* Compact type and spacing for the landing page. */
-[data-density="compact"] { --nav: 52px; --pad: 32px; --content: min(100vw - 2 * var(--gut) - 2 * var(--pad), 1040px); }
+[data-density="compact"] { --nav-row: 52px; --pad: 32px; --content: min(100vw - 2 * var(--gut) - 2 * var(--pad), 1040px); }
 [data-density="compact"] body { font-size: 14px; }
 [data-density="compact"] h1 { font-size: 42px; } [data-density="compact"] :lang(ar) h1, [data-density="compact"]:lang(ar) h1 { font-size: 38px; }
 [data-density="compact"] h2 { font-size: 26px; }
@@ -1375,7 +1389,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
   .nav__bar { gap: 10px; }
   .nav__item { padding-inline: 7px; }
 }
-.site-footer { padding-block: clamp(36px, 5vw, 68px) 0; background: var(--sunken); }
+.site-footer { padding-block: clamp(36px, 5vw, 68px) var(--safe-bottom); background: var(--sunken); }
 .site-footer__top, .site-footer__base { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .site-footer__top { padding-block-end: 28px; border-block-end: 1px solid var(--line); }
 .site-footer__brand { display: inline-flex; gap: 10px; align-items: center; font-size: 20px; font-weight: 600; text-decoration: none; }
