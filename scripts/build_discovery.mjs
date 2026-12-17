@@ -2,8 +2,8 @@
 // sitemap.xml, robots.txt, llms.txt and llms-full.txt. See docs/search_and_ai_discovery.md.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { comparisonPages } from '../public/assets/comparison_content.js';
-import { blogPosts, navigation, sitePages, upcomingModules } from '../public/assets/site_content.js';
-import { copy, lifetimePrice, pageDescription, plans } from '../public/assets/product_content.js';
+import { blogPosts, customOfferTitle, navigation, sitePages, upcomingModules } from '../public/assets/site_content.js';
+import { copy, pageDescription, plans } from '../public/assets/product_content.js';
 import { DOCS_ORIGIN, LOCALES, docsUrl, localeUrl, ORIGIN } from '../public/assets/locale_paths.js';
 
 const SIGNUP = 'https://app.deerapp.co/signup';
@@ -103,7 +103,7 @@ function facts(locale, { email, version }) {
     version ? `Current release: ${version}, a public cloud beta` : `Public cloud beta. Release history at ${localeUrl('/changelog/', 'en')}`,
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
     'Languages: Arabic (full right-to-left interface) and English',
-    `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} per seat per month with annual billing`).join('; ')}; a one-time Lifetime offer of $${dollars(lifetimePrice)}. Prices are in USD before tax (${localeUrl('/pricing/', 'en')})`,
+    `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} per seat per month with annual billing`).join('; ')}. Prices are in USD before tax. Request a quote for the one-time "${customOfferTitle.en}" offer (${localeUrl('/pricing/', 'en')})`,
     'Plan limits: AI is included in Plus with 50 AI credits per seat each month and in Pro with 200, shared by the workspace, and Pro adds the company knowledge base; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro',
     'Data: the beta is hosted in Frankfurt; a choice of storage region is planned',
     `Contact: ${email}`,
@@ -114,7 +114,7 @@ function facts(locale, { email, version }) {
     version ? `الإصدار الحالي: ${version}، نسخة تجريبية سحابية متاحة للجميع` : `نسخة تجريبية سحابية متاحة للجميع. سجل الإصدارات على ${localeUrl('/changelog/', 'ar')}`,
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
-    `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} لكل مقعد شهرياً عند الدفع السنوي`).join('؛ ')}؛ وعرض مدى الحياة بدفعة واحدة قدرها ${dollarsAr(lifetimePrice)}. الأسعار بالدولار الأمريكي قبل الضريبة (${localeUrl('/pricing/', 'ar')})`,
+    `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} لكل مقعد شهرياً عند الدفع السنوي`).join('؛ ')}. الأسعار بالدولار الأمريكي قبل الضريبة. لشراء نسخة مخصّصة من دير بدفعة واحدة، اطلب عرض سعر من صفحة الأسعار (${localeUrl('/pricing/', 'ar')})`,
     'حدود الخطط: يأتي AI مع بلس بـ50 رصيدًا لكل مقعد شهرياً ومع برو بـ200، تتشاركها مساحة العمل، وتضيف برو قاعدة معرفة الشركة؛ والتخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو',
     'البيانات: تُستضاف النسخة التجريبية في فرانكفورت، واختيار منطقة التخزين مخطّط له',
     `التواصل: ${email}`,
