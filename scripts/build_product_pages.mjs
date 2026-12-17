@@ -6,7 +6,7 @@ import { teamWorkflows } from './team_workflows.mjs';
 import { comparisonPages } from '../public/assets/comparison_content.js';
 import { buildFooter } from './build_footer.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { copy, documentTitle, escape, hasStory, lifetimePrice, pageDescription, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
+import { copy, documentTitle, escape, hasStory, pageDescription, pages, pageTitle, plans, pricingQuestions, renderContent, validFeed } from '../public/assets/product_content.js';
 import { blogPosts, sitePages } from '../public/assets/site_content.js';
 import { LOCALES, localePath, localizeLinks } from '../public/assets/locale_paths.js';
 import { buildNavigation } from './build_navigation.mjs';
@@ -36,7 +36,7 @@ function structuredData(page, locale, { contactEmail, version }) {
   // Module pages carry their own questions (site_content.js), shown on the page and marked up here.
   if (entry.faq) graph.push(faqPage(locale, path, entry.faq.map(([question, answer]) => ({ question: question[locale], answer: answer[locale] }))));
   if (page === 'pricing') {
-    graph.push(softwareApplication(locale, { plans, lifetimePrice, features: productFeatures(locale), version }));
+    graph.push(softwareApplication(locale, { plans, features: productFeatures(locale), version }));
     graph.push(faqPage(locale, path, pricingQuestions.items.map(item => ({ question: item.title[locale], answer: item.body[locale] }))));
   }
   return { title, description, image, imageAlt: entry.image?.alt[locale], graph, type: post ? 'article' : 'website' };

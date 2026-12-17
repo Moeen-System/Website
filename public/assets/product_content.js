@@ -96,8 +96,6 @@ export function validFeed(page, data) {
 }
 
 // Mirrors WORKSPACE_PLANS in App packages/core/src/billing.ts, in USD cents.
-// The one-time Lifetime offer, in USD cents.
-export const lifetimePrice = 500_000;
 export const plans = [
   { id: 'free', title: { ar: 'مجانية', en: 'Free' }, monthly: 0, annual: 0, seats: 3 },
   { id: 'plus', title: { ar: 'بلس', en: 'Plus' }, monthly: 750, annual: 600 },
@@ -125,7 +123,7 @@ export const pricingQuestions = {
 
 function pricing(locale, contactEmail) {
   const text = copy(locale);
-  return pricingPage(locale, { plans, lifetimePrice, questions: pricingQuestions, text, title: pageTitle('pricing', locale), lead: text.pricingLead, label: text.pricing, contactEmail });
+  return pricingPage(locale, { plans, questions: pricingQuestions, text, title: pageTitle('pricing', locale), lead: text.pricingLead, label: text.pricing, contactEmail });
 }
 
 // Changelog and roadmap open with the home page's two-tone headline.
