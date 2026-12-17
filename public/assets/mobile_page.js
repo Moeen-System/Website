@@ -70,6 +70,7 @@ export function mobilePage(locale) {
           <div class="mob-label">${t('تطبيق دير للجوال', 'Deer mobile app')}</div>
           <h1>${t('مساحة عملك', 'Your workspace,')} <span class="dim">${t('في جيبك.', 'in your pocket.')}</span></h1>
           <p>${sitePages.mobile.lead[locale]}</p>
+          <p class="mob-soon">${t('تطبيقا iPhone وAndroid قادمان إلى المتاجر قريبًا. حتى ذلك الحين، افتح دير في متصفّح جوّالك.', 'iPhone and Android apps are coming to the stores soon. Until then, open Deer in your phone’s browser.')}</p>
         </div>
         <div class="mob-actions">
           ${web}
