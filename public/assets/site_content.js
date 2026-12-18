@@ -298,6 +298,7 @@ const primaryPages = {
     seo: { title: pair('خريطة طريق دير: ما نبنيه الآن وما سيأتي', 'Deer roadmap: what we are building and what comes next'), description: pair('تابع ما نعمل عليه في دير: الميزات قيد التطوير، وما خططنا له، وما سيأتي لاحقاً، وما أطلقناه.', 'Follow what we are building in Deer: features in progress, what is planned next, what comes later and what has shipped.') },
   },
   pricing: {
+    contentUpdated: '2026-12-18',
     path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing'),
     seo: { title: pair('أسعار دير: الخطة المجانية وبلس وبرو', 'Deer pricing: Free, Plus and Pro plans'), description: pair('قارن أسعار خطط دير المجانية وبلس وبرو وما تشمله كل خطة. ويمكنك طلب عرض سعر لنسخة مخصّصة تحمل هوية شركتك.', 'Compare Deer’s Free, Plus and Pro plans, or request a quote for your own branded version of Deer.') },
   },

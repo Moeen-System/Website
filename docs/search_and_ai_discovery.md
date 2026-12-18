@@ -47,13 +47,13 @@ Every page carries a schema.org graph with the Deer `Organization` (Arabic and E
 | Docs pages | `TechArticle` with a language-specific change date when available |
 | All pages | `WebPage` (or `AboutPage`, `ContactPage`, `CollectionPage`) and a `BreadcrumbList` where applicable |
 
-Prices come from `plans` and `lifetimePrice` in `product_content.js`, the same source as the pricing page, so they cannot drift apart. Do not add ratings, reviews or customer counts unless they are real and published.
+Prices and included AI credits come from `plans` in `product_content.js`, the same source as the pricing page and its team-price answers. The software schema publishes each paid plan’s monthly seat price and actual yearly seat charge as separate offers. The quote-based custom offer has no fixed price to publish. Include a company legal name, ratings, reviews or customer counts only when verified and appropriate to publish.
 
 ## Files for crawlers and AI assistants
 
 | File | What it holds |
 | --- | --- |
-| `/sitemap.xml` | Every page in both languages, with `hreflang` alternates and a `lastmod` only where there is a reliable source. The build uses published policy and release dates, or complete Git history for clean source files. Shared bundles and shallow clones supply no Git dates. |
+| `/sitemap.xml` | Every page in both languages, with `hreflang` alternates and a `lastmod` only where there is a reliable source. The build uses published policy and release dates, or complete Git history for clean source files. Shared bundles and shallow clones supply no Git dates. A page with a deliberate content change can set `contentUpdated` in its own entry; advance it only when its visible content or facts change. Comparison `reviewed` dates record the separate source check. |
 | `/robots.txt` | Allows every crawler, names the main AI search, answer and training crawlers explicitly, and points to the sitemap and `llms.txt`. |
 | `/llms.txt` | A summary of Deer in English and Arabic following [llmstxt.org](https://llmstxt.org/): key facts, pricing, how AI works in Deer, coming soon, and links to every page and docs Markdown copy. |
 | `/llms-full.txt` | Homepage answers, product pages, changelog, roadmap and documentation in English, with canonical source links. The export omits sample data from interactive demos and the pricing calculator. |

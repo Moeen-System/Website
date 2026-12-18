@@ -208,7 +208,7 @@ export const EN = {
   dl_mac: "macOS for Apple silicon", dl_mac_cta: "Download for macOS", dl_win: "Windows, 64-bit", dl_win_cta: "Download for Windows",
   dl_web_cta: "Open Deer in your browser",
   faq_a: 'Common questions', faq_b: 'about using Deer at work',
-  fq0: 'What is Deer?', fa0: 'Deer is a workspace for companies that use Arabic, English, or both. It brings team conversations and projects together with CRM, HR, and engineering. Plus and Pro include AI.',
+  fq0: 'What is Deer?', fa0: 'Deer (دير) at deerapp.co is an Arabic-first workspace for teams. It brings chats, tasks, projects, shared documents, meetings, connected Gmail and Outlook, CRM, HR and engineering into one workspace. Each teammate can choose an Arabic or English interface. Plus and Pro include AI.',
   fq8: 'Can we try Deer for free?', fa8: 'Yes. Free includes three seats per workspace. That covers you as the owner and two teammates. A pending invitation counts toward the limit.',
   fq9: 'Who can see my email?', fa9: 'Your connected mailbox is private. You can share individual messages on a customer record. AI can search your mail only in your private AI chat, and sending requires your approval.',
   fq1: 'Can teammates use different languages?', fa1: 'Yes. Each person chooses Arabic or English. The layout follows that choice, while messages and documents stay in the language you wrote them in.',
@@ -216,17 +216,18 @@ export const EN = {
   fq6: "Do we have to adopt every module at once?", fa6: "The workspace owner chooses which modules to enable. You can start with Chat and Tasks and add Mail, CRM, or People when you need them.",
   fq7: "Does Deer work with Claude Code and Codex?", fa7: "Yes. Connect either tool through MCP to work on Deer tasks and docs. On Mac, a locally installed agent can also reply in your private AI chat without using Deer AI credits.",
   fq3: "What can AI do on my behalf?", fa3: "AI can summarize a conversation or update a deal within your permissions and workspace rules. It needs your approval to delete a file, send an email, or change access.",
-  fq4: "Where is our company data stored?", fa4: "We host the beta database in Frankfurt, Germany. You can check your workspace’s storage location under General in Settings. More regions are planned.",
+  fq4: "Where is our company data stored?", fa4: "We host the beta database in Frankfurt, Germany. You can check your workspace’s storage location under General in Settings. Storage in Saudi Arabia and the UAE is planned.",
+  fq10: 'Can Deer replace Slack or WhatsApp groups at work?', fa10: 'For internal team work, Deer brings chat, projects and assigned tasks together in Arabic and English. You can turn a Deer message into a task. If your clients use WhatsApp, keep communicating there and record their requests in Deer manually.', compare_slack: 'Compare Deer and Slack', compare_whatsapp: 'Compare Deer and WhatsApp',
   fq5: "Can we bring our existing data into Deer?", fa5: "You can import customer records from Excel and CSV files. On Plus and Pro, owners and admins can also move selected public channels from Pumble.",
   cta_a: 'Create your company workspace.', cta_b: 'Start free with two teammates.',
   footer_line: "An Arabic-first workspace for your team and its AI agents.", footer_releases: 'Releases on GitHub', footer_start: 'Get started',
   legal: '© 2026 Deer', trademarks: 'Product names and logos are trademarks of their owners.', footer_lang: 'العربية',
 };
 export const PAGE_TITLE = {
-  ar: 'دير | مساحة عمل لشركتك مدعومة بالذكاء الاصطناعي',
-  en: 'Deer | The AI workspace for your business',
+  ar: 'دير (Deer) | مساحة عمل عربية للفرق بالذكاء الاصطناعي',
+  en: 'Deer (دير) | Arabic-first AI workspace for teams',
 };
 export const PAGE_DESCRIPTION = {
-  ar: 'اجمع مشاريع شركتك ومحادثاتها ومستنداتها وسجلات عملائها في دير، بالعربية والإنجليزية. ابدأ مجانًا بثلاثة مقاعد.',
-  en: 'Bring projects, chat, documents, and customer records together in Deer, in Arabic and English. Start free with up to three seats.',
+  ar: 'دير مساحة عمل للفرق تجمع المحادثات والمهام والمشاريع والبريد والمستندات وسجلات العملاء، بواجهتين عربية وإنجليزية. ابدأ مجانًا بثلاثة مقاعد.',
+  en: 'Deer combines team chat, tasks, projects, connected email, documents and CRM in Arabic and English. Start free with up to three seats.',
 };

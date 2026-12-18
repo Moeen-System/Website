@@ -75,7 +75,7 @@ const faq = locale => Array.from(publishable.matchAll(/data-i18n="fq(\d+)"/g), (
 
 function homeHead(locale) {
   const graph = [
-    organization(email), website(),
+    organization(email, locale), website(),
     softwareApplication(locale, { plans, features: productFeatures(locale), version }),
     ...webPage(locale, '/', { mainEntity: '/#software', title: PAGE_TITLE[locale], description: PAGE_DESCRIPTION[locale] }),
     faqPage(locale, '/', faq(locale)),

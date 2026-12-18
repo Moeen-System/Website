@@ -31,7 +31,7 @@ function structuredData(page, locale, { contactEmail, version }) {
   const image = entry.image && `${ORIGIN}/${imagePath(entry.image, locale, 'light')}`;
   const home = [copy(locale).brand, '/'];
   const crumbs = post ? [home, [pageTitle('blog', locale), sitePages.blog.path], [pageTitle(page, locale), path]] : [home, [pageTitle(page, locale), path]];
-  const graph = [organization(contactEmail), website(), ...webPage(locale, path, { title, description, type: pageTypes[page] ?? 'WebPage', crumbs, image })];
+  const graph = [organization(contactEmail, locale), website(), ...webPage(locale, path, { title, description, type: pageTypes[page] ?? 'WebPage', crumbs, image })];
   if (post) graph.push(article(locale, path, { type: 'BlogPosting', title: entry.label[locale], description, image, section: entry.topic?.[locale] }));
   // Module pages carry their own questions (site_content.js), shown on the page and marked up here.
   if (entry.faq) graph.push(faqPage(locale, path, entry.faq.map(([question, answer]) => ({ question: question[locale], answer: answer[locale] }))));
@@ -39,7 +39,7 @@ function structuredData(page, locale, { contactEmail, version }) {
     graph.push(softwareApplication(locale, { plans, features: productFeatures(locale), version }));
     graph.push(faqPage(locale, path, pricingQuestions.items.map(item => ({ question: item.title[locale], answer: item.body[locale] }))));
   }
-  return { title, description, image, imageAlt: entry.image?.alt[locale], graph, type: post ? 'article' : 'website' };
+  return { title, description, image, imageAlt: entry.visualAlt?.[locale] ?? entry.image?.alt[locale], graph, type: post ? 'article' : 'website' };
 }
 
 // ---- Link preview cards ---------------------------------------------------------------
@@ -180,12 +180,12 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     await writeFile(root + 'dist' + prefix + '/' + from + '/index.html', `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${name} · Deer</title>${noindex}${iconLinks}<link rel="canonical" href="https://deerapp.co${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${name}</a></body></html>`);
   })));
   console.log(`Built ${productPages.length} product, company, comparison and resource pages in Arabic and English.`);
-  // Shared copy bundles cannot reliably date individual routes. Use explicit release and policy dates.
+  // Shared copy bundles cannot reliably date individual routes. Use explicit release, policy and content dates.
   const released = changelog?.releases[0]?.date;
   const legal = { privacy: PRIVACY.updated, terms: LEGAL_UPDATED, refund: LEGAL_UPDATED };
   const routes = productPages.map(page => ({
     path: sitePages[page].path,
-    lastmod: page === 'changelog' ? released : legal[page] ? new Date(legal[page].en + ' UTC').toISOString().slice(0, 10) : null,
+    lastmod: page === 'changelog' ? released : legal[page] ? new Date(legal[page].en + ' UTC').toISOString().slice(0, 10) : sitePages[page].contentUpdated ?? null,
   }));
   const pagesText = productPages.map(page => ({ id: page, path: sitePages[page].path, content: content[page] }));
   return { routes, pages: pagesText, feeds: { changelog, roadmap } };
