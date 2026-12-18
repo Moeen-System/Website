@@ -25,6 +25,29 @@ let range = [rangeParameter, savedRange()].find(id => ranges.has(id)) ?? STATUS_
 const histories = new Map();
 let latest, pending, failed = false;
 const componentsOf = data => new Map((data?.groups ?? []).flatMap(group => group.components).map(item => [item.id, item]));
+const BAR_ORDER = ['outage', 'degraded', 'operational', 'none'];
+
+// A row with a direct check reads its own result. A row that relies on shared checks gets its state,
+// bars and uptime from those checks: each bar takes the worst result among them, and uptime is the lowest.
+// A check the feed doesn't report, or that this deployment hasn't set up, is left out.
+function rowData(id, components) {
+  const own = components.get(id);
+  const { checks } = STATUS_COMPONENTS[id];
+  if (!checks) return own ?? (components.size ? { id, state: 'not_configured', uptime: null, buckets: [] } : undefined);
+  const found = checks.map(key => components.get(key)).filter(Boolean);
+  const used = found.filter(item => item.state !== 'not_configured');
+  if (!found.length) return undefined;
+  if (!used.length) return { id, state: 'not_configured', uptime: null, buckets: [] };
+  const uptimes = used.map(item => item.uptime).filter(value => value != null);
+  const size = Math.max(...used.map(item => item.buckets?.length ?? 0));
+  const buckets = Array.from({ length: size }, (_, index) => {
+    const parts = used.map(item => item.buckets?.[index]).filter(Boolean);
+    const sum = key => parts.reduce((total, part) => total + (part[key] ?? 0), 0);
+    const state = BAR_ORDER.find(candidate => parts.some(part => part.state === candidate)) ?? 'none';
+    return { state, checks: sum('checks'), outage: sum('outage'), degraded: sum('degraded') };
+  });
+  return { id, state: worstOf(used.map(item => item.state)), uptime: uptimes.length ? Math.min(...uptimes) : null, buckets };
+}
 
 function worstOf(states) {
   if (states.includes('outage')) return 'outage';
@@ -74,9 +97,7 @@ function draw() {
     for (const row of section.querySelectorAll('[data-component]')) {
       const id = row.dataset.component;
       const { checks } = STATUS_COMPONENTS[id];
-      const state = checks
-        ? checks.length ? worstOf(checks.map(key => current.get(key)?.state ?? 'unknown')) : 'unmonitored'
-        : current.get(id)?.state ?? 'unknown';
+      const state = checks && !checks.length ? 'unmonitored' : rowData(id, current)?.state ?? 'unknown';
       const label = !latest && pending && state !== 'unmonitored'
         ? t('يجري التحقق…', 'Checking…') : word(STATUS_STATES[state]);
       row.dataset.state = state;
@@ -87,16 +108,18 @@ function draw() {
 
       const bars = row.querySelector('[data-bars]');
       if (!bars) continue;
-      const item = previous.get(id);
+      const item = rowData(id, previous);
       const uptime = row.querySelector('[data-uptime]');
       uptime.hidden = !selected;
       uptime.textContent = item?.uptime == null ? word(STATUS_STATES.none) : percent(item.uptime);
-      bars.hidden = !item;
-      if (!item) {
+      bars.hidden = !item?.buckets.length;
+      if (bars.hidden) {
         bars.replaceChildren();
         continue;
       }
-      const description = t(`نسبة التشغيل: ${uptime.textContent}`, `Uptime: ${uptime.textContent}`);
+      const description = checks
+        ? t(`أدنى نسبة تشغيل بين الفحوص المشتركة: ${uptime.textContent}`, `Lowest uptime among shared checks: ${uptime.textContent}`)
+        : t(`نسبة التشغيل: ${uptime.textContent}`, `Uptime: ${uptime.textContent}`);
       bars.setAttribute('aria-label', `${description} · ${historyWindow}`);
       bars.replaceChildren(...item.buckets.map((bucket, index) => {
         const bar = document.createElement('i');
@@ -171,7 +194,7 @@ function showTip(bar) {
   const feed = histories.get(range), box = tip(), row = bar.closest('[data-component]');
   if (!box || !feed || !row) return;
   const index = Number(bar.dataset.index);
-  const bucket = componentsOf(feed).get(row.dataset.component)?.buckets[index];
+  const bucket = rowData(row.dataset.component, componentsOf(feed))?.buckets[index];
   if (!bucket) return;
 
   const step = feed.bucketSeconds * 1000;

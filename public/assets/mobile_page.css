@@ -62,7 +62,6 @@ html[data-theme-lock="dark"] { --brand: #fafafa; --brand-soft: #191919; --line: 
 }
 .mob-intro { margin-block: -24px calc(var(--space) * .6); padding-block-end: calc(var(--space) * .6); }
 .mob-label { font-size: 14px; margin-block-end: 16px; }
-.mob-soon { margin-block-start: 12px; font-size: 13px; color: var(--muted); }
 .mob-actions { display: grid; gap: 22px; }
 .mob-web {
   display: grid; grid-template-columns: 1fr 130px; align-items: center; column-gap: 22px;
