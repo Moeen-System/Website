@@ -4,6 +4,7 @@ import { contributionCalendar } from './contribution_calendar.js';
 import { ic, kit } from './feature_pages.js';
 import { customOfferTitle, infoPages, sitePages, upcomingModules } from './site_content.js';
 import { comparisonPages } from './comparison_content.js';
+import { docsUrl } from './locale_paths.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, formatPrice, formatUsdPrice, wholePrice } from './pricing_currency.js';
 
 export const companyPageIds = ['join', 'about'];
@@ -165,6 +166,8 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
     pro: t('لفريق يفوّض عملاً أكثر إلى AI.', 'For a team that delegates more work to AI.'),
   };
   const base = [t('المشاريع والمهام', 'Projects and tasks'), t('المحادثات والمكالمات والاجتماعات', 'Chat, calls and meetings'), t('المستندات والملفات والبريد والتقويم', 'Docs, files, mail and calendar'), t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), t('التكاملات وMCP ووكلاء البرمجة', 'Integrations, MCP and coding agents'), t('تطبيق الويب وسطح المكتب والهاتف', 'Web, desktop and phone apps'), t('100 م.ب تخزين، والملف حتى 10 م.ب', '100 MB storage, files up to 10 MB')];
+  const plusCredits = plans.find(plan => plan.id === 'plus').aiCredits;
+  const proCredits = plans.find(plan => plan.id === 'pro').aiCredits;
   const privateSupport = t('دعم في مجموعة خاصة 7 أيام في الأسبوع', 'Private group support 7 days a week');
   const featureRequest = t('اطلب أي ميزة تحتاجها', 'Request any feature you’d like');
   const featureRequestLink = `<a href="mailto:${contactEmail}?subject=${encodeURIComponent(t('اقتراح ميزة لدير', 'Deer feature request'))}">${featureRequest}</a>`;
@@ -177,8 +180,8 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
     <ul class="upcoming-list">${upcomingModules.map(name => `<li><span>${L(name)}</span><small>${t('قريبًا', 'Soon')}</small></li>`).join('')}</ul></div>`;
   const includes = {
     free: [null, [text.freeSeats(3), ...base]],
-    plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t('AI مع 50 رصيدًا لكل مقعد شهريًا', 'AI with 50 credits per seat/month'), t('مساعد AI والكتابة مع AI والملخص اليومي', 'AI assistant, Write with AI and the Daily Brief'), t('5 غ.ب تخزين لكل مقعد، والملف حتى 25 م.ب', '5 GB storage per seat, files up to 25 MB'), t('النقل من تطبيق آخر', 'Move from another app'), `${privateSupport}${supportChannels}`]],
-    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t('200 رصيد AI لكل مقعد شهريًا', '200 AI credits per seat/month'), text.knowledge, t('10 غ.ب تخزين لكل مقعد، والملف حتى 50 م.ب', '10 GB storage per seat, files up to 50 MB'), featureRequestLink]],
+    plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t(`AI مع ${plusCredits} رصيدًا لكل مقعد شهريًا`, `AI with ${plusCredits} credits per seat/month`), t('مساعد AI والكتابة مع AI والملخص اليومي', 'AI assistant, Write with AI and the Daily Brief'), t('5 غ.ب تخزين لكل مقعد، والملف حتى 25 م.ب', '5 GB storage per seat, files up to 25 MB'), t('النقل من تطبيق آخر', 'Move from another app'), `${privateSupport}${supportChannels}`]],
+    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t(`${proCredits} رصيد AI لكل مقعد شهريًا`, `${proCredits} AI credits per seat/month`), text.knowledge, t('10 غ.ب تخزين لكل مقعد، والملف حتى 50 م.ب', '10 GB storage per seat, files up to 50 MB'), featureRequestLink]],
   };
   const customFeatures = [
     ['spark', t('شعارك وهويتك البصرية', 'Your logo and branding')],
@@ -213,7 +216,7 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
     [t('الفريق', 'Team'), [[t('المقاعد', 'Seats'), plans.map((plan) => (plan.seats ? text.freeSeats(plan.seats) : text.paidSeats))], [t('الأدوار والصلاحيات وقواعد المالك', 'Roles, permissions and owner rules'), every], [t('سجل التدقيق وتصدير مساحة العمل', 'Audit log and workspace export'), every]]],
     [t('العمل', 'Work'), [[t('المشاريع', 'Projects'), every], [t('المهام', 'Tasks'), every], [t('المحادثات والمكالمات', 'Chat and calls'), every], [t('الاجتماعات', 'Meetings'), every], [t('المستندات والملفات', 'Docs and files'), every], [t('البريد والتقويم', 'Mail and calendar'), every], [t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), every], [t('التكاملات وMCP ووكلاء البرمجة', 'Integrations, MCP and coding agents'), every], [t('تطبيق الويب وسطح المكتب والهاتف', 'Web, desktop and phone apps'), every]]],
     [t('التخزين', 'Storage'), [[t('تخزين مساحة العمل', 'Workspace storage'), plans.map(plan => ({ free: t('100 م.ب', '100 MB'), plus: t('5 غ.ب لكل مقعد', '5 GB per seat'), pro: t('10 غ.ب لكل مقعد', '10 GB per seat') })[plan.id])], [t('حجم الملف', 'File size'), plans.map(plan => ({ free: t('حتى 10 م.ب', 'Up to 10 MB'), plus: t('حتى 25 م.ب', 'Up to 25 MB'), pro: t('حتى 50 م.ب', 'Up to 50 MB') })[plan.id])]]],
-    [t('الذكاء الاصطناعي', 'AI'), [[t('رصيد AI الشهري', 'Monthly AI credits'), plans.map(plan => ({ plus: t('50 لكل مقعد', '50 per seat'), pro: t('200 لكل مقعد', '200 per seat') })[plan.id] ?? no)], [t('مساعد AI ومحادثاته', 'AI assistant and AI chats'), paidOnly], [t('الكتابة مع AI', 'Write with AI'), paidOnly], [t('الملخص اليومي', 'Daily Brief'), paidOnly], [t('طلبات صوتية إلى AI', 'Voice requests to AI'), paidOnly], [t('شراء رصيد AI إضافي', 'Extra AI credit packs'), paidOnly], [text.knowledge, pro]]],
+    [t('الذكاء الاصطناعي', 'AI'), [[t('رصيد AI الشهري', 'Monthly AI credits'), plans.map(plan => plan.aiCredits ? t(`${plan.aiCredits} لكل مقعد، يتشاركها الفريق`, `${plan.aiCredits} per seat, pooled`) : no)], [t('مساعد AI ومحادثاته', 'AI assistant and AI chats'), paidOnly], [t('الكتابة مع AI', 'Write with AI'), paidOnly], [t('الملخص اليومي', 'Daily Brief'), paidOnly], [t('طلبات صوتية إلى AI', 'Voice requests to AI'), paidOnly], [t('شراء رصيد AI إضافي', 'Extra AI credit packs'), paidOnly], [text.knowledge, pro]]],
     [t('الانتقال والدعم', 'Moving and support'), [[t('النقل من تطبيق آخر', 'Move from another app'), paidOnly], [privateSupport, paidOnly], [featureRequest, pro]]],
   ];
   const paid = plans.filter((plan) => plan.monthly);
@@ -283,7 +286,7 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
     </table></section>
 
     ${seam('cross')}
-    <section class="split-faq pr-faq"><h2><span>${L(questions.title)}.</span></h2>${questions.items.map((q) => `<div><h3>${L(q.title)}</h3><p>${L(q.body)}</p></div>`).join('')}</section>
+    <section class="split-faq pr-faq"><h2><span>${L(questions.title)}.</span></h2>${questions.items.map((q) => `<div><h3>${L(q.title)}</h3><p>${L(q.body)}${q.link ? ` <a href="${docsUrl(q.link.path, locale)}">${L(q.link.label)}${arrow}</a>` : ''}</p></div>`).join('')}</section>
   </div>`;
 }
 

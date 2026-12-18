@@ -121,11 +121,15 @@ const areaServed = [
   ...MENA.map(name => ({ '@type': 'Country', name })),
 ];
 
-export function organization(email) {
+export function organization(email, locale) {
   return {
     '@type': 'Organization', '@id': ID.org,
     name: 'Deer', alternateName: ['دير', 'Deer App', 'deerapp.co'],
     url: ORIGIN + '/',
+    description: locale === 'ar'
+      ? 'دير (Deer) على deerapp.co مساحة عمل للفرق تجمع المحادثات والمهام والمشاريع والمستندات والبريد والعملاء، صُمّمت بالعربية من البداية.'
+      : 'Deer (دير) is Arabic-first team collaboration and work management software at deerapp.co, with chat, tasks, projects, documents, connected email and CRM.',
+    mainEntityOfPage: localeUrl('/company/about/', locale),
     logo: { '@type': 'ImageObject', url: ORIGIN + '/apple_touch_icon.png', width: 180, height: 180 },
     email,
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email, availableLanguage: ['ar', 'en'] }],
@@ -147,12 +151,12 @@ export function website(origin = ORIGIN) {
 const APP_COPY = {
   ar: {
     name: 'دير',
-    description: 'مساحة عمل متكاملة تبدأ بالعربية، تجمع المهام والمحادثات والاجتماعات والبريد والملفات، ويعمل فيها AI ووكلاء الذكاء الاصطناعي ضمن صلاحيات الفريق نفسها.',
+    description: 'دير (Deer) على deerapp.co مساحة عمل للفرق تجمع المحادثات والمهام والمشاريع والمستندات والاجتماعات والبريد والعملاء بواجهتين عربية وإنجليزية. يعمل AI ضمن صلاحيات الفريق.',
     category: 'مساحة عمل بالذكاء الاصطناعي',
   },
   en: {
     name: 'Deer',
-    description: 'An Arabic-first, all-in-one AI workspace for tasks, chat, meetings, mail, and files, where AI and AI agents work within the same permissions as the team.',
+    description: 'Deer (دير) at deerapp.co is an Arabic-first team workspace for chat, tasks, projects, documents, meetings, connected email and CRM. AI acts within the team’s permissions.',
     category: 'AI workspace',
   },
 };
@@ -161,14 +165,20 @@ const APP_COPY = {
 export function softwareApplication(locale, { plans, features, version }) {
   const text = APP_COPY[locale];
   const usd = cents => (cents / 100).toFixed(2);
-  const offers = plans.map(plan => ({
-    '@type': 'Offer', name: plan.title[locale], price: usd(plan.monthly), priceCurrency: 'USD',
-    url: localeUrl('/pricing/', locale), availability: 'https://schema.org/InStock',
-    ...(plan.monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: usd(plan.monthly), priceCurrency: 'USD', unitText: locale === 'ar' ? 'لكل مقعد شهرياً' : 'per seat per month', billingDuration: 'P1M' } } : {}),
-  }));
+  const offer = (plan, yearly = false) => {
+    const price = usd(yearly ? plan.annual * 12 : plan.monthly);
+    const cadence = yearly ? (locale === 'ar' ? 'سنوي' : 'yearly') : (locale === 'ar' ? 'شهري' : 'monthly');
+    const unit = yearly ? (locale === 'ar' ? 'لكل مقعد سنويًا' : 'per seat per year') : (locale === 'ar' ? 'لكل مقعد شهريًا' : 'per seat per month');
+    return {
+      '@type': 'Offer', name: plan.monthly ? `${plan.title[locale]} (${cadence})` : plan.title[locale], price, priceCurrency: 'USD',
+      url: localeUrl('/pricing/', locale), availability: 'https://schema.org/InStock',
+      ...(plan.monthly ? { priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitText: unit, billingDuration: yearly ? 'P1Y' : 'P1M' } } : {}),
+    };
+  };
+  const offers = plans.flatMap(plan => plan.monthly ? [offer(plan), offer(plan, true)] : [offer(plan)]);
   return {
     '@type': 'SoftwareApplication', '@id': ID.app,
-    name: 'Deer', alternateName: 'دير',
+    name: 'Deer', alternateName: ['دير', 'Deer App', 'deerapp.co'],
     description: text.description,
     url: localeUrl('/', locale),
     applicationCategory: 'BusinessApplication',
