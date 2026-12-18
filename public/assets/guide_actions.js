@@ -39,7 +39,7 @@ container.addEventListener('input', ({ target }) => {
     const cost = target.closest('[data-cost]');
     cost.querySelector('output').value = target.value;
     const delta = cost.querySelector('[data-delta]');
-    delta.textContent = formatUsdPrice(Number(delta.dataset.delta) * target.valueAsNumber);
+    if (delta) delta.textContent = formatUsdPrice(Number(delta.dataset.delta) * target.valueAsNumber);
     for (const row of cost.querySelectorAll('[data-rate]')) {
       row.querySelector('[data-annual]').textContent = formatUsdPrice(Number(row.dataset.rate) * 12 * target.valueAsNumber);
     }

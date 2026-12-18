@@ -97,26 +97,29 @@ const HYBRID = {
 
 function facts(locale, { email, version }) {
   const [free, ...paid] = plans;
+  const [plus, pro] = paid;
   if (locale === 'en') return [
     `Website: ${localeUrl('/', 'en')} (English) and ${localeUrl('/', 'ar')} (Arabic)`,
+    `About the Deer team and product: ${localeUrl('/company/about/', 'en')}`,
     `Sign up: ${SIGNUP}`,
     version ? `Current release: ${version}, a public cloud beta` : `Public cloud beta. Release history at ${localeUrl('/changelog/', 'en')}`,
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
     'Languages: Arabic (full right-to-left interface) and English',
     `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} per seat per month with annual billing`).join('; ')}. Prices are in USD before tax. Request a quote for the one-time "${customOfferTitle.en}" offer (${localeUrl('/pricing/', 'en')})`,
-    'Plan limits: AI is included in Plus with 50 AI credits per seat each month and in Pro with 200, shared by the workspace, and Pro adds the company knowledge base; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro',
-    'Data: the beta is hosted in Frankfurt; a choice of storage region is planned',
+    `Plan limits: AI is included in Plus with ${plus.aiCredits} AI credits per seat each month and in Pro with ${pro.aiCredits}, shared by the workspace. Credits renew at the start of each calendar month (UTC). Pro adds the company knowledge base; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro. (${docsUrl('/docs/admin/billing/', 'en')})`,
+    'Data: the cloud beta is hosted in Frankfurt, Germany. Storage regions in Saudi Arabia and the UAE are planned',
     `Contact: ${email}`,
   ];
   return [
     `الموقع: ${localeUrl('/', 'ar')} (بالعربية) و${localeUrl('/', 'en')} (بالإنجليزية)`,
+    `عن فريق دير والمنتج: ${localeUrl('/company/about/', 'ar')}`,
     `إنشاء حساب: ${SIGNUP}`,
     version ? `الإصدار الحالي: ${version}، نسخة تجريبية سحابية متاحة للجميع` : `نسخة تجريبية سحابية متاحة للجميع. سجل الإصدارات على ${localeUrl('/changelog/', 'ar')}`,
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
     `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} لكل مقعد شهرياً عند الدفع السنوي`).join('؛ ')}. الأسعار بالدولار الأمريكي قبل الضريبة. لشراء نسخة مخصّصة من دير بدفعة واحدة، اطلب عرض سعر من صفحة الأسعار (${localeUrl('/pricing/', 'ar')})`,
-    'حدود الخطط: يأتي AI مع بلس بـ50 رصيدًا لكل مقعد شهرياً ومع برو بـ200، تتشاركها مساحة العمل، وتضيف برو قاعدة معرفة الشركة؛ والتخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو',
-    'البيانات: تُستضاف النسخة التجريبية في فرانكفورت، واختيار منطقة التخزين مخطّط له',
+    `حدود الخطط: يضيف كل مقعد في بلس ${plus.aiCredits} رصيدًا شهريًا إلى مساحة العمل، وفي برو ${pro.aiCredits} رصيد. تتجدد الأرصدة في بداية كل شهر ميلادي بتوقيت UTC. وتضيف برو قاعدة معرفة الشركة. التخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو. (${docsUrl('/docs/admin/billing/', 'ar')})`,
+    'البيانات: تُستضاف النسخة السحابية التجريبية في فرانكفورت بألمانيا، ونخطط لحفظ البيانات في مناطق إضافية في السعودية والإمارات',
     `التواصل: ${email}`,
   ];
 }
