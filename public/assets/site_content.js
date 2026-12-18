@@ -318,8 +318,8 @@ const primaryPages = {
     seo: { title: pair('سياسة الاسترداد في دير', 'Deer refund policy') },
   },
   status: {
-    path: '/status/', label: pair('حالة النظام', 'System status'), title: pair('حالة أنظمة دير', 'Deer system status'),
-    lead: pair('تابع حالة تطبيقات دير ووحداته وخدماته، وراجع سجل التشغيل للخدمات التي نفحصها.', 'Check Deer’s apps, workspace modules and services, and see the uptime history for monitored services.'),
+    path: '/status/', label: pair('حالة النظام', 'System status'), title: pair('حالة النظام', 'System status'),
+    lead: pair('تابع حالة تطبيقات دير ووحداته وخدماته، وراجع سجل التشغيل لكل منها.', 'Check Deer’s apps, workspace modules and services, and see the uptime history of each.'),
   },
 };
 

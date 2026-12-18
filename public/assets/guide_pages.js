@@ -42,7 +42,7 @@ function support(locale, { contactEmail = 'team@deerapp.co', questions }) {
     <header class="g-band support-top">${art()}
       <h1>${L(infoPages.support.title)}</h1>
       <label>${ic('search')}<input type="search" data-find-help aria-label="${t('بحث في الدعم', 'Search support')}" placeholder="${t('ابحث عن دعوة أو فاتورة أو كلمة مرور…', 'Search invitation, billing, password…')}"></label>
-      <nav><a href="${docsUrl('/docs/', locale)}">${t('دليل الاستخدام','Documentation')}${arrow}</a><a href="/status/">${t('حالة الخدمات', 'Service status')}${arrow}</a><a href="#contact">${t('راسلنا','Contact us')}${arrow}</a></nav>
+      <nav><a href="${docsUrl('/docs/', locale)}">${t('دليل الاستخدام','Documentation')}${arrow}</a><a href="/status/">${t('حالة النظام', 'System status')}${arrow}</a><a href="#contact">${t('راسلنا','Contact us')}${arrow}</a></nav>
     </header>
     <section class="g-band help-answers">
       <div><h2>${t('الأسئلة الشائعة','Common questions')}</h2><p class="g-note" role="status" data-count></p>

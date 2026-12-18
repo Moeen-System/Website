@@ -40,7 +40,7 @@
 .status-group h2 { margin: 0; font-size: 16px; font-weight: 500; }
 .status-group__state { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; color: var(--muted); font-size: 13px; }
 .status-group ul { margin: 0; padding: 0; list-style: none; }
-.status-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name result" "bars bars"; align-items: center; gap: 10px 16px; padding: 16px 22px; }
+.status-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name result" "bars bars" "checks checks"; align-items: center; gap: 10px 16px; padding: 16px 22px; }
 .status-row + .status-row { border-block-start: 1px solid var(--line); }
 .status-row__name { grid-area: name; display: grid; gap: 2px; min-inline-size: 0; }
 .status-row__name b { font-size: 14.5px; font-weight: 500; }
@@ -48,8 +48,7 @@
 .status-row__result { grid-area: result; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 18px; }
 .status-row__state { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 .status-row__uptime { color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; text-align: end; }
-.status-row__checks { grid-area: bars; color: var(--muted); font-size: 12px; }
-.status-row--shared { row-gap: 4px; }
+.status-row__checks { grid-area: checks; color: var(--muted); font-size: 12px; }
 .status-bars[hidden], .status-row__uptime[hidden] { display: none; }
 .status-bars { grid-area: bars; display: flex; gap: clamp(1px, .2vw, 2px); block-size: 26px; }
 .status-bars i { flex: 1; min-inline-size: 0; border-radius: 2px; background: var(--line); }
@@ -65,7 +64,7 @@
 @media (max-width: 639px) {
   .status-ranges { inline-size: 100%; }
   .status-ranges button { min-block-size: 42px; padding-inline: 4px; }
-  .status-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "result" "bars"; padding: 14px 16px; }
+  .status-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "result" "bars" "checks"; padding: 14px 16px; }
   .status-row__result { justify-content: space-between; }
   .status-group > summary { padding-inline: 16px; }
   .status-hero__art { display: none; }

@@ -1,5 +1,5 @@
-// The statically rendered list is useful while the live feed loads. Only rows
-// with direct checks have a history chart.
+// The statically rendered list is useful while the live feed loads. Every monitored row has a
+// history chart: rows with a direct check show their own, the others show the shared checks they rely on.
 import { STATUS_COMPONENTS, STATUS_GROUPS, STATUS_OVERALL, STATUS_RANGES, STATUS_STATES, statusFeedUrl } from './status_content.js';
 import { sitePages } from './site_content.js';
 
@@ -13,15 +13,17 @@ export function statusPage(locale, origin) {
     const item = STATUS_COMPONENTS[id];
     const shared = item.checks !== undefined;
     const checks = item.checks?.map(check => L(STATUS_COMPONENTS[check].label));
-    const checkList = checks?.length ? new Intl.ListFormat(locale, { style: 'short', type: 'conjunction' }).format(checks) : '';
+    const checkList = checks?.length ? new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(checks) : '';
     const coverage = shared ? (checkList ? t('يعتمد على فحوص مشتركة', 'Uses shared checks') : L(STATUS_STATES.unmonitored)) : '';
+    const monitored = !shared || Boolean(checkList);
     return `<li class="status-row${shared ? ' status-row--shared' : ''}" data-component="${id}" data-state="${shared && !checkList ? 'unmonitored' : 'loading'}">
       <div class="status-row__name"><b>${L(item.label)}</b><small>${L(item.note)}</small></div>
       <div class="status-row__result">
         <span class="status-row__state"><i class="status-dot" aria-hidden="true"></i><span data-state-label>${coverage}</span></span>
-        ${shared ? '' : '<span class="status-row__uptime" data-uptime hidden></span>'}
+        ${monitored ? '<span class="status-row__uptime" data-uptime hidden></span>' : ''}
       </div>
-      ${shared ? (checkList ? `<small class="status-row__checks">${checkList}</small>` : '') : '<div class="status-bars" data-bars role="img" hidden></div>'}
+      ${monitored ? '<div class="status-bars" data-bars role="img" hidden></div>' : ''}
+      ${checkList ? `<small class="status-row__checks">${t('يعتمد على: ', 'Relies on: ')}${checkList}</small>` : ''}
     </li>`;
   }
 
@@ -29,7 +31,6 @@ export function statusPage(locale, origin) {
     <div class="status-tip" role="tooltip" id="status-tip" hidden></div>
     <header class="status-hero">
       <canvas class="status-hero__art" data-deer-art="tile_wave" data-manual data-transparent aria-hidden="true"></canvas>
-      <span class="eyebrow">${L(entry.label)}</span>
       <h1>${L(entry.title)}</h1>
       <p>${L(entry.lead)}</p>
       <div class="status-banner" data-status-banner data-state="loading" role="status">
@@ -52,7 +53,7 @@ export function statusPage(locale, origin) {
         <p data-history-note role="status">${t('يجري جلب سجل التشغيل…', 'Loading uptime history…')}</p>
         <button type="button" data-status-retry hidden>${t('إعادة المحاولة', 'Retry')}</button>
       </div>
-      <p class="status-coverage">${t('تظهر نسبة التشغيل للخدمات التي نفحصها مباشرةً. وتعرض التطبيقات ووحدات العمل حالة الخدمات المشتركة التي تعتمد عليها، حيث تتوفر نتائجها.', 'Uptime is shown for services we check directly. Apps and modules also show the health of the shared services they rely on where results are available.')}</p>
+      <p class="status-coverage">${t('نفحص الخدمات الأساسية مباشرةً. وتعرض التطبيقات ووحدات العمل سجل الخدمات المشتركة التي تعتمد عليها: يأخذ كل شريط أسوأ نتيجة بينها، وتظهر أدنى نسبة تشغيل.', 'Core services are checked directly. Apps and modules show the record of the shared services they rely on: each bar takes the worst result among them, with the lowest uptime.')}</p>
     </div>
 
     ${STATUS_GROUPS.map(group => `<details class="status-group" data-group="${group.id}"${group.id === 'apps' ? ' open' : ''}>
