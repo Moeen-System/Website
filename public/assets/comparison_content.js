@@ -3,7 +3,8 @@ const pair = (ar, en) => ({ ar, en });
 // Selected paid plans, USD cents per seat per month with annual billing.
 // Each row links to the Deer guide that documents the claimed workflow.
 const strengths = {
-  slack: pair('كل وعد في قناة المبيعات يحتاج إلى مسؤول وموعد وسجلّ صفقة. في دير يستطيع مسؤول الحساب متابعة الثلاثة دون انتظار تحديث من زميله.', 'Your account managers need to trace sales promises from a channel message to an owner, a due date and a deal record.'),
+  slack: pair('إذا كان فريقك يعمل بالعربية ويحتاج إلى متابعة ما اتّفق عليه في المحادثات، فابدأ بمشروع واحد. أسند كل مهمة إلى زميل وحدّد موعدها، واربط المتابعة بسجل العميل عند الحاجة.', 'If your team works in Arabic and needs to follow through on decisions from chat, start with one project. Give each task an owner and deadline, and link follow-ups to customer records when needed.'),
+  whatsapp: pair('إذا كنت تدير عمل فريقك في مجموعات واتساب وتضيع بين الرسائل مهام لها مواعيد ومسؤولون، فدير يجمع المحادثات والمهام والمشاريع في مساحة عمل عربية أو إنجليزية.', 'If deadlines and ownership get lost in WhatsApp groups, Deer brings your internal chat, tasks and projects into one Arabic or English workspace.'),
   pumble: pair('فريقك يقضي وقتًا في نقل القرارات بين المحادثات وأداة المشاريع. جرّب نقل قناة عامة واحدة وتحويل آخر قرار فيها إلى مهمة.', 'Your team copies decisions from chat into a project tool. Try importing one public channel and assigning its most recent decision.'),
   linear: pair('يحتاج الدعم والمطوّرون إلى متابعة البلاغ نفسه. يستطيع الدعم الرجوع إلى المهمة، ويصل المطوّر منها إلى طلب الدمج والفحوص.', 'Support and Engineering need a shared record of the bug. Support can track the task while a developer follows the linked pull request and checks.'),
   notion: pair('تحتاج إلى الرجوع إلى نصّ القرار وتنفيذه. جرّب في برو البحث عن شرط في عرض مورّد ومراجعة المصدر قبل توزيع العمل في القناة.', 'Your team needs to act on the original wording. On Pro, look up a supplier condition, check its citation and assign the work from chat.'),
@@ -14,6 +15,8 @@ const strengths = {
 };
 
 const topics = {
+  language: ['get_started/navigation', pair('لغة الواجهة', 'Interface language'), pair('يختار كل عضو العربية بواجهة كاملة من اليمين إلى اليسار، أو الإنجليزية، مع بقاء العمل مشتركًا بينهما.', 'Each teammate chooses a full right-to-left Arabic interface or English while sharing the same work.')],
+  customer_channel: ['connect/integrations', pair('التواصل مع العملاء', 'Customer messaging'), pair('احتفظ برقم واتساب الذي يعرفه عملاؤك. سجّل طلباتهم يدويًا في دير وتابع تنفيذها؛ لا يستورد دير محادثات واتساب أو يرسل إليها الرسائل مباشرة.', 'Keep the WhatsApp number your customers know. Record their requests manually in Deer and track delivery; Deer does not import WhatsApp chats or send WhatsApp messages directly.')],
   chat: ['workspace/chat', pair('القرار في القناة', 'Channel decisions'), pair('حوّل رسالة إلى مهمة وارجع إلى النقاش الأصلي منها.', 'Turn a message into an assigned task with a link back to the discussion.')],
   storage: ['admin/billing', pair('مساحة الملفات', 'File storage'), pair('تشمل بلس 5 غيغابايت لكل مقعد وبرو 10 غيغابايت، يتشاركها الفريق.', 'Plus pools 5 GB per seat and Pro pools 10 GB per seat across the workspace.')],
   tasks: ['workspace/tasks', pair('تنفيذ العمل', 'Delivery'), pair('وزّع المهام الفرعية على الفريق وتابع الحالة والموعد على اللوحة.', 'Split the work into subtasks, assign owners and track deadlines on a board.')],
@@ -33,21 +36,81 @@ function compare(id, name, plan, cents, source, image, lead, fit, rows, note) {
     path: '/compare/' + id.replaceAll('_', '-') + '/', name, plan, cents, source, lead, fit, note, strength: strengths[id],
     label: pair(`دير مقابل ${name}`, `Deer vs. ${name}`),
     image: { path: 'app_shots/' + image, extension: 'webp', alt: lead },
-    differences: rows.map(([key, ar, en]) => {
+    differences: rows.map(([key, ar, en, source]) => {
       const [guide, topic, deer] = topics[key];
-      return { guide, topic, deer, other: pair(ar, en) };
+      return { guide, topic, deer, other: pair(ar, en), source };
     }),
   };
 }
 
 export const comparisonPages = {
-  slack: compare('slack', 'Slack', 'Pro', 725, 'https://slack.com/pricing', 'blocks/chat_to_task',
-    pair('حوّل ما اتفقتم عليه في القناة إلى مهمة. حين تسأل المبيعات عن موعد التسليم، تجد المتابعة على الصفقة نفسها.', 'Turn a promise in chat into a task. When Sales asks about delivery, they can check the follow-up on the deal itself.'),
-    pair('يعتمد فريقك على قنوات مشتركة مع شركاء خارجيين ولديه أدوات منفصلة لإدارة المشاريع والمبيعات.', 'You work in shared channels with outside partners and already have dedicated project and sales tools.'), [
-      ['chat', 'تجمع قوائم Slack المهام داخل مساحة المحادثات.', 'Slack Lists organizes tasks inside the chat workspace.'],
-      ['crm', 'تستقبل تحديثات أدوات مثل Salesforce عبر التكاملات.', 'App integrations bring updates from tools such as Salesforce into Slack.'],
-      ['ai', 'تتضمّن Pro ملخّصات للمحادثات والاجتماعات.', 'Pro includes AI summaries for conversations and meetings.'],
-    ]),
+  slack: {
+    ...compare('slack', 'Slack', 'Pro', 725, 'https://slack.com/pricing', 'blocks/chat_to_task',
+      pair('دير بديل لسلاك للفرق التي تحتاج إلى واجهة عربية ومحادثات ومهام ومشاريع في تطبيق واحد. حوّل رسالة من قناة الفريق إلى مهمة، وحدّد المسؤول والموعد، ثم تابع العمل من المشروع أو سجل العميل.', 'Deer is an Arabic-first Slack alternative for teams that need chat, tasks and projects in one app. Turn a channel message into a task with an owner and due date, then follow the work from the project or customer record.'),
+      pair('إذا كنت تستخدم قنوات مشتركة مع شركاء خارجيين أو تعتمد على تكاملات سلاك الحالية، فقد يناسبك الاستمرار مع سلاك وقوائمه أو أدوات إدارة المشاريع المتصلة به.', 'Slack may suit teams that use shared channels with outside organizations or depend on its established integrations, Lists and connected project tools.'), [
+        ['language', 'يمكن كتابة الرسائل بالعربية. لا تتضمن قائمة اللغات الرسمية واجهة عربية، ولا يدعم سلاك اتجاه الكتابة من اليمين إلى اليسار وفق دليل اللغات.', 'Arabic messages can be typed in Slack. Arabic is absent from its supported app languages, and its language guide says right-to-left languages are unsupported.', 'https://slack.com/help/articles/215058658-Manage-your-language-preferences'],
+        ['chat', 'تتيح قوائم سلاك في الخطط المدفوعة تنظيم المهام وإسنادها ومتابعتها من مساحة المحادثات.', 'Slack Lists, available on paid plans, organize, assign and track work within Slack.', 'https://slack.com/help/articles/27452748828179-Use-lists-in-Slack'],
+        ['tasks', 'يمكن استخدام القوائم لإدارة المهام أو ربط أداة مشاريع عبر دليل التطبيقات.', 'Use Lists to track tasks or connect a project management tool via the app directory.'],
+        ['crm', 'تتوفر تكاملات مع Salesforce، وتشمل Business+ أداة Slack CRM المبنية على Salesforce.', 'Slack integrates with Salesforce, and Business+ includes Slack CRM built on Salesforce.'],
+        ['ai', 'تشمل Pro ملخّصات للمحادثات والاجتماعات، فيما تضيف Business+ إمكانات البحث المتقدم وSlackbot.', 'Pro includes conversation and meeting summaries; Business+ adds advanced search and Slackbot.'],
+      ]),
+    heading: pair('بديل سلاك للفرق العربية', 'An Arabic-first Slack alternative'),
+    seo: {
+      title: pair('دير مقابل سلاك: بديل Slack بالعربية للفرق والمهام', 'Deer vs. Slack: an Arabic-first alternative with chat and tasks'),
+      description: pair('قارن دير وسلاك في لغة الواجهة وإدارة المهام والمشاريع والعملاء وميزات AI والأسعار. دير يجمع محادثات الفريق والمهام المرتبطة بها.', 'Compare Deer and Slack for Arabic and RTL, chat-to-task workflows, CRM, AI and per-seat pricing. See which fits your team.'),
+    },
+    visualAlt: pair('رسالة عربية في قناة دير مرتبطة بمهمة إعداد خطة الإطلاق التجريبي', 'A Deer conversation linked to the task of preparing a beta launch plan'),
+    reviewed: '2026-12-18',
+    contentUpdated: '2026-12-18',
+    workflow: {
+      title: pair('جرّبوا نقل عمل مشروع واحد', 'Try one project with your team'),
+      steps: [
+        [pair('ابدأ بمحادثة', 'Start with a channel'), pair('أنشئ مشروعًا وقناة لفريقه، ثم اكتبوا فيها قرارًا يحتاج إلى متابعة.', 'Create a project and a channel for its team, then post a decision that needs follow-up.')],
+        [pair('حوّل القرار إلى مهمة', 'Turn the decision into a task'), pair('اختر «تحويل إلى مهمة» من الرسالة، وحدّد المشروع والمسؤول وموعد التسليم.', 'Choose Turn into task from the message, then set the project, assignee and due date.')],
+        [pair('تابع التنفيذ', 'Follow through'), pair('راجع حالة المهمة على لوحة المشروع، وارجع منها إلى المحادثة الأصلية.', 'Check the task status on the project board and reopen the original conversation from the task.')],
+      ],
+    },
+    faq: [
+      [pair('هل سلاك يدعم العربية؟', 'Does Slack support Arabic?'), pair('يمكن لفرق سلاك كتابة الرسائل بالعربية. لا يذكر دليل سلاك الرسمي العربية ضمن لغات الواجهة المدعومة، ويذكر أن اتجاه الكتابة من اليمين إلى اليسار غير مدعوم. في دير يختار كل عضو واجهة عربية أو إنجليزية.', 'Slack supports typing messages in Arabic. Its official language guide does not list Arabic as an app language and says right-to-left languages are unsupported. Deer lets each teammate choose a full Arabic or English interface.')],
+      [pair('هل يمكن تجربة دير مجانًا؟', 'Can I try Deer for free?'), pair('نعم. تشمل الخطة المجانية ثلاثة مقاعد ويمكن للفريق استخدام المحادثات والمهام والمشاريع والمستندات. يحتاج AI المدمج إلى خطة بلس أو برو.', 'Yes. The free plan includes three seats, chat, tasks, projects and docs. Built-in Deer AI requires Plus or Pro.')],
+      [pair('أين يحفظ دير بياناته؟', 'Where does Deer host workspace data?'), pair('تُحفظ بيانات النسخة السحابية التجريبية في فرانكفورت بألمانيا. ونخطط لإتاحة حفظ البيانات في السعودية والإمارات مستقبلًا.', 'Deer’s public cloud beta stores workspace data in Frankfurt, Germany. Saudi and UAE storage regions are planned.')],
+    ],
+  },
+  whatsapp: {
+    ...compare('whatsapp', 'WhatsApp', null, null, 'https://whatsappbusiness.com/resources/faq/', 'high_class/board',
+      pair('إذا كنت تستخدم مجموعات واتساب لإدارة عمل فريقك، يجمع دير المحادثات الداخلية والمهام والمشاريع في مساحة واحدة. أبقِ تواصلك مع العملاء عبر واتساب، وسجّل الطلبات التي تحتاج إلى تنفيذ في دير مع مسؤول وموعد تسليم وحالة.', 'Deer is an alternative to WhatsApp groups for internal team chat, tasks and projects. Keep communicating with customers on WhatsApp, then record requests that need work in Deer with an assignee, deadline and status.'),
+      pair('استمر في استخدام واتساب للتواصل مع العملاء على أرقامهم المعتادة. وإذا كنت تحتاج إلى صندوق وارد مشترك يستقبل الرسائل ويرد عليها عبر رقم الشركة، فابحث عن حل يدعم WhatsApp Business Platform.', 'Keep WhatsApp for customer messaging on the numbers they already use. If you need a shared inbox that receives and replies from the business number, choose a solution for the WhatsApp Business Platform.'), [
+        ['chat', 'تتيح مجموعات واتساب لأعضاء الفريق تبادل الرسائل والمعلومات والملفات.', 'WhatsApp groups let team members exchange messages, information and files.'],
+        ['tasks', 'يمكن الاتفاق على مسؤول وموعد في المحادثة، ثم يحتاج الفريق إلى متابعة تنفيذ الطلب.', 'A group can agree on an owner and date in chat, then needs a way to track completion.'],
+        ['crm', 'يركّز WhatsApp Business على التواصل مع العملاء، مع إمكانات تختلف بين التطبيق ومنصة الأعمال.', 'WhatsApp Business focuses on customer messaging, with tools that differ between the app and Business Platform.', 'https://whatsappbusiness.com/resources/faq/'],
+        ['customer_channel', 'يتيح تطبيق WhatsApp Business إدارة محادثات العملاء، وتتيح منصة الأعمال التكامل مع أدوات أخرى عبر واجهة برمجية.', 'The WhatsApp Business app manages customer conversations; the Business Platform supports programmatic integrations with other tools.', 'https://whatsappbusiness.com/resources/faq/'],
+      ]),
+    label: pair('دير مقابل واتساب', 'Deer vs. WhatsApp'),
+    heading: pair('بديل واتساب للعمل الداخلي', 'A WhatsApp alternative for internal team work'),
+    seo: {
+      title: pair('بديل واتساب للعمل: محادثات الفريق والمهام بالعربية | دير', 'WhatsApp alternative for work: team chat and tasks | Deer'),
+      description: pair('نظّم محادثات الفريق والمهام في دير بالعربية والإنجليزية، مع مسؤول وموعد لكل طلب. أبقِ رقم واتساب للتواصل مع العملاء.', 'Use Deer for internal team chat and tasks in Arabic and English while keeping WhatsApp for customer messaging. Compare workflows and plans.'),
+    },
+    visualAlt: pair('لوحة المهام في دير، تظهر فيها حالات التنفيذ والمشاريع والمسؤولون والمواعيد', 'Deer task board showing work in progress, projects, assignees and dates'),
+    reviewed: '2026-12-18',
+    contentUpdated: '2026-12-18',
+    sourceLabel: pair('دليل واتساب للأعمال', 'WhatsApp Business FAQ'),
+    costContext: pair('تتسع خطة دير المجانية لمالك المساحة وزميلين. تختلف تكلفة خدمات واتساب للأعمال بحسب طريقة التواصل ومزوّد الخدمة. احسب تكلفة ما ستستمر في استخدامه للتواصل مع العملاء بجانب اشتراك دير.', 'Deer Free accommodates the owner and two teammates. WhatsApp Business costs depend on the messaging product and provider. Include the cost of any customer messaging service you will keep alongside Deer.'),
+    workflow: {
+      title: pair('انقل العمل الداخلي خلال أسبوعين', 'Move internal work in two weeks'),
+      steps: [
+        [pair('ابدأ بفريق صغير', 'Start with a small group'), pair('ادعُ زميلين إلى مساحتكم المجانية، وأنشئ مشروعًا للطلبات الجارية وقناة للنقاش الداخلي.', 'Invite two teammates to your free workspace, then create a project for open requests and a channel for internal discussion.')],
+        [pair('سجّل الطلبات التي تحتاج إلى عمل', 'Capture requests that need action'), pair('مثلًا، أرسل عميل طلب عرض سعر عبر واتساب. سجّل طلبه في قناة دير، ثم حوّل الرسالة إلى مهمة بعنوان «إرسال عرض السعر»، وأسندها إلى المسؤول وحدّد موعدها.', 'For example, a client asks for a quote over WhatsApp. Record the request in a Deer channel, turn it into a task called Send quote, and give it an owner and due date.')],
+        [pair('راجع المهام قبل موعد التسليم', 'Review tasks before they are due'), pair('راجع المهام المتأخرة يوميًا، واطلب من المسؤول تحديث الحالة. إذا كان لديكم سجل للعميل أو الصفقة، اربطوا مهمة المتابعة به.', 'Review overdue tasks daily and have the owner update its status. If you have a customer or deal record, link the follow-up task to it.')],
+      ],
+    },
+    faq: [
+      [pair('هل يربط دير رقم واتساب الخاص بالشركة؟', 'Does Deer connect to our company WhatsApp number?'), pair('لا يتضمن دير حاليًا ربطًا مباشرًا مع واتساب أو استيرادًا لمحادثاته. يتيح لك إدارة العمل الداخلي ومتابعة طلبات العملاء التي تسجّلها يدويًا. يستمر الفريق في الرد على العميل عبر واتساب.', 'Deer currently offers no direct WhatsApp connection or chat import. It helps your team manage internal work and manually recorded customer requests. Your team continues replying to customers through WhatsApp.')],
+      [pair('هل يستطيع فريق صغير تجربة دير دون اشتراك؟', 'Can a small team try Deer without a paid plan?'), pair('نعم. تشمل الخطة المجانية مساحة عمل بثلاثة مقاعد فيها المحادثات والمهام والمشاريع والمستندات. يحتاج فريق من عشرة أشخاص إلى خطة مدفوعة إذا أراد إضافة الجميع.', 'Yes. Free includes a three-seat workspace with chat, tasks, projects and docs. A 10-person team needs a paid plan to add everyone.')],
+      [pair('هل دير متاح بالعربية؟', 'Is Deer available in Arabic?'), pair('نعم. يختار كل عضو العربية بواجهة من اليمين إلى اليسار، أو الإنجليزية. ويمكن لأعضاء الفريق استخدام اللغتين في مساحة العمل نفسها.', 'Yes. Each teammate chooses a right-to-left Arabic or English interface. People can work in either language in the same workspace.')],
+      [pair('أين تُحفظ بيانات الفريق؟', 'Where is team data stored?'), pair('تُحفظ بيانات دير السحابية التجريبية في فرانكفورت بألمانيا. ونخطط لإتاحة حفظ البيانات في السعودية والإمارات مستقبلًا.', 'Deer’s cloud beta stores workspace data in Frankfurt, Germany. Saudi and UAE storage regions are planned.')],
+    ],
+  },
   pumble: compare('pumble', 'Pumble', 'Pro', 249, 'https://pumble.com/pricing', 'high_class/launch_project',
     pair('انقل قنواتك العامة من Pumble، ثم وزّع العمل الذي اتفقتم عليه وتابع تقدّم المشروع مع الفريق.', 'Bring your public channels from Pumble, assign the work you discussed and follow the project through delivery.'),
     pair('تحتاج إلى محادثات ومكالمات جماعية بأقل تكلفة للمقعد بين هاتين الخطتين.', 'Group calls and chat cover your needs and you want the lower seat price of these two plans.'), [

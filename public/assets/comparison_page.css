@@ -17,9 +17,16 @@
 .compare-bars h3 bdi:last-child { font-variant-numeric: tabular-nums; }
 .compare-meter { height: 8px; margin-block: 8px; background: var(--line); border-radius: 4px; }
 .compare-meter i { display: block; height: 100%; background: var(--ink); border-radius: inherit; }
-.compare-bars > div:nth-child(2) i { background: #929292; }
+.compare-bars [data-vendor] i { background: #929292; }
 .compare-sources { grid-column: 1 / -1; }
 .compare-choice { align-items: start; }
+.compare-workflow ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 28px; padding: 0; list-style: none; }
+.compare-workflow li { border-block-start: 1px solid var(--line); padding-block-start: 16px; }
+.compare-faq h2 { margin-block-end: 18px; }
+.compare-faq details p { max-inline-size: 82ch; }
+@media(max-width: 700px) {
+  .compare-workflow ol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
 .compare-more { display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 14px; padding-block: 30px; }
 @media(max-width:850px) {
   .compare-hero { text-align: center; }

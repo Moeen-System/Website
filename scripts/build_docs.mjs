@@ -247,7 +247,7 @@ function homePage(sections, symbols, locale) {
   </article>`).join('');
   const description = pair(ui.lead.ar, ui.lead.en);
   const title = pair('دليل دير', 'Deer documentation');
-  const graph = [organization(CONTACT), website(DOCS_ORIGIN), ...webPage(locale, docsPath('/docs/', 'ar'), { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)]] })];
+  const graph = [organization(CONTACT, locale), website(DOCS_ORIGIN), ...webPage(locale, docsPath('/docs/', 'ar'), { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], type: 'CollectionPage', crumbs: [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)]] })];
   const preview = { eyebrow: [ui.brand[locale], ui.docs[locale]] };
   return head({ title, description, path: '/docs/', locale, graph, preview }) + shell(symbols, `
 <div class="shell shell--home">
@@ -325,7 +325,7 @@ function articlePage(page, order, sections, symbols, locale, modified) {
   const title = Object.fromEntries(LOCALES.map(locale => [locale, `${titles[locale]} | ${ui.home[locale]}`]));
   const crumbs = [[ui.brand[locale], '/'], [ui.docs[locale], docsUrl('/docs/', locale)], ...(sectionUrl === page.url ? [] : [[page.section.label[locale], docsUrl(sectionUrl, locale)]]), [titles[locale], docsUrl(page.url, locale)]];
   const hostPath = docsPath(page.url, 'ar');
-  const graph = [organization(CONTACT), website(DOCS_ORIGIN),
+  const graph = [organization(CONTACT, locale), website(DOCS_ORIGIN),
     ...webPage(locale, hostPath, { origin: DOCS_ORIGIN, title: title[locale], description: description[locale], crumbs, mainEntity: '#article' }),
     article(locale, hostPath, { origin: DOCS_ORIGIN, type: 'TechArticle', title: titles[locale], description: description[locale], modified, section: page.section.label[locale] })];
   const preview = { title: titles[locale], eyebrow: [ui.brand[locale], ui.docs[locale]] };
