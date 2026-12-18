@@ -41,6 +41,7 @@ export const PRIVACY = {
       pair('لتقديم دير وتشغيل الميزات التي تستخدمها، وتسجيل دخولك والحفاظ على جلساتك.', 'To provide Deer and the features you use, sign you in and keep your sessions.'),
       pair('لمزامنة الحسابات المربوطة وتنفيذ ما تطلبه منها، ضمن الصلاحيات التي وافقت عليها.', 'To sync connected accounts and do what you ask of them, within the permissions you approved.'),
       pair('لإرسال رسائل الخدمة بالبريد، مثل روابط الدخول والدعوات والتنبيهات المهمة.', 'To send service email, such as sign-in links, invitations and important notices.'),
+      pair('لإرسال رسائل تساعدك على بدء العمل على دير وإشعارات بالإصدارات الجديدة بحسب تفضيلاتك.', 'To send onboarding tips and product release notices according to your preferences.'),
       pair('لحماية الخدمة من إساءة الاستخدام، وللرد على طلبات الدعم.', 'To protect the service from abuse and to answer support requests.'),
       pair('لفهم استخدام التطبيق وتحسين أدائه واعتماديته.', 'To understand how the app is used and improve its performance and reliability.'),
     ], after: pair('لا نبيع بياناتك الشخصية، ولا نستخدم بيانات Google للإعلانات.', 'We don’t sell personal data, and we don’t use Google data for advertising.') },
