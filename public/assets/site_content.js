@@ -163,8 +163,8 @@ export const infoPages = {
   architecture: {
     seo: { title: pair('كيف تجمع بنية دير الهجينة بين البشر ووكلاء الذكاء الاصطناعي؟', 'Hybrid software architecture for people and AI agents') },
     path: '/product/architecture/', label: pair('بنية دير الهجينة', 'Hybrid architecture'), teaser: pair('إجراءات وصلاحيات مشتركة للفريق ووكلاء الذكاء الاصطناعي', 'Shared actions and permissions'),
-    title: pair('في دير، الإجراءات نفسها للفريق ووكلاء الذكاء الاصطناعي.', 'People and agents work through the same actions.'),
-    lead: pair('يعمل الفريق والوكلاء على السجلات نفسها. ويمر كل إجراء بالصلاحيات والموافقات نفسها بحسب من ينفّذه وما يطلبه.', 'People and agents work on the same records. Each action follows the applicable permissions and approvals for the requester and the operation.'),
+    title: pair('الفريق والوكيل يعملان بالإجراءات نفسها.', 'People and agents work through the same actions.'),
+    lead: pair('الفريق والوكلاء يعملون على السجلات نفسها، وكل إجراء يمر بالصلاحيات والموافقات نفسها، حسب من ينفّذه وماذا يطلب.', 'People and agents work on the same records. Each action follows the applicable permissions and approvals for the requester and the operation.'),
     image: productImage('arch_approval', 'رسالة تنتظر الموافقة قبل إرسالها', 'Email waiting for approval'),
     related: ['ai_moeen', 'mcp', 'knowledge_base'],
   },
