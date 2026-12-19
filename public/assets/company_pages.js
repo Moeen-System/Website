@@ -269,7 +269,7 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
             <span class="calc__price" dir="ltr"><span data-calc-unit>$</span><input type="number" inputmode="decimal" min="0" max="${calculatorAmount(MAX_TOOL_PRICE, DEFAULT_CURRENCY)}" step="0.01" value="${calculatorAmount(cents, DEFAULT_CURRENCY)}" data-calc-price="${id}" data-calc-cents="${cents}" aria-label="${t(`سعر المقعد شهريًا في ${name}`, `${name} price per seat per month`)}" aria-describedby="calc-currency"></span>
           </li>`;
         }).join('')}</ul>
-        <p>${t('أسعار تقريبية لكل مقعد شهريًا بالفوترة السنوية، راجعناها في نوفمبر 2026. غيّرها إلى ما تدفعه فعلًا، فالخطط تختلف، ودير لا يغطي كل ميزة في كل أداة.', 'Guide prices per seat per month, billed yearly, checked in November 2026. Change them to what you actually pay: plans differ, and Deer doesn’t cover every feature of every tool.')}</p></div>
+        <p>${t('أسعار تقريبية لكل مقعد شهريًا بالفوترة السنوية، راجعناها في نوفمبر 2026. غيّرها إلى ما تدفعه فعلًا، فالخطط تختلف، ودير لا يغطي كل ميزة في كل أداة. والخطط المدفوعة في دير تبدأ من مقعدين.', 'Guide prices per seat per month, billed yearly, checked in November 2026. Change them to what you actually pay: plans differ, and Deer doesn’t cover every feature of every tool. Deer’s paid plans start at two seats.')}</p></div>
       <span id="calc-currency" class="page-sr">${DEFAULT_CURRENCY}</span>
       <div class="calc__result" aria-live="polite">
         <label class="calc__seats"><span>${t('عدد المقاعد', 'Seats')}</span><output data-calc-seats>${seatCount(10, locale)}</output><input type="range" min="1" max="100" value="10" data-calc-range aria-label="${t('عدد المقاعد', 'Seats')}"></label>
