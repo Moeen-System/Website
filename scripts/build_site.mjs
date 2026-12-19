@@ -110,7 +110,7 @@ const sprite=[...landing.matchAll(/<symbol id="i-(?:moon|sun|arrow|check|plus|mi
 const notFoundBody=(locale)=>{
   const ar=locale==='ar';
   const text=ar
-    ?{title:'هذه الصفحة غير موجودة',body:'ربما تغيّر الرابط أو لم يعد موجودًا. هذه بعض الأماكن التي قد تبحث عنها.',home:'الصفحة الرئيسية',app:'افتح دير',pricing:'الأسعار',docs:'الدليل',changelog:'سجل التحديثات',status:'حالة النظام',contact:'الدعم'}
+    ?{title:'هذه الصفحة غير موجودة',body:'ربما تغيّر الرابط أو لم يعد موجوداً. هذه بعض الأماكن التي قد تبحث عنها.',home:'الصفحة الرئيسية',app:'افتح دير',pricing:'الأسعار',docs:'الدليل',changelog:'سجل التحديثات',status:'حالة النظام',contact:'الدعم'}
     :{title:'This page does not exist',body:'The link may have changed or the page was removed. Here are some places you might be looking for.',home:'Home',app:'Open Deer',pricing:'Pricing',docs:'Docs',changelog:'Changelog',status:'System status',contact:'Support'};
   const base=ar?'':'/en';
   return `<div class="not-found__card" data-locale="${locale}"${ar?'':' hidden'}>

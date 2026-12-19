@@ -45,7 +45,7 @@ const ui = {
   version: pair(`يصف هذا الدليل الإصدار \u2066${VERSION}\u2069`, `Describes Deer ${VERSION}`),
   help: pair('تحتاج إلى مساعدة؟', 'Need help?'),
   helpLead: pair('راسل فريق دير، وسنرد عليك في أقرب وقت.', 'Write to the Deer team and we will get back to you.'),
-  lead: pair('كل ما تحتاج إليه لتنظيم عمل فريقك في دير، وتفويض جزء منه إلى AI ووكلاء الذكاء الاصطناعي مع بقاء القرار بيدك.',
+  lead: pair('كل ما تحتاج إليه لتنظيم عمل فريقك في دير، وتفويض جزء منه إلى الذكاء الاصطناعي ووكلاء الذكاء الاصطناعي مع بقاء القرار بيدك.',
     'Everything you need to run your team’s work in Deer, and to hand part of it to AI and AI agents while the decisions stay with you.'),
   start: pair('ابدأ الآن', 'Start here'),
   startHint: pair('أنشئ مساحة عملك في دقائق', 'Set up your workspace in minutes'),

@@ -26,36 +26,36 @@ export function mobilePage(locale) {
   </div>`;
   const meeting = [
     ['meetings', t('حدّد موعد اللقاء', 'Find a time to meet'),
-      t('راجع مواعيدك، ثم أرسل للعميل رابط الحجز ليختار الوقت الذي يناسبه.', 'Check your calendar and send a booking link so your client can pick a time.'),
+      t('انظر في مواعيدك، وأرسل للعميل رابط الحجز ليختار الوقت الذي يناسبه.', 'Check your calendar and send a booking link so your client can pick a time.'),
       t('جدول الاجتماعات القادمة وروابط الحجز', 'Upcoming meetings and booking links in Deer'), 'meetings'],
     ['docs', t('راجع المسوّدة', 'Read the latest draft'),
-      t('افتح المستند قبل الاجتماع وأضف تعليقًا على الفقرة التي تريد مناقشتها.', 'Open the draft before the meeting and leave a comment on the section you want to discuss.'),
+      t('افتح المستند قبل الاجتماع، وعلّق على الفقرة التي تريد مناقشتها.', 'Open the draft before the meeting and leave a comment on the section you want to discuss.'),
       t('مسوّدة دليل جولات المدينة في المستندات', 'The city walks field guide open in Docs'), 'documents'],
     ['files', t('افتح العرض', 'Pull up the quote'),
-      t('ابحث عن عرض السعر في ملفات الفريق وافتحه وأنت تتحدّث مع العميل.', 'Search your team’s files and open the quote while you’re on the call.'),
+      t('جد عرض السعر في ملفات الفريق وافتحه وأنت على الخط مع العميل.', 'Search your team’s files and open the quote while you’re on the call.'),
       t('مجلدات الفريق وملفات العرض والميزانية', 'Team folders, a PDF quote and a print budget'), 'data'],
   ];
   const features = [
     ['inbox', t('ما الذي ينتظرك؟', 'What needs a reply?'),
-      t('يجمع الوارد محادثاتك وبريدك وطلبات الموافقة. اختر «البريد» مثلاً لتقرأ الرسائل الجديدة وحدها.', 'Chat, email and approvals share one inbox. Filter by email when you just want to catch up on mail.'),
+      t('الوارد يجمع محادثاتك وبريدك وطلبات الموافقة. اختر «البريد» مثلاً لترى الرسائل الجديدة وحدها.', 'Chat, email and approvals share one inbox. Filter by email when you just want to catch up on mail.'),
       t('الوارد في دير مع خيارات التصفية', 'Deer inbox with filters for chat, mail and approvals')],
     ['approvals', t('راجع الرسالة قبل إرسالها', 'Read it before it goes out'),
-      t('حين يجهّز الذكاء الاصطناعي رسالة بريد، راجع المستلم ونص الرسالة ثم وافق على الإرسال أو ارفضه.', 'When AI drafts an email, check the recipient and the message. Approve it to send, or reject it.'),
+      t('حين يجهّز الذكاء الاصطناعي رسالة بريد، راجع المستلم والنص، ثم وافق على الإرسال أو ارفضه.', 'When AI drafts an email, check the recipient and the message. Approve it to send, or reject it.'),
       t('طلب موافقة على رسالة إلى المطبعة', 'An email to the print studio awaiting approval')],
     ['chat', t('من المحادثة إلى المهمة', 'Turn a message into a task'),
-      t('طلب منك زميلك مراجعة ملف؟ حوّل رسالته إلى مهمة وارجع إلى النقاش متى احتجت إلى التفاصيل.', 'When a teammate asks for a review, turn their message into a task. The conversation stays linked for context.'),
+      t('طلب منك زميلك مراجعة ملف؟ حوّل رسالته إلى مهمة، وارجع إلى النقاش متى احتجت التفاصيل.', 'When a teammate asks for a review, turn their message into a task. The conversation stays linked for context.'),
       t('نقاش الفريق حول الخريطة', 'The team discussing the map in chat')],
     ['tasks', t('مهامك عبر المشاريع', 'See what’s due next'),
-      t('راجع مهامك في كل المشاريع، وحدّد ما تريد إنجازه اليوم، وغيّر حالة المهمة حين تنتهي منها.', 'See your tasks across projects, check due dates and mark work done while you’re away from your desk.'),
+      t('مهامك من كل المشاريع في مكان واحد. اختر ما ستنجزه اليوم، وغيّر حالة المهمة حين تنتهي.', 'See your tasks across projects, check due dates and mark work done while you’re away from your desk.'),
       t('قائمة المهام ومواعيدها في دير', 'Tasks grouped by status with their due dates')],
   ];
 
   const reviews = [
     ['decision', t('من سيغيب الأسبوع المقبل؟', 'Who’s away next week?'),
-      t('راجع تواريخ إجازات الفريق وبتّ في الطلبات التي تنتظر موافقتك.', 'Check the dates on your team’s leave requests and approve or decline them from your phone.'),
+      t('انظر في تواريخ إجازات الفريق، ووافق على الطلبات أو ارفضها من جوالك.', 'Check the dates on your team’s leave requests and approve or decline them from your phone.'),
       t('رصيد الإجازات وطلب إجازة سنوية بانتظار الموافقة', 'Leave balance and annual leave requests awaiting a decision'), 'people'],
     ['review', t('هل نجحت الاختبارات؟', 'Did the checks pass?'),
-      t('افتح طلبات الدمج التي تنتظر مراجعتك وتحقّق من نتائج الاختبارات قبل الدمج.', 'See which pull requests need your review and check the test results before merging.'),
+      t('افتح طلبات الدمج التي تنتظر مراجعتك، وتأكد من نتائج الاختبارات قبل الدمج.', 'See which pull requests need your review and check the test results before merging.'),
       t('طلبات دمج في انتظار المراجعة وحالة الاختبارات لكل طلب', 'Pull requests with review requests and check results'), 'engineering'],
   ];
 
@@ -84,19 +84,19 @@ export function mobilePage(locale) {
         <div>
           ${play('brief', t('ملخّص الصباح', 'Morning brief'), t('شاهد ملخّص الصباح', 'Watch the morning brief'), '0:26')}
           <h2>${t('قبل أول اجتماع', 'Before your first meeting')}</h2>
-          <p>${t('يلخّص لك دير ما استجدّ منذ أمس. تعرف متى يبدأ اجتماعك، ومَن ينتظر ردّك، وما يحتاج إلى موافقتك.', 'Your morning brief brings together the next meeting, messages you missed and decisions waiting for you.')}</p>
+          <p>${t('دير يلخّص لك ما جدّ منذ أمس: متى يبدأ اجتماعك، ومن ينتظر ردك، وما يحتاج موافقتك.', 'Your morning brief brings together the next meeting, messages you missed and decisions waiting for you.')}</p>
         </div>
       </div>
       <div class="mob-pair">
         <article>
           ${shot('ask', t('حقل سؤال الذكاء الاصطناعي في دير', 'The AI prompt in Deer'))}
           <h3>${t('«ما الذي تغيّر في المشروع؟»', '“What changed on the project?”')}</h3>
-          <p>${t('اسأل الذكاء الاصطناعي عن آخر المستجدات في مساحة عملك قبل أن تنضم إلى النقاش.', 'Ask AI for an update from your workspace before joining the conversation.')}</p>
+          <p>${t('اسأل الذكاء الاصطناعي عن آخر ما جدّ في مساحة عملك قبل أن تدخل النقاش.', 'Ask AI for an update from your workspace before joining the conversation.')}</p>
         </article>
         <article>
           <img loading="lazy" src="${media('atlas')}.jpg" width="1800" height="900" alt="${t('نسبة إنجاز المشروع', 'Project progress')}">
           <h3>${t('ما الذي بقي؟', 'Three down. Five to go.')}</h3>
-          <p>${t('افتح المشروع لترى ما أنجزه الفريق والمهام المتبقية ومن يتولّاها.', 'Open a project to see how far the team has come, what’s left and who’s working on it.')}</p>
+          <p>${t('افتح المشروع وترى ما أنجزه الفريق، وما بقي، ومن على كل مهمة.', 'Open a project to see how far the team has come, what’s left and who’s working on it.')}</p>
         </article>
       </div>
     </section>
@@ -107,7 +107,7 @@ export function mobilePage(locale) {
         <div>
           ${moduleLink('mail')}
           <h2>${t('من أول رسالة', 'From email')} <span class="dim">${t('إلى إتمام الصفقة.', 'to a signed deal.')}</span></h2>
-          <p>${t('ابحث عن آخر رسالة من العميل، وراجع ما طلبه، ثم اكتب ردّك وجدول إرساله لصباح الغد.', 'Find the last email from your client, check what they asked for and schedule your reply for tomorrow morning.')}</p>
+          <p>${t('جد آخر رسالة من العميل، وراجع ما طلبه، ثم اكتب ردك وجدوله ليصل صباح الغد.', 'Find the last email from your client, check what they asked for and schedule your reply for tomorrow morning.')}</p>
         </div>
         ${shot('mail', t('صندوق البريد في تطبيق دير', 'The email inbox in Deer'))}
       </div>
@@ -115,7 +115,7 @@ export function mobilePage(locale) {
         <div>
           ${moduleLink('crm')}
           <h2>${t('أين وصلت', 'See where')} <span class="dim">${t('كل صفقة؟', 'deals stand.')}</span></h2>
-          <p>${t('افتح الصفقة لترى قيمتها ومن يتولّاها. إذا وافق العميل على السعر، حدّث المرحلة وأنت معه.', 'Open a deal to see its value and who owns it. When the client agrees on a price, update the stage while you’re still on the call.')}</p>
+          <p>${t('افتح الصفقة وترى قيمتها ومن يتابعها. وإذا وافق العميل على السعر، حدّث المرحلة وأنت معه.', 'Open a deal to see its value and who owns it. When the client agrees on a price, update the stage while you’re still on the call.')}</p>
         </div>
         <div class="mob-deal-preview">
           <div class="mob-deal-picker" role="group" aria-label="${t('عرض الصفقات', 'CRM view')}">
@@ -144,7 +144,7 @@ export function mobilePage(locale) {
             <circle cx="${t(985,824)}" cy="${t(661,709)}" r="4"/>
             <circle cx="${t(1185,1106)}" cy="${t(600,639)}" r="4"/>
           </svg>
-          <span>${t('اقترح ردودًا', 'Summarize thread')}</span>
+          <span>${t('اقترح ردوداً', 'Summarize thread')}</span>
         </figcaption>
       </figure>
       ${devices(features)}
@@ -166,7 +166,7 @@ export function mobilePage(locale) {
           <p>${t('فعّل إشعارات الرسائل المباشرة والمكالمات، واترك البريد لوقت لاحق.', 'Keep direct messages and calls on. Mute email until you’re ready to check it.')}</p></div>
           <div><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
           <h3>${t('تحكّم في المعاينة', 'Keep the details private')}</h3>
-          <p>${t('حدّد إن كان الإشعار يعرض اسم المرسل وصورته أو جزءًا من الرسالة.', 'Decide whether notifications show the sender’s name and photo, and whether to preview the message.')}</p></div>
+          <p>${t('حدّد إن كان الإشعار يعرض اسم المرسل وصورته أو جزءاً من الرسالة.', 'Decide whether notifications show the sender’s name and photo, and whether to preview the message.')}</p></div>
         </div>
       </div>
     </section>

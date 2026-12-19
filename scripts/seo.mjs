@@ -151,7 +151,7 @@ export function website(origin = ORIGIN) {
 const APP_COPY = {
   ar: {
     name: 'دير',
-    description: 'دير (Deer) على deerapp.co مساحة عمل للفرق تجمع المحادثات والمهام والمشاريع والمستندات والاجتماعات والبريد والعملاء بواجهتين عربية وإنجليزية. يعمل AI ضمن صلاحيات الفريق.',
+    description: 'دير (Deer) على deerapp.co مساحة عمل للفرق تجمع المحادثات والمهام والمشاريع والمستندات والاجتماعات والبريد والعملاء بواجهتين عربية وإنجليزية. يعمل الذكاء الاصطناعي ضمن صلاحيات الفريق.',
     category: 'مساحة عمل بالذكاء الاصطناعي',
   },
   en: {
@@ -168,7 +168,7 @@ export function softwareApplication(locale, { plans, features, version }) {
   const offer = (plan, yearly = false) => {
     const price = usd(yearly ? plan.annual * 12 : plan.monthly);
     const cadence = yearly ? (locale === 'ar' ? 'سنوي' : 'yearly') : (locale === 'ar' ? 'شهري' : 'monthly');
-    const unit = yearly ? (locale === 'ar' ? 'لكل مقعد سنويًا' : 'per seat per year') : (locale === 'ar' ? 'لكل مقعد شهريًا' : 'per seat per month');
+    const unit = yearly ? (locale === 'ar' ? 'لكل مقعد في السنة' : 'per seat per year') : (locale === 'ar' ? 'لكل مقعد في الشهر' : 'per seat per month');
     return {
       '@type': 'Offer', name: plan.monthly ? `${plan.title[locale]} (${cadence})` : plan.title[locale], price, priceCurrency: 'USD',
       url: localeUrl('/pricing/', locale), availability: 'https://schema.org/InStock',

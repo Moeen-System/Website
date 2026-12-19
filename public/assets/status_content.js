@@ -46,11 +46,11 @@ export const STATUS_COMPONENTS = {
   engineering: workspace('الهندسة', 'Engineering', 'المستودعات وطلبات الدمج وعمليات النشر', 'Repositories, pull requests and deployments', 'integrations'),
   settings: workspace('الإعدادات والصلاحيات', 'Settings and permissions', 'إعدادات مساحة العمل والأدوار والمقاعد والفوترة', 'Workspace settings, roles, seats and billing', 'sign_in'),
   approvals: workspace('الإجراءات والموافقات', 'Actions and approvals', 'الموافقات وسجل التدقيق', 'Approvals and audit log', 'realtime'),
-  ai_assistant: service('طلبات AI', 'AI requests', 'وقت معالجة الطلبات في قائمة الانتظار', 'Processing time for queued AI requests'),
-  ai_provider: service('مزوّد النموذج', 'Model provider', 'الوصول إلى مزوّد نموذج AI', 'Reachability of the AI model provider'),
+  ai_assistant: service('طلبات الذكاء الاصطناعي', 'AI requests', 'وقت معالجة الطلبات في قائمة الانتظار', 'Processing time for queued AI requests'),
+  ai_provider: service('مزوّد النموذج', 'Model provider', 'الوصول إلى مزوّد نموذج الذكاء الاصطناعي', 'Reachability of the AI model provider'),
   agents: workspace('وكلاء الذكاء الاصطناعي', 'AI agents', 'الوكلاء ومهامهم داخل دير', 'Agents and their work in Deer', 'ai_assistant', 'ai_provider'),
   skills: workspace('المهارات', 'Skills', 'تعليمات الفريق القابلة لإعادة الاستخدام', 'Reusable team instructions'),
-  knowledge_base: workspace('قاعدة المعرفة', 'Knowledge base', 'مصادر الشركة التي يستخدمها AI في إجاباته', 'Company sources used in AI answers', 'ai_assistant', 'ai_provider'),
+  knowledge_base: workspace('قاعدة المعرفة', 'Knowledge base', 'مصادر الشركة التي يستخدمها الذكاء الاصطناعي في إجاباته', 'Company sources used in AI answers', 'ai_assistant', 'ai_provider'),
   local_agents: shared('Claude Code وCodex على Mac', 'Claude Code and Codex on Mac', 'يعملان على جهازك ويتصلان بدير', 'Run on your Mac and connect to Deer', 'api', 'sign_in', 'realtime'),
   mcp: service('خادم MCP', 'MCP server', 'الوصول إلى نقطة اتصال الوكلاء الخارجيين', 'Reachability of the endpoint for external agents'),
   integrations: service('ربط التطبيقات', 'App connections', 'الوصول إلى مزوّد ربط الحسابات الخارجية', 'Reachability of the account connection provider'),
@@ -81,8 +81,8 @@ export const STATUS_OVERALL = {
 export const STATUS_RANGES = [
   { id: '24h', label: pair('24 ساعة', '24 hours'), interval: pair('30 دقيقة لكل شريط', '30 minutes per bar') },
   { id: '7d', label: pair('7 أيام', '7 days'), interval: pair('3 ساعات لكل شريط', '3 hours per bar') },
-  { id: '30d', label: pair('30 يومًا', '30 days'), interval: pair('12 ساعة لكل شريط', '12 hours per bar') },
-  { id: '90d', label: pair('90 يومًا', '90 days'), interval: pair('يوم لكل شريط', '1 day per bar') },
+  { id: '30d', label: pair('30 يوماً', '30 days'), interval: pair('12 ساعة لكل شريط', '12 hours per bar') },
+  { id: '90d', label: pair('90 يوماً', '90 days'), interval: pair('يوم لكل شريط', '1 day per bar') },
 ];
 
 export const statusFeedUrl = origin => `${origin}/api/public/status`;

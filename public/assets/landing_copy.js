@@ -228,6 +228,6 @@ export const PAGE_TITLE = {
   en: 'Deer (دير) | Arabic-first AI workspace for teams',
 };
 export const PAGE_DESCRIPTION = {
-  ar: 'دير مساحة عمل للفرق تجمع المحادثات والمهام والمشاريع والبريد والمستندات وسجلات العملاء، بواجهتين عربية وإنجليزية. ابدأ مجانًا بثلاثة مقاعد.',
+  ar: 'دير مساحة عمل لفريقك: المحادثات والمهام والمشاريع والبريد والمستندات والعملاء في مكان واحد، بالعربية والإنجليزية. ابدأ مجاناً بثلاثة مقاعد.',
   en: 'Deer combines team chat, tasks, projects, connected email, documents and CRM in Arabic and English. Start free with up to three seats.',
 };

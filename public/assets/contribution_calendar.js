@@ -1,7 +1,7 @@
 const DAY = 86_400_000;
 const WEEK = 7;
 const RANGE = 365;
-const CHANGES = { one: 'تعديل واحد', two: 'تعديلان', few: 'تعديلات', many: 'تعديلًا', other: 'تعديل' };
+const CHANGES = { one: 'تعديل واحد', two: 'تعديلان', few: 'تعديلات', many: 'تعديلاً', other: 'تعديل' };
 const number = new Intl.NumberFormat('en-US');
 const arabicPlural = new Intl.PluralRules('ar');
 
@@ -46,7 +46,7 @@ export function contributionCalendar({ commits, releases }, locale) {
     return `<i data-l="${level}" data-day="${key}" data-tip="${on.format(date)} · ${changeCount(count, locale)}"></i>`;
   }).join('');
   const title = t('من أول سطر حتى الآن.', 'From the first line until now.');
-  const description = t('كل مربّع يمثّل يومًا.', 'Each square is one day.');
+  const description = t('كل مربّع يمثّل يوماً.', 'Each square is one day.');
   const name = t('نشاط التطوير حسب اليوم', 'Daily development activity');
   const facts = [
     releases && [releases.count, t('الإصدارات المنشورة', 'Published releases')],

@@ -212,7 +212,7 @@ function showTip(bar) {
   if (bucket.checks) {
     const passed = bucket.checks - bucket.outage;
     const details = document.createElement('span');
-    details.textContent = t(`${passed} من ${bucket.checks} فحصًا دون انقطاع`, `${passed} of ${bucket.checks} checks without an outage`);
+    details.textContent = t(`${passed} من ${bucket.checks} فحصاً دون انقطاع`, `${passed} of ${bucket.checks} checks without an outage`);
     box.append(details);
   }
   activeBar = bar;

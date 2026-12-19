@@ -70,8 +70,8 @@ export function statusPage(locale, origin) {
       <ul role="list">
         <li>${t('نفحص خدمات دير عادةً كل دقيقة، والمزوّدين الخارجيين كل 5 دقائق، وتحديثات Mac كل 15 دقيقة.', 'We usually check Deer services every minute, outside providers every 5 minutes and Mac updates every 15 minutes.')}</li>
         <li>${t('تفحص دير استجابة المزوّد دون إرسال مفاتيح أو بيانات من مساحات العمل.', 'Provider checks confirm reachability without sending keys or workspace data.')}</li>
-        <li>${t('نحتفظ بالنتائج 91 يومًا. تُحسب نسبة التشغيل من الفحوص المسجّلة فقط.', 'Results are kept for 91 days. Uptime uses recorded checks only.')} <span data-status-since></span></li>
-        <li>${t('تغطي الفحوص المشتركة خدمات دير السحابية. ويتطلب قياس الأداء ووصول الإشعارات فحصًا على الجهاز.', 'Shared checks cover Deer’s cloud services. Device performance and notification delivery require separate checks.')}</li>
+        <li>${t('نحتفظ بالنتائج 91 يوماً. تُحسب نسبة التشغيل من الفحوص المسجّلة فقط.', 'Results are kept for 91 days. Uptime uses recorded checks only.')} <span data-status-since></span></li>
+        <li>${t('تغطي الفحوص المشتركة خدمات دير السحابية. ويتطلب قياس الأداء ووصول الإشعارات فحصاً على الجهاز.', 'Shared checks cover Deer’s cloud services. Device performance and notification delivery require separate checks.')}</li>
       </ul>
       <noscript><p>${t('تحتاج هذه الصفحة إلى JavaScript لعرض الحالة. ', 'This page needs JavaScript to show the status. ')}<a href="${feed}">${t('اقرأ البيانات بصيغة JSON', 'Read the data as JSON')}</a></p></noscript>
     </section>

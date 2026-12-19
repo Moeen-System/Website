@@ -12,8 +12,8 @@ export function comparisonPage(page, locale, plans) {
   const deer = t('دير', 'Deer');
   const priceRows = plans.filter(p => p.annual).map(p => ({
     name: deer + ' ' + p.title[locale], rate: p.annual,
-    detail: p.id === 'plus' ? t(`${p.aiCredits} رصيد AI للمقعد شهريًا`, `${p.aiCredits} AI credits per seat each month`) :
-      t(`قاعدة المعرفة و${p.aiCredits} رصيد AI للمقعد شهريًا`, `Knowledge base and ${p.aiCredits} AI credits per seat each month`),
+    detail: p.id === 'plus' ? t(`${p.aiCredits} رصيد الذكاء الاصطناعي للمقعد شهرياً`, `${p.aiCredits} AI credits per seat each month`) :
+      t(`قاعدة المعرفة و${p.aiCredits} رصيد الذكاء الاصطناعي للمقعد شهرياً`, `Knowledge base and ${p.aiCredits} AI credits per seat each month`),
   }));
   const hasVendorPrice = Number.isFinite(cents);
   const vendor = `<bdi>${name}${plan ? ` ${plan}` : ''}</bdi>`;
@@ -46,21 +46,21 @@ export function comparisonPage(page, locale, plans) {
         <div><b>${deer}</b><p>${ours[locale]}</p><a href="${docsUrl('/docs/' + guide + '/',locale)}">${t('خطوات التنفيذ', 'See the steps')}${arrow}</a></div>
         <div><b>${name}</b><p>${other[locale]}</p>${rowSource ? `<a href="${rowSource}">${t('المصدر', 'Source')}${arrow}</a>` : ''}</div>
       </div>`).join('')}
-      <p class="g-note">${t('تشمل بلس وبرو ميزات AI، وتختص برو بقاعدة المعرفة.', 'Deer AI requires Plus or Pro. Knowledge base requires Pro.')} <a href="${source}">${sourceText}${arrow}</a></p>
+      <p class="g-note">${t('تشمل بلس وبرو ميزات الذكاء الاصطناعي، وتختص برو بقاعدة المعرفة.', 'Deer AI requires Plus or Pro. Knowledge base requires Pro.')} <a href="${source}">${sourceText}${arrow}</a></p>
     </section>
     ${seam('dots')}
     <section class="g-band g-split compare-cost" id="cost" data-cost>
-      <div><h2>${hasVendorPrice ? t('كم يدفع فريقك سنويًا؟', 'What would your team pay per year?') : t('كم يدفع فريقك لدير؟', 'What would your team pay for Deer?')}</h2>
+      <div><h2>${hasVendorPrice ? t('كم يدفع فريقك سنوياً؟', 'What would your team pay per year?') : t('كم يدفع فريقك لدير؟', 'What would your team pay for Deer?')}</h2>
         <label for="seat-range">${t('عدد المقاعد', 'Paid seats')} <output for="seat-range">${seats}</output></label>
         <input id="seat-range" type="range" min="1" max="100" value="${seats}" aria-label="${t('عدد المقاعد', 'Paid seats')}">
-        ${hasVendorPrice ? `<p class="compare-delta" aria-live="polite">${t(`تقلّ تكلفة ${cheaper} عن ${higher} بمقدار ${amount} سنويًا.`, `${cheaper} costs ${amount} less per year than ${higher}.`)}</p>` : `<p>${costContext[locale]}</p>`}
+        ${hasVendorPrice ? `<p class="compare-delta" aria-live="polite">${t(`تقلّ تكلفة ${cheaper} عن ${higher} بمقدار ${amount} سنوياً.`, `${cheaper} costs ${amount} less per year than ${higher}.`)}</p>` : `<p>${costContext[locale]}</p>`}
         <p class="g-note">${t('سعر المقعد الشهري بالدولار × 12 × عدد المقاعد، قبل الضريبة. هذا تقدير يفترض الدفع السنوي. قد تختلف الفاتورة بحسب شرائح المقاعد والعروض.', 'Monthly USD rate × 12 × seats, before tax. Estimates assume annual billing. Seat bundles and promotions can change the invoice.')}</p>
       </div>
       <div class="compare-bars" aria-live="polite">
         ${priceRows.map(row => `<div data-rate="${row.rate}"${row.vendor ? ' data-vendor' : ''}>
           <h3>${row.name}<bdi data-annual>${formatUsdPrice(row.rate * 12 * seats)}</bdi></h3>
           <div class="compare-meter"><i style="width:${100 * row.rate / ceiling}%"></i></div>
-          <small><bdi>${formatUsdPrice(row.rate)}</bdi> ${t('للمقعد شهريًا', 'per seat/month')} · ${row.detail}</small>
+          <small><bdi>${formatUsdPrice(row.rate)}</bdi> ${t('للمقعد شهرياً', 'per seat/month')} · ${row.detail}</small>
         </div>`).join('')}
       </div>
       <div class="compare-sources g-note">
@@ -73,7 +73,7 @@ export function comparisonPage(page, locale, plans) {
       <ol>${workflow.steps.map(([title, body]) => `<li><h3>${title[locale]}</h3><p>${body[locale]}</p></li>`).join('')}</ol>
       <a href="${docsUrl('/docs/get_started/quickstart/', locale)}">${t('دليل البدء', 'Quickstart guide')}${arrow}</a></section>` : ''}
     <section class="g-band g-split compare-choice">
-      <div><h2>${t('متى تختار دير؟', 'When to choose Deer')}</h2><p>${entry.strength[locale]}</p><p class="g-note">${t('جرّب العمل مع زميلين مجانًا بالعربية أو الإنجليزية. يتطلّب AI اشتراكًا مدفوعًا.', 'Try the workspace free with two teammates in Arabic or English. AI requires a paid plan.')}</p>${tryDeer}</div>
+      <div><h2>${t('متى تختار دير؟', 'When to choose Deer')}</h2><p>${entry.strength[locale]}</p><p class="g-note">${t('جرّب العمل مع زميلين مجاناً بالعربية أو الإنجليزية. يتطلّب الذكاء الاصطناعي اشتراكاً مدفوعاً.', 'Try the workspace free with two teammates in Arabic or English. AI requires a paid plan.')}</p>${tryDeer}</div>
       <div><h2>${t('متى تختار', 'When to choose')} <bdi>${name}</bdi>${t('؟','')}</h2><p>${fit[locale]}</p><a href="${source}">${sourceLabel?.[locale] ?? t('استعرض الخطط', 'Explore plans')}${arrow}</a></div>
     </section>
     ${faq?.length ? `<section class="g-band compare-faq"><h2>${t('أسئلة شائعة', 'Frequently asked questions')}</h2>

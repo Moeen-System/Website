@@ -75,7 +75,7 @@ const dollarsAr = cents => {
 
 const SUMMARY = {
   en: 'Deer (دير) is the Arabic-first, all-in-one AI workspace for teams in the Middle East, North Africa and worldwide. Tasks, chat, projects, meetings, mail, docs, files, CRM, human resources and engineering live in one place, in Arabic and English, with AI and AI agents working inside the same workspace.',
-  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والمشاريع والاجتماعات والبريد والمستندات والملفات والعملاء والموارد البشرية والهندسة، بالعربية والإنجليزية، ويعمل AI ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
+  ar: 'دير مساحة عمل متكاملة بالذكاء الاصطناعي تبدأ بالعربية، للفرق في الشرق الأوسط وشمال أفريقيا وحول العالم. تجتمع فيها المهام والمحادثات والمشاريع والاجتماعات والبريد والمستندات والملفات والعملاء والموارد البشرية والهندسة، بالعربية والإنجليزية، ويعمل الذكاء الاصطناعي ووكلاء الذكاء الاصطناعي داخل مساحة العمل نفسها.',
 };
 
 const HYBRID = {
@@ -87,11 +87,11 @@ const HYBRID = {
     'Coding agents such as Claude Code and Codex connect to Deer over MCP with tasks, docs or full access. In the Deer app for Mac, a person can also choose the Claude Code or Codex installed on their computer to answer their private AI conversation, with no Deer AI credits used.',
   ],
   ar: [
-    'يتحقق دير من الصلاحيات ويسجّل الإجراءات المدعومة في سجل التدقيق سواء نفّذها شخص أو AI أو عميل MCP. يمكنك أن تطلب من AI في محادثتك الخاصة البحث في بريدك المتصل بدير. وقبل إرسال أي رسالة يطلب موافقتك. لا يستطيع AI استخدام إجراءات البريد في القنوات المشتركة.',
-    'يعمل AI وعملاء MCP باسم شخص، ولا يملكون أكثر مما يملكه.',
+    'يتحقق دير من الصلاحيات ويسجّل الإجراءات المدعومة في سجل التدقيق سواء نفّذها شخص أو الذكاء الاصطناعي أو عميل MCP. يمكنك أن تطلب من الذكاء الاصطناعي في محادثتك الخاصة البحث في بريدك المتصل بدير. وقبل إرسال أي رسالة يطلب موافقتك. لا يستطيع الذكاء الاصطناعي استخدام إجراءات البريد في القنوات المشتركة.',
+    'يعمل الذكاء الاصطناعي وعملاء MCP باسم شخص، ولا يملكون أكثر مما يملكه.',
     'إذا طلب منفّذ غير بشري حذف شيء أو تنفيذ إجراء خارج مساحة العمل، يتوقف الطلب حتى يوافق عليه شخص.',
-    'يحمل كل ما أنشأه AI أو MCP أو أتمتة أو عدّله علامة ظاهرة.',
-    'يتصل وكلاء البرمجة مثل Claude Code وCodex بدير عبر MCP بوصول إلى المهام أو المستندات أو وصول كامل. وفي تطبيق دير على Mac يستطيع الشخص أيضًا اختيار Claude Code أو Codex المثبت على جهازه ليجيب في محادثته الخاصة مع AI، دون استهلاك أرصدة AI في دير.',
+    'يحمل كل ما أنشأه الذكاء الاصطناعي أو MCP أو أتمتة أو عدّله علامة ظاهرة.',
+    'يتصل وكلاء البرمجة مثل Claude Code وCodex بدير عبر MCP بوصول إلى المهام أو المستندات أو وصول كامل. وفي تطبيق دير على Mac يستطيع الشخص أيضاً اختيار Claude Code أو Codex المثبت على جهازه ليجيب في محادثته الخاصة مع الذكاء الاصطناعي، دون استهلاك أرصدة الذكاء الاصطناعي في دير.',
   ],
 };
 
@@ -106,7 +106,7 @@ function facts(locale, { email, version }) {
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
     'Languages: Arabic (full right-to-left interface) and English',
     `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} per seat per month with annual billing`).join('; ')}. Prices are in USD before tax. Request a quote for the one-time "${customOfferTitle.en}" offer (${localeUrl('/pricing/', 'en')})`,
-    `Plan limits: AI is included in Plus with ${plus.aiCredits} AI credits per seat each month and in Pro with ${pro.aiCredits}, shared by the workspace. Credits renew at the start of each calendar month (UTC). Pro adds the company knowledge base; storage is 100 MB on Free, 5 GB per seat on Plus and 10 GB per seat on Pro. (${docsUrl('/docs/admin/billing/', 'en')})`,
+    `Plan limits: AI is included in Plus with ${plus.aiCredits} AI credits per seat each month and in Pro with ${pro.aiCredits}, shared by the workspace. Credits renew at the start of each calendar month (UTC). Pro adds the company knowledge base; storage is one pool per workspace: 5 GB on Free, 250 GB on Plus and 1 TB on Pro. Free keeps team chat for 60 days after each message; paid plans start at two seats. (${docsUrl('/docs/admin/billing/', 'en')})`,
     'Data: the cloud beta is hosted in Frankfurt, Germany. Storage regions in Saudi Arabia and the UAE are planned',
     `Contact: ${email}`,
   ];
@@ -118,7 +118,7 @@ function facts(locale, { email, version }) {
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
     `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} لكل مقعد شهرياً عند الدفع السنوي`).join('؛ ')}. الأسعار بالدولار الأمريكي قبل الضريبة. لشراء نسخة مخصّصة من دير بدفعة واحدة، اطلب عرض سعر من صفحة الأسعار (${localeUrl('/pricing/', 'ar')})`,
-    `حدود الخطط: يضيف كل مقعد في بلس ${plus.aiCredits} رصيدًا شهريًا إلى مساحة العمل، وفي برو ${pro.aiCredits} رصيد. تتجدد الأرصدة في بداية كل شهر ميلادي بتوقيت UTC. وتضيف برو قاعدة معرفة الشركة. التخزين 100 MB في المجانية، و5 GB لكل مقعد في بلس، و10 GB لكل مقعد في برو. (${docsUrl('/docs/admin/billing/', 'ar')})`,
+    `حدود الخطط: يضيف كل مقعد في بلس ${plus.aiCredits} رصيداً شهرياً إلى مساحة العمل، وفي برو ${pro.aiCredits} رصيد. تتجدد الأرصدة في بداية كل شهر ميلادي بتوقيت UTC. وتضيف برو قاعدة معرفة الشركة. والتخزين لمساحة العمل كلها: 5 GB في المجانية، و250 GB في بلس، و1 TB في برو. وتحذف المجانية رسائل محادثات الفريق بعد 60 يوماً من إرسالها، والخطط المدفوعة تبدأ من مقعدين. (${docsUrl('/docs/admin/billing/', 'ar')})`,
     'البيانات: تُستضاف النسخة السحابية التجريبية في فرانكفورت بألمانيا، ونخطط لحفظ البيانات في مناطق إضافية في السعودية والإمارات',
     `التواصل: ${email}`,
   ];

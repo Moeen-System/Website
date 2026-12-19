@@ -189,15 +189,15 @@ const pages = {
       ${heroArt('mac_agent', 'agents')}
       <section class="lp-sec">${text(t('طريقتان للعمل', 'Two ways to work'), t('اختر الوكيل والنموذج ومستوى الصلاحية من منتقي المحرّك في شريط الكتابة، تحت «على هذا الجهاز».', 'Choose the agent, model and permission level in the composer’s engine picker, under On this Mac.'))}
         <ul class="lp-list">
-          <li><h3>${t('وضع المساعد', 'Assistant mode')}</h3><p>${t('يعمل Claude Code أو Codex نموذجًا خلف أدوات دير، فيجيب ويستخدم إجراءات دير.', 'Claude Code or Codex works as the model behind Deer’s own tools, answering and running Deer actions.')}</p></li>
+          <li><h3>${t('وضع المساعد', 'Assistant mode')}</h3><p>${t('يعمل Claude Code أو Codex نموذجاً خلف أدوات دير، فيجيب ويستخدم إجراءات دير.', 'Claude Code or Codex works as the model behind Deer’s own tools, answering and running Deer actions.')}</p></li>
           <li><h3>${t('الوكيل الكامل', 'Full agent')}</h3><p>${t('يعمل الوكيل بأدواته في مجلد ~/Deer Agent على جهازك. تُنسخ ملفات طلبك إليه، وتعود الملفات التي يحفظها مرفقةً بالرد.', 'The agent works with its own tools in ~/Deer Agent on your Mac. Your request’s files are copied in, and the files it saves come back attached to the reply.')}</p></li>
-          <li><h3>${t('بعلامة واضحة', 'Clearly marked')}</h3><p>${t('يظهر الرد باسم AI مع اسم المحرّك، ويُسجَّل كل إجراء في سجل التدقيق.', 'The reply shows as AI with the engine’s name, and every action is in the audit log.')}</p></li>
+          <li><h3>${t('بعلامة واضحة', 'Clearly marked')}</h3><p>${t('يظهر الرد باسم الذكاء الاصطناعي مع اسم المحرّك، ويُسجَّل كل إجراء في سجل التدقيق.', 'The reply shows as AI with the engine’s name, and every action is in the audit log.')}</p></li>
         </ul>
       </section>
       ${list(t('ما يجب معرفته', 'Good to know'), [
-        [t('محادثتك الخاصة فقط', 'Your private chat only'), t('الوكلاء المخصّصون والقنوات المشتركة يستخدمون AI في دير.', 'Custom agents and shared channels keep using Deer AI.')],
-        [t('بلا أرصدة', 'No credits used'), t('لا يستهلك أرصدة AI في دير.', 'It uses no Deer AI credits.')],
-        [t('من الويب أو الهاتف', 'From the web or a phone'), t('ينتظر الطلب تطبيق Mac، أو أجب عنه بـ AI في دير.', 'The request waits for the Mac app, or answer it with Deer AI.')],
+        [t('محادثتك الخاصة فقط', 'Your private chat only'), t('الوكلاء المخصّصون والقنوات المشتركة يستخدمون الذكاء الاصطناعي في دير.', 'Custom agents and shared channels keep using Deer AI.')],
+        [t('بلا أرصدة', 'No credits used'), t('لا يستهلك أرصدة الذكاء الاصطناعي في دير.', 'It uses no Deer AI credits.')],
+        [t('من الويب أو الهاتف', 'From the web or a phone'), t('ينتظر الطلب تطبيق Mac، أو أجب عنه بالذكاء الاصطناعي في دير.', 'The request waits for the Mac app, or answer it with Deer AI.')],
         [t('موافقة أولى', 'First-run consent'), t('يطلب التطبيق موافقتك أول مرة في كل مساحة عمل.', 'The app asks for consent the first time in each workspace.')],
         [t('مستوى الصلاحية', 'Permission level'), t('وصول كامل، أو تعديل مجلد العمل، أو القراءة فقط.', 'Full access, editing its work folder, or read only.')],
         [t('قاعدة المالك', 'Owner rule'), t('يحدد المالك الأدوار التي تستخدمه.', 'The owner decides which roles may use it.')],

@@ -76,7 +76,7 @@ export function teamPage(page, locale, { examples, prompt }, { escape, icon }) {
     <section class="team-prompt">
       <div>
         <img src="/assets/brand/ai_bot.svg" width="40" height="40" alt="">
-        <h2>${t('جرّب هذا الطلب مع AI', 'Try this with Deer AI')}</h2>
+        <h2>${t('جرّب هذا الطلب مع الذكاء الاصطناعي', 'Try this with Deer AI')}</h2>
         <a href="/pricing/">${t('متاح في خطتَي بلس وبرو', 'Available on Plus and Pro')}${arrow}</a>
       </div>
       <div>

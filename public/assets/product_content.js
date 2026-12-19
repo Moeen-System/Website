@@ -21,14 +21,14 @@ const strings = {
   ar: {
     brand: 'دير',
     trial: 'جرّب دير', login: 'تسجيل الدخول', copyright: '© 2026 دير',
-    pricing: 'الأسعار', pricingLead: 'قارن الخطط واختر ما يناسب فريقك.',
+    pricing: 'الأسعار', pricingLead: 'ابدأ مجاناً، وادفع حين يحتاج فريقك الذكاء الاصطناعي.',
     roadmap: 'خريطة الطريق', roadmapLead: 'تابع ما نعمل عليه وما نخطط له وما اكتمل في دير.',
     changelog: 'سجل التحديثات', changelogLead: 'تابع الميزات الجديدة والتحسينات والإصلاحات في كل إصدار من دير.',
-    cadence: 'دورة الفوترة', annual: 'سنوي', monthly: 'شهري', perSeat: 'لكل مقعد شهريًا',
-    monthlyNote: 'فوترة شهرية', annualNote: amount => `${amount} لكل مقعد سنويًا`,
-    freeNote: 'مجانية لكل مساحة عمل', freeSeats: count => `حتى ${count} مقاعد`, paidSeats: 'المقاعد حسب الاشتراك',
-    workspace: 'المشاريع والمهام والمحادثات', tools: 'الملفات والبريد والاجتماعات والتكاملات', knowledge: 'قاعدة المعرفة للذكاء الاصطناعي',
-    priceTerms: 'الأسعار قبل الضريبة ومقرّبة إلى أقرب وحدة من العملة.',
+    cadence: 'دورة الفوترة', annual: 'سنوي', monthly: 'شهري', perSeat: 'لكل مقعد في الشهر',
+    monthlyNote: 'فوترة شهرية', annualNote: amount => `${amount} لكل مقعد في السنة`,
+    freeNote: 'مجانية لكل مساحة عمل', freeSeats: count => `حتى ${count} مقاعد`, paidSeats: 'من مقعدين فأكثر',
+    workspace: 'المشاريع والمهام والمحادثات', tools: 'الملفات والبريد والاجتماعات والتكاملات', knowledge: 'قاعدة معرفة يبحث فيها الذكاء الاصطناعي في ملفات الشركة',
+    priceTerms: 'الأسعار قبل الضريبة، ومقرّبة لأقرب وحدة في العملة التي تختارها. والفاتورة بالدولار الأمريكي.',
     feature: 'جديد', improvement: 'تحسينات', fix: 'إصلاحات', archive: 'الإصدارات السابقة',
     release: (version) => `الإصدار ${version}`,
     in_progress: 'نعمل عليها الآن', planned: 'التالي', later: 'ما بعد ذلك', done: 'اكتملت',
@@ -39,7 +39,7 @@ const strings = {
   en: {
     brand: 'Deer',
     trial: 'Try Deer', login: 'Sign in', copyright: '© 2026 Deer',
-    pricing: 'Pricing', pricingLead: 'Compare plans and choose what fits your team.',
+    pricing: 'Pricing', pricingLead: 'Start free. Pay when your team needs AI.',
     roadmap: 'Roadmap', roadmapLead: 'See what we’re building, what’s planned, and what’s done in Deer.',
     changelog: 'Changelog', changelogLead: 'Follow new features, improvements, and fixes in each Deer release.',
     cadence: 'Billing period', annual: 'Yearly', monthly: 'Monthly', perSeat: 'per seat/month',
@@ -105,18 +105,19 @@ export const plans = [
 
 const paidPlans = plans.filter(plan => plan.monthly);
 const [plusPlan, proPlan] = paidPlans;
+const usd = cents => (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
 
 function teamPriceQuestion(seats) {
   const price = rate => formatUsdPrice(rate * seats);
-  const priceAr = rate => `${(rate * seats / 100).toLocaleString('en-US')} دولارًا`;
+  const priceAr = rate => `${(rate * seats / 100).toLocaleString('en-US')} دولار`;
   const sar = rate => wholePrice(rate * seats, 'SAR').toLocaleString('en-US');
   const details = locale => paidPlans.map(plan => locale === 'ar'
-    ? `${plan.title.ar} ${priceAr(plan.monthly)} شهريًا عند الدفع الشهري، أو ${priceAr(plan.annual)} شهريًا (نحو ${sar(plan.annual)} ريالًا سعوديًا) عند دفع ${priceAr(plan.annual * 12)} سنويًا`
+    ? `${plan.title.ar}: ${priceAr(plan.monthly)} في الشهر بالدفع الشهري، أو ${priceAr(plan.annual)} في الشهر (نحو ${sar(plan.annual)} ريال سعودي) بالدفع السنوي، أي ${priceAr(plan.annual * 12)} في السنة`
     : `${plan.title.en} costs ${price(plan.monthly)} per month with monthly billing, or ${price(plan.annual)} (about SAR ${sar(plan.annual)}) per month with yearly billing of ${price(plan.annual * 12)}`);
   return {
-    title: bilingual(`كم تبلغ تكلفة دير لفريق من ${seats} ${seats === 10 ? 'أعضاء' : 'عضوًا'}؟`, `How much does Deer cost for a ${seats}-person team?`),
+    title: bilingual(`كم يكلّف دير فريقاً من ${seats} ${seats === 10 ? 'أعضاء' : 'عضواً'}؟`, `How much does Deer cost for a ${seats}-person team?`),
     body: bilingual(
-      `لفريق من ${seats} ${seats === 10 ? 'أعضاء' : 'عضوًا'} تبلغ تكلفة باقة ${details('ar').join('، وباقة ')}. الأسعار قبل الضريبة، والفاتورة بالدولار الأمريكي.`,
+      `${details('ar').join('. ')}. الأسعار قبل الضريبة، والفاتورة بالدولار الأمريكي.`,
       `For ${seats} paid seats, ${details('en').join('. ')}. Prices are before tax and billed in USD.`,
     ),
   };
@@ -128,29 +129,29 @@ export const pricingQuestions = {
   items: [
     {
       title: bilingual('كيف تُحسب المقاعد؟', 'What counts as a seat?'),
-      body: bilingual('تُحسب المقاعد لكل مساحة عمل. في الخطة المجانية، يشغل المالك والأعضاء والدعوات التي لم تنتهِ صلاحيتها مقاعد من الحدّ المتاح.', 'Seats are counted per workspace. On Free, the owner, other members, and unexpired invitations all count toward the limit.'),
+      body: bilingual('كل عضو في مساحة العمل يشغل مقعداً، والمالك منهم. وفي الخطة المجانية، تشغل الدعوة مقعداً أيضاً حتى تنتهي صلاحيتها. والخطط المدفوعة تبدأ من مقعدين.', 'Every member of a workspace takes a seat, including the owner. On Free, an invitation also takes a seat until it expires. Paid plans start at two seats.'),
     },
     {
-      title: bilingual('ما الفرق بين الفوترة الشهرية والسنوية؟', 'How do monthly and yearly billing differ?'),
-      body: bilingual('تُحسب الفوترة الشهرية بسعر المقعد الشهري. ولحساب المبلغ السنوي، اضرب السعر الشهري المعروض في الخيار السنوي في 12، ثم في عدد المقاعد.', 'Monthly billing uses the monthly seat rate. For yearly billing, multiply the displayed yearly monthly rate by 12, then multiply by the number of seats.'),
+      title: bilingual('ما الفرق بين الدفع الشهري والسنوي؟', 'How do monthly and yearly billing differ?'),
+      body: bilingual(`الدفع السنوي أرخص: المقعد في بلس ${usd(plusPlan.annual)} دولار في الشهر بدل ${usd(plusPlan.monthly)}، وفي برو ${usd(proPlan.annual)} بدل ${usd(proPlan.monthly)}. وتدفع مبلغ السنة كله مرة واحدة: السعر الشهري × 12 × عدد المقاعد.`, `Yearly is cheaper: a Plus seat is $${usd(plusPlan.annual)} a month instead of $${usd(plusPlan.monthly)}, and a Pro seat is $${usd(proPlan.annual)} instead of $${usd(proPlan.monthly)}. You pay for the year up front: the monthly rate × 12 × seats.`),
     },
     {
-      title: bilingual('هل رصيد AI مشترك بين أعضاء الفريق؟', 'Are AI credits shared across the team?'),
+      title: bilingual('هل رصيد الذكاء الاصطناعي مشترك بين أعضاء الفريق؟', 'Are AI credits shared across the team?'),
       body: bilingual(
-        `نعم. يضيف كل مقعد في بلس ${plusPlan.aiCredits} رصيدًا شهريًا إلى مساحة العمل، ويضيف كل مقعد في برو ${proPlan.aiCredits} رصيد. مثلًا، يتشارك فريق من 10 أعضاء ${plusPlan.aiCredits * 10} رصيد في بلس أو ${proPlan.aiCredits * 10} رصيد في برو. تتجدد الأرصدة في بداية كل شهر ميلادي بتوقيت UTC، وتختلف تكلفة الطلب حسب النموذج والعمل المطلوب.`,
+        `نعم. كل مقعد في بلس يضيف ${plusPlan.aiCredits} رصيداً في الشهر، وفي برو ${proPlan.aiCredits}، وتجتمع كلها في رصيد واحد للفريق. فريق من 10 أعضاء مثلاً يتشارك ${plusPlan.aiCredits * 10} رصيد في بلس، أو ${(proPlan.aiCredits * 10).toLocaleString('en-US')} في برو. يتجدد الرصيد أول كل شهر ميلادي بتوقيت UTC، وتختلف تكلفة كل طلب حسب النموذج وحجم العمل.`,
         `Yes. Each Plus seat adds ${plusPlan.aiCredits} monthly AI credits to the workspace, and each Pro seat adds ${proPlan.aiCredits}. A 10-seat team shares ${plusPlan.aiCredits * 10} credits on Plus or ${proPlan.aiCredits * 10} on Pro. Credits renew at the start of each calendar month (UTC). Usage depends on the model and the work requested.`,
       ),
-      link: { path: '/docs/admin/billing/#ai-tokens', label: bilingual('طريقة حساب رصيد AI', 'How AI credits work') },
+      link: { path: '/docs/admin/billing/#ai-tokens', label: bilingual('طريقة حساب رصيد الذكاء الاصطناعي', 'How AI credits work') },
     },
     {
       title: bilingual('هل دير مجاني لفريق من ثلاثة أشخاص؟', 'Is Deer free for a team of three?'),
-      body: bilingual('نعم. تشمل الخطة المجانية المالك وزميلين في مساحة عمل واحدة، مع المحادثات والمهام والمشاريع والمستندات. وتحتاج إلى بلس أو برو لاستخدام AI المدمج في دير.', 'Yes. Free covers the owner and two teammates in one workspace, including chat, tasks, projects and docs. Built-in Deer AI requires Plus or Pro.'),
+      body: bilingual('نعم. الخطة المجانية تكفي المالك وزميلين في مساحة عمل واحدة، مع المحادثات والمهام والمشاريع والمستندات. لكن كل رسالة في محادثات الفريق تُحذف بعد 60 يوماً من إرسالها، والذكاء الاصطناعي المدمج في دير يحتاج إلى بلس أو برو.', 'Yes. Free covers the owner and two teammates in one workspace, with chat, tasks, projects and docs. Team chat messages are deleted 60 days after they are sent, and built-in Deer AI needs Plus or Pro.'),
     },
     teamPriceQuestion(10),
     teamPriceQuestion(20),
     {
-      title: bilingual('هل أحتاج إلى خطة برو للاحتفاظ بالملفات؟', 'Do I need Pro to store files?'),
-      body: bilingual('رفع الملفات وتنظيمها متاح في الخطط الثلاث. ويضيف بلس AI، ويضيف برو فهرسة المحتوى والبحث فيه بقاعدة المعرفة.', 'You can upload and organize files on all three plans. Plus adds AI, and Pro adds knowledge base indexing and retrieval.'),
+      title: bilingual('هل أحتاج إلى برو لحفظ الملفات؟', 'Do I need Pro to store files?'),
+      body: bilingual('لا. رفع الملفات وتنظيمها متاح في كل الخطط: 5 غ.ب في المجانية، و250 غ.ب في بلس، و1 ت.ب في برو، لمساحة العمل كلها. ويضيف برو قاعدة معرفة يبحث فيها الذكاء الاصطناعي داخل محتوى ملفاتك.', 'No. You can upload and organize files on every plan: 5 GB on Free, 250 GB on Plus and 1 TB on Pro, for the whole workspace. Pro adds a knowledge base where AI searches inside your files.'),
     },
   ],
 };
@@ -170,7 +171,7 @@ function pageHead(page, locale, extra = '') {
 const roadmapDefinitions = {
   in_progress: bilingual('بدأ العمل على هذه البنود.', 'Work has started on these items.'),
   planned: bilingual('بنود على قائمتنا لم يبدأ تنفيذها بعد.', 'Items on our list that haven’t started yet.'),
-  later: bilingual('أفكار نعود إليها لاحقًا.', 'Ideas to revisit later.'),
+  later: bilingual('أفكار نعود إليها لاحقاً.', 'Ideas to revisit later.'),
   done: bilingual('بنود اكتمل تنفيذها.', 'Work that has been completed.'),
 };
 

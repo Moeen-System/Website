@@ -70,7 +70,7 @@ pages.about = (locale, { feed }) => {
       'We design in Arabic from the start. We write the interface in Arabic, lay it out from right to left, and check how an English filename reads inside an Arabic comment. Each teammate can choose Arabic or English while working on the same tasks and conversations.',
     ),
     t(
-      'رؤيتنا أن يعمل الناس ووكلاء الذكاء الإصطناعي معًا في نظام واحد، وأن تبقى القرارات بيد من يتحمّل مسؤوليتها. لهذا بنينا دير كنظام هجين. يستخدم الوكيل الإجراءات نفسها التي يستخدمها الفريق، ضمن صلاحيات من فوّضه. ويعرض دير تفاصيل الإجراءات الحسّاسة قبل الموافقة عليها، ويبيّن سجل التدقيق ما نُفّذ ومن نفّذه.',
+      'رؤيتنا أن يعمل الناس ووكلاء الذكاء الإصطناعي معاً في نظام واحد، وأن تبقى القرارات بيد من يتحمّل مسؤوليتها. لهذا بنينا دير كنظام هجين. يستخدم الوكيل الإجراءات نفسها التي يستخدمها الفريق، ضمن صلاحيات من فوّضه. ويعرض دير تفاصيل الإجراءات الحسّاسة قبل الموافقة عليها، ويبيّن سجل التدقيق ما نُفّذ ومن نفّذه.',
       'Our vision is for people and AI agents to work together in one system, with decisions in the hands of the people responsible for them. That’s why we built Deer as a hybrid system. An agent uses the same actions as the team and works within the permissions of the person who asked. Deer shows the details of sensitive actions before approval, and the audit log shows what ran and who ran it.',
     ),
   ];
@@ -133,11 +133,12 @@ const calculatorPrice = (cents, currency) => currency === 'USD' ? formatUsdPrice
 function savings(tools, seats, rates) {
   const now = tools.reduce((sum, [, cents]) => sum + cents, 0) * seats * 12;
   const plan = tools.some(([id]) => AI_TOOLS.has(id)) || seats > 3 ? 'plus' : 'free';
-  const deer = rates[plan] * seats * 12;
+  // Paid plans start at two seats, so a one-person team on Plus pays for two.
+  const deer = rates[plan] * (plan === 'free' ? seats : Math.max(2, seats)) * 12;
   return { now, plan, deer, save: Math.max(0, now - deer), share: now ? Math.min(100, Math.round((deer / now) * 100)) : 0 };
 }
 
-const DEFAULT_SEATS = 5, MAX_SEATS = 1000;
+const DEFAULT_SEATS = 5, MIN_SEATS = 2, MAX_SEATS = 1000;
 const checkoutHref = (plan, cadence, seats) => `https://app.deerapp.co/settings/plans?plan=${plan}&cadence=${cadence}&seats=${seats}`;
 
 /** Recalculates each paid plan's total and checkout link from its seat count and the selected billing period. */
@@ -146,7 +147,7 @@ export function refreshSeatPickers(content) {
   const currency = content.querySelector('[data-pricing-currency]')?.value ?? DEFAULT_CURRENCY;
   for (const picker of content.querySelectorAll('[data-seat-picker]')) {
     const input = picker.querySelector('[data-seat-count]');
-    const seats = Math.min(MAX_SEATS, Math.max(1, Math.floor(input.valueAsNumber) || 1));
+    const seats = Math.min(MAX_SEATS, Math.max(MIN_SEATS, Math.floor(input.valueAsNumber) || MIN_SEATS));
     for (const total of picker.querySelectorAll('[data-rate] [data-usd-cents]')) {
       const id = total.closest('[data-rate]').dataset.rate;
       total.dataset.usdCents = String(Number(picker.dataset[id]) * seats * (id === 'annual' ? 12 : 1));
@@ -161,14 +162,14 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
   const L = (pair) => pair[locale];
   const cta = `<a class="btn pr-btn" data-try-deer href="https://app.deerapp.co/signup">${text.trial}</a>`;
   const about = {
-    free: t('لفريق صغير يبدأ العمل على دير.', 'For a small team getting started.'),
-    plus: t('لفريق يكبر ويريد AI في عمله اليومي.', 'For a growing team that wants AI in its daily work.'),
-    pro: t('لفريق يفوّض عملاً أكثر إلى AI.', 'For a team that delegates more work to AI.'),
+    free: t('لفريق صغير يريد أن يجمع عمله في مكان واحد.', 'For a small team bringing its work into one place.'),
+    plus: t('لفريق يريد الذكاء الاصطناعي في عمله اليومي: ملخصات، وكتابة، ومهام تُنشأ من المحادثة.', 'For teams that want AI in daily work: summaries, writing and tasks created from chat.'),
+    pro: t('لفريق يفوّض إلى الذكاء الاصطناعي عملاً أكبر، ويريده أن يعرف ملفات الشركة.', 'For teams that delegate more to AI and want it to know company files.'),
   };
-  const base = [t('المشاريع والمهام', 'Projects and tasks'), t('المحادثات والمكالمات والاجتماعات', 'Chat, calls and meetings'), t('المستندات والملفات والبريد والتقويم', 'Docs, files, mail and calendar'), t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), t('التكاملات وMCP ووكلاء البرمجة', 'Integrations, MCP and coding agents'), t('تطبيق الويب وسطح المكتب والهاتف', 'Web, desktop and phone apps'), t('100 م.ب تخزين، والملف حتى 10 م.ب', '100 MB storage, files up to 10 MB')];
+  const base = [t('المشاريع والمهام', 'Projects and tasks'), t('المحادثات والمكالمات والاجتماعات', 'Chat, calls and meetings'), t('المستندات والملفات والبريد والتقويم', 'Docs, files, mail and calendar'), t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), t('التكاملات وMCP ووكلاء البرمجة', 'Integrations, MCP and coding agents'), t('تطبيق الويب وسطح المكتب والهاتف', 'Web, desktop and phone apps'), t('5 غ.ب تخزين لمساحة العمل، والملف حتى 10 م.ب', '5 GB workspace storage, files up to 10 MB'), t('تبقى محادثات الفريق 60 يوماً', 'Team chat kept for 60 days')];
   const plusCredits = plans.find(plan => plan.id === 'plus').aiCredits;
   const proCredits = plans.find(plan => plan.id === 'pro').aiCredits;
-  const privateSupport = t('دعم في مجموعة خاصة 7 أيام في الأسبوع', 'Private group support 7 days a week');
+  const privateSupport = t('دعم مباشر في مجموعة خاصة، طوال الأسبوع', 'Private group support 7 days a week');
   const featureRequest = t('اطلب أي ميزة تحتاجها', 'Request any feature you’d like');
   const featureRequestLink = `<a href="mailto:${contactEmail}?subject=${encodeURIComponent(t('اقتراح ميزة لدير', 'Deer feature request'))}">${featureRequest}</a>`;
   const supportChannels = `<span class="pr-plan__channels">
@@ -177,11 +178,11 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
     ${mark(text.brand)}
   </span>`;
   const modules = `<div class="pr-plan__modules"><h3>${t('الوحدات القادمة', 'Upcoming modules')}</h3>
-    <ul class="upcoming-list">${upcomingModules.map(name => `<li><span>${L(name)}</span><small>${t('قريبًا', 'Soon')}</small></li>`).join('')}</ul></div>`;
+    <ul class="upcoming-list">${upcomingModules.map(name => `<li><span>${L(name)}</span><small>${t('قريباً', 'Soon')}</small></li>`).join('')}</ul></div>`;
   const includes = {
     free: [null, [text.freeSeats(3), ...base]],
-    plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t(`AI مع ${plusCredits} رصيدًا لكل مقعد شهريًا`, `AI with ${plusCredits} credits per seat/month`), t('مساعد AI والكتابة مع AI والملخص اليومي', 'AI assistant, Write with AI and the Daily Brief'), t('5 غ.ب تخزين لكل مقعد، والملف حتى 25 م.ب', '5 GB storage per seat, files up to 25 MB'), t('النقل من تطبيق آخر', 'Move from another app'), `${privateSupport}${supportChannels}`]],
-    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t(`${proCredits} رصيد AI لكل مقعد شهريًا`, `${proCredits} AI credits per seat/month`), text.knowledge, t('10 غ.ب تخزين لكل مقعد، والملف حتى 50 م.ب', '10 GB storage per seat, files up to 50 MB'), featureRequestLink]],
+    plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t(`الذكاء الاصطناعي مع ${plusCredits} رصيداً في الشهر لكل مقعد، يتشاركها الفريق`, `AI with ${plusCredits} credits per seat/month, pooled`), t('مساعد الذكاء الاصطناعي والكتابة مع الذكاء الاصطناعي والملخص اليومي', 'AI assistant, Write with AI and the Daily Brief'), t('250 غ.ب تخزين لمساحة العمل، والملف حتى 25 م.ب', '250 GB workspace storage, files up to 25 MB'), t('سجل المحادثات كاملاً بلا حذف', 'Full chat history, never deleted'), t('النقل من تطبيق آخر', 'Move from another app'), `${privateSupport}${supportChannels}`]],
+    pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t(`${proCredits} رصيد الذكاء الاصطناعي لكل مقعد في الشهر`, `${proCredits} AI credits per seat/month`), text.knowledge, t('1 ت.ب تخزين لمساحة العمل، والملف حتى 50 م.ب', '1 TB workspace storage, files up to 50 MB'), featureRequestLink]],
   };
   const customFeatures = [
     ['spark', t('شعارك وهويتك البصرية', 'Your logo and branding')],
@@ -194,18 +195,18 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
   // Paid plans choose a seat count here and continue to Plans in the app, which opens Paddle checkout for that quote.
   const buy = (plan) => !plan.monthly ? `<div class="pr-buy">
       <p class="pr-seats pr-seats--fixed"><span>${t('المقاعد', 'Seats')}</span><b>${t('حتى 3', 'Up to 3')}</b></p>
-      <p class="pr-buy__total">${t('مجانية دائمًا', 'Free forever')}</p>
+      <p class="pr-buy__total">${t('مجانية دائماً', 'Free forever')}</p>
       ${cta}
     </div>` : `<div class="pr-buy" data-seat-picker="${plan.id}" data-annual="${plan.annual}" data-monthly="${plan.monthly}">
       <div class="pr-seats">
         <label for="seats-${plan.id}">${t('المقاعد', 'Seats')}</label>
         <span class="pr-seats__stepper" dir="ltr">
           <button type="button" data-seat-step="-1" aria-label="${t('مقعد أقل', 'One seat fewer')}"><svg class="i i--xs" aria-hidden="true"><use href="#i-minus"/></svg></button>
-          <input id="seats-${plan.id}" type="number" inputmode="numeric" min="1" max="${MAX_SEATS}" value="${DEFAULT_SEATS}" data-seat-count>
+          <input id="seats-${plan.id}" type="number" inputmode="numeric" min="${MIN_SEATS}" max="${MAX_SEATS}" value="${DEFAULT_SEATS}" data-seat-count>
           <button type="button" data-seat-step="1" aria-label="${t('مقعد إضافي', 'One more seat')}"><svg class="i i--xs" aria-hidden="true"><use href="#i-plus"/></svg></button>
         </span>
       </div>
-      <p class="pr-buy__total" aria-live="polite">${['annual', 'monthly'].map((id) => `<span data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><b>${money(plan[id] * DEFAULT_SEATS * (id === 'annual' ? 12 : 1))}</b> ${id === 'annual' ? t('سنويًا قبل الضريبة', 'a year, before tax') : t('شهريًا قبل الضريبة', 'a month, before tax')}</span>`).join('')}</p>
+      <p class="pr-buy__total" aria-live="polite">${['annual', 'monthly'].map((id) => `<span data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><b>${money(plan[id] * DEFAULT_SEATS * (id === 'annual' ? 12 : 1))}</b> ${id === 'annual' ? t('في السنة قبل الضريبة', 'a year, before tax') : t('في الشهر قبل الضريبة', 'a month, before tax')}</span>`).join('')}</p>
       <a class="btn pr-btn" data-seat-checkout href="${checkoutHref(plan.id, 'annual', DEFAULT_SEATS)}">${t('متابعة إلى الدفع', 'Continue to payment')}</a>
     </div>`;
   const save = (plan) => Math.round((1 - plan.annual / plan.monthly) * 100);
@@ -215,8 +216,8 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
   const table = [
     [t('الفريق', 'Team'), [[t('المقاعد', 'Seats'), plans.map((plan) => (plan.seats ? text.freeSeats(plan.seats) : text.paidSeats))], [t('الأدوار والصلاحيات وقواعد المالك', 'Roles, permissions and owner rules'), every], [t('سجل التدقيق وتصدير مساحة العمل', 'Audit log and workspace export'), every]]],
     [t('العمل', 'Work'), [[t('المشاريع', 'Projects'), every], [t('المهام', 'Tasks'), every], [t('المحادثات والمكالمات', 'Chat and calls'), every], [t('الاجتماعات', 'Meetings'), every], [t('المستندات والملفات', 'Docs and files'), every], [t('البريد والتقويم', 'Mail and calendar'), every], [t('العملاء والموارد البشرية والهندسة', 'CRM, People and Engineering'), every], [t('التكاملات وMCP ووكلاء البرمجة', 'Integrations, MCP and coding agents'), every], [t('تطبيق الويب وسطح المكتب والهاتف', 'Web, desktop and phone apps'), every]]],
-    [t('التخزين', 'Storage'), [[t('تخزين مساحة العمل', 'Workspace storage'), plans.map(plan => ({ free: t('100 م.ب', '100 MB'), plus: t('5 غ.ب لكل مقعد', '5 GB per seat'), pro: t('10 غ.ب لكل مقعد', '10 GB per seat') })[plan.id])], [t('حجم الملف', 'File size'), plans.map(plan => ({ free: t('حتى 10 م.ب', 'Up to 10 MB'), plus: t('حتى 25 م.ب', 'Up to 25 MB'), pro: t('حتى 50 م.ب', 'Up to 50 MB') })[plan.id])]]],
-    [t('الذكاء الاصطناعي', 'AI'), [[t('رصيد AI الشهري', 'Monthly AI credits'), plans.map(plan => plan.aiCredits ? t(`${plan.aiCredits} لكل مقعد، يتشاركها الفريق`, `${plan.aiCredits} per seat, pooled`) : no)], [t('مساعد AI ومحادثاته', 'AI assistant and AI chats'), paidOnly], [t('الكتابة مع AI', 'Write with AI'), paidOnly], [t('الملخص اليومي', 'Daily Brief'), paidOnly], [t('طلبات صوتية إلى AI', 'Voice requests to AI'), paidOnly], [t('شراء رصيد AI إضافي', 'Extra AI credit packs'), paidOnly], [text.knowledge, pro]]],
+    [t('التخزين', 'Storage'), [[t('تخزين مساحة العمل', 'Workspace storage'), plans.map(plan => ({ free: t('5 غ.ب', '5 GB'), plus: t('250 غ.ب', '250 GB'), pro: t('1 ت.ب', '1 TB') })[plan.id])], [t('سجل محادثات الفريق', 'Team chat history'), plans.map(plan => plan.id === 'free' ? t('60 يوماً', '60 days') : t('كامل', 'Full'))], [t('حجم الملف', 'File size'), plans.map(plan => ({ free: t('حتى 10 م.ب', 'Up to 10 MB'), plus: t('حتى 25 م.ب', 'Up to 25 MB'), pro: t('حتى 50 م.ب', 'Up to 50 MB') })[plan.id])]]],
+    [t('الذكاء الاصطناعي', 'AI'), [[t('رصيد الذكاء الاصطناعي الشهري', 'Monthly AI credits'), plans.map(plan => plan.aiCredits ? t(`${plan.aiCredits} لكل مقعد، يتشاركها الفريق`, `${plan.aiCredits} per seat, pooled`) : no)], [t('مساعد الذكاء الاصطناعي ومحادثاته', 'AI assistant and AI chats'), paidOnly], [t('الكتابة مع الذكاء الاصطناعي', 'Write with AI'), paidOnly], [t('الملخص اليومي', 'Daily Brief'), paidOnly], [t('طلبات صوتية إلى الذكاء الاصطناعي', 'Voice requests to AI'), paidOnly], [t('شراء رصيد الذكاء الاصطناعي إضافي', 'Extra AI credit packs'), paidOnly], [text.knowledge, pro]]],
     [t('الانتقال والدعم', 'Moving and support'), [[t('النقل من تطبيق آخر', 'Move from another app'), paidOnly], [privateSupport, paidOnly], [featureRequest, pro]]],
   ];
   const paid = plans.filter((plan) => plan.monthly);
@@ -258,21 +259,21 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
 
     ${seam('hatch')}
     <section class="calc" data-nosnippet id="calculator" data-calc data-currency="${DEFAULT_CURRENCY}" data-plans="${plans.map((plan) => `${plan.id}:${plan.annual}`).join(',')}">
-      <div class="calc__tools"><h2><span>${t('احسب ما توفّره مع دير.', 'See what you save with Deer.')}</span> <span class="dim">${t('ضع علامة على ما تدفعه اليوم.', 'Tick what you pay for today.')}</span></h2>
+      <div class="calc__tools"><h2><span>${t('كم تدفع اليوم على أدوات متفرقة؟', 'What do separate tools cost you today?')}</span> <span class="dim">${t('اختر أدواتك، ونحسب لك الفرق.', 'Pick yours and we’ll do the math.')}</span></h2>
         <ul>${TOOLS.map(({ id, name, category, cents, selected, logo = id }) => {
           const compared = comparisonPages[id];
           const glyph = logo ? `<img src="/assets/logos/${logo}.svg" alt="" width="18" height="18"${id === 'chatgpt' ? ' data-mono="chatgpt"' : ''}>` : ic('hash', 'i calc__tool-glyph');
           return `<li>
             <label><input type="checkbox" data-calc-tool="${id}"${selected ? ' checked' : ''}>${glyph}<span><b><bdi>${name}</bdi></b><small>${t(...TOOL_CATEGORIES[category])}</small></span></label>
             ${compared ? `<a class="calc__compare" href="${compared.path}" aria-label="${t(`قارن دير مع ${compared.name}`, `Compare Deer with ${compared.name}`)}">${t('قارن', 'Compare')}</a>` : ''}
-            <span class="calc__price" dir="ltr"><span data-calc-unit>$</span><input type="number" inputmode="decimal" min="0" max="${calculatorAmount(MAX_TOOL_PRICE, DEFAULT_CURRENCY)}" step="0.01" value="${calculatorAmount(cents, DEFAULT_CURRENCY)}" data-calc-price="${id}" data-calc-cents="${cents}" aria-label="${t(`سعر المقعد شهريًا في ${name}`, `${name} price per seat per month`)}" aria-describedby="calc-currency"></span>
+            <span class="calc__price" dir="ltr"><span data-calc-unit>$</span><input type="number" inputmode="decimal" min="0" max="${calculatorAmount(MAX_TOOL_PRICE, DEFAULT_CURRENCY)}" step="0.01" value="${calculatorAmount(cents, DEFAULT_CURRENCY)}" data-calc-price="${id}" data-calc-cents="${cents}" aria-label="${t(`سعر المقعد شهرياً في ${name}`, `${name} price per seat per month`)}" aria-describedby="calc-currency"></span>
           </li>`;
         }).join('')}</ul>
-        <p>${t('أسعار إرشادية لكل مقعد شهرياً مع الفوترة السنوية، راجعناها في نوفمبر 2026. عدّلها إلى ما تدفعه فعلاً، فالخطط تختلف في ميزاتها ولا يغطي دير كل ميزة في كل أداة.', 'Guide prices per seat per month, billed yearly, checked in November 2026. Change them to what you actually pay: plans differ, and Deer doesn’t cover every feature of every tool.')}</p></div>
+        <p>${t('أسعار تقريبية لكل مقعد في الشهر بالفوترة السنوية، راجعناها في نوفمبر 2026. غيّرها إلى ما تدفعه فعلاً، فالخطط تختلف، ودير لا يغطي كل ميزة في كل أداة. والخطط المدفوعة في دير تبدأ من مقعدين.', 'Guide prices per seat per month, billed yearly, checked in November 2026. Change them to what you actually pay: plans differ, and Deer doesn’t cover every feature of every tool. Deer’s paid plans start at two seats.')}</p></div>
       <span id="calc-currency" class="page-sr">${DEFAULT_CURRENCY}</span>
       <div class="calc__result" aria-live="polite">
         <label class="calc__seats"><span>${t('عدد المقاعد', 'Seats')}</span><output data-calc-seats>${seatCount(10, locale)}</output><input type="range" min="1" max="100" value="10" data-calc-range aria-label="${t('عدد المقاعد', 'Seats')}"></label>
-        <p class="calc__save"><small>${t('توفّر تقديراً في السنة', 'Estimated savings a year')}</small><strong data-calc-save dir="ltr">${calculatorPrice(start.save, DEFAULT_CURRENCY)}</strong></p>
+        <p class="calc__save"><small>${t('التوفير المتوقع في السنة', 'Estimated savings a year')}</small><strong data-calc-save dir="ltr">${calculatorPrice(start.save, DEFAULT_CURRENCY)}</strong></p>
         <div class="calc__bars"><div><p><span>${t('اشتراكاتك اليوم', 'Your subscriptions today')}</span><b data-calc-now dir="ltr">${calculatorPrice(start.now, DEFAULT_CURRENCY)}</b></p><i class="is-now" data-calc-bar-now></i></div>
           <div><p><span>${t('دير', 'Deer')} <em data-calc-plan>${L(plans.find((plan) => plan.id === start.plan).title)}</em></span><b data-calc-deer dir="ltr">${calculatorPrice(start.deer, DEFAULT_CURRENCY)}</b></p><i class="is-moeen" data-calc-bar style="inline-size:${start.share}%"></i></div></div>
         <p class="calc__none" data-calc-none hidden>${t('بهذه الأرقام لا يظهر توفير. أضف أداة أو غيّر السعر.', 'These numbers show no saving. Add a tool or change a price.')}</p>
@@ -280,7 +281,7 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
     </section>
 
     ${seam('dots')}
-    <section class="pr-table"><table><caption><span>${t('قارن الخطط حسب المقعد.', 'Compare seat-based plans.')}</span></caption>
+    <section class="pr-table"><table><caption><span>${t('كل الخطط جنباً إلى جنب.', 'Every plan, side by side.')}</span></caption>
       <thead><tr><td></td>${plans.map((plan) => `<th scope="col"><b class="pr-name pr-name--${plan.id}">${L(plan.title)}</b>${['annual', 'monthly'].map((id) => `<small data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}>${money(plan[id])}${plan.monthly ? ` ${text.perSeat}` : ''}</small>`).join('')}</th>`).join('')}</tr></thead>
       ${table.map(([name, rows]) => `<tbody><tr><th colspan="4" scope="rowgroup">${name}</th></tr>${rows.map(([row, cells]) => `<tr><th scope="row">${row}</th>${cells.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}
     </table></section>
@@ -359,14 +360,14 @@ export function initCompanyPage(content) {
     const step = target.closest('[data-seat-step]');
     if (step) {
       const input = step.closest('[data-seat-picker]').querySelector('[data-seat-count]');
-      input.value = String(Math.min(MAX_SEATS, Math.max(1, (Math.floor(input.valueAsNumber) || 1) + Number(step.dataset.seatStep))));
+      input.value = String(Math.min(MAX_SEATS, Math.max(MIN_SEATS, (Math.floor(input.valueAsNumber) || MIN_SEATS) + Number(step.dataset.seatStep))));
       refreshSeatPickers(content);
     }
   });
   content.addEventListener('change', (event) => {
     const input = event.target.closest('[data-seat-count]');
     if (!input) return;
-    input.value = String(Math.min(MAX_SEATS, Math.max(1, Math.floor(input.valueAsNumber) || 1)));
+    input.value = String(Math.min(MAX_SEATS, Math.max(MIN_SEATS, Math.floor(input.valueAsNumber) || MIN_SEATS)));
     refreshSeatPickers(content);
   });
 

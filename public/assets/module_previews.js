@@ -13,14 +13,14 @@ function inbox(t, mail) {
   const title = mail ? t('البريد الوارد', 'Inbox') : t('قنوات مدار', 'Madar channels');
   const threads = mail ? [
     [t('العرض السنوي', 'Annual plan'), t('نورة الحربي', 'Noura Al-Harbi'), t('عرض الاشتراك السنوي', 'Annual plan proposal'),
-      t('شكرًا على العرض يا فيصل. هل يمكنك إرسال نسخة محدّثة تشمل 200 مقعد قبل اجتماع الخميس؟', 'Thanks for the proposal, Faisal. Could you send a revised quote for 200 seats before our Thursday meeting?'), t('تحديث العرض ليشمل 200 مقعد', 'Revise quote for 200 seats')],
+      t('شكراً على العرض يا فيصل. هل يمكنك إرسال نسخة محدّثة تشمل 200 مقعد قبل اجتماع الخميس؟', 'Thanks for the proposal, Faisal. Could you send a revised quote for 200 seats before our Thursday meeting?'), t('تحديث العرض ليشمل 200 مقعد', 'Revise quote for 200 seats')],
     [t('العقد', 'Contract'), t('سالم العلي', 'Salem Al-Ali'), t('مراجعة العقد', 'Contract review'),
-      t('عدّلنا تاريخ بدء العقد. هل يمكن أن نراجع البند الأخير معًا غدًا؟', 'We updated the start date. Could we review the last clause together tomorrow?'), t('تحديد موعد لمراجعة العقد', 'Schedule a contract review')],
+      t('عدّلنا تاريخ بدء العقد. هل يمكن أن نراجع البند الأخير معاً غداً؟', 'We updated the start date. Could we review the last clause together tomorrow?'), t('تحديد موعد لمراجعة العقد', 'Schedule a contract review')],
     [t('التجربة', 'Pilot'), t('ريم حمد', 'Reem Hamad'), t('تجربة بوابة المورّدين', 'Supplier portal pilot'),
       t('جرّبنا رفع الفواتير بنجاح. هل ترسل لنا خطوات إضافة مستخدم جديد؟', 'The invoice upload worked. Could you send instructions for adding a new user?'), t('إرسال دليل المستخدمين', 'Send the user guide')],
   ] : [
     [t('المنتج', 'product'), t('سارة العتيبي', 'Sara Al-Otaibi'), t('من يتولّى إعداد خطة الإطلاق التجريبي؟ نحتاجها قبل الخميس.', 'Who can prepare the beta launch plan? We need it before Thursday.'),
-      t('خالد المنصور', 'Khalid Al-Mansour'), t('سأتولّاها. أشارككم المسودة غدًا.', 'I’ll take it. I can share a draft tomorrow.'), 'APP-144', t('إعداد خطة الإطلاق التجريبي', 'Prepare beta launch plan')],
+      t('خالد المنصور', 'Khalid Al-Mansour'), t('سأتولّاها. أشارككم المسودة غداً.', 'I’ll take it. I can share a draft tomorrow.'), 'APP-144', t('إعداد خطة الإطلاق التجريبي', 'Prepare beta launch plan')],
     [t('الهندسة', 'engineering'), t('عمر الزهراني', 'Omar Al-Zahrani'), t('قائمة الشحنات بطيئة. هل نحمّل النتائج على دفعات؟', 'The shipment list is slow. Can we load results one page at a time?'),
       t('هند السالم', 'Hind Al-Salem'), t('نعم، سأراجع التعديل معك.', 'Yes, I can review the change with you.'), 'APP-145', t('تسريع تحميل قائمة الشحنات', 'Fix slow loading of shipments list')],
     [t('التصميم', 'design'), t('سارة العتيبي', 'Sara Al-Otaibi'), t('هل يظهر رمز التحقّق بوضوح على الجوال في الوضع الداكن؟', 'Is the verification code easy to read on mobile in dark mode?'),
@@ -79,7 +79,7 @@ function files(t) {
       [[t('سارة', 'Sara'), t('المنتج', 'Product'), t('الرياض', 'Riyadh')], [t('عمر', 'Omar'), t('الهندسة', 'Engineering'), t('عمّان', 'Amman')]]],
   ];
   return {
-    title: t('ملفات الإطلاق', 'Launch files'), hint: t('عاين ملفًا وغيّر مستوى المشاركة.', 'Preview a file and change its sharing level.'),
+    title: t('ملفات الإطلاق', 'Launch files'), hint: t('عاين ملفاً وغيّر مستوى المشاركة.', 'Preview a file and change its sharing level.'),
     items: data.map(([name, fields, rows], i) => ({
       label: label('grid', name), sub: [t('خطة الإطلاق', 'Launch plan'), t('الميزانية', 'Budget'), t('دليل الفريق', 'Team directory')][i],
       panel: heading(name, badge('CSV', 'green')) +
@@ -133,7 +133,7 @@ function people(t) {
       label: person(short, ['violet', 'blue', 'green'][i]), sub: dates,
       panel: heading(full, badge(t('إجازة سنوية', 'Annual leave'))) +
         row(dates, t(count === 2 ? 'يومان' : `${count} أيام`, `${count} days`)) +
-        row(t('الرصيد الحالي', 'Current balance'), t(`${balance} يومًا`, `${balance} days`)) +
+        row(t('الرصيد الحالي', 'Current balance'), t(`${balance} يوماً`, `${balance} days`)) +
         row(t('إجازات متداخلة', 'Overlapping requests'), overlap),
       action: toggle(label('check', t('موافقة', 'Approve')), label('check', t('تمّت الموافقة', 'Approved'))),
     })),
@@ -160,7 +160,7 @@ function reviews(t) {
 
 function docs(t) {
   const pages = [
-    [t('رمز التحقّق', 'Verification'), t('إعادة إرسال الرمز', 'Resending a code'), t('إذا لم يصل الرمز، يستطيع المستخدم طلب رمز جديد', 'If the code hasn’t arrived, users can request a new one'), t('بعد 30 ثانية', 'after 30 seconds'), t('اتفقنا على 30 ثانية. هل نعرض عدّادًا؟', 'We agreed on 30 seconds. Should we show a countdown?')],
+    [t('رمز التحقّق', 'Verification'), t('إعادة إرسال الرمز', 'Resending a code'), t('إذا لم يصل الرمز، يستطيع المستخدم طلب رمز جديد', 'If the code hasn’t arrived, users can request a new one'), t('بعد 30 ثانية', 'after 30 seconds'), t('اتفقنا على 30 ثانية. هل نعرض عدّاداً؟', 'We agreed on 30 seconds. Should we show a countdown?')],
     [t('رقم الهاتف', 'Phone number'), t('إدخال رقم الهاتف', 'Entering a phone number'), t('تبدأ شاشة الدخول بحقل رقم الهاتف مع', 'The first screen shows a phone field with'), t('رمز الدولة', 'a country code'), t('هل يستطيع المستخدم تغيير رمز الدولة؟', 'Can the user change the country code?')],
     [t('استعادة الحساب', 'Recovery'), t('استعادة الحساب', 'Account recovery'), t('إذا فقد المستخدم هاتفه، نرسل رابط استعادة إلى', 'If the phone is lost, send a recovery link to'), t('البريد المسجّل', 'the verified email address'), t('لنُظهر آخر حرفين فقط من العنوان.', 'Let’s only show the last two letters of the address.')],
   ];
