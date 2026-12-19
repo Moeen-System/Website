@@ -32,8 +32,8 @@ export const infoPages = {
   chat: {
     seo: { title: pair('محادثات الفريق والقنوات والمكالمات', 'Team chat, channels and calls') },
     path: '/product/chat/', label: pair('المحادثات', 'Chat'), teaser: pair('قنوات، ورسائل مباشرة، ومكالمات', 'Channels, direct messages and calls'),
-    title: pair('اتفقتم، فمن سيتابع؟', 'Who’s taking this on?'),
-    lead: pair('ناقشوا الإطلاق في القناة، وحوّل رسالة زميلك إلى مهمة بضغطة. والكل يتابع تقدّمها من المحادثة نفسها.', 'Talk through a launch in a channel. Turn a message into a task and let the team follow its progress right there in the conversation.'),
+    title: pair('اتفق الفريق، فمن سيتابع؟', 'Who’s taking this on?'),
+    lead: pair('ناقش الإطلاق مع فريقك في القناة، وحوّل رسالة زميلك إلى مهمة بضغطة. والكل يتابع تقدّمها من المحادثة نفسها.', 'Talk through a launch in a channel. Turn a message into a task and let the team follow its progress right there in the conversation.'),
     image: productImage('chat_channel', 'محادثة قناة المنتج ومكالمة جارية', 'Product channel with a live huddle'),
     faq: [
       [pair('من يرى القناة الخاصة؟', 'Who can see a private channel?'),
@@ -48,7 +48,7 @@ export const infoPages = {
     seo: { title: pair('إدارة المشاريع والمهام ومشاركة المستندات', 'Project management with tasks, docs and team chat') },
     path: '/product/projects/', label: pair('المشاريع', 'Projects'), teaser: pair('الأعضاء والمهام والمستندات والقناة في مكان واحد', 'Members, tasks, docs, and a channel'),
     title: pair('أين وصل المشروع؟', 'How’s the launch going?'),
-    lead: pair('افتح المشروع وتعرف فورًا ما انتهى ومن عليه الخطوة التالية. الخطة والمهام والمستندات وقناة الفريق كلها في صفحة واحدة.', 'Open a project to see what’s done and who’s up next. The brief, tasks, documents and team channel are all within reach.'),
+    lead: pair('افتح المشروع وتعرف على الفور ما انتهى ومن عليه الخطوة التالية. الخطة والمهام والمستندات وقناة الفريق كلها في صفحة واحدة.', 'Open a project to see what’s done and who’s up next. The brief, tasks, documents and team channel are all within reach.'),
     image: productImage('team_summary', 'ملخص المشروع وآخر نشاط للفريق', 'Project summary and recent activity'),
     faq: [
       [pair('هل أقدر أن أجعل المشروع لأعضائه فقط؟', 'Can I limit a project to its members?'),
@@ -56,7 +56,7 @@ export const infoPages = {
       [pair('هل أقدر أن أربط قناة موجودة؟', 'Can I use an existing channel?'),
         pair('نعم. اخترها من ملخّص المشروع. تبقى رسائلها كما هي، وتبقى عضويتها مستقلة.', 'Yes. Pick a channel from Summary. Its messages stay in place and you manage its members separately.')],
       [pair('وإذا أنشأت قناة من المشروع؟', 'What if I create a channel from the project?'),
-        pair('ينضم إليها أعضاء المشروع تلقائيًا. ومن تضيفه إلى المشروع أو تزيله منه، يضيفه دير إلى القناة أو يزيله منها أيضًا.', 'The channel starts with the project members. As people join or leave the project, Deer updates the channel membership too.')],
+        pair('ينضم إليها أعضاء المشروع تلقائياً. ومن تضيفه إلى المشروع أو تزيله منه، يضيفه دير إلى القناة أو يزيله منها أيضاً.', 'The channel starts with the project members. As people join or leave the project, Deer updates the channel membership too.')],
     ],
   },
   data: {
@@ -66,12 +66,12 @@ export const infoPages = {
     lead: pair('افتح الملف قبل أن تشاركه. أبقِ المسودة لك، أو شاركها مع أعضاء المشروع، أو مع مساحة العمل كلها.', 'Preview a file before sharing it. Keep a draft private, share it with a project or make it available to the whole workspace.'),
     image: productImage('storage_explorer', 'مجلدات وملفات في المستكشف', 'Folders and files in Explorer'),
     faq: [
-      [pair('هل أقدر أن أرفع مجلدًا كاملًا؟', 'Can I upload a whole folder?'),
+      [pair('هل أقدر أن أرفع مجلداً كاملاً؟', 'Can I upload a whole folder?'),
         pair('نعم. ارفعه من المستكشف، ويبقى ترتيب مجلداته كما هو.', 'Yes. Upload a folder in Explorer to keep its subfolders together.')],
       [pair('من يرى المرفقات في القناة؟', 'Who sees a channel attachment?'),
         pair('من يرى المحادثة يقدر أن يفتح المرفق.', 'The attachment follows access to the conversation. People who can see the conversation can open the file.')],
-      [pair('كيف أسترجع ملفًا حذفته؟', 'Can I recover a deleted file?'),
-        pair('نعم، من سلة المحذوفات، خلال 30 يومًا من حذفه.', 'Open Trash and restore the file within 30 days of deleting it.')],
+      [pair('كيف أسترجع ملفاً حذفته؟', 'Can I recover a deleted file?'),
+        pair('نعم، من سلة المحذوفات، خلال 30 يوماً من حذفه.', 'Open Trash and restore the file within 30 days of deleting it.')],
     ],
   },
   meetings: {
@@ -84,7 +84,7 @@ export const infoPages = {
       [pair('هل يحتاج الضيف إلى حساب في دير؟', 'Does a guest need a Deer account?'),
         pair('لا. يفتح الرابط، ويختار الوقت، ويكتب اسمه وبريده، وانتهى.', 'No. Your guest opens the link, picks a time and enters a name and email address.')],
       [pair('كيف أتجنب حجز موعدين في الوقت نفسه؟', 'How do I avoid double bookings?'),
-        pair('اربط تقويمك وحدّد ساعات الحجز، ودير يخفي تلقائيًا كل وقت مشغول.', 'Connect your calendar and set booking hours. Deer excludes busy times from connected calendars.')],
+        pair('اربط تقويمك وحدّد ساعات الحجز، ودير يخفي تلقائياً كل وقت مشغول.', 'Connect your calendar and set booking hours. Deer excludes busy times from connected calendars.')],
       [pair('هل أقدر أن أستخدم Zoom؟', 'Can I use Zoom?'),
         pair('نعم. اربط حسابك واختر Zoom حين تجدول الاجتماع.', 'Yes. Connect Zoom and choose it when scheduling the meeting.')],
     ],
@@ -92,7 +92,7 @@ export const infoPages = {
   mail: {
     seo: { title: pair('بريد الفريق وتحويل الرسائل إلى مهام', 'Email and task management for teams') },
     path: '/product/mail/', label: pair('البريد', 'Mail'), teaser: pair('بريدك بجانب عملك، مرتّب كمحادثات', 'Your email as conversations, beside your work'),
-    title: pair('أي رسالة تنتظر منك ردًا؟', 'Which emails need a follow-up?'),
+    title: pair('أي رسالة تنتظر منك رداً؟', 'Which emails need a follow-up?'),
     lead: pair('اربط Gmail أو Outlook بدير. حوّل طلب العميل إلى مهمة لها موعد، وارجع إلى رسالته الأصلية حين ترد.', 'Connect Gmail or Outlook. Give a customer request a deadline in Tasks and reopen the original email when you’re ready to reply.'),
     image: productImage('mail_read', 'رسالة مفتوحة في بريد دير', 'An open message in Deer Mail'),
     faq: [
@@ -100,7 +100,7 @@ export const infoPages = {
         pair('ابدأ بتبويب «المهم»، ثم «أخرى». وتقدر أن تنقل أي مرسل بين التبويبين.', 'Start with Focus, then check Other. You can move a sender between tabs.')],
       [pair('أرسلت بالخطأ، هل أقدر أن أتراجع؟', 'Can I undo a send?'),
         pair('نعم. اضغط «تراجع» خلال خمس ثوانٍ وترجع الرسالة مسودة.', 'Yes. Choose Undo within five seconds to return to your draft.')],
-      [pair('إذا جدولت رسالة، هل يجب أن يبقى دير مفتوحًا؟', 'Do I have to keep Deer open for a scheduled email?'),
+      [pair('إذا جدولت رسالة، هل يجب أن يبقى دير مفتوحاً؟', 'Do I have to keep Deer open for a scheduled email?'),
         pair('لا. اختر وقت الإرسال وأغلق التطبيق، ودير يرسلها في موعدها.', 'No. Pick a delivery time and close the app. Deer sends the message at the time you chose.')],
     ],
   },
@@ -114,7 +114,7 @@ export const infoPages = {
       [pair('ماذا يحفظ قسم العملاء؟', 'What does CRM hold?'), pair('الأشخاص والشركات والصفقات. ولكل منها أعمدة تضيفها كما تريد، وللصفقات مراحلها، وتقدر أن تحفظ طرق العرض.', 'People, companies and deals, each with columns you can add, deal stages and saved views.')],
       [pair('هل أقدر أن أنقل عملائي من أداة أخرى؟', 'Can I import my customers from another tool?'), pair('نعم. استورد ملف CSV أو Excel، وراجع الأعمدة، وقرّر ماذا يحدث للسجلات المكررة.', 'Yes. Import a CSV or Excel file, review the columns and choose what happens to duplicates.')],
       [pair('هل يضيف دير جهات الاتصال من بريدي؟', 'Does Deer add contacts from my email?'), pair('فقط إذا فعّل المالك هذه الميزة، وهي متوقفة في البداية.', 'It suggests them only if the owner turns this on. It is off by default.')],
-      [pair('هل يعمل AI على سجلات العملاء؟', 'Can AI work on CRM records?'), pair('نعم، ضمن صلاحياتك. وكل ما ينشئه أو يغيّره يظهر بعلامته في نشاط السجل.', 'Yes, within your permissions. What it creates or changes carries its mark in the record’s activity.')],
+      [pair('هل يعمل الذكاء الاصطناعي على سجلات العملاء؟', 'Can AI work on CRM records?'), pair('نعم، ضمن صلاحياتك. وكل ما ينشئه أو يغيّره يظهر بعلامته في نشاط السجل.', 'Yes, within your permissions. What it creates or changes carries its mark in the record’s activity.')],
     ],
   },
   people: {
@@ -146,7 +146,7 @@ export const infoPages = {
     image: productImage('docs_recent', 'مستندات الفريق الأخيرة', 'Recent team documents'),
     path: '/product/docs/', label: pair('المستندات', 'Docs'), teaser: pair('صفحات ومجلدات ومشاركة', 'Pages, folders and sharing'),
     title: pair('أي صيغة اتفقنا عليها؟', 'Which version did we agree on?'),
-    lead: pair('اكتبوا المواصفات معًا، وناقشوا كل تعديل بجانب فقرته، وارجعوا إلى أي نسخة سابقة متى احتجتم.', 'Write a spec together, discuss edits beside the passage they affect and go back to an earlier version whenever you need it.'),
+    lead: pair('اكتب المواصفات مع فريقك، وناقش كل تعديل بجانب فقرته، وارجع إلى أي نسخة سابقة متى احتجت.', 'Write a spec together, discuss edits beside the passage they affect and go back to an earlier version whenever you need it.'),
     faq: [
       [pair('هل أقدر أن أنقل مستنداتي من Notion أو Google Docs؟', 'Can I bring my docs from Notion or Google Docs?'), pair('نعم. استورد ملفات Markdown أو HTML أو DOCX أو النصوص، حتى 10 ميغابايت للملف.', 'Yes. Import Markdown, HTML, DOCX or text files up to 10 MB.')],
       [pair('من يرى المستند؟', 'Who can see a doc?'), pair('حسب مكانه ومع من شاركته: مستنداتك لك وحدك حتى تشاركها، ومستندات المشروع لأعضائه.', 'Its place and its sharing: your docs are yours until you share them, and project docs are for the project’s members.')],
@@ -170,9 +170,9 @@ export const infoPages = {
   },
   ai_moeen: {
     seo: { title: pair('مساعد دير الذكي لتلخيص المحادثات وإنشاء المهام', 'Deer AI for chat summaries and task creation') },
-    path: '/ai/assistant/', label: pair('AI', 'AI'), teaser: pair('وكيل يلخّص النقاش وينشئ المهام', 'Summarize discussions and create tasks'),
-    title: pair('النقاش يصير مهامًا، مع AI', 'Turn team conversations into tasks with Deer AI'),
-    lead: pair('اطلب من AI أن يلخّص النقاش وينشئ المهام الناقصة. يعمل بصلاحياتك أنت، ويستأذنك قبل أن يرسل أي شيء خارج دير.', 'Ask AI to catch up on a discussion and create the missing tasks. It works with your permissions and asks before sending anything outside Deer.'),
+    path: '/ai/assistant/', label: pair('المساعد الذكي', 'AI'), teaser: pair('وكيل يلخّص النقاش وينشئ المهام', 'Summarize discussions and create tasks'),
+    title: pair('النقاش يصير مهاماً، مع الذكاء الاصطناعي', 'Turn team conversations into tasks with Deer AI'),
+    lead: pair('اطلب من الذكاء الاصطناعي أن يلخّص النقاش وينشئ المهام الناقصة. يعمل بصلاحياتك أنت، ويستأذنك قبل أن يرسل أي شيء خارج دير.', 'Ask AI to catch up on a discussion and create the missing tasks. It works with your permissions and asks before sending anything outside Deer.'),
     image: productImage('plan', 'طلب إنشاء مهمة والنتيجة', 'A task request and the task AI created'),
     related: ['mac_agent', 'mcp', 'skills'],
   },
@@ -184,11 +184,11 @@ export const infoPages = {
     image: productImage('mac_agents', 'وكلاء البرمجة على جهاز Mac', 'Coding agents on Mac', true),
     path: '/ai/mac/', label: pair('على جهاز Mac', 'On your Mac'), teaser: pair('Claude Code أو Codex يجيبان في دير', 'Claude Code or Codex answering in Deer'),
     title: pair('شغّل Claude Code أو Codex داخل دير.', 'Let Claude Code or Codex work in Deer.'),
-    lead: pair('في تطبيق دير على Mac، اختر Claude Code أو Codex المثبت عندك ليرد في محادثتك الخاصة مع AI. يعمل على جهازك وبحسابك، ولا يستهلك شيئًا من رصيد AI في دير.', 'In the Deer app for Mac, choose the Claude Code or Codex installed on your computer to answer your private AI conversation. It runs on your Mac with your own account and uses no Deer AI credits.'),
+    lead: pair('في تطبيق دير على Mac، اختر Claude Code أو Codex المثبت عندك ليرد في محادثتك الخاصة مع الذكاء الاصطناعي. يعمل على جهازك وبحسابك، ولا يستهلك شيئاً من رصيد الذكاء الاصطناعي في دير.', 'In the Deer app for Mac, choose the Claude Code or Codex installed on your computer to answer your private AI conversation. It runs on your Mac with your own account and uses no Deer AI credits.'),
     related: ['ai_moeen', 'mcp'],
     faq: [
-      [pair('هل أحتاج إلى تطبيق سطح المكتب؟', 'Do I need the desktop app?'), pair('نعم. يجب أن يكون تطبيق دير على Mac مفتوحًا، وClaude Code أو Codex مثبتًا ومسجّلًا الدخول على الجهاز نفسه.', 'Yes. The Deer app for Mac must be open, with Claude Code or Codex installed and signed in on the same computer.')],
-      [pair('ماذا يقدر الوكيل أن يفعل في دير؟', 'What can the agent do in Deer?'), pair('يستخدم إجراءات دير نفسها بصلاحياتك، وكل ما يفعله يُسجَّل في سجل التدقيق باسم AI عبر MCP.', 'It reaches the same Deer actions with your permissions, and everything it does is recorded in the audit log as AI through MCP.')],
+      [pair('هل أحتاج إلى تطبيق سطح المكتب؟', 'Do I need the desktop app?'), pair('نعم. يجب أن يكون تطبيق دير على Mac مفتوحاً، وClaude Code أو Codex مثبتاً ومسجّلاً الدخول على الجهاز نفسه.', 'Yes. The Deer app for Mac must be open, with Claude Code or Codex installed and signed in on the same computer.')],
+      [pair('ماذا يقدر الوكيل أن يفعل في دير؟', 'What can the agent do in Deer?'), pair('يستخدم إجراءات دير نفسها بصلاحياتك، وكل ما يفعله يُسجَّل في سجل التدقيق باسم الذكاء الاصطناعي عبر MCP.', 'It reaches the same Deer actions with your permissions, and everything it does is recorded in the audit log as AI through MCP.')],
       [pair('من يقرر من يستخدمه؟', 'Who decides who can use it?'), pair('المالك، من قاعدة في الأدوار والصلاحيات. وهو متاح للأعضاء في البداية.', 'The owner, with a rule in Roles and permissions. Members can use it by default.')],
     ],
   },
@@ -207,7 +207,7 @@ export const infoPages = {
     seo: { title: pair('قاعدة معرفة الشركة والبحث بالذكاء الاصطناعي', 'AI knowledge base for company documents') },
     path: '/ai/knowledge-base/', label: pair('قاعدة المعرفة', 'Knowledge base'), teaser: pair('سياق العمل من مستنداتك', 'Work context from your documents'),
     title: pair('اسأل، وتأكد من المصدر بنفسك', 'Ask a question. Check the source.'),
-    lead: pair('اسأل AI عن أي شيء في ملفات فريقك، وافتح الصفحة أو الصف أو الشريحة التي جاءت منها الإجابة.', 'Ask AI about your team’s files, then check the page, row or slide behind the answer.'),
+    lead: pair('اسأل الذكاء الاصطناعي عن أي شيء في ملفات فريقك، وافتح الصفحة أو الصف أو الشريحة التي جاءت منها الإجابة.', 'Ask AI about your team’s files, then check the page, row or slide behind the answer.'),
     image: productImage('library', 'مكتبة المستندات في دير', 'Document library in Deer'),
     related: ['data', 'ai_moeen'],
   },
@@ -216,7 +216,7 @@ export const infoPages = {
     image: productImage('skills', 'مهارات محفوظة في دير', 'Saved skills in Deer'),
     path: '/ai/skills/', label: pair('المهارات', 'Skills'), teaser: pair('تعليمات تستخدمها في أكثر من طلب', 'Instructions you can reuse'),
     title: pair('اكتب الطريقة مرة واحدة، واستخدمها كل مرة.', 'Write the steps once.'),
-    lead: pair('احفظ خطوات العمل المتكرر في مهارة. AI يختار المهارة المناسبة لطلبك، وتقدر أن تختارها أنت.', 'Save the steps for recurring work as a skill. AI picks the right skill for your request, and you can still choose one yourself.'),
+    lead: pair('احفظ خطوات العمل المتكرر في مهارة. الذكاء الاصطناعي يختار المهارة المناسبة لطلبك، وتقدر أن تختارها أنت.', 'Save the steps for recurring work as a skill. AI picks the right skill for your request, and you can still choose one yourself.'),
     related: ['ai_moeen', 'knowledge_base'],
   },
   integrations: {
@@ -233,13 +233,13 @@ export const infoPages = {
   about: {
     path: '/company/about/', label: pair('من نحن', 'About us'),
     title: pair('لماذا بنينا دير؟', 'Why we built Deer'),
-    lead: pair('رسالة دير في بناء برمجيات عمل متقنة تبدأ بالعربية، ورؤيتنا لنظام يعمل فيه الناس ووكلاء الذكاء الإصطناعي معًا.', 'Deer’s mission to build well-made software starting with Arabic, and our vision for people and AI agents working together.'),
+    lead: pair('رسالة دير في بناء برمجيات عمل متقنة تبدأ بالعربية، ورؤيتنا لنظام يعمل فيه الناس ووكلاء الذكاء الإصطناعي معاً.', 'Deer’s mission to build well-made software starting with Arabic, and our vision for people and AI agents working together.'),
     related: ['architecture', 'roadmap', 'blog'],
   },
   affiliate: {
     path: '/company/affiliate/', label: pair('التسويق بالعمولة', 'Affiliate marketing'),
     title: pair('اكسب 100 دولار عن كل فريق جديد', 'Get $100 for every team you refer'),
-    lead: pair('تعرف فريقًا قد يستفيد من دير؟ راسلنا لنساعدك في تعريفه بدير ونوضّح لك كيف تستلم مكافأتك.', 'Know a team that could use Deer? Email us and we’ll walk you through the introduction and how to get paid.'),
+    lead: pair('تعرف فريقاً قد يستفيد من دير؟ راسلنا لنساعدك في تعريفه بدير ونوضّح لك كيف تستلم مكافأتك.', 'Know a team that could use Deer? Email us and we’ll walk you through the introduction and how to get paid.'),
   },
   support: {
     seo: { title: pair('دعم دير: مساعدة في مساحة عملك', 'Deer support: help with your workspace') },
@@ -278,14 +278,14 @@ export const draftPosts = {
   approvals_post: {
     path: '/blog/when-agents-need-approval/', label: pair('متى يحتاج الوكيل إلى موافقتك؟', 'When does an agent need approval?'),
     topic: pair('الوكلاء والموافقات', 'Agents and approvals'),
-    lead: pair('تفويض إجراء يوفّر وقتًا للفريق. وتساعد الموافقة على إبقاء القرارات الحساسة بيد أصحابها.', 'Delegation saves time. Approvals keep sensitive decisions with the people responsible for them.'),
+    lead: pair('تفويض إجراء يوفّر وقتاً للفريق. وتساعد الموافقة على إبقاء القرارات الحساسة بيد أصحابها.', 'Delegation saves time. Approvals keep sensitive decisions with the people responsible for them.'),
     image: image('audit', 1520, 960, 'سجل التدقيق في مساحة عمل تجريبية', 'Audit log in a demo workspace'),
     related: ['architecture', 'ai_moeen'],
   },
   meetings_post: {
     path: '/blog/follow-up-after-a-meeting/', label: pair('كيف تتابع قرارات الاجتماعات؟', 'How to follow up after a meeting'),
     topic: pair('الاجتماعات', 'Meetings'),
-    lead: pair('اتفقوا على المطلوب قبل المغادرة، ثم تابعوا كل قرار مع من يتولّاه.', 'Agree on what needs doing before you leave, then follow each decision with its owner.'),
+    lead: pair('اتفق مع الفريق على المطلوب قبل المغادرة، ثم تابع كل قرار مع من يتولّاه.', 'Agree on what needs doing before you leave, then follow each decision with its owner.'),
     image: image('mod_meetings', 1200, 750, 'اجتماع تجريبي مع مهام متابعة', 'A demo meeting with follow-up tasks'),
     related: ['meetings', 'tasks'],
   },
@@ -309,7 +309,7 @@ const primaryPages = {
   },
   terms: {
     path: '/terms/', label: pair('الشروط والأحكام', 'Terms and conditions'), title: pair('الشروط والأحكام', 'Terms and conditions'),
-    lead: pair('الشروط التي تنظّم استخدام دير: الحساب ومساحات العمل والمحتوى وAI والاستخدام المقبول والخطط والقانون الحاكم.', 'The terms for using Deer: your account, workspaces, content, AI, acceptable use, plans and governing law.'),
+    lead: pair('الشروط التي تنظّم استخدام دير: الحساب ومساحات العمل والمحتوى والذكاء الاصطناعي والاستخدام المقبول والخطط والقانون الحاكم.', 'The terms for using Deer: your account, workspaces, content, AI, acceptable use, plans and governing law.'),
     seo: { title: pair('الشروط والأحكام لاستخدام دير', 'Deer terms and conditions') },
   },
   refund: {

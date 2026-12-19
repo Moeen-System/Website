@@ -108,12 +108,12 @@ const pages = {
     const { t, L, cta, hero, items, title, blocks, h2 } = kit('skills', locale);
     const deck = [
       [t('ملخّص الاجتماع', 'Meeting recap'), L(blocks[0]?.quote), 'meetings'],
-      [t('تسليم عمل الجمعة', 'Friday handoff'), t('اكتب ما انتهى، ثم ما بقي، ثم القرار المطلوب من الزميل. أضف الروابط المتاحة، ولا تضع موعدًا لم يتفق عليه الفريق.', 'List what is complete, what remains, and the decision the next teammate needs to make. Include available links and leave out dates the team has not agreed on.'), 'handoff'],
-      [t('مراجعة المهام الأسبوعية', 'Weekly task review'), t('رتّب المهام المفتوحة حسب موعدها، وأبرز ما ليس له مسؤول، واختم بثلاثة بنود تحتاج قرارًا.', 'Order open tasks by due date, flag anything without an owner, and end with three items that need a decision.'), 'weekly'],
+      [t('تسليم عمل الجمعة', 'Friday handoff'), t('اكتب ما انتهى، ثم ما بقي، ثم القرار المطلوب من الزميل. أضف الروابط المتاحة، ولا تضع موعداً لم يتفق عليه الفريق.', 'List what is complete, what remains, and the decision the next teammate needs to make. Include available links and leave out dates the team has not agreed on.'), 'handoff'],
+      [t('مراجعة المهام الأسبوعية', 'Weekly task review'), t('رتّب المهام المفتوحة حسب موعدها، وأبرز ما ليس له مسؤول، واختم بثلاثة بنود تحتاج قراراً.', 'Order open tasks by due date, flag anything without an owner, and end with three items that need a decision.'), 'weekly'],
     ];
     return `<div class="fp fp--skills">
       <header class="deck-hero">
-        <div>${hero(t('احفظها في مهارة ترفقها بطلبك إلى AI.', 'Save them as a skill and attach it to a request.'))}${cta}</div>
+        <div>${hero(t('احفظها في مهارة ترفقها بطلبك إلى الذكاء الاصطناعي.', 'Save them as a skill and attach it to a request.'))}${cta}</div>
         <div class="deck" data-deck>${deck.map(([name, body, id], i) => `<button type="button" class="deck__card" data-card="${i}" aria-pressed="${i === 0}" style="--k:${i}"><span class="deck__tag">${ic('book')}${t('مهارة', 'Skill')}</span><b>${name}</b><span class="deck__body">${body}</span><span class="deck__foot" dir="ltr">/${id}</span></button>`).join('')}
           <button type="button" class="deck__next" data-deck-next>${t('المهارة التالية', 'Next skill')}${arrow}</button></div>
       </header>
@@ -161,7 +161,7 @@ const pages = {
         <ul class="directory__grid" role="list">${integrationCatalog.map(([id, name, kind, icon, ar, en]) => `<li data-app-id="${id}" data-kind="${kind}" data-app-name="${name}" data-category="${integrationCategories[kind].join(' ')}">
           ${logo(icon, 32)}<h3><bdi lang="en">${name}</bdi></h3><p>${t(ar, en)}</p>
         </li>`).join('')}</ul>
-        <p class="directory__empty" data-directory-empty role="status" hidden>${t('لم نجد تطبيقًا بهذا الاسم.', 'No matching apps.')}</p>
+        <p class="directory__empty" data-directory-empty role="status" hidden>${t('لم نجد تطبيقاً بهذا الاسم.', 'No matching apps.')}</p>
         <a class="link link--quiet" href="https://app.deerapp.co/integrations">${t('افتح التكاملات في دير', 'Open Integrations in Deer')} ${arrow}</a>
       </section>
 

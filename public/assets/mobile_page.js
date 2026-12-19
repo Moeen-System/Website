@@ -37,10 +37,10 @@ export function mobilePage(locale) {
   ];
   const features = [
     ['inbox', t('ما الذي ينتظرك؟', 'What needs a reply?'),
-      t('الوارد يجمع محادثاتك وبريدك وطلبات الموافقة. اختر «البريد» مثلًا لترى الرسائل الجديدة وحدها.', 'Chat, email and approvals share one inbox. Filter by email when you just want to catch up on mail.'),
+      t('الوارد يجمع محادثاتك وبريدك وطلبات الموافقة. اختر «البريد» مثلاً لترى الرسائل الجديدة وحدها.', 'Chat, email and approvals share one inbox. Filter by email when you just want to catch up on mail.'),
       t('الوارد في دير مع خيارات التصفية', 'Deer inbox with filters for chat, mail and approvals')],
     ['approvals', t('راجع الرسالة قبل إرسالها', 'Read it before it goes out'),
-      t('حين يجهّز AI رسالة بريد، راجع المستلم والنص، ثم وافق على الإرسال أو ارفضه.', 'When AI drafts an email, check the recipient and the message. Approve it to send, or reject it.'),
+      t('حين يجهّز الذكاء الاصطناعي رسالة بريد، راجع المستلم والنص، ثم وافق على الإرسال أو ارفضه.', 'When AI drafts an email, check the recipient and the message. Approve it to send, or reject it.'),
       t('طلب موافقة على رسالة إلى المطبعة', 'An email to the print studio awaiting approval')],
     ['chat', t('من المحادثة إلى المهمة', 'Turn a message into a task'),
       t('طلب منك زميلك مراجعة ملف؟ حوّل رسالته إلى مهمة، وارجع إلى النقاش متى احتجت التفاصيل.', 'When a teammate asks for a review, turn their message into a task. The conversation stays linked for context.'),
@@ -91,7 +91,7 @@ export function mobilePage(locale) {
         <article>
           ${shot('ask', t('حقل سؤال الذكاء الاصطناعي في دير', 'The AI prompt in Deer'))}
           <h3>${t('«ما الذي تغيّر في المشروع؟»', '“What changed on the project?”')}</h3>
-          <p>${t('اسأل AI عن آخر ما جدّ في مساحة عملك قبل أن تدخل النقاش.', 'Ask AI for an update from your workspace before joining the conversation.')}</p>
+          <p>${t('اسأل الذكاء الاصطناعي عن آخر ما جدّ في مساحة عملك قبل أن تدخل النقاش.', 'Ask AI for an update from your workspace before joining the conversation.')}</p>
         </article>
         <article>
           <img loading="lazy" src="${media('atlas')}.jpg" width="1800" height="900" alt="${t('نسبة إنجاز المشروع', 'Project progress')}">
@@ -144,7 +144,7 @@ export function mobilePage(locale) {
             <circle cx="${t(985,824)}" cy="${t(661,709)}" r="4"/>
             <circle cx="${t(1185,1106)}" cy="${t(600,639)}" r="4"/>
           </svg>
-          <span>${t('اقترح ردودًا', 'Summarize thread')}</span>
+          <span>${t('اقترح ردوداً', 'Summarize thread')}</span>
         </figcaption>
       </figure>
       ${devices(features)}
@@ -166,7 +166,7 @@ export function mobilePage(locale) {
           <p>${t('فعّل إشعارات الرسائل المباشرة والمكالمات، واترك البريد لوقت لاحق.', 'Keep direct messages and calls on. Mute email until you’re ready to check it.')}</p></div>
           <div><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
           <h3>${t('تحكّم في المعاينة', 'Keep the details private')}</h3>
-          <p>${t('حدّد إن كان الإشعار يعرض اسم المرسل وصورته أو جزءًا من الرسالة.', 'Decide whether notifications show the sender’s name and photo, and whether to preview the message.')}</p></div>
+          <p>${t('حدّد إن كان الإشعار يعرض اسم المرسل وصورته أو جزءاً من الرسالة.', 'Decide whether notifications show the sender’s name and photo, and whether to preview the message.')}</p></div>
         </div>
       </div>
     </section>

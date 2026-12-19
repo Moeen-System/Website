@@ -44,13 +44,13 @@ const checkoutTitle = cardCheck ? t('أضف بطاقة للتحقق', 'Add a car
 document.title = checkoutTitle + t(' · دير', ' · Deer');
 title.textContent = checkoutTitle;
 backLink.href = back;
-backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : cardCheck ? t('العودة إلى الإعداد', 'Back to setup') : creditPack ? t('عرض استخدام AI', 'View AI usage') : t('العودة إلى الفوترة', 'Back to billing');
+backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : cardCheck ? t('العودة إلى الإعداد', 'Back to setup') : creditPack ? t('عرض استخدام الذكاء الاصطناعي', 'View AI usage') : t('العودة إلى الفوترة', 'Back to billing');
 
 const fail = () => {
   status.hidden = false;
   status.textContent = cardCheck
     ? t('تعذّر فتح صفحة التحقق. ارجع إلى إعداد مساحة العمل في دير وحاول مرة أخرى.', 'Could not open the card check. Return to workspace setup in Deer and try again.')
-    : t('تعذّر فتح صفحة الدفع. افتح رابط الدفع مجددًا من إعدادات الفوترة في دير.', 'Could not open checkout. Open the payment link again from Billing settings in Deer.');
+    : t('تعذّر فتح صفحة الدفع. افتح رابط الدفع مجدداً من إعدادات الفوترة في دير.', 'Could not open checkout. Open the payment link again from Billing settings in Deer.');
   status.dataset.tone = 'warning';
   frame.hidden = true;
   if (cardCheck) note.hidden = true;
@@ -89,23 +89,23 @@ function finish(data) {
   backLink.hidden = true;
   status.hidden = true;
   title.textContent = cardCheck ? t('أضفت بطاقتك', 'Card submitted')
-    : cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : creditPack ? t('تم الدفع', 'Payment complete') : t('شكرًا لاشتراكك', 'Thank you for subscribing');
+    : cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : creditPack ? t('تم الدفع', 'Payment complete') : t('شكراً لاشتراكك', 'Thank you for subscribing');
   const destination = cardCheck || creditPack || cardUpdate || fromDesktop ? back : billing + '?checkout=complete';
   const text = document.createElement('p');
   text.textContent = cardCheck
     ? t('لم نخصم أي مبلغ. ارجع إلى دير لمتابعة إعداد مساحة العمل بعد تأكيد البطاقة.', 'Nothing was charged. Return to Deer to continue setup after card confirmation.')
     : cardUpdate
     ? t('حفظنا بطاقتك الجديدة، وتُستخدم في الدفعات القادمة.', 'Your new card is saved and will be used for future payments.')
-    : creditPack ? t('يظهر رصيد AI في مساحة العمل بعد تأكيد الدفعة من Paddle.', 'AI credits appear in your workspace after Paddle confirms the payment.')
+    : creditPack ? t('يظهر رصيد الذكاء الاصطناعي في مساحة العمل بعد تأكيد الدفعة من Paddle.', 'AI credits appear in your workspace after Paddle confirms the payment.')
     : t('وصلتنا دفعتك. سنرسل الإيصال إلى بريدك، وتُفعَّل الخطة في مساحة العمل خلال لحظات.', 'We received your payment. Your receipt is on its way to your email, and the plan turns on in your workspace in a few moments.');
   const button = document.createElement('a');
   button.className = 'checkout__button';
   button.href = destination;
-  button.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Return to the Deer app') : cardCheck ? t('العودة إلى الإعداد', 'Back to setup') : creditPack ? t('عرض استخدام AI', 'View AI usage') : cardUpdate ? t('العودة إلى الفوترة', 'Back to billing') : t('فتح مساحة العمل', 'Open your workspace');
+  button.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Return to the Deer app') : cardCheck ? t('العودة إلى الإعداد', 'Back to setup') : creditPack ? t('عرض استخدام الذكاء الاصطناعي', 'View AI usage') : cardUpdate ? t('العودة إلى الفوترة', 'Back to billing') : t('فتح مساحة العمل', 'Open your workspace');
   const hint = document.createElement('small');
   hint.textContent = fromDesktop
     ? t('يمكنك إغلاق هذه النافذة بعد العودة إلى التطبيق.', 'You can close this window once you are back in the app.')
-    : t('سننقلك إلى دير تلقائيًا بعد لحظات.', 'Taking you back to Deer in a few seconds.');
+    : t('سننقلك إلى دير تلقائياً بعد لحظات.', 'Taking you back to Deer in a few seconds.');
   done.replaceChildren(text, button, hint);
   done.hidden = false;
   showSummary(data);

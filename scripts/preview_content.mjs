@@ -22,7 +22,7 @@ const titles = {
   docs_ai_agents: ['AI agents', 'وكلاء الذكاء الاصطناعي'],
   docs_ai_approvals: ['Approvals and trust', 'الموافقات والثقة'],
   docs_ai_knowledge_base: ['Knowledge base', 'قاعدة المعرفة'],
-  docs_ai_overview: ['AI in Deer', 'AI في دير'],
+  docs_ai_overview: ['AI in Deer', 'الذكاء الاصطناعي في دير'],
   docs_ai_skills: ['Skills', 'المهارات'],
   docs_ai_usage: ['Usage and limits', 'الاستخدام والحدود'],
   docs_connect_integrations: ['Integrations', 'التكاملات'],

@@ -22,7 +22,7 @@ export const PRIVACY = {
         '<b>Contacts and business records:</b> if you use CRM or HR, we process the contact information and records you add or authorize us to import from connected accounts, including recruitment, compensation and employee-selected leave categories such as sick leave and Hajj leave.'),
       pair('<b>الحسابات المربوطة:</b> إذا ربطت بريدك أو تقويمك أو تطبيقاً آخر، نعالج البيانات التي تسمح بها الصلاحيات التي وافقت عليها. ولا يمنحنا تسجيل الدخول وحده وصولاً إلى Gmail أو Google Drive أو التقويم.',
         '<b>Connected accounts:</b> if you connect your mail, calendar or another app, we process the data the permissions you approved allow. Signing in alone gives us no access to Gmail, Google Drive or your calendar.'),
-      pair('<b>طلبات AI:</b> حين تستخدم AI، يُرسل طلبك والسياق اللازم من مساحة العمل، مما يحق لك الاطلاع عليه فقط، إلى مزوّد النموذج لإعداد الرد.',
+      pair('<b>طلبات الذكاء الاصطناعي:</b> حين تستخدم الذكاء الاصطناعي، يُرسل طلبك والسياق اللازم من مساحة العمل، مما يحق لك الاطلاع عليه فقط، إلى مزوّد النموذج لإعداد الرد.',
         '<b>AI requests:</b> when you use AI, your request and the workspace context it needs, limited to what you may see, are sent to the model provider to prepare the reply.'),
       pair('<b>أذونات الجهاز والمكالمات:</b> يمكنك السماح بالوصول إلى الميكروفون والكاميرا عند إعداد الجهاز أو عند استخدام المكالمات والتسجيل والتصوير. وتختار بنفسك الصور والملفات التي تريد إرفاقها. وتحتاج مشاركة الشاشة في المكالمة إلى موافقتك من النظام. يمكنك سحب هذه الأذونات من إعدادات النظام أو المتصفح.',
         '<b>Device permissions and calls:</b> you can grant microphone and camera access during device setup or when you use calls, recording or photography. You choose which photos and files to attach. Screen sharing in calls requires your system permission. You can withdraw these permissions in your system or browser settings.'),
@@ -50,10 +50,10 @@ export const PRIVACY = {
       pair('<b>Apple وGoogle وMicrosoft وGitHub:</b> تسجيل الدخول، والبريد والتقويم عند ربطهما بالخدمات التي تدعم ذلك.', '<b>Apple, Google, Microsoft and GitHub:</b> sign-in, and mail and calendars when you connect supported services.'),
       pair('<b>Apple Push Notification service وFirebase Cloud Messaging:</b> إيصال الإشعارات إلى أجهزة iPhone وiPad وAndroid.', '<b>Apple Push Notification service and Firebase Cloud Messaging:</b> delivering notifications to iPhone, iPad and Android devices.'),
       pair('<b>Nango:</b> إدارة الحسابات المربوطة بالتطبيقات الخارجية.', '<b>Nango:</b> managing accounts connected to outside apps.'),
-      pair('<b>مزوّد نموذج AI (OpenAI أو DeepInfra):</b> إعداد ردود AI.', '<b>The AI model provider (OpenAI or DeepInfra):</b> preparing AI replies.'),
+      pair('<b>مزوّد نموذج الذكاء الاصطناعي (OpenAI أو DeepInfra):</b> إعداد ردود الذكاء الاصطناعي.', '<b>The AI model provider (OpenAI or DeepInfra):</b> preparing AI replies.'),
       pair('<b>LiveKit:</b> نقل الصوت والفيديو ومشاركة الشاشة في المكالمات.', '<b>LiveKit:</b> carrying audio, video and screen sharing in calls.'),
       pair('<b>Resend:</b> إرسال رسائل دير بالبريد.', '<b>Resend:</b> sending email from Deer.'),
-      pair('<b>KLIPY:</b> عند استخدام ميزة البحث عن الصور المتحركة والملصقات في الإصدارات التي تتوفر فيها، يتصل التطبيق أو المتصفح بالخدمة مباشرة، ويرسل عبارة البحث ومعرّفًا مستعارًا ثابتًا لتمييز المستخدم ومعلومات المحتوى الذي تختاره. وتخضع هذه البيانات أيضًا لسياسة خصوصية KLIPY.', '<b>KLIPY:</b> when GIF and sticker search is available and you use it, the app or browser connects directly to the service and sends the search term, a stable pseudonymous user identifier and information about shared content. KLIPY’s privacy policy also applies.'),
+      pair('<b>KLIPY:</b> عند استخدام ميزة البحث عن الصور المتحركة والملصقات في الإصدارات التي تتوفر فيها، يتصل التطبيق أو المتصفح بالخدمة مباشرة، ويرسل عبارة البحث ومعرّفاً مستعاراً ثابتاً لتمييز المستخدم ومعلومات المحتوى الذي تختاره. وتخضع هذه البيانات أيضاً لسياسة خصوصية KLIPY.', '<b>KLIPY:</b> when GIF and sticker search is available and you use it, the app or browser connects directly to the service and sends the search term, a stable pseudonymous user identifier and information about shared content. KLIPY’s privacy policy also applies.'),
       pair('<b>Paddle:</b> معالجة الدفع على الويب وإدارة الاشتراكات والفواتير.', '<b>Paddle:</b> processing web payments and managing subscriptions and invoices.'),
       pair('<b>Google Fonts:</b> خطوط الموقع.', '<b>Google Fonts:</b> the website’s fonts.'),
       pair('<b>GitHub:</b> تنزيل تطبيق سطح المكتب وتحديثاته.', '<b>GitHub:</b> desktop app downloads and updates.'),
@@ -63,7 +63,7 @@ export const PRIVACY = {
     ] },
     { id: 'retention', title: pair('مدة الاحتفاظ', 'How long we keep data'), text: [
       pair('نحتفظ بالبيانات ما دام حسابك أو مساحة العمل قائماً. تبقى الملفات المحذوفة في سلة المحذوفات 30 يوماً، ثم تُحذف نهائياً.', 'We keep data while your account or workspace exists. Deleted files stay in the trash for 30 days, then are deleted permanently.'),
-      pair('نحتفظ بأحداث استخدام التطبيق لمدة 400 يوم افتراضيًا، ثم نحذف الأحداث الأقدم. ويُحذف سجل الأحداث المرتبط بالحساب أو مساحة العمل عند حذفهما.', 'By default, we keep product usage events for 400 days, then remove older events. Deleting an account or workspace removes its associated events.'),
+      pair('نحتفظ بأحداث استخدام التطبيق لمدة 400 يوم افتراضياً، ثم نحذف الأحداث الأقدم. ويُحذف سجل الأحداث المرتبط بالحساب أو مساحة العمل عند حذفهما.', 'By default, we keep product usage events for 400 days, then remove older events. Deleting an account or workspace removes its associated events.'),
       pair('عند حذف حسابك أو مساحة العمل، نحذف البيانات المرتبطة بها ونُبقي سجلاً مختصراً بأن الحذف تم. ولا يحذف حذف حسابك المحتوى المشترك في مساحة عمل يديرها غيرك. وقد تبقى نسخ احتياطية لدى مزوّد الاستضافة حتى تنتهي مدة احتفاظه بها.', 'When you delete your account or a workspace, we delete the data that belongs to it and keep a short record that the deletion happened. Deleting your account doesn’t remove shared content in a workspace someone else runs. Backups may remain with the hosting provider until its retention period ends.'),
     ] },
     { id: 'rights', title: pair('حقوقك وخياراتك', 'Your rights and choices'), list: [
@@ -75,7 +75,7 @@ export const PRIVACY = {
       pair('مراسلتنا لطلب الوصول إلى بياناتك أو تصحيحها أو حذفها.', 'Write to us to ask for access to, correction of or deletion of your data.'),
     ] },
     { id: 'security', title: pair('الأمان', 'Security'), text: [
-      pair('يمر كل تغيير في دير بفحص الصلاحيات ويُكتب في سجل التدقيق، وتتوقف الإجراءات الحساسة التي يطلبها AI حتى يوافق عليها شخص. نتصل عبر HTTPS، ونعرض رسائل البريد بصيغة HTML معزولة، ويتحقق تطبيق سطح المكتب من توقيع كل تحديث قبل تثبيته.', 'Every change in Deer goes through a permission check and is written to the audit log, and sensitive actions requested by AI wait for a person’s approval. Connections use HTTPS, HTML mail is shown in isolation, and the desktop app verifies the signature of every update before installing it.'),
+      pair('يمر كل تغيير في دير بفحص الصلاحيات ويُكتب في سجل التدقيق، وتتوقف الإجراءات الحساسة التي يطلبها الذكاء الاصطناعي حتى يوافق عليها شخص. نتصل عبر HTTPS، ونعرض رسائل البريد بصيغة HTML معزولة، ويتحقق تطبيق سطح المكتب من توقيع كل تحديث قبل تثبيته.', 'Every change in Deer goes through a permission check and is written to the audit log, and sensitive actions requested by AI wait for a person’s approval. Connections use HTTPS, HTML mail is shown in isolation, and the desktop app verifies the signature of every update before installing it.'),
     ] },
     { id: 'children', title: pair('الأطفال', 'Children'), text: [
       pair('دير أداة عمل للفرق، وليس موجهاً إلى الأطفال.', 'Deer is a work tool for teams and isn’t intended for children.'),
@@ -106,9 +106,9 @@ export const TERMS = {
     { id: 'content', title: pair('محتواك', 'Your content'), text: [
       pair('يبقى محتواك ملكاً لك أو لمساحة العمل. وتمنح دير الإذن باستضافته ومعالجته وعرضه بالقدر اللازم لتقديم الخدمة فقط. وأنت مسؤول عن امتلاك الحق في المحتوى الذي تضيفه.', 'Your content stays yours or your workspace’s. You give Deer permission to host, process and display it only as needed to provide the service. You are responsible for having the right to the content you add.'),
     ] },
-    { id: 'ai', title: pair('AI', 'AI'), list: [
-      pair('قد تكون ردود AI غير دقيقة، فراجعها قبل الاعتماد عليها.', 'AI replies can be inaccurate, so review them before relying on them.'),
-      pair('يعمل AI ضمن صلاحيات من طلب منه، وتنتظر إجراءاته التي تحذف شيئاً أو تخرج من مساحة العمل موافقة شخص.', 'AI works within the permissions of the person who asked, and its actions that delete something or leave the workspace wait for a person’s approval.'),
+    { id: 'ai', title: pair('الذكاء الاصطناعي', 'AI'), list: [
+      pair('قد تكون ردود الذكاء الاصطناعي غير دقيقة، فراجعها قبل الاعتماد عليها.', 'AI replies can be inaccurate, so review them before relying on them.'),
+      pair('يعمل الذكاء الاصطناعي ضمن صلاحيات من طلب منه، وتنتظر إجراءاته التي تحذف شيئاً أو تخرج من مساحة العمل موافقة شخص.', 'AI works within the permissions of the person who asked, and its actions that delete something or leave the workspace wait for a person’s approval.'),
       pair('أنت مسؤول عما توافق على تنفيذه.', 'You are responsible for what you approve.'),
     ] },
     { id: 'use', title: pair('الاستخدام المقبول', 'Acceptable use'), lead: pair('لا تستخدم دير من أجل:', 'Don’t use Deer to:'), list: [
@@ -149,23 +149,23 @@ export const REFUND = {
   ),
   sections: [
     { id: 'free', title: pair('الخطة المجانية', 'The Free plan'), text: [
-      pair('الخطة المجانية لا تتطلب دفعًا، فلا يوجد ما يُسترد. ننصحك بتجربة دير عليها قبل الاشتراك في خطة مدفوعة.', 'The Free plan needs no payment, so there is nothing to refund. We suggest trying Deer on it before you subscribe to a paid plan.'),
+      pair('الخطة المجانية لا تتطلب دفعاً، فلا يوجد ما يُسترد. ننصحك بتجربة دير عليها قبل الاشتراك في خطة مدفوعة.', 'The Free plan needs no payment, so there is nothing to refund. We suggest trying Deer on it before you subscribe to a paid plan.'),
     ] },
-    { id: 'first', title: pair('أول 14 يومًا', 'The first 14 days'), text: [
-      pair('إذا لم يناسبك دير خلال 14 يومًا من أول دفعة لخطة بلس أو برو، نردّ لك المبلغ كاملًا، شهريًا كان الاشتراك أو سنويًا، دون أن نسألك عن السبب.', 'If Deer isn’t right for you within 14 days of your first Plus or Pro payment, we refund it in full, monthly or annual, with no questions asked.'),
+    { id: 'first', title: pair('أول 14 يوماً', 'The first 14 days'), text: [
+      pair('إذا لم يناسبك دير خلال 14 يوماً من أول دفعة لخطة بلس أو برو، نردّ لك المبلغ كاملاً، شهرياً كان الاشتراك أو سنوياً، دون أن نسألك عن السبب.', 'If Deer isn’t right for you within 14 days of your first Plus or Pro payment, we refund it in full, monthly or annual, with no questions asked.'),
     ] },
     { id: 'monthly', title: pair('الاشتراك الشهري', 'Monthly plans'), text: [
-      pair('يمكنك إلغاء الاشتراك الشهري متى شئت، ويبقى فعّالًا حتى نهاية الشهر المدفوع ثم لا يتجدد. ولا نردّ قيمة الجزء المتبقي من الشهر.', 'You can cancel a monthly plan at any time. It stays active until the end of the paid month and then doesn’t renew. We don’t refund the rest of the month.'),
+      pair('يمكنك إلغاء الاشتراك الشهري متى شئت، ويبقى فعّالاً حتى نهاية الشهر المدفوع ثم لا يتجدد. ولا نردّ قيمة الجزء المتبقي من الشهر.', 'You can cancel a monthly plan at any time. It stays active until the end of the paid month and then doesn’t renew. We don’t refund the rest of the month.'),
     ] },
     { id: 'annual', title: pair('الاشتراك السنوي', 'Annual plans'), text: [
-      pair('بعد أول 14 يومًا من الدفع، لا يُسترد الاشتراك السنوي. ويمكنك إلغاء التجديد متى شئت، فيبقى الاشتراك فعّالًا حتى نهاية السنة المدفوعة ثم لا يتجدد.', 'After the first 14 days from payment, annual plans are not refundable. You can turn off renewal at any time, and the plan stays active until the end of the paid year.'),
-      pair('نرسل إليك تذكيرًا قبل التجديد السنوي بسبعة أيام على الأقل.', 'We remind you by email at least seven days before an annual renewal.'),
+      pair('بعد أول 14 يوماً من الدفع، لا يُسترد الاشتراك السنوي. ويمكنك إلغاء التجديد متى شئت، فيبقى الاشتراك فعّالاً حتى نهاية السنة المدفوعة ثم لا يتجدد.', 'After the first 14 days from payment, annual plans are not refundable. You can turn off renewal at any time, and the plan stays active until the end of the paid year.'),
+      pair('نرسل إليك تذكيراً قبل التجديد السنوي بسبعة أيام على الأقل.', 'We remind you by email at least seven days before an annual renewal.'),
       pair('إذا خفّضت عدد المقاعد خلال السنة، يسري العدد الجديد من التجديد التالي.', 'If you remove seats during the year, the new seat count applies from the next renewal.'),
     ] },
     { id: 'lifetime', title: pair('الاشتراك مدى الحياة', 'Lifetime'), text: [
-      pair('نردّ قيمة الاشتراك مدى الحياة كاملة إذا طلبت ذلك خلال 30 يومًا من الدفع. وبعد ذلك لا يُسترد.', 'We refund the Lifetime offer in full if you ask within 30 days of payment. After that it is not refundable.'),
+      pair('نردّ قيمة الاشتراك مدى الحياة كاملة إذا طلبت ذلك خلال 30 يوماً من الدفع. وبعد ذلك لا يُسترد.', 'We refund the Lifetime offer in full if you ask within 30 days of payment. After that it is not refundable.'),
     ] },
-    { id: 'exceptions', title: pair('حالات نردّ فيها المبلغ دائمًا', 'When we always refund'), list: [
+    { id: 'exceptions', title: pair('حالات نردّ فيها المبلغ دائماً', 'When we always refund'), list: [
       pair('إذا حُصّل منك مبلغ بالخطأ أو تكرر التحصيل.', 'You were charged by mistake or charged twice.'),
       pair('إذا تجدّد اشتراكك بعد أن ألغيته.', 'Your plan renewed after you canceled it.'),
       pair('إذا توقفت الخدمة عن العمل لمدة طويلة بسبب خلل من جهتنا.', 'The service was down for a long period because of a fault on our side.'),
