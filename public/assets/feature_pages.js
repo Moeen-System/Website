@@ -108,8 +108,8 @@ const pages = {
     const { t, L, cta, hero, items, title, blocks, h2 } = kit('skills', locale);
     const deck = [
       [t('ملخّص الاجتماع', 'Meeting recap'), L(blocks[0]?.quote), 'meetings'],
-      [t('تسليم عمل الجمعة', 'Friday handoff'), t('اكتب ما اكتمل، ثم ما بقي، ثم القرار المطلوب من الزميل. اذكر الروابط المتاحة ولا تضف موعداً لم يتفق عليه الفريق.', 'List what is complete, what remains, and the decision the next teammate needs to make. Include available links and leave out dates the team has not agreed on.'), 'handoff'],
-      [t('مراجعة المهام الأسبوعية', 'Weekly task review'), t('رتّب المهام المفتوحة حسب الموعد، وأبرز ما ليس له مسؤول، واختم بثلاثة بنود تحتاج إلى قرار.', 'Order open tasks by due date, flag anything without an owner, and end with three items that need a decision.'), 'weekly'],
+      [t('تسليم عمل الجمعة', 'Friday handoff'), t('اكتب ما انتهى، ثم ما بقي، ثم القرار المطلوب من الزميل. أضف الروابط المتاحة، ولا تضع موعدًا لم يتفق عليه الفريق.', 'List what is complete, what remains, and the decision the next teammate needs to make. Include available links and leave out dates the team has not agreed on.'), 'handoff'],
+      [t('مراجعة المهام الأسبوعية', 'Weekly task review'), t('رتّب المهام المفتوحة حسب موعدها، وأبرز ما ليس له مسؤول، واختم بثلاثة بنود تحتاج قرارًا.', 'Order open tasks by due date, flag anything without an owner, and end with three items that need a decision.'), 'weekly'],
     ];
     return `<div class="fp fp--skills">
       <header class="deck-hero">
@@ -119,11 +119,11 @@ const pages = {
       </header>
 
       ${seam('hatch')}
-      <section class="recipe">${h2(t('كيف تكتب مهارة تفيدك؟', 'Build a skill from a recurring request'), t('احتفظ في المهارة بطريقة العمل، واذكر في الطلب ما يخص هذه المرّة.', 'Keep the method in the skill, and put what is specific to this time in the request.'))}
+      <section class="recipe">${h2(t('كيف تكتب مهارة تفيدك؟', 'Build a skill from a recurring request'), t('في المهارة اكتب طريقة الشغل، وفي الطلب اكتب ما يخص هذه المرة فقط.', 'Keep the method in the skill, and put what is specific to this time in the request.'))}
         <div class="recipe__card">
           <div><span class="recipe__label">${t('التعليمات المحفوظة', 'Saved instructions')}</span><p>${deck[1][1]}</p></div>
           <div><span class="recipe__label">${t('طلب هذا الأسبوع', 'This week’s request')}</span><p>${t('حضّر تسليم مهمة مراجعة شاشة الترحيب إلى سارة.', 'Prepare the welcome screen review for handoff to Sara.')}</p></div>
-          <div><span class="recipe__label">${t('ما الذي تراجعه؟', 'What to check')}</span><p>${t('أن الملخّص يصف الحالة الفعلية، وأن الروابط متاحة لمن يتسلّم المهمة.', 'That the summary reflects the actual state and the next owner can open the links.')}</p></div>
+          <div><span class="recipe__label">${t('ماذا تراجع؟', 'What to check')}</span><p>${t('أن الملخص يصف الوضع كما هو، وأن الروابط تفتح لمن يستلم المهمة.', 'That the summary reflects the actual state and the next owner can open the links.')}</p></div>
         </div></section>
 
       ${seam('cross')}
@@ -153,7 +153,7 @@ const pages = {
       ${seam('hatch')}
       <section class="directory" id="apps" data-directory>
         <h2>${t('دليل التطبيقات', 'App directory')}</h2>
-        <p>${t('تعرض صفحة التكاملات في مساحة عملك إمكانات الربط والأذونات لكل تطبيق.', 'Check Integrations in your workspace for connection availability and permissions.')}</p>
+        <p>${t('في صفحة التكاملات داخل مساحة عملك، ترى ما يتيحه كل تطبيق وما يحتاجه من أذونات.', 'Check Integrations in your workspace for connection availability and permissions.')}</p>
         <div class="directory__tools">
           <label class="directory__search">${ic('search')}<input type="search" data-directory-search placeholder="${search}" aria-label="${search}"></label>
           <div class="directory__filters" role="group" aria-label="${t('تصفية التطبيقات', 'Filter apps')}">${filters.map(([key, name], i) => `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
@@ -166,11 +166,11 @@ const pages = {
       </section>
 
       ${seam('dots')}
-      <section class="routes">${h2(t('اختر التطبيق الذي تحتاج إليه', 'Choose the app for the job'))}
+      <section class="routes">${h2(t('اختر التطبيق الذي تحتاجه', 'Choose the app for the job'))}
         <ul>${items(0).map((item) => `<li>${logo(item.logo, 32)}<div><h3>${L(item.title)}</h3><p>${L(item.body)}</p></div></li>`).join('')}</ul></section>
 
       ${seam('cross')}
-      <section class="track">${h2(title(1), t('افتح التفاصيل، وراجع، ثم ارجع إلى عملك.', 'Open the details, review, then return to work.'))}<ol>${items(1).map((item, i) => `<li><span class="track__n">${i + 1}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
+      <section class="track">${h2(title(1), t('افتح التفاصيل، وراجع، وارجع إلى شغلك.', 'Open the details, review, then return to work.'))}<ol>${items(1).map((item, i) => `<li><span class="track__n">${i + 1}</span><h3>${L(item.title)}</h3><p>${L(item.body)}</p></li>`).join('')}</ol></section>
     </div>`;
   },
 };
