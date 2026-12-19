@@ -299,7 +299,7 @@ const primaryPages = {
   },
   pricing: {
     contentUpdated: '2026-12-18',
-    path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('الأسعار والاشتراكات', 'Pricing'),
+    path: '/pricing/', label: pair('الأسعار', 'Pricing'), title: pair('أسعار واضحة', 'Simple pricing'),
     seo: { title: pair('أسعار دير: الخطة المجانية وبلس وبرو', 'Deer pricing: Free, Plus and Pro plans'), description: pair('قارن أسعار خطط دير المجانية وبلس وبرو وما تشمله كل خطة. ويمكنك طلب عرض سعر لنسخة مخصّصة تحمل هوية شركتك.', 'Compare Deer’s Free, Plus and Pro plans, or request a quote for your own branded version of Deer.') },
   },
   privacy: {
