@@ -133,7 +133,8 @@ const calculatorPrice = (cents, currency) => currency === 'USD' ? formatUsdPrice
 function savings(tools, seats, rates) {
   const now = tools.reduce((sum, [, cents]) => sum + cents, 0) * seats * 12;
   const plan = tools.some(([id]) => AI_TOOLS.has(id)) || seats > 3 ? 'plus' : 'free';
-  const deer = rates[plan] * seats * 12;
+  // Paid plans start at two seats, so a one-person team on Plus pays for two.
+  const deer = rates[plan] * (plan === 'free' ? seats : Math.max(2, seats)) * 12;
   return { now, plan, deer, save: Math.max(0, now - deer), share: now ? Math.min(100, Math.round((deer / now) * 100)) : 0 };
 }
 
