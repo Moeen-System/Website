@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build_site.mjs",
+    "build:erp": "node scripts/build_site.mjs --erp",
     "check": "node scripts/build_site.mjs"
   }
 }

@@ -91,3 +91,36 @@ services:
       - path: /*.webmanifest
         name: Content-Type
         value: application/manifest+json
+
+  # erp.deerapp.co: the same homepage layout and product, positioned for ERP buyers.
+  - type: web
+    name: deer-erp
+    runtime: static
+    branch: production
+    autoDeployTrigger: off
+    buildCommand: npm run build:erp
+    staticPublishPath: dist_erp
+    domains:
+      - erp.deerapp.co
+    envVars:
+      - key: WAITLIST_API_URL
+        value: https://app.deerapp.co/api/public/actions
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://app.deerapp.co; connect-src 'self' https://app.deerapp.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /*.txt
+        name: Content-Type
+        value: text/plain; charset=utf-8
+      - path: /*.webmanifest
+        name: Content-Type
+        value: application/manifest+json

@@ -1,3 +1,4 @@
+import { buildErpHome } from './build_erp.mjs';
 import { buildFooter } from './build_footer.mjs';
 import { buildNavigation } from './build_navigation.mjs';
 import { buildProductPages } from './build_product_pages.mjs';
@@ -51,9 +52,9 @@ const version = product.feeds.changelog?.releases[0]?.version;
 const email = contactEmail ?? 'team@deerapp.co';
 
 // English landing copy is keyed by data-i18n names; Arabic is the static HTML.
-function englishLanding(html) {
+function englishLanding(html, dictionary = EN) {
   const missing = new Set();
-  const swap = (key, value) => (EN[key] === undefined ? (missing.add(key), value) : escape(EN[key]));
+  const swap = (key, value) => (dictionary[key] === undefined ? (missing.add(key), value) : escape(dictionary[key]));
   html = html
     .replace('/assets/mobile/hand-ar.webp', '/assets/mobile/hand-en.webp')
     .replace(/(<([a-z0-9]+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (match, open, tag, key, text, close) => open + swap(key, text) + close)
@@ -62,14 +63,14 @@ function englishLanding(html) {
     .replace(/<img\b[^>]*\sdata-shot="[^"]+"[^>]*>/g, tag => (/\sdata-locale=/.test(tag) ? tag : tag.replace(/(src="\/assets\/shots2\/[^"]*?)_ar_/, '$1_en_')))
     .replace(/<(?:img|source)\b[^>]*\sdata-app="[^"]+"[^>]*>/g, tag => tag.replace(/(src(?:set)?="\/assets\/app_shots\/[^"]*?)_ar_/, '$1_en_'));
   // Text that could not be swapped (nested markup) would stay Arabic on the English page.
-  const left = [...html.matchAll(/\sdata-i18n="([^"]+)"[^>]*>[^<]*<(?!\/)/g)].map(match => match[1]).filter(key => EN[key] !== undefined);
+  const left = [...html.matchAll(/\sdata-i18n="([^"]+)"[^>]*>[^<]*<(?!\/)/g)].map(match => match[1]).filter(key => dictionary[key] !== undefined);
   if (left.length) throw Error(`English landing text inside nested markup: ${left.join(', ')}`);
   return { html, missing: [...missing] };
 }
 
-const faq = locale => Array.from(publishable.matchAll(/data-i18n="fq(\d+)"/g), ([, index]) => {
-  const arabic = key => publishable.match(new RegExp(`data-i18n="${key}">([^<]*)<`))?.[1];
-  const read = key => (locale === 'en' ? EN[key] : arabic(key));
+const faq = (locale, source = publishable, dictionary = EN) => Array.from(source.matchAll(/data-i18n="fq(\d+)"/g), ([, index]) => {
+  const arabic = key => source.match(new RegExp(`data-i18n="${key}">([^<]*)<`))?.[1];
+  const read = key => (locale === 'en' ? dictionary[key] : arabic(key));
   return { question: read('fq' + index), answer: read('fa' + index) };
 }).filter(item => item.question && item.answer);
 
@@ -186,3 +187,7 @@ if (english.missing.length) console.warn(`English landing copy falls back to Ara
 // Every page on both hosts must carry the current favicon links.
 await checkIcons([root + 'dist/', root + 'dist_docs/']);
 await checkDiscovery(root, version);
+
+if (process.argv.includes('--erp')) {
+  await buildErpHome({ root, publishable, fontScript, email, version, englishLanding, faq, withIcons, directDocs });
+}
