@@ -1,12 +1,16 @@
 import { initNavigation } from './navigation.js';
 import { swashHeading } from './swash.js';
-import { EN, PAGE_TITLE } from './landing_copy.js';
+import { EN as HOME_EN, PAGE_TITLE as HOME_TITLE } from './landing_copy.js';
+import { ERP_COPY, ERP_TITLE } from './erp_copy.js';
 
 // Landing page. Arabic is the static HTML at / and the build pre-renders English at /en/
 // from landing_copy.js.
 // Menus and answers animate; everything rests under reduced motion.
 
 const root = document.documentElement;
+const erp = root.dataset.site === 'erp';
+const EN = erp ? { ...HOME_EN, ...ERP_COPY.en } : HOME_EN;
+const PAGE_TITLE = erp ? ERP_TITLE : HOME_TITLE;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const AR = { text: {}, label: {}, alt: {} };
 document.querySelectorAll('[data-i18n]').forEach((node) => { AR.text[node.dataset.i18n] ??= node.textContent; });
