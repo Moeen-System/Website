@@ -67,29 +67,3 @@ container.addEventListener('click', ({ target }) => {
 
 window.addEventListener('hashchange', revealSource);
 revealSource();
-
-// Changes stay inside the current example.
-container.addEventListener('click', ({ target }) => {
-  const button = target.closest('[data-sample-toggle]');
-  if (!button) return;
-  const pressed = button.getAttribute('aria-pressed') !== 'true';
-  button.setAttribute('aria-pressed', String(pressed));
-  button.firstElementChild.hidden = pressed;
-  button.lastElementChild.hidden = !pressed;
-});
-
-container.addEventListener('input', ({ target }) => {
-  if (target.matches('[data-project-task]')) {
-    const project = target.closest('[data-demo]');
-    const done = project.querySelectorAll('[data-project-task]:checked').length;
-    const progress = project.querySelector('progress');
-    progress.value = done;
-    for (const total of project.querySelectorAll('[data-total]')) total.textContent = done + ' / ' + progress.max;
-  }
-  if (target.matches('.mp-range input')) {
-    const panel = target.closest('[data-example]');
-    panel.querySelector('output').value = target.value + '%';
-    const value = Number(target.dataset.amount) * target.valueAsNumber / 100;
-    panel.querySelector('[data-weighted] bdi').textContent = value.toLocaleString('en-US');
-  }
-});

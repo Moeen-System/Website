@@ -3,7 +3,7 @@ import { seam } from './frame.js';
 import { ic, kit } from './feature_pages.js';
 import { pageStories } from './page_story_content.js';
 import { infoPages } from './site_content.js';
-import { capture } from './workspace_pages.js';
+import { capture, moduleHero } from './workspace_pages.js';
 
 const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const art = (name = 'dither_waves') => `<canvas data-deer-art="${name}" data-manual data-transparent aria-hidden="true"></canvas>`;
@@ -91,19 +91,14 @@ function assistant(locale) {
       t('راجع عنوان المستلم ونص الرسالة. يمكنك الموافقة على هذه الرسالة أو رفضها وطلب تعديلها.', 'Read the proposed recipient and message. Approve this specific email or reject it and ask for a revision.'), 'products/arch_approval'],
   ];
   return `<article class="guide agent">
-    <header class="g-band agent-hero">
-      <canvas data-deer-art="dither_waves" data-art-theme="dark" data-manual data-transparent aria-hidden="true"></canvas>
-      <img src="/assets/brand/ai_bot.svg" alt="" width="54" height="54">
-      <h1>${L(infoPages.ai_moeen.title)}</h1><p>${L(infoPages.ai_moeen.lead)}</p>
-      <div class="btn-row">${cta}<a href="#examples">${t('استكشف الأمثلة','Explore examples')}${arrow}</a></div>
-    </header>
+    ${moduleHero('ai_moeen', locale, `<img class="module-label__mark" src="/assets/brand/ai_bot.svg" alt="" width="24" height="24">${L(infoPages.ai_moeen.label)}`, `${cta}<a href="#examples">${t('استكشف الأمثلة','Explore examples')}${arrow}</a>`, 'dark')}
     <section class="g-band agent-examples" id="examples" data-demo>
       <div><h2>${t('من الطلب إلى النتيجة','From request to result')}</h2>
       ${choice(examples.map(([title])=>title),t('أمثلة على الطلبات','Example requests'))}</div>
       ${examples.map(([,heading,prompt,body,shot],i)=>`<div class="g-split" data-example="${i}" ${i?'hidden':''}>
         <div><h3>${heading}</h3><blockquote>${prompt}</blockquote><p>${body}</p>
           <button type="button" class="btn btn--ghost" data-copy="${prompt}" data-copied="${t('تم النسخ','Copied')}">${t('انسخ الطلب','Copy prompt')}</button></div>
-        ${capture(shot,'',locale,'light',i===0,'g-shot')}
+        <figure class="module-visual-stage agent-example__visual">${capture(shot,'',locale,'light',i===0,'g-shot')}</figure>
       </div>`).join('')}
     </section>
     ${seam('hatch')}

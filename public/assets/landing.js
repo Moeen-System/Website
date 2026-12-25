@@ -41,7 +41,7 @@ function render() {
   });
   // Captures of the demo workspace shared with the product pages (/assets/app_shots/).
   document.querySelectorAll('source[data-app], img[data-app]').forEach((node) => {
-    const src = `/assets/app_shots/${node.dataset.app}_${locale}_${theme}.webp`;
+    const src = `/assets/app_shots/${node.dataset.app}_${locale}_${theme}.${node.dataset.appExt ?? 'webp'}`;
     const attribute = node.tagName === 'SOURCE' ? 'srcset' : 'src';
     if (node.getAttribute(attribute) !== src) node.setAttribute(attribute, src);
   });
@@ -253,44 +253,6 @@ if (track) {
 }
 
 render();
-
-// Keep the chapter rail in step with the reading position. Its links also work without JS.
-const chapters = [...document.querySelectorAll('.work-chapter')];
-const chapterRail = document.querySelector('.work-rail');
-const chapterLinks = [...(chapterRail?.querySelectorAll('a') ?? [])];
-function markChapter(id) {
-  for (const link of chapterLinks) {
-    if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-if (chapters.length && chapterRail) {
-  const railAboveChapters = matchMedia('(max-width: 719px)');
-  markChapter(chapters[0].id);
-  let railVisible = false;
-  let chapterFrame = 0;
-  function queueChapter() {
-    if (!railVisible || chapterFrame) return;
-    chapterFrame = requestAnimationFrame(() => {
-      chapterFrame = 0;
-      const railEdge = railAboveChapters.matches ? chapterRail.getBoundingClientRect().bottom + 20 : 0;
-      const readingLine = Math.max(window.innerHeight * .3, railEdge);
-      let active = chapters[0];
-      for (const chapter of chapters) {
-        if (chapter.getBoundingClientRect().top > readingLine) break;
-        active = chapter;
-      }
-      markChapter(active.id);
-    });
-  }
-  const chapterObserver = new IntersectionObserver(([entry]) => {
-    railVisible = entry.isIntersecting;
-    queueChapter();
-  });
-  chapterObserver.observe(document.querySelector('.work-tour'));
-  window.addEventListener('scroll', queueChapter, { passive: true });
-  window.addEventListener('resize', queueChapter);
-}
 
 // Keep the fallback image if a drawing fails to load.
 for (const image of document.querySelectorAll('[data-principle-art]')) {

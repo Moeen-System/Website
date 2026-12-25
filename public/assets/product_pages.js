@@ -39,7 +39,7 @@ function applyTheme() {
     if (image.getAttribute('src') !== src) image.src = src;
   }
   for (const image of document.querySelectorAll('img[data-app]')) {
-    const src = `/assets/app_shots/${image.dataset.app}_${locale}_${theme}.webp`;
+    const src = `/assets/app_shots/${image.dataset.app}_${locale}_${image.dataset.appTheme ?? theme}.webp`;
     if (image.getAttribute('src') !== src) image.src = src;
   }
   for (const image of document.querySelectorAll('img[data-light]')) {

@@ -3,10 +3,10 @@
 // Captures live in /assets/app_shots/<name>_<locale>_<theme>.webp and swap with the language and
 // theme. Headlines and leads come from site_content.js.
 import { docsUrl } from './locale_paths.js';
-import { seam } from './frame.js';
 import { infoPages } from './site_content.js';
 import { moduleExamples } from './module_examples.js';
-import { modulePreview, icon } from './module_previews.js';
+
+const icon = name => `<svg class="i" aria-hidden="true"><use href="#d-${name}"/></svg>`;
 
 export const moduleIds = ['tasks', 'chat', 'teams', 'data', 'meetings', 'mail', 'crm', 'people', 'engineering', 'documents'];
 export const workspacePageIds = [...moduleIds, 'mac_agent'];
@@ -16,6 +16,11 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 // Capture sizes in CSS pixels (the files are twice this).
 const SIZES = {
   'high_class/huddle': [1440, 810], 'high_class/calendar': [1440, 810],
+  'tasks_board': [1192, 900], 'chat_channel': [1440, 900],
+  'team_summary': [1020, 638], 'storage_explorer': [1440, 900],
+  'meetings_upcoming': [1440, 900], 'mail_read': [1440, 900],
+  'crm_board': [1440, 900], 'people_leave': [1192, 900],
+  'eng_pulls': [1192, 900], 'docs_recent': [1440, 900],
   'high_class/invitation': [1440, 810], 'blocks/crm': [960, 600],
   'home/project': [640, 400], 'home/email': [640, 400], 'home/writing': [1200, 750],
   'home/ai_library': [530, 360],
@@ -39,9 +44,9 @@ const SIZES = {
 };
 
 /** A capture of the demo workspace. It swaps with the page's language and theme (product_pages.js). */
-export function capture(name, alt, locale, theme = 'light', eager = false, cls = 'lp-img') {
+export function capture(name, alt, locale, theme = 'light', eager = false, cls = 'lp-img', fixedTheme = false) {
   const [width, height] = SIZES[name];
-  return `<img class="${cls} deer-visual" data-app="${name}" src="/assets/app_shots/${name}_${locale}_${theme}.webp" width="${width}" height="${height}" style="--w:${width}px" alt="${esc(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  return `<img class="${cls} deer-visual" data-app="${name}"${fixedTheme ? ` data-app-theme="${theme}"` : ''} src="/assets/app_shots/${name}_${locale}_${theme}.webp" width="${width}" height="${height}" style="--w:${width}px" alt="${esc(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
 /** The shared parts of a page: the hero, sections and the closing list. */
@@ -66,77 +71,37 @@ export function layout(locale, theme = 'light') {
   return { t, L, cta, heroArt, list, end, faq, shot, text };
 }
 
-// A small, editable example from the Madar demo. Dates match the November launch captures.
-function taskPreview(t) {
-  const stages = {
-    todo: t('للتنفيذ', 'To do'),
-    progress: t('قيد التنفيذ', 'In progress'),
-    review: t('قيد المراجعة', 'In review'),
-    done: t('منجزة', 'Done'),
-  };
-  const people = {
-    khalid: t('خالد المنصور', 'Khalid Al-Mansour'),
-    sara: t('سارة العتيبي', 'Sara Al-Otaibi'),
-    yousef: t('يوسف الحداد', 'Yousef Haddad'),
-    omar: t('عمر الزهراني', 'Omar Al-Zahrani'),
-    hind: t('هند السالم', 'Hind Al-Salem'),
-  };
-  const priorities = { medium: t('متوسطة', 'Medium'), high: t('عالية', 'High'), urgent: t('عاجلة', 'Urgent') };
-  const tasks = [
-    [144, t('إعداد خطة الإطلاق التجريبي', 'Prepare beta launch plan'), 'todo', 'khalid', 24, 'high'],
-    [146, t('كتابة نصوص شاشات الترحيب', 'Write onboarding screen copy'), 'todo', 'sara', 26, 'medium'],
-    [142, t('مراجعة تجربة تسجيل الدخول بالجوال', 'Review mobile sign-in flow'), 'progress', 'yousef', 23, 'high'],
-    [145, t('إصلاح تأخّر تحميل قائمة الشحنات', 'Fix slow loading of shipments list'), 'progress', 'omar', 25, 'medium'],
-    [143, t('ربط بوابة الدفع «مدى»', 'Integrate Mada payment gateway'), 'review', 'hind', 24, 'urgent'],
-    [147, t('اختبار الإشعارات على أندرويد', 'Test Android notifications'), 'done', 'hind', 22, 'medium'],
-  ];
-  const views = { board: t('لوحة', 'Board'), list: t('قائمة', 'List'), calendar: t('تقويم', 'Calendar') };
-  const weekdays = t(['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']);
-  const november = t('نوفمبر', 'Nov');
-  const options = items => Object.entries(items).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
-  function card([key, title, status, owner, date, priority]) {
-    return `<button type="button" class="task-card" data-status="${status}" data-day="${date}" data-owner="${owner}" aria-haspopup="dialog" draggable="true">
-      <bdi class="task-key" dir="ltr">APP-${key}</bdi>
-      <span class="task-priority" data-priority="${priority}" role="img" aria-label="${priorities[priority]}" title="${priorities[priority]}"></span>
-      <span class="task-name">${title}</span>
-      <span class="task-owner"><span aria-hidden="true">${people[owner][0]}</span><span>${people[owner].split(' ')[0]}</span></span>
-      <time datetime="2026-11-${date}">${icon('calendar')}${date} ${november}</time>
-      <span class="task-state">${stages[status]}</span>
-    </button>`;
-  }
-  return `<section class="task-preview" data-nosnippet data-view="board" aria-label="${t('تجربة تفاعلية للمهام', 'Interactive task preview')}">
-    <div class="task-toolbar">
-      <strong>${icon('folder')}${t('إطلاق تطبيق العملاء', 'Customer App Launch')}</strong>
-      <div role="group" aria-label="${t('طريقة العرض', 'Task view')}">
-        ${Object.entries(views).map(([id, label]) => `<button type="button" data-view-choice="${id}" aria-pressed="${id === 'board'}">${icon(id)}${label}</button>`).join('')}
-      </div>
+// Use a close crop of the real module screen in each hero. Crop offsets are
+// measured from the logical reading edge as a fraction of the screenshot width.
+const heroVisuals = {
+  tasks: ['tasks_board', 'لوحة المهام مرتبة حسب حالة كل مهمة', 'Task board grouped by status', 0],
+  chat: ['chat_channel', 'نقاش ومكالمة جارية في قناة المنتج', 'Product channel conversation with a live call', 0.17],
+  teams: ['team_summary', 'ملخص مشروع إطلاق تطبيق العملاء', 'Customer App Launch project summary', 0.17],
+  data: ['storage_explorer', 'مستكشف الملفات ومجلدات مساحة العمل', 'File explorer and workspace folders', 0.37],
+  meetings: ['meetings_upcoming', 'مكالمة جارية والاجتماعات القادمة', 'Live huddle and upcoming meetings', 0.17],
+  mail: ['mail_read', 'رسالة مفتوحة في بريد دير', 'An open message in Deer Mail', { ar: 0.42, en: 0.4 }],
+  crm: ['crm_board', 'لوحة الصفقات في مراحل البيع', 'Sales pipeline with deals grouped by stage', 0.17],
+  people: ['people_leave', 'طلبات الإجازة ورصيد الأيام المتبقية', 'Time-off requests and remaining leave balances', 0],
+  engineering: ['eng_pulls', 'قائمة طلبات الدمج وحالة المراجعة', 'Pull requests and their review status', 0],
+  documents: ['docs_recent', 'المستندات الأخيرة في دير', 'Recent documents in Deer', 0.17],
+  ai_moeen: ['chat_channel', 'الذكاء الاصطناعي يرد على سؤال الفريق في القناة', 'AI answering the team in a channel', 0.17, 0.13],
+};
+
+export function moduleHero(page, locale, label, actions, theme = 'light') {
+  const { title, lead } = infoPages[page];
+  const [name, arAlt, enAlt, crop, cropTop = 0] = heroVisuals[page];
+  const cropStart = typeof crop === 'number' ? crop : crop[locale];
+  return `<header class="module-hero${theme === 'dark' ? ' module-hero--dark' : ''}">
+    <div class="module-hero__copy">
+      <div class="module-label">${label}</div>
+      <h1>${esc(title[locale])}</h1>
+      <p>${esc(lead[locale])}</p>
+      <div class="module-actions">${actions}</div>
     </div>
-    <div class="task-lanes">
-      ${Object.entries(stages).map(([stage, label]) => {
-        const group = tasks.filter(task => task[2] === stage);
-        return `<div class="task-lane" data-stage="${stage}">
-          <div class="task-heading">${label}<span>${group.length}</span></div>
-          ${group.map(card).join('')}
-        </div>`;
-      }).join('')}
-    </div>
-    <div class="task-week" hidden>
-      ${weekdays.map((day, i) => `<div data-date="${22+i}"><div class="task-heading">${day} ${22+i} ${november}</div></div>`).join('')}
-    </div>
-    <div class="task-hint">
-      <span>${t('جرّب فتح مهمة لتغيير حالتها أو إسنادها إلى زميل.', 'Open a sample task to change its status or assignee.')}</span>
-      <button type="button" data-reset-tasks>${t('إعادة ضبط', 'Reset')}${icon('history')}</button>
-    </div>
-    <dialog aria-labelledby="sample-title">
-      <form method="dialog">
-        <div><bdi dir="ltr"></bdi><button type="button" data-close-task aria-label="${t('إغلاق', 'Close')}">${icon('close')}</button></div>
-        <h3 id="sample-title" data-plain></h3>
-        <label>${t('الحالة', 'Status')}<select name="status">${options(stages)}</select></label>
-        <label>${t('المسؤول', 'Assignee')}<select name="owner">${options(people)}</select></label>
-        <button class="btn btn--solid" value="apply">${t('تحديث المهمة', 'Update task')}</button>
-      </form>
-    </dialog>
-  </section>`;
+    <figure class="module-hero__visual" style="--shot-crop:${cropStart};--shot-crop-top:${cropTop}">
+      <div class="module-hero__window">${capture(name, locale === 'ar' ? arAlt : enAlt, locale, theme, true, 'module-hero__image', theme === 'dark')}</div>
+    </figure>
+  </header>`;
 }
 
 function modulePage(page, locale) {
@@ -145,15 +110,7 @@ function modulePage(page, locale) {
   const { symbol, heading, sources, features, end } = moduleExamples[page](t);
   const docs = docsUrl(entry.path.replace('/product/', '/docs/workspace/'), locale);
   return `<article class="module-page">
-    <header class="module-hero">
-      <canvas data-deer-art="dither_waves" data-manual data-transparent aria-hidden="true"></canvas>
-      <div class="module-label">${icon(symbol)}${L(entry.label)}</div>
-      <h1>${L(entry.title)}</h1>
-      <p>${L(entry.lead)}</p>
-      <div class="module-actions">${cta()}<a href="${docs}">${t('اقرأ الدليل', 'Read the guide')}${icon('arrow-up-right')}</a></div>
-    </header>
-    ${page === 'tasks' ? taskPreview(t) : modulePreview(page, t, symbol)}
-    ${seam('hatch')}
+    ${moduleHero(page, locale, `${icon(symbol)}${L(entry.label)}`, `${cta()}<a href="${docs}">${t('اقرأ الدليل', 'Read the guide')}${icon('arrow-up-right')}</a>`)}
     <section class="module-sources" data-demo>
       <div>
         <h2>${heading}</h2>
@@ -163,7 +120,7 @@ function modulePage(page, locale) {
           </button><p data-example="${i}"${i ? ' hidden' : ''}>${source.body}</p>`).join('')}
         </div>
       </div>
-      <figure aria-live="polite">${sources.map((source, i) =>
+      <figure class="module-visual-stage" aria-live="polite">${sources.map((source, i) =>
         `<div data-example="${i}"${i ? ' hidden' : ''}>${shot(source.image, source.alt)}</div>`).join('')}</figure>
     </section>
     <div class="module-pair">
