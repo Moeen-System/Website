@@ -55,8 +55,8 @@
 .help-answers nav { display: grid; justify-items: start; gap: 14px; margin-block-start: 30px; color: var(--ink-2); }
 .help-answers [data-topic] + [data-topic]:not([hidden]) { margin-block-start: 38px; }
 .help-answers [data-topic] h3 { color: var(--muted); font-size: 14px; }
-.support-contact, .agent-hero { background: #0c0c0d; color: white; }
-.support-contact p, .agent-hero p { color: #c1c1c1; }
+.support-contact { background: #0c0c0d; color: white; }
+.support-contact p { color: #c1c1c1; }
 .support-contact > div:first-child a { margin-block: 14px; font-size: 21px; }
 .guide .support-contact > div:last-child a { display: flex; justify-content: space-between; padding-block: 18px; border-block-end: 1px solid #353535; }
 .help-guides { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; padding-block: 30px; }
@@ -86,14 +86,7 @@
 .guide.affiliate-offer p + a { margin-block-start: 2px; }
 
 /* AI and cited answers */
-.agent-hero { position: relative; isolation: isolate; text-align: center; padding-block: clamp(66px,7vw,100px); }
-.agent-hero img { margin: 0 auto 26px; filter: invert(1); }
-.agent-hero canvas { opacity: .7; mask-image: linear-gradient(90deg,#000,transparent 46% 54%,#000); }
-.agent-hero :is(h1,p) { max-width: 810px; margin-inline: auto; }
-.agent-hero .btn-row { justify-content: center; gap: 22px; }
-.agent-hero .btn--solid { color: #111; background: #fff; }
-.agent-hero .btn__arrow { color: #fff; background: #111; }
-.agent-hero a:not(.btn) { font-size: 14px; }
+.guide .agent-example__visual { display: grid; place-items: center; }
 .agent-examples h3 { font-size: 14px; color: var(--muted); }
 .agent-approval .g-note { text-align: center; margin-top: 16px; }
 .agent-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; }
@@ -131,6 +124,5 @@
   .help-guides { display: grid; grid-template-columns: 1fr; }
   .g-choices { gap: 2px; }
   .g-choices button { padding: 8px 10px; font-size: 13px; }
-  .agent-hero .btn-row { gap: 12px; }
   .guide header h1 + p { font-size: 16px; }
 }

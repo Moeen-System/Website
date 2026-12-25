@@ -87,7 +87,6 @@ ${iconLinks}
 <link rel="stylesheet" href="/assets/workspace_pages.css">
 <link rel="stylesheet" href="/assets/company_pages.css">
 ${moduleIds.includes(page) ? '<link rel="stylesheet" href="/assets/module_pages.css">\n<script type="module" src="/assets/guide_actions.js"></script>' : ''}
-${page === 'tasks' ? '<link rel="stylesheet" href="/assets/tasks_page.css">\n<script type="module" src="/assets/tasks_page.js"></script>' : ''}
 ${Object.hasOwn(teamPages, page) ? '<link rel="stylesheet" href="/assets/team_page.css">\n<script type="module" src="/assets/team_prompt.js"></script>' : ''}
 ${Object.hasOwn(comparisonPages, page) || Object.hasOwn(guides, page) ? '<link rel="stylesheet" href="/assets/guide_pages.css">\n<script type="module" src="/assets/guide_actions.js"></script>' : ''}
 ${Object.hasOwn(comparisonPages, page) ? '<link rel="stylesheet" href="/assets/comparison_page.css">' : ''}

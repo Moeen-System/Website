@@ -7,7 +7,7 @@
 /* Draw one edge on the screenshot itself, or on the frame that holds its pixels. */
 :where(
   img[data-shot]:not([data-shot="ask"], [data-shot^="mod_"], .stage__window img,
-    .ai-scene__library img, .ai-scene__message img, .platform-tile__log img,
+    .platform-tile__log img,
     .workspace-tools__screen img, .day__crop img, .day__wide img, .feature-visual img),
   .platform-tile__log,
   .workspace-tools__screen, .download__visual img,
