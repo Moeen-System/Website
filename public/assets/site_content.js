@@ -314,7 +314,7 @@ const primaryPages = {
   },
   refund: {
     path: '/refund/', label: pair('سياسة الاسترداد', 'Refund policy'), title: pair('سياسة الاسترداد', 'Refund policy'),
-    lead: pair('متى تستطيع استرداد ما دفعته لدير في خطتي بلس وبرو والاشتراك مدى الحياة، وكيف تطلبه.', 'When you can get a refund for Deer’s Plus, Pro and Lifetime plans, and how to ask for one.'),
+    lead: pair('متى تستطيع استرداد رسوم التفعيل أو اشتراكك في دير، وكيف تطلب ذلك.', 'When you can request a refund for Deer activation or a paid plan.'),
     seo: { title: pair('سياسة الاسترداد في دير', 'Deer refund policy') },
   },
   status: {
