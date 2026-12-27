@@ -195,7 +195,7 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
   // Paid plans choose a seat count here and continue to Plans in the app, which opens Paddle checkout for that quote.
   const buy = (plan) => !plan.monthly ? `<div class="pr-buy">
       <p class="pr-seats pr-seats--fixed"><span>${t('المقاعد', 'Seats')}</span><b>${t('حتى 3', 'Up to 3')}</b></p>
-      <p class="pr-buy__total">${t('مجانية دائماً', 'Free forever')}</p>
+      <p class="pr-buy__total">${t('بلا رسوم شهرية', 'No monthly fee')}</p>
       ${cta}
     </div>` : `<div class="pr-buy" data-seat-picker="${plan.id}" data-annual="${plan.annual}" data-monthly="${plan.monthly}">
       <div class="pr-seats">
@@ -242,7 +242,7 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
       <div class="pr-plan__cost">${['annual', 'monthly'].map((id) => `<div data-rate="${id}"${id === 'monthly' ? ' hidden' : ''}><p><strong>${money(plan[id])}</strong><span>${plan.monthly ? text.perSeat : ''}</span></p><small>${plan.monthly ? (id === 'annual' ? text.annualNote(money(plan.annual * 12)) : text.monthlyNote) : text.freeNote}</small></div>`).join('')}</div>
       ${buy(plan)}
       <div class="pr-plan__list">${intro ? `<p>${intro}</p>` : ''}<ul>${list.map((item) => `<li>${check}<span>${item}</span></li>`).join('')}</ul></div>
-      ${plan.monthly ? modules : ''}
+      ${plan.monthly ? modules : `<p class="pr-plan__for">${t('رسوم تفعيل لمرة واحدة 0.99 دولار أمريكي، قبل الضريبة.', 'USD $0.99 one-time activation fee before tax.')}</p>`}
     </article>`; }).join('')}
       <article class="pr-custom" aria-labelledby="pr-custom-title">
         <header class="pr-custom__head">

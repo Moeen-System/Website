@@ -121,7 +121,7 @@ export const TERMS = {
       pair('حين تربط دير بتطبيق آخر، تخضع تلك الخدمة لشروطها وسياساتها، ولسنا مسؤولين عنها.', 'When you connect Deer to another app, that service is governed by its own terms and policies, and we aren’t responsible for it.'),
     ] },
     { id: 'plans', title: pair('الخطط والأسعار', 'Plans and prices'), text: [
-      pair('الخطة المجانية متاحة دون دفع. تظهر أسعار الخطط المدفوعة في <a href="/pricing/">صفحة الأسعار</a>، ونعرض السعر ومدة الاشتراك وطريقة التجديد قبل أي دفع، ولا نحصّل أي مبلغ دون موافقتك.', 'The Free plan needs no payment. Paid plan prices are on the <a href="/pricing/">pricing page</a>, and we show the price, billing period and renewal before any payment. We never charge you without your approval.'),
+      pair('اشتراك الخطة المجانية الشهري بلا رسوم، وتُطبق على التفعيل الجديد رسوم لمرة واحدة قدرها 0.99 دولار أمريكي، قبل الضريبة. تظهر أسعار الخطط المدفوعة في <a href="/pricing/">صفحة الأسعار</a>، ونعرض السعر ومدة الاشتراك وطريقة التجديد قبل أي دفع، ولا نحصّل أي مبلغ دون موافقتك.', 'The Free plan has no monthly charge. New activations cost a one-time fee of USD 0.99 before tax. Paid plan prices are on the <a href="/pricing/">pricing page</a>, and we show the price, billing period and renewal before any payment. We never charge you without your approval.'),
     ] },
     { id: 'termination', title: pair('الإيقاف والإنهاء', 'Suspension and termination'), text: [
       pair('يمكنك التوقف عن استخدام دير متى شئت، وحذف حسابك أو مساحة العمل التي تملكها. وقد نوقف حساباً يخالف هذه الشروط أو يعرّض الخدمة أو الآخرين للخطر، ونوضح السبب متى أمكن ذلك.', 'You can stop using Deer at any time and delete your account or a workspace you own. We may suspend an account that breaks these terms or puts the service or others at risk, and we explain why when we can.'),
@@ -144,12 +144,12 @@ export const TERMS = {
 
 export const REFUND = {
   intro: pair(
-    'توضح هذه السياسة متى يمكنك استرداد ما دفعته لدير، وكيف تطلب ذلك. وتسري على خطتي بلس وبرو وعرض الاشتراك مدى الحياة.',
-    'This policy explains when you can get back what you paid for Deer and how to ask. It covers the Plus and Pro plans and the Lifetime offer.',
+    'توضح هذه السياسة متى يمكنك استرداد ما دفعته لدير، وكيف تطلب ذلك. وتسري على رسوم تفعيل الخطة المجانية وخطتي بلس وبرو وعرض الاشتراك مدى الحياة.',
+    'This policy explains when you can get back what you paid for Deer and how to ask. It covers the Free activation fee, the Plus and Pro plans and the Lifetime offer.',
   ),
   sections: [
     { id: 'free', title: pair('الخطة المجانية', 'The Free plan'), text: [
-      pair('الخطة المجانية لا تتطلب دفعاً، فلا يوجد ما يُسترد. ننصحك بتجربة دير عليها قبل الاشتراك في خطة مدفوعة.', 'The Free plan needs no payment, so there is nothing to refund. We suggest trying Deer on it before you subscribe to a paid plan.'),
+      pair('تُدفع رسوم تفعيل الخطة المجانية لمرة واحدة ولا يُرد المبلغ تلقائيًا. يمكنك طلب الاسترداد عبر Paddle وفق سياسة الاسترداد والحقوق التي يكفلها القانون، بما في ذلك حالات التحصيل الخاطئ أو المكرر.', 'The Free activation fee is a one-time payment. Refunds are available through Paddle in accordance with its refund policy and mandatory legal rights, including mistaken or duplicate charges.'),
     ] },
     { id: 'first', title: pair('أول 14 يوماً', 'The first 14 days'), text: [
       pair('إذا لم يناسبك دير خلال 14 يوماً من أول دفعة لخطة بلس أو برو، نردّ لك المبلغ كاملاً، شهرياً كان الاشتراك أو سنوياً، دون أن نسألك عن السبب.', 'If Deer isn’t right for you within 14 days of your first Plus or Pro payment, we refund it in full, monthly or annual, with no questions asked.'),
