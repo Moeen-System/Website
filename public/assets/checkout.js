@@ -20,7 +20,7 @@ const fromDesktop = query.get('from') === 'desktop';
 const cardUpdate = query.get('purpose') === 'payment_method';
 const creditPack = query.get('purpose') === 'ai_credits';
 const cardCheck = query.get('purpose') === 'card_check';
-const setup = APP + '/onboarding';
+const setup = APP + '/onboarding?card=return';
 const billing = APP + '/settings/billing';
 const usage = APP + '/settings/usage';
 const back = fromDesktop ? DESKTOP : cardCheck ? setup : creditPack ? usage : billing;
