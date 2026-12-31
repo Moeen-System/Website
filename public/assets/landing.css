@@ -984,10 +984,12 @@ figure.ai-tool__art { grid-template-rows: minmax(0, 1fr); }
   background: var(--line);
 }
 .work-grid__item { min-inline-size: 0; background: var(--bg); }
+/* The picture fills the card. Its upper part is clear, so the text sits on it. */
 .work-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  block-size: 100%;
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
   color: inherit;
   text-decoration: none;
 }
@@ -997,33 +999,36 @@ figure.ai-tool__art { grid-template-rows: minmax(0, 1fr); }
   align-content: start;
   align-items: center;
   gap: 4px 8px;
+  position: relative;
+  z-index: 1;
   padding: 16px 20px 0;
 }
 .work-card h3 { font-size: 16px; font-weight: 500; line-height: 1.45; }
-.work-card__arrow { color: var(--muted); transition: color .2s var(--ease); }
+.work-card__arrow { color: var(--ink-2); transition: color .2s var(--ease); }
 .work-card p {
   grid-column: 1 / -1;
-  color: var(--muted);
+  color: var(--ink-2);
   font-size: 12.5px;
   line-height: 1.5;
 }
 .work-card__art {
-  display: grid;
-  place-items: center;
-  align-self: end;
-  min-inline-size: 0;
-  aspect-ratio: 16 / 10;
-  padding: 4px 8px 8px;
+  position: absolute;
+  inset: 0;
 }
 .work-card__art img {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center bottom;
 }
+/* The app in its dark theme, so the text turns light. */
+.work-card--dark h3 { color: #fff; }
+.work-card--dark p, .work-card--dark .work-card__arrow { color: rgb(255 255 255 / .78); }
 .work-card:focus-visible { outline-offset: -3px; }
 @media (hover: hover) {
   .work-card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
   .work-card:hover .work-card__arrow { color: var(--ink); }
+  .work-card--dark:hover .work-card__arrow { color: #fff; }
 }
 @media (max-width: 899px) {
   .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1034,10 +1039,36 @@ figure.ai-tool__art { grid-template-rows: minmax(0, 1fr); }
   .work-card__copy { padding: 14px 12px 0; }
   .work-card h3 { font-size: 14px; }
   .work-card p { font-size: 12px; }
-  .work-card__art { padding: 4px 4px 6px; }
+  .work-card { aspect-ratio: 4 / 5; }
+  /* Narrower cards keep the side where the subject starts. */
+  .work-card__art img { object-position: 15% bottom; }
+  [dir="rtl"] .work-card__art img { object-position: 85% bottom; }
+  /* These show the far corner of the screen. */
+  .work-card__art img[data-app$="/files"], .work-card__art img[data-app$="/ai"] { object-position: 85% bottom; }
+  [dir="rtl"] .work-card__art img[data-app$="/files"], [dir="rtl"] .work-card__art img[data-app$="/engineering"], [dir="rtl"] .work-card__art img[data-app$="/ai"] { object-position: 15% bottom; }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-card__arrow { transition: none; }
+}
+
+/* Nine more features, in the design of the card in Deer's emails. */
+.section--gray { padding-block: 64px 48px; border-block-start: 1px solid var(--line); background: var(--panel-2); }
+.also { display: grid; justify-items: center; gap: 36px; text-align: center; }
+.also h2 { font-size: 26px; }
+.also__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; inline-size: 100%; max-inline-size: 880px; }
+.also__grid li { display: grid; justify-items: center; align-content: start; }
+.also__icon { inline-size: 28px; block-size: 28px; stroke-width: 1.5; }
+.also h3 { margin-block-start: 12px; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.also__grid p { color: var(--ink-2); font-size: 13.5px; line-height: 1.6; text-wrap: balance; }
+.also__note { color: var(--muted); font-size: 12.5px; }
+@media (max-width: 599px) {
+  .section--gray { padding-block: 48px 36px; }
+  .also { gap: 28px; }
+  .also h2 { font-size: 22px; }
+  .also__grid { gap: 28px 10px; }
+  .also__icon { inline-size: 24px; block-size: 24px; }
+  .also h3 { font-size: 13.5px; }
+  .also__grid p { font-size: 12px; }
 }
 
 /* Each principle graphic has its own hover, tied to what it says. The frame and text stay put.
