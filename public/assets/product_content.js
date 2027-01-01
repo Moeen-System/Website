@@ -4,6 +4,7 @@ import { contributionCalendar } from './contribution_calendar.js';
 import { captureFilename } from './release_capture.js';
 import { swashHeaders } from './swash.js';
 import { blogPosts, infoPages, sitePages } from './site_content.js';
+import { ownPage } from './own_page.js';
 import { pageStories } from './page_story_content.js';
 import { featurePage, featurePageIds } from './feature_pages.js';
 import { workspacePage, workspacePageIds } from './workspace_pages.js';
@@ -331,6 +332,7 @@ function pageComposition(page, locale, feed, contactEmail) {
   if (workspacePageIds.includes(page)) return workspacePage(page, locale);
   if (featurePageIds.includes(page)) return featurePage(page, locale);
   if (companyPageIds.includes(page)) return companyPage(page, locale, { questions: pricingQuestions.items, feed, contactEmail });
+  if (page === 'own') return ownPage(locale, contactEmail);
   if (page === 'mobile') return mobilePage(locale);
   if (page === 'architecture') return architecturePage(locale);
   return post(page, locale);

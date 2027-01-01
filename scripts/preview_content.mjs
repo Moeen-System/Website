@@ -7,6 +7,7 @@ const titles = {
   product_docs: ['Documents', 'المستندات'],
   product_mobile: ['Deer Mobile', 'دير على الجوّال'],
   use_cases_product: ['For product teams', 'لفرق المنتجات'],
+  own_deer: ['Own your Deer', 'امتلك نسختك|من دير'],
   company_about: ['About Deer', 'من نحن'],
   company_affiliate: ['Affiliate program', 'التسويق بالعمولة'],
   company_join_us: ['Join Deer', 'انضم إلينا'],

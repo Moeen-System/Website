@@ -3,6 +3,7 @@ import { seam } from './frame.js';
 import { contributionCalendar } from './contribution_calendar.js';
 import { ic, kit } from './feature_pages.js';
 import { customOfferTitle, infoPages, sitePages, upcomingModules } from './site_content.js';
+import { ownFeatures } from './own_page.js';
 import { comparisonPages } from './comparison_content.js';
 import { docsUrl } from './locale_paths.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, formatPrice, formatUsdPrice, wholePrice } from './pricing_currency.js';
@@ -184,14 +185,6 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
     plus: [t('كل ما في المجانية، ويضاف إليه:', 'Everything in Free, plus:'), [text.paidSeats, t(`الذكاء الاصطناعي مع ${plusCredits} رصيداً في الشهر لكل مقعد، يتشاركها الفريق`, `AI with ${plusCredits} credits per seat/month, pooled`), t('مساعد الذكاء الاصطناعي والكتابة مع الذكاء الاصطناعي والملخص اليومي', 'AI assistant, Write with AI and the Daily Brief'), t('250 غ.ب تخزين لمساحة العمل، والملف حتى 25 م.ب', '250 GB workspace storage, files up to 25 MB'), t('سجل المحادثات كاملاً بلا حذف', 'Full chat history, never deleted'), t('النقل من تطبيق آخر', 'Move from another app'), `${privateSupport}${supportChannels}`]],
     pro: [t('كل ما في بلس، ويضاف إليه:', 'Everything in Plus, plus:'), [t(`${proCredits} رصيد الذكاء الاصطناعي لكل مقعد في الشهر`, `${proCredits} AI credits per seat/month`), text.knowledge, t('1 ت.ب تخزين لمساحة العمل، والملف حتى 50 م.ب', '1 TB workspace storage, files up to 50 MB'), featureRequestLink]],
   };
-  const customFeatures = [
-    ['spark', t('شعارك وهويتك البصرية', 'Your logo and branding')],
-    ['terminal', t('الدخول عبر <bdi dir="ltr">SSH</bdi>', 'SSH access')],
-    ['layers', t('استضافة ذاتية أو سحابية', 'Self-hosted or cloud-hosted')],
-    ['plus', t('نضيف لك أي ميزة تحتاجها', 'Add any feature you need')],
-    ['clock', t('تحديثات مدى الحياة', 'Lifetime updates')],
-    ['users', t('دعم لمدة سنة', 'One year of support')],
-  ];
   // Paid plans choose a seat count here and continue to Plans in the app, which opens Paddle checkout for that quote.
   const buy = (plan) => !plan.monthly ? `<div class="pr-buy">
       <p class="pr-seats pr-seats--fixed"><span>${t('المقاعد', 'Seats')}</span><b>${t('حتى 3', 'Up to 3')}</b></p>
@@ -250,9 +243,9 @@ export function pricingPage(locale, { plans, questions, text, title, lead, label
           <p>${t('دفعة واحدة', 'One-time purchase')}</p>
         </header>
         <ul class="pr-custom__features" role="list">
-          ${customFeatures.map(([glyph, feature]) => `<li>${ic(glyph)}<span>${feature}</span></li>`).join('')}
+          ${ownFeatures.map(({ icon, title }) => `<li>${ic(icon)}<span>${L(title)}</span></li>`).join('')}
         </ul>
-        <a class="btn btn--solid btn--lg pr-custom__cta" href="mailto:${contactEmail}?subject=${encodeURIComponent(t('عرض سعر لنسخة مخصّصة من دير', 'Own your Deer quote request'))}">${t('اطلب عرض سعر', 'Request a quote')}${arrow}</a>
+        <div class="pr-custom__cta"><a class="btn btn--solid btn--lg" href="mailto:${contactEmail}?subject=${encodeURIComponent(t('عرض سعر لنسخة مخصّصة من دير', 'Own your Deer quote request'))}">${t('اطلب عرض سعر', 'Request a quote')}${arrow}</a><a href="${infoPages.own.path}">${t('تفاصيل العرض', 'See the details')}</a></div>
       </article>
     </section>
     <p class="pr-terms">${text.priceTerms}</p>

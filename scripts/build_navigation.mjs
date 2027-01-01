@@ -19,10 +19,10 @@ const target = entry => entry.url
   ? `href="${entry.url.ar}" data-href-en="${entry.url.en}" target="_blank" rel="noopener"`
   : `href="${entry.path}"`;
 
-export function link(id, page, classes = '') {
+export function link(id, page, classes = '', { badge = false } = {}) {
   const entry = sitePages[id];
   const soon = entry.soon ? ` <small class="soon-tag" data-nav-en="Soon">قريباً</small>` : '';
-  return `<a${classes ? ` class="${classes}"` : ''} ${target(entry)}${current(id, page)}>${label(entry.navLabel ?? entry.label)}${soon}</a>`;
+  return `<a${classes ? ` class="${classes}"` : ''} ${target(entry)}${current(id, page)}>${label(entry.navLabel ?? entry.label)}${soon}${badge ? ` ${label(entry.badge, 'small').replace('<small', '<small class="nav-badge"')}` : ''}</a>`;
 }
 
 function illustration(drawing) {
@@ -66,7 +66,7 @@ export function buildNavigation(page = 'home') {
   const controls = { ar: 'القائمة الرئيسية', en: 'Main navigation' };
   const groups = navigation.filter(entry => typeof entry !== 'string');
   const navItem = entry => {
-    if (typeof entry === 'string') return link(entry, page, 'nav__item');
+    if (typeof entry === 'string') return link(entry, page, 'nav__item', { badge: Boolean(sitePages[entry].badge) });
     const active = entry.tiles?.some(([id]) => id === page) ||
       entry.sections?.some(section => section.tiles.some(([id]) => id === page)) ||
       entry.featured === page || entry.bottom?.some(([id]) => id === page);
@@ -76,14 +76,14 @@ export function buildNavigation(page = 'home') {
     ${groupContents(group, page)}
   </section>`;
   const mobileItem = entry => {
-    if (typeof entry === 'string') return link(entry, page);
+    if (typeof entry === 'string') return link(entry, page, '', { badge: Boolean(sitePages[entry].badge) });
     return `<details class="sheet__group"><summary>${label(entry.label)}${icon('chev')}</summary>
       <div>${groupContents(entry, page)}</div>
     </details>`;
   };
   const login = { ar: 'تسجيل الدخول', en: 'Sign in' };
   const cta = { ar: 'جرّب دير', en: 'Try Deer' };
-  const greeting = `<span class="nav__welcome" hidden>${label({ ar: 'أهلاً بعودتك،', en: 'Welcome back,' })} <bdi></bdi></span>`;
+  const greeting = `<span class="nav__welcome" hidden>${label({ ar: 'أهلاً بعودتك،', en: 'Hi,' })} <bdi></bdi></span>`;
   return `<header class="nav">
     <div class="wrap nav__bar">
       <a class="skip-link" href="#${page === 'home' ? 'top' : 'main'}">${label({ ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' })}</a>

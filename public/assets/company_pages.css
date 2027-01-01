@@ -160,8 +160,9 @@
   line-height: 1.5;
 }
 .pr-custom__features .fp-i { color: var(--muted); }
-.pr-custom__cta { grid-area: cta; }
-.pr-custom__cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.pr-custom__cta { grid-area: cta; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.pr-custom__cta a:not(.btn) { color: var(--ink); font-size: 14px; text-underline-offset: 4px; }
+.pr-custom__cta a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (max-width: 767px) {
   .pr-custom { grid-template: "head" "features" "cta" / minmax(0, 1fr); }
 }
