@@ -6,6 +6,8 @@ nav: People
 
 Keep your profile current, ask for time off and see your pay. HR staff run employee records, leave, payroll and hiring from the same module.
 
+![The employee directory with department and status](view:people "Every employee, with their department and status")
+
 ## Know the two places for people {#overview}
 
 - **Your profile** is how colleagues see you across the workspace: your name, photo, bio and location. Every member has one.

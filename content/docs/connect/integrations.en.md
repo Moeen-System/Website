@@ -6,7 +6,7 @@ nav: Integrations
 
 Connect the apps you already use and work with them from Deer. Your connection is yours alone: nobody else in the workspace, including admins, can use it or see what it reads.
 
-![The Integrations page with the app directory](shot:integrations)
+![The Integrations page with featured apps](view:integrations "Pick an app to see what it adds to Deer")
 
 ## Connect an app {#connect-an-app}
 

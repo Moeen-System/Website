@@ -6,6 +6,8 @@ nav: Overview
 
 Ask AI for what you need in your own words. It can find an answer, create tasks, summarize a channel, schedule a meeting or write a doc. It sees only what you can see, and stops for your approval before anything sensitive. AI is part of the Plus and Pro plans {{badge:Plus}}.
 
+![An AI reply that creates a task and shows it](view:ai_request "Ask, and AI does it and shows you what it did")
+
 ## Ask your first question {#open-ai}
 
 :::steps

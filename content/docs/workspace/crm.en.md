@@ -6,6 +6,8 @@ nav: CRM
 
 Keep your customers, companies and deals next to the work you do for them. Each deal has an owner from your team, and its follow-ups are ordinary tasks.
 
+![The deals board split by stage](view:crm "Drag a deal to its next stage")
+
 ## Learn the three tables {#what-crm-holds}
 
 CRM opens in the sidebar with three tables: **Deals**, **Companies** and **People**. Each table is a list of records, and each record has columns such as **Stage**, **Value**, **Owner** or **Job title**.

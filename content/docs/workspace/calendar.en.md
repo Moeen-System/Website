@@ -6,6 +6,8 @@ nav: Calendar
 
 Calendar brings your Deer meetings and your Google and Outlook calendars together. Schedule a meeting once, choose where it takes place, and Deer sends the invitations through the right app.
 
+![The calendar’s Agenda tab with upcoming meetings](view:calendar "Deer meetings and your connected calendars together")
+
 ## See your schedule {#the-meetings-page}
 
 Open **Calendar** from the sidebar:

@@ -71,6 +71,7 @@ When a page is renamed, move both language files, update `navigation.json` and a
 - Fenced code with a language and an optional title: ```` ```json title="claude_desktop_config.json" ````. Highlighted languages: `json`, `bash`, `http`, `ts`, `js`.
 - Callouts, as GitHub alerts: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`. Every following line starting with `>` belongs to the callout.
 - Badges inline: `{{badge:Pro}}`, `{{badge:Beta}}`, `{{badge:Soon}}`. Write the badge text in the page language: `{{badge:برو}}`, `{{badge:قريباً}}`.
+- Product views: `![Alt text](view:tasks "Your team's tasks, grouped by status")`, after the opening paragraphs. The page shows the app fading out, with a bracket and the caption beside it. Keep the caption to one short sentence about what the reader gains. See [Product views](#product-views).
 - Screenshots: `![Alt text](shot:mod_tasks)` loads `/assets/shots2/mod_tasks_<language>_dark.png`. Only use names that exist in `public/assets/shots2/` with both `_ar_dark` and `_en_dark` files.
 
 Blocks:
@@ -107,6 +108,17 @@ Yes. Share the call link with them.
 ```
 
 Step titles and questions (`####`) are not listed in the table of contents.
+
+## Product views
+
+`scripts/build_docs_views.mjs` captures each view from the App's demo workspace, in Arabic and English, into `public/assets/docs_views/`. The route, the steps before the capture and the crop are in the script. `content/docs/views.json` says which part of the picture the bracket covers, as fractions of its height. Everything below 0.7 fades out.
+
+```sh
+DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs          # every view
+DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs tasks    # one view
+```
+
+Capture from the App's current `main`, and capture again when a page's design changes. The script hides demo-only notices and stops when sample text in an English view is still in Arabic. The caption, the bracket and the fade are page markup, so changing them does not need a new capture.
 
 ## Keeping the docs current
 

@@ -6,6 +6,8 @@ nav: Chat
 
 Chat is where your workspace talks. Use channels for team and topic conversations, and direct messages for private ones. Your chats with AI sit in the same list.
 
+![A channel where a member mentions AI and it replies](view:chat "Mention AI in a conversation to get a summary and create tasks")
+
 ## Find a conversation {#conversations}
 
 Your conversations are in the sidebar:

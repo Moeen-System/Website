@@ -6,6 +6,8 @@ nav: AI chats
 
 Keep a separate chat for each subject, so AI stays on topic and you can come back to it later. Your AI chats are private to you.
 
+![The AI Agent page with the message box and suggestions](view:ai_chats "Write a request or start from a suggestion")
+
 ## Start a chat {#start-a-chat}
 
 1. Select **AI Agent** in the sidebar.

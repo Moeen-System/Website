@@ -6,6 +6,8 @@ nav: Home
 
 Home is the first page you see after you sign in. It answers one question: what needs me today? Everything on it opens the record it comes from, so you can act without searching.
 
+![Home with the My tasks section](view:home "Your open tasks and what needs you today")
+
 ## What Home shows {#what-home-shows}
 
 At the top, Home greets you and shows the [Daily Brief](#daily-brief). Below it you see these sections:

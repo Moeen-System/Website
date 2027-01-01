@@ -6,6 +6,8 @@ nav: Engineering
 
 Follow your code from the same place as your tasks. Engineering shows pull requests, issues, pipelines and deployments from GitHub or GitLab, and lets you act on them.
 
+![Open pull requests and their review status](view:engineering "Open pull requests, and the ones waiting for you")
+
 ## Connect GitHub or GitLab {#connect}
 
 Engineering shows **Connect GitHub or GitLab to start** until a provider is connected. Nothing appears before that, because Deer reads everything from your Git provider.
