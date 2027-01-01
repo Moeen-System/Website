@@ -6,7 +6,7 @@ nav: Files
 
 Keep your own files, team files and everything shared in chat in one place. Open **Files** from the sidebar, or from the **Files** tab inside any team.
 
-![The Deer Files page in the Explorer view](shot:workspace_data)
+![A folder with files of different types rising out of it](view:files "Every kind of file, in your team’s folders")
 
 ## Find your way around {#find-your-way-around}
 

@@ -6,6 +6,8 @@ nav: Members and teams
 
 Invite people, give each one the right role, and remove access when someone leaves. Owners and admins do this from **Settings**, then **Members**.
 
+![The four roles as steps: guest, member, admin and owner](view:members "Each role opens more than the one before it")
+
 ## See who can do what {#who-manages-members}
 
 | Task | Owner | Admin |

@@ -240,6 +240,11 @@ html[dir="rtl"] .card:hover .card__arrow { transform: scaleX(-1) translateX(3px)
 .shot__frame img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--background); }
 .shot figcaption { margin-top: 10px; color: var(--faint); font-size: 12px; text-align: center; }
 
+/* A scene: a picture drawn for its page, with the caption below. */
+.scene { margin-top: 28px; }
+.scene img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--raised); }
+.scene figcaption { margin-top: 12px; color: var(--muted-foreground); font-size: 13px; text-align: center; text-wrap: balance; }
+
 /* Article footer */
 .article__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--faint); }
 .article__meta a { display: inline-flex; align-items: center; gap: 6px; transition: color .15s var(--ease); }
@@ -387,6 +392,7 @@ html[dir="rtl"] .hero__search { padding: 0 12px 0 8px; }
   .starters { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
+  /* The caption sits above the window, and the window keeps its size and runs off the edge. */
   .article h1 { font-size: 26px; line-height: 34px; }
   .article:lang(ar) h1 { line-height: 40px; }
   .article__icon { display: none; }

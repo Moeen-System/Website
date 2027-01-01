@@ -9,6 +9,8 @@ Mail brings your own Gmail or Outlook mailbox into Deer, next to your tasks, cha
 > [!NOTE]
 > Your mail stays yours. Colleagues, owners and admins cannot see the messages from accounts you connect.
 
+![An email turning into a task with the same name](view:mail "Turn any email into a task")
+
 ## Connect Gmail or Outlook {#connect-an-account}
 
 You can connect more than one account, for example a Gmail and an Outlook mailbox.
@@ -33,8 +35,6 @@ The connection uses only the permissions you approve, and it belongs to your acc
 > Approve access to your contacts when Google or Microsoft asks. Deer uses them to suggest recipients. If you connected without it, connect the account again and allow contact access.
 
 ## Read your mail {#read-mail}
-
-![The Mail reader showing a message with the To task button above it](shot:mail)
 
 New mail appears on its own while the page is open. Select **Sync** to refresh now, or **Load older** to bring in earlier messages. If you connected several accounts, use the **Mail accounts** menu to show one of them or **All mail accounts**.
 
@@ -117,8 +117,6 @@ As you type in **To**, **Cc** or **Bcc**, Deer suggests people from:
 Contacts refresh once a day.
 
 ## Turn an email into a task {#mail-to-task}
-
-![A message turned into a task](shot:mod_mail)
 
 Select **To task** above an open message. The new task form opens with the subject as its title. Add an owner, a due date or more detail, then create the task. The task shows the email under **Source**, and the message lists the tasks made from it. See [Tasks](/docs/workspace/tasks/).
 

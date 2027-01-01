@@ -71,6 +71,7 @@ When a page is renamed, move both language files, update `navigation.json` and a
 - Fenced code with a language and an optional title: ```` ```json title="claude_desktop_config.json" ````. Highlighted languages: `json`, `bash`, `http`, `ts`, `js`.
 - Callouts, as GitHub alerts: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`. Every following line starting with `>` belongs to the callout.
 - Badges inline: `{{badge:Pro}}`, `{{badge:Beta}}`, `{{badge:Soon}}`. Write the badge text in the page language: `{{badge:برو}}`, `{{badge:قريباً}}`.
+- Visuals: `![Alt text](view:tasks "What every task tells you at a glance")`, after the opening paragraphs. The page shows the picture with the caption under it. Keep the caption to one short sentence about what the reader gains. See [Visuals](#visuals).
 - Screenshots: `![Alt text](shot:mod_tasks)` loads `/assets/shots2/mod_tasks_<language>_dark.png`. Only use names that exist in `public/assets/shots2/` with both `_ar_dark` and `_en_dark` files.
 
 Blocks:
@@ -107,6 +108,19 @@ Yes. Share the call link with them.
 ```
 
 Step titles and questions (`####`) are not listed in the table of contents.
+
+## Visuals
+
+Each visual is drawn for what its page explains, so no two pages share a composition. They still read as one family: the same dark ground, surfaces, borders and type, with real pieces, people and names from the App's demo workspace.
+
+The scenes are in `scripts/docs_scenes.mjs`. Each one copies what it needs from the App (`parts`), arranges it (`html`) and styles the arrangement (`css`). `scripts/build_docs_views.mjs` draws every scene in Arabic and English, for wide screens (744 by 400) and for phones (350 wide), into `public/assets/docs_views/`. `content/docs/views.json` holds the height of each phone picture and matches `phone` in the scene, or 400.
+
+```sh
+DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs          # every visual
+DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs tasks    # one visual
+```
+
+To add one, decide what the page should make clear first, then pick a composition no other page uses. Draw from the App's current `main`, and draw again when the page's design changes. The script stops when sample text in an English visual is still in Arabic. The caption is page text, so changing it does not need a new drawing.
 
 ## Keeping the docs current
 

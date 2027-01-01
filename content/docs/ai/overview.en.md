@@ -6,6 +6,8 @@ nav: Overview
 
 Ask AI for what you need in your own words. It can find an answer, create tasks, summarize a channel, schedule a meeting or write a doc. It sees only what you can see, and stops for your approval before anything sensitive. AI is part of the Plus and Pro plans {{badge:Plus}}.
 
+![AI finished three steps and waits for approval before sending an email](view:ai_request "AI does the steps, and stops when it needs your approval")
+
 ## Ask your first question {#open-ai}
 
 :::steps
