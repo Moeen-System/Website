@@ -1,10 +1,10 @@
 ---
 title: Keyboard shortcuts
-description: Every keyboard shortcut Deer supports today, including two-key shortcuts to move between modules, and how to change the four global ones.
+description: Every keyboard shortcut Deer supports today, how to move between pages with two keys, and how to set your own.
 nav: Keyboard shortcuts
 ---
 
-Deer has a small set of shortcuts. Four of them work anywhere in the workspace, and you can change them. The rest work inside a specific field or panel.
+Work faster without the mouse. You can change the shortcuts for pages, lists and mail to keys that suit you.
 
 On macOS, use <kbd>⌘</kbd>. On Windows, use <kbd>Ctrl</kbd> wherever this page shows <kbd>⌘</kbd>. Deer shows the right key for your device in its menus and tooltips.
 
@@ -17,7 +17,8 @@ These work on any page, unless a dialog is open.
 | <kbd>⌘</kbd> <kbd>K</kbd> | Open or close the command palette (**Search and actions**). |
 | <kbd>⌘</kbd> <kbd>J</kbd> | Open or close **AI** in the side panel. |
 | <kbd>⌘</kbd> <kbd>\</kbd> | Hide or show the sidebar. |
-| <kbd>Shift</kbd> <kbd>/</kbd> | Open **Help and shortcuts**. This one does not work while you are typing in a field. |
+| <kbd>Shift</kbd> <kbd>/</kbd> | Open **Help and shortcuts**, when you are not typing in a field. |
+| <kbd>/</kbd> | Search. In Mail, it searches your mail. |
 | <kbd>Esc</kbd> | Close the side panel, a menu or a dialog. |
 | <kbd>⌘</kbd> <kbd>Z</kbd> | Undo your last change. See [Undo](/docs/get_started/navigation/#undo). |
 | <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> | Redo the change you undid. <kbd>Ctrl</kbd> <kbd>Y</kbd> also works on Windows. |
@@ -32,12 +33,12 @@ Go to **Settings**, then **Keyboard shortcuts**. You can also select **Help** at
 Select the field for a shortcut and press the keys you want.
 
 #### Save
-Select **Save shortcuts** in Settings, or **Save** in **Help and shortcuts**. **Restore defaults** brings back the shortcuts listed above.
+Select **Save shortcuts** in Settings, or **Save** in **Help and shortcuts**. **Restore defaults** brings back the shortcuts on this page.
 :::
 
 Your shortcuts are saved to your account and apply in every Deer window, including the desktop app.
 
-A shortcut must use <kbd>⌘</kbd> or <kbd>Alt</kbd> with another key, or be a function key from <kbd>F1</kbd> to <kbd>F12</kbd>. Each shortcut must be different. Deer does not accept common editing, window and browser shortcuts, such as <kbd>⌘</kbd> with <kbd>C</kbd>, <kbd>V</kbd>, <kbd>X</kbd>, <kbd>A</kbd>, <kbd>Z</kbd>, <kbd>Q</kbd>, <kbd>W</kbd>, <kbd>R</kbd>, <kbd>L</kbd>, <kbd>T</kbd> or <kbd>N</kbd>.
+If two shortcuts use the same keys, Deer highlights them so you can change one. Deer does not accept common editing, window and browser shortcuts, such as <kbd>⌘</kbd> with <kbd>C</kbd>, <kbd>V</kbd>, <kbd>X</kbd>, <kbd>A</kbd>, <kbd>Z</kbd>, <kbd>Q</kbd>, <kbd>W</kbd>, <kbd>R</kbd>, <kbd>L</kbd>, <kbd>T</kbd> or <kbd>N</kbd>.
 
 ## Go to a page or start something {#key-sequences}
 
@@ -46,16 +47,16 @@ Press two keys one after the other, not together: <kbd>G</kbd> then a letter goe
 | Keys | Goes to |
 | --- | --- |
 | <kbd>G</kbd> <kbd>H</kbd> | Home |
-| <kbd>G</kbd> <kbd>I</kbd> | Actions |
+| <kbd>G</kbd> <kbd>I</kbd> | Activity |
 | <kbd>G</kbd> <kbd>C</kbd> | Chat |
 | <kbd>G</kbd> <kbd>M</kbd> | Mail |
 | <kbd>G</kbd> <kbd>T</kbd> | Tasks |
-| <kbd>G</kbd> <kbd>P</kbd> | Projects |
-| <kbd>G</kbd> <kbd>R</kbd> | Meetings |
+| <kbd>G</kbd> <kbd>P</kbd> | Teams |
+| <kbd>G</kbd> <kbd>R</kbd> | Calendar |
 | <kbd>G</kbd> <kbd>D</kbd> | Files |
 | <kbd>G</kbd> <kbd>U</kbd> | CRM |
 | <kbd>G</kbd> <kbd>E</kbd> | People |
-| <kbd>G</kbd> <kbd>A</kbd> | AI agents |
+| <kbd>G</kbd> <kbd>A</kbd> | AI |
 | <kbd>G</kbd> <kbd>S</kbd> | Settings |
 
 | Keys | Starts |
@@ -63,14 +64,14 @@ Press two keys one after the other, not together: <kbd>G</kbd> then a letter goe
 | <kbd>N</kbd> <kbd>T</kbd> | **Create task** |
 | <kbd>N</kbd> <kbd>M</kbd> | **Send email** |
 | <kbd>N</kbd> <kbd>C</kbd> | **Create channel** |
-| <kbd>N</kbd> <kbd>P</kbd> | **Create project** |
+| <kbd>N</kbd> <kbd>P</kbd> | **Create team** |
 | <kbd>N</kbd> <kbd>R</kbd> | **Schedule meeting** |
 
-You see only the modules and actions you are allowed to use. <kbd>/</kbd> opens search, except in Mail, where it searches your mail.
+You see only the modules and actions you are allowed to use.
 
 ## Item lists {#lists}
 
-In [Actions](/docs/workspace/actions/), <kbd>J</kbd> and <kbd>K</kbd> move through the list, <kbd>Enter</kbd> opens the selected item and <kbd>E</kbd> marks it done.
+In [Activity](/docs/workspace/activity/), <kbd>J</kbd> and <kbd>K</kbd> move through the list, <kbd>Enter</kbd> opens the selected item and <kbd>E</kbd> marks it done.
 
 ## Mail {#mail}
 

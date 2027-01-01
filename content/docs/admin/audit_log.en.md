@@ -4,32 +4,7 @@ description: See who did what in your workspace, whether a person, AI, an MCP cl
 nav: Audit log
 ---
 
-## What the audit log records {#what-is-recorded}
-
-Every change in Deer runs through an action, and every action leaves an event in the workspace audit log. That includes actions a person takes in the interface and actions taken by AI, AI agents, MCP clients and automations such as reminders. Deer also records attempts that did not go through: actions refused for lack of permission, actions that failed, and requests waiting for approval.
-
-Each event holds:
-
-| Field | What it tells you |
-| --- | --- |
-| **Time** | When the action ran. |
-| **Actor** | The person, or the AI or MCP client, that ran it. |
-| **Actor type** | **Person**, **AI**, **MCP** or **Automation**. |
-| **On behalf of** | For AI, MCP and automation events, the person the actor worked for. |
-| **Action** | The action that ran, such as **Create task** or **Invite member**. |
-| **Module** | The module the action belongs to. |
-| **Risk** | **Read**, **Write**, **Destructive** or **External**. |
-| **Result** | **Success**, **Denied**, **Failed** or **Awaiting approval**. |
-| **Surface** | Where the request came from: the app or MCP. |
-| **Run id** | For AI events, the run the step belonged to. |
-
-When an action targets a record, such as a task or a file, the event links to it.
-
-The audit log records which action ran, by whom and on which record. It does not show the values typed into the action, the content of messages or the content of files.
-
-## Who can view it {#who-can-view}
-
-Owners and admins can open the audit log. Members and guests cannot. Nobody can edit or delete an event from the log, including the owner.
+Find out who did what in your workspace, and when. The log covers people, AI, MCP clients and automations, including attempts that were refused or failed.
 
 ## Open the audit log {#open-the-audit-log}
 
@@ -57,7 +32,7 @@ The table at the bottom shows how many events match out of the total.
 
 ## Read an event {#read-an-event}
 
-Select a row to open the event in a side panel. The panel shows the actor, a short summary and every field in the table above. If the event acted on a record that still exists, select **Open record** to go to it.
+Select a row to open the event in a side panel. The panel shows the actor, a short summary and every field in the table below. If the event acted on a record that still exists, select **Open record** to go to it.
 
 Use the panel to answer questions such as:
 
@@ -65,7 +40,32 @@ Use the panel to answer questions such as:
 - Was an MCP client refused? Filter by **MCP** and the **Denied** status.
 - Is anything waiting for someone's decision? Filter by **Awaiting approval**. For MCP, this is a request that is waiting for its owner to approve it in Deer.
 
-## Export the full log {#export-the-full-log}
+## Understand an event {#what-is-recorded}
+
+Each event holds:
+
+| Field | What it tells you |
+| --- | --- |
+| **Time** | When the action ran. |
+| **Actor** | The person, or the AI or MCP client, that ran it. |
+| **Actor type** | **Person**, **AI**, **MCP** or **Automation**. |
+| **On behalf of** | For AI, MCP and automation events, the person the actor worked for. |
+| **Action** | The action that ran, such as **Create task** or **Invite member**. |
+| **Module** | The module the action belongs to. |
+| **Risk** | **Read**, **Write**, **Destructive** or **External**. |
+| **Result** | **Success**, **Denied**, **Failed** or **Awaiting approval**. |
+| **Surface** | Where the request came from: the app or MCP. |
+| **Run id** | For AI events, the run the step belonged to. |
+
+When an action targets a record, such as a task or a file, the event links to it.
+
+The audit log records which action ran, by whom and on which record. It does not show the values typed into the action, the content of messages or the content of files.
+
+## Who can view the log {#who-can-view}
+
+Owners and admins can open the audit log. Members and guests cannot. Nobody can edit or delete an event from the log, including the owner.
+
+## Export the log {#export-the-full-log}
 
 Owners and admins can select **Export CSV** to download every event matching the selected range and filters, including older rows the table has yet to load. If the button is unavailable after filtering, load older events until a matching event appears.
 
@@ -94,8 +94,23 @@ There is no fixed retention period in the beta, and you cannot set one. Events s
 
 If you need a copy of the log before removing someone, the owner can [export it](#export-the-full-log) first.
 
-## Non-human actions {#non-human-actions}
+## Common questions {#questions}
 
-The audit log is where Deer's hybrid model becomes visible. A person and an AI agent run the same action, through the same permission check, and leave the same kind of event. The only difference is the actor type and the person named in **On behalf of**.
+:::questions
+#### Can I see what someone wrote in a message?
+No. The log shows that a message was sent, not its content.
 
-Destructive and external actions by non-human actors wait for a person's approval. A request still waiting appears in the log as **Awaiting approval**. Read more in [Approvals](/docs/ai/approvals/) and [The hybrid model](/docs/developers/hybrid_model/).
+#### How do I see everything AI did?
+Set **Actor type** to **AI** and choose the date range.
+
+#### Can I delete an event?
+No. Nobody can edit or delete single events, including the owner.
+:::
+
+## Related guides {#related}
+
+:::cards
+- [Approvals](/docs/ai/approvals/) What AI must ask about first.
+- [Roles and permissions](/docs/admin/roles_and_permissions/) Decide who can do what.
+- [Data and privacy](/docs/admin/data_and_privacy/) Export or delete your data.
+:::

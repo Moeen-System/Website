@@ -13,14 +13,17 @@ const EDIT = 'https://github.com/Moeen-System/Website/edit/main/content/docs/';
 const LOCALES = ['ar', 'en'];
 const sectionIcons = { spark: 'rocket', grid: 'grid', bot: 'agents', plug: 'integrations', shield: 'shield', code: 'code', book: 'book' };
 const pageIcons = {
-  introduction: 'book', quickstart: 'rocket', core_concepts: 'layers', navigation: 'command', desktop_app: 'monitor',
-  home: 'home', actions: 'inbox', tasks: 'tasks', projects: 'board', chat: 'chat', meetings: 'meetings', mail: 'mail', docs: 'docs', files: 'folder', people: 'hr', crm: 'users', engineering: 'code', reminders: 'bell',
-  overview: 'agents', agents: 'agents', skills: 'zap', knowledge_base: 'database', approvals: 'shield', usage: 'target',
+  introduction: 'book', quickstart: 'rocket', core_concepts: 'layers', navigation: 'command', desktop_app: 'monitor', mobile_app: 'phone',
+  home: 'home', activity: 'inbox', tasks: 'tasks', teams: 'board', chat: 'chat', calls: 'meetings', calendar: 'calendar', booking_links: 'link', mail: 'mail', docs: 'docs', files: 'folder', people: 'hr', crm: 'users', find_leads: 'search', engineering: 'code', reminders: 'history', notifications: 'bell',
+  overview: 'agents', ai_chats: 'chat', skills: 'zap', knowledge_base: 'database', on_your_mac: 'terminal', approvals: 'shield', usage: 'target',
   integrations: 'integrations', mcp: 'mcp', mcp_tools: 'braces',
-  members_and_teams: 'users', roles_and_permissions: 'key', audit_log: 'audit', billing: 'card', data_and_privacy: 'database', security: 'lock',
+  members_and_teams: 'users', roles_and_permissions: 'key', audit_log: 'audit', billing: 'card', data_and_privacy: 'database', move_from_pumble: 'arrow-end', security: 'lock',
   hybrid_model: 'blocks', actions_reference: 'list', api: 'terminal', errors_and_approvals: 'alert',
   glossary: 'book', keyboard_shortcuts: 'keyboard', faq: 'help', releases: 'history', support: 'help',
 };
+
+// Guides whose product overview on deerapp.co has another address.
+const productSlugs = { teams: 'projects', calendar: 'meetings' };
 
 const pair = (ar, en) => ({ ar, en });
 const ui = {
@@ -31,6 +34,9 @@ const ui = {
   onThisPage: pair('في هذه الصفحة', 'On this page'),
   previous: pair('السابق', 'Previous'),
   next: pair('التالي', 'Next'),
+  copyPage: pair('نسخ الصفحة', 'Copy page'),
+  pageCopied: pair('نُسخت الصفحة', 'Page copied'),
+  markdown: pair('عرض الصفحة بصيغة Markdown', 'View as Markdown'),
   edit: pair('عدّل هذه الصفحة على GitHub', 'Edit this page on GitHub'),
   top: pair('العودة إلى الأعلى', 'Back to top'),
   menu: pair('قائمة الدليل', 'Docs menu'),
@@ -45,8 +51,8 @@ const ui = {
   version: pair(`يصف هذا الدليل الإصدار \u2066${VERSION}\u2069`, `Describes Deer ${VERSION}`),
   help: pair('تحتاج إلى مساعدة؟', 'Need help?'),
   helpLead: pair('راسل فريق دير، وسنرد عليك في أقرب وقت.', 'Write to the Deer team and we will get back to you.'),
-  lead: pair('كل ما تحتاج إليه لتنظيم عمل فريقك في دير، وتفويض جزء منه إلى الذكاء الاصطناعي ووكلاء الذكاء الاصطناعي مع بقاء القرار بيدك.',
-    'Everything you need to run your team’s work in Deer, and to hand part of it to AI and AI agents while the decisions stay with you.'),
+  lead: pair('كل ما تحتاج إليه لتنظيم عمل فريقك في دير، وتسليم جزء منه إلى AI ووكلاء البرمجة مع بقاء القرار بيدك.',
+    'Everything you need to run your team’s work in Deer, and to hand part of it to AI and your coding agents while the decisions stay with you.'),
   start: pair('ابدأ الآن', 'Start here'),
   startHint: pair('أنشئ مساحة عملك في دقائق', 'Set up your workspace in minutes'),
   starters: pair('ابدأ بهذه الصفحات', 'Good places to start'),
@@ -85,8 +91,10 @@ async function loadPages(root) {
   const problems = [];
   for (const section of nav.sections) {
     const pages = [];
-    for (const slug of section.pages) {
-      const page = { slug, section, url: `/docs/${section.id}/${slug}/`, icon: pageIcons[slug] ?? 'docs', source: {} };
+    // An entry is a slug, or { page, pages } when more detailed pages sit under it.
+    const entries = section.pages.flatMap(entry => typeof entry === 'string' ? [{ slug: entry }] : [{ slug: entry.page }, ...entry.pages.map(slug => ({ slug, parent: entry.page }))]);
+    for (const { slug, parent } of entries) {
+      const page = { slug, parent, section, url: `/docs/${section.id}/${slug}/`, icon: pageIcons[slug] ?? 'docs', source: {} };
       let complete = true;
       for (const locale of LOCALES) {
         const file = `${root}content/docs/${section.id}/${slug}.${locale}.md`;
@@ -130,14 +138,14 @@ function topbar() {
 }
 
 function sidebar(sections, current) {
-  // Groups start closed; the reader's own section opens. docs.js remembers what they open.
-  const groups = sections.map(section => `<details class="sidebar__group${current?.section.id === section.id ? ' is-current' : ''}" data-group="${section.id}"${current?.section.id === section.id ? ' open' : ''}>
-    <summary class="sidebar__label">${icon(section.icon, 'i i--sm')}${bi(section.label)}${icon('chevron-down', 'i i--xs sidebar__chevron')}</summary>
-    <ul>${section.pages.map(page => {
-      const titles = pageTitles(page, true);
-      return `<li><a href="${page.url}"${current === page ? ' aria-current="page"' : ''}>${bi(titles)}</a></li>`;
+  const link = page => `<a href="${page.url}"${current === page ? ' aria-current="page"' : ''}>${page.parent ? '' : icon(page.icon, 'i i--sm')}${bi(pageTitles(page, true))}</a>`;
+  const groups = sections.map(section => `<section class="sidebar__group" aria-labelledby="docs-group-${section.id}">
+    <h2 class="sidebar__label" id="docs-group-${section.id}">${bi(section.label)}</h2>
+    <ul>${section.pages.filter(page => !page.parent).map(page => {
+      const children = section.pages.filter(child => child.parent === page.slug);
+      return `<li>${link(page)}${children.length ? `<ul>${children.map(child => `<li>${link(child)}</li>`).join('')}</ul>` : ''}</li>`;
     }).join('')}</ul>
-  </details>`).join('');
+  </section>`).join('');
   return `<aside class="sidebar" id="docs-sidebar" ${biAttr('aria-label', ui.menu)}>
   <div class="sidebar__head"><span>${bi(ui.menu)}</span><button type="button" class="icon-btn" data-sidebar-close ${biAttr('aria-label', ui.close)}>${icon('close')}</button></div>
   <nav class="sidebar__scroll">
@@ -304,12 +312,13 @@ function articlePage(page, order, sections, symbols, locale, modified) {
   // The language switch opens the alternate URL. Emit one article and one set of anchor IDs.
   const { data, html, toc: items } = page.rendered[locale];
   // Return from a module guide to the corresponding product overview in the same language.
-  const product = page.section.id === 'workspace' && Object.values(sitePages).find(item => item.path === `/product/${page.slug}/`);
+  const product = page.section.id === 'workspace' && Object.values(sitePages).find(item => item.path === `/product/${productSlugs[page.slug] ?? page.slug}/`);
   const overview = product && (locale === 'ar' ? `تعرّف إلى ${product.label.ar} في دير` : `Explore Deer ${product.label.en}`);
   const body = `<article class="article" data-locale="${locale}" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
     <header class="article__head">
       <nav class="crumbs" aria-label="${locale === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}"><a href="/docs/">${escape(ui.docs[locale])}</a>${icon('chevron-end', 'i i--xs flip')}<a href="${sectionUrl}">${escape(page.section.label[locale])}</a></nav>
-      <div class="article__title"><span class="article__icon" aria-hidden="true">${icon(page.icon)}</span><h1>${escape(data.title)}</h1></div>
+      <div class="article__title"><span class="article__icon" aria-hidden="true">${icon(page.icon)}</span><h1>${escape(data.title)}</h1>
+        <button type="button" class="copy-page" data-copy-page="${markdownPath(page, locale)}" data-done="${escape(ui.pageCopied[locale])}">${icon('copy', 'i i--sm')}${icon('check', 'i i--sm i--done')}<span aria-live="polite">${escape(ui.copyPage[locale])}</span></button></div>
       ${data.description ? `<p class="article__lead">${escape(data.description)}</p>` : ''}
       <span class="article__rule" aria-hidden="true"></span>
     </header>
@@ -317,6 +326,7 @@ function articlePage(page, order, sections, symbols, locale, modified) {
     <div class="article__meta">
       ${product ? `<a href="${product.path}">${escape(overview)}</a>` : ''}
       <a class="article__edit" href="${EDIT}${page.section.id}/${page.slug}.${locale}.md" target="_blank" rel="noopener">${icon('edit', 'i i--sm')}${escape(ui.edit[locale])}</a>
+      <a href="${markdownPath(page, locale)}" data-markdown>${icon('braces', 'i i--sm')}${escape(ui.markdown[locale])}</a>
       <a class="article__top" href="#content">${escape(ui.top[locale])}</a>
     </div>
     ${pager(locale)}

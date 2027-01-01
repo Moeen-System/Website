@@ -4,9 +4,9 @@ description: Track people, companies and deals in tables and on a pipeline board
 nav: CRM
 ---
 
-CRM keeps your customers and deals in the same workspace as your tasks, chat and meetings. A deal's owner is a workspace member, and its follow-ups are ordinary tasks, so nothing lives in a separate system.
+Keep your customers, companies and deals next to the work you do for them. Each deal has an owner from your team, and its follow-ups are ordinary tasks.
 
-## What CRM holds {#what-crm-holds}
+## Learn the three tables {#what-crm-holds}
 
 CRM opens in the sidebar with three tables: **Deals**, **Companies** and **People**. Each table is a list of records, and each record has columns such as **Stage**, **Value**, **Owner** or **Job title**.
 
@@ -33,9 +33,11 @@ Select **New deal**, **New company** or **New person** at the top of the page.
 Every record needs a name. Fill in the other fields on the record after you add it.
 :::
 
+Have a paper business card? Scan it with the [mobile app](/docs/get_started/mobile_app/) and check the details before you save.
+
 Deer refuses a second person with the same email or a second company with the same domain, so the table does not fill with duplicates.
 
-## Tables and the pipeline board {#views}
+## Switch between table and board {#views}
 
 Each table opens as a **Table**. Deals can also open as a **Board**: one column per stage, with a card per deal. Drag a card to another column to change its stage. Above the table and the board, Deer shows the **OPEN**, **WEIGHTED** and **WON** totals for the deals in view. The weighted total multiplies each deal's value by its probability.
 
@@ -56,13 +58,14 @@ To change many records at once, tick their rows. The bar that appears offers **E
 
 Archiving hides a record from views and keeps its values and links, so you can restore it. Press <kbd>⌘</kbd> <kbd>Z</kbd> to undo an archive or an edit straight away. See [Undo](/docs/get_started/navigation/#undo).
 
-## The record panel {#record-panel}
+## Open a record {#record-panel}
 
-Select a record's name to open its panel beside the table. The panel shows every field and three tabs:
+Select a record's name to open its panel beside the table. The panel shows every field, and lets you follow up:
 
 - **Activity**: who created and changed the record and when, including work by AI.
 - **Notes**: notes from your team. Only the author can delete a note.
 - **Tasks**: tasks linked to the record. Select **Follow-up task** to create one, or **Link a task** to link an existing task.
+- **Attachments**: contracts, images and documents. Select **Add files** to add several at once. People who can open the table and Files can see them.
 
 Linked companies, people and deals show on both sides. A person linked to a company appears in that company's **People** column too.
 
@@ -85,9 +88,9 @@ If a record already exists with the same email, domain or name, choose **Skip it
 Keep the window open until it finishes. Deer reports how many records were added, updated and skipped.
 :::
 
-## Your own tables and columns {#your-own-tables}
+## Create your own tables and columns {#your-own-tables}
 
-Select **New table** to create a table for anything you track. It starts with a **Name** column. Add the other columns you need with **Add column**:
+Select **New table**, on the page or in the sidebar, to create a table for anything you track. It starts with a **Name** column. Add the other columns you need with **Add column**:
 
 Text, long text, number, currency, rating, date, checkbox, select, multi-select, status, email, phone, URL, domain, member or relationship.
 
@@ -95,7 +98,13 @@ A relationship column links to another table. Turn on **Allow more than one reco
 
 Removing an option from a select column clears it from the records that use it. Archiving a table or a column you created hides it from records and views, and Deer keeps its data.
 
-## Contacts from email {#contacts-from-email}
+## Work with Apollo {#apollo}
+
+Connect your own Apollo account from **CRM** or [Integrations](/docs/connect/integrations/) to see the contacts, companies and deals you saved there. Nothing is copied until you choose it: select the rows you want and **Add to CRM**. Records already in CRM stay as they are, and nothing changes in Apollo.
+
+To search for new people, see [Find leads](/docs/workspace/find_leads/).
+
+## Collect contacts from email {#contacts-from-email}
 
 CRM can suggest people and companies from the mail your team exchanges. It is off by default. The workspace owner turns on **Contacts from email** in [Roles and permissions](/docs/admin/roles_and_permissions/#feature-rules).
 
@@ -104,7 +113,7 @@ CRM can suggest people and companies from the mail your team exchanges. It is of
 - On a record, **Your emails** lists your own mail with that person or company. **Only you see these until you share them.** Choose **Share with team** to show one email under **Shared emails**, and **Stop sharing** to take it back.
 - Records added from email that nobody has changed can be removed again with undo.
 
-## Who can do what {#rules}
+## Decide who can do what {#rules}
 
 CRM follows your role's access to the module. The workspace owner also sets these rules in **Settings**, **Roles & permissions**:
 
@@ -119,16 +128,29 @@ CRM follows your role's access to the module. The workspace owner also sets thes
 
 Controls you are not allowed to use are hidden. See [Feature rules](/docs/admin/roles_and_permissions/#feature-rules).
 
-## AI and MCP {#ai-and-mcp}
+## Use AI with your customers {#ai-and-mcp}
 
-AI {{badge:Plus}} uses the same CRM actions as people, with the same permission checks. It can look up records, add and update them, add notes, link tasks and import rows. Records and changes made by AI carry the **Added by AI** mark and appear in the audit log. Archiving by AI waits for a person's approval. See [Approvals](/docs/ai/approvals/).
+{{badge:Plus}} Ask AI to look up a record, add one, write a note, link a task or bring in rows from a file. Its work carries the **Added by AI** mark. It waits for your [approval](/docs/ai/approvals/) before it archives a record.
 
-The MCP server does not offer CRM tools yet. Today it covers tasks and docs; see [MCP tools](/docs/connect/mcp_tools/).
+Other AI apps can work with CRM through an [MCP connection](/docs/connect/mcp/) with full access.
 
-## Related pages {#related}
+## Common questions {#questions}
+
+:::questions
+#### Can I move my customers from Excel?
+Yes. Use **Import data** with an Excel or CSV file, or paste the cells.
+
+#### What is the difference between archiving and deleting?
+Archiving hides the record and keeps its data, so you can restore it. CRM has no permanent delete for records.
+
+#### Can I limit who sees CRM?
+Yes. An admin decides which roles and members can open it in [Roles and permissions](/docs/admin/roles_and_permissions/).
+:::
+
+## Related guides {#related}
 
 :::cards
-- [Tasks](/docs/workspace/tasks/) Follow up on deals with ordinary tasks.
-- [Roles and permissions](/docs/admin/roles_and_permissions/) Decide who can archive, import and change tables.
-- [Actions reference](/docs/developers/actions_reference/) Every CRM action with its scope and risk.
+- [Find leads](/docs/workspace/find_leads/) Look for new people and add them to CRM.
+- [Tasks](/docs/workspace/tasks/) Follow up on a deal.
+- [Booking links](/docs/workspace/booking_links/) Let a client choose a meeting time.
 :::

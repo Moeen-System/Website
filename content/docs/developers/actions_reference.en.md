@@ -20,7 +20,7 @@ Each row is one action, the single definition that the interface, AI and MCP use
 | Owner | The workspace owner only |
 | Your account | Any signed-in person, outside any workspace role |
 
-Owners and admins can change module access for a role or a person, so your workspace may differ. Many actions also check the record itself: you can edit only your own messages, open only projects you belong to, and so on.
+Owners and admins can change module access for a role or a person, so your workspace may differ. Many actions also check the record itself: you can edit only your own messages, open only teams you belong to, and so on.
 
 Modules still in preview, such as Finance, have no cloud actions yet and are not listed. Actions that only Deer staff can run are not listed either.
 
@@ -28,9 +28,9 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `tasks.list` | Lists tasks, filtered by assignee, project, status or overdue state. | Read | Everyone |
+| `tasks.list` | Lists tasks, filtered by assignee, team, status or overdue state. | Read | Everyone |
 | `tasks.create` | Creates a task. | Write | Members |
-| `tasks.update` | Edits a task: title, description, project, assignees, priority, status, due date, repeat, blockers, labels and comment channels. | Write | Members |
+| `tasks.update` | Edits a task: title, description, team, assignees, priority, status, due date, repeat, blockers, labels and comment channels. | Write | Members |
 | `tasks.set_status` | Changes a task's status. | Write | Members |
 | `tasks.assign` | Sets who is assigned. | Write | Members |
 | `tasks.add_comment` | Adds a comment with text, images or a voice note. | Write | Members |
@@ -50,13 +50,14 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 | `tasks.delete_template` | Deletes a template. Its creator, admins and the owner only. | Write | Members |
 | `tasks.list_templates` | Lists the templates you can see. | Read | Everyone |
 
-## Projects {#projects}
+## Teams {#projects}
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
-| `projects.create` | Creates a project, optionally linked to a channel. | Write | Members |
-| `projects.update` | Changes a project's name, brief, members, channel, visibility or status. Project members, owners and admins only. | Write | Members |
+| `projects.create` | Creates a team, optionally linked to a channel. | Write | Members |
+| `projects.update` | Changes a team's name, brief, members, channel, visibility or status. Team members, owners and admins only. | Write | Members |
 | `projects.edit` | Same as `projects.update`. | Write | Members |
+| `projects.save_home` | Saves your own layout of a team page. Only you see it. | Write | Members |
 
 ## Chat {#chat}
 
@@ -77,6 +78,22 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 | `chat.mark_unread` | Marks a conversation unread for you. | Write | Everyone |
 | `chat.set_muted` | Mutes or unmutes a conversation for you. | Write | Everyone |
 | `chat.set_typing` | Shows that you are typing, without sending draft text. | Write | Members |
+| `chat.read_messages` | Reads messages in a conversation you can open, newest first, with an optional text search. | Read | Everyone |
+| `chat.schedule_message` | Schedules a message to send later as you. | Write | **Send later** rule |
+| `chat.scheduled_update` | Changes the text or time of a scheduled message. | Write | Members |
+| `chat.scheduled_cancel` | Cancels a scheduled message before it is sent. | Write | Members |
+| `chat.scheduled_send_now` | Sends a scheduled message right away. | Write | Members |
+| `chat.snooze_conversation` | Hides a conversation until the time you choose. | Write | **Snooze conversations** rule |
+| `chat.create_poll` | Posts a poll in a conversation. | Write | **Polls** rule |
+| `chat.vote` | Records your vote in a poll, or takes it back. | Write | Everyone |
+| `chat.close_poll` | Closes your poll, or opens it again. | Write | Members |
+| `chat.request_approval` | Asks people in a conversation to approve or reject something. | Write | **Approval requests in chat** rule |
+| `chat.decide_approval` | Approves or rejects a request in a conversation. | Write | Everyone |
+| `chat.cancel_approval` | Withdraws an approval request you made. | Write | Members |
+| `chat.support_create` | Opens a channel with Deer Support. | Write | Members |
+| `chat.support_read` | Reads the workspace's support channel. | Read | Everyone |
+| `chat.support_send` | Sends a message to Deer Support. | Write | Members |
+| `chat.support_delete` | Deletes the support channel. | Destructive | Members |
 
 ### Reminders {#reminders}
 
@@ -92,7 +109,7 @@ Modules still in preview, such as Finance, have no cloud actions yet and are not
 | `chat.memory_list` | Lists your AI memory notes. | Read | Everyone |
 | `chat.memory_delete` | Deletes one of your AI memory notes. | Write | Members |
 
-## AI and AI agents {#ai}
+## AI {#ai}
 
 Using AI needs a plan that includes AI.
 
@@ -102,14 +119,14 @@ Using AI needs a plan that includes AI.
 | `chat.ai_decide` | Approves or rejects an action AI proposed. | Write | Members |
 | `chat.ai_cancel` | Stops the remaining steps of your request. | Write | Members |
 | `chat.ai_device_engine` | Chooses Claude Code or Codex on your Mac, or Deer AI, for your private AI conversations. People only. | Write | **Claude Code or Codex on own computer** rule: Members |
-| `agents.create` | Creates an AI agent, private or shared. | Write | Members |
-| `agents.update` | Changes an agent's name, colour, instructions, skills or sharing. | Write | Members |
-| `agents.delete` | Turns an agent off and archives its conversations. | Destructive | Members |
-| `agents.open` | Opens a conversation with an agent. | Write | Members |
 | `settings.ai_company` | Saves shared company information for AI. | Write | Admins |
 | `settings.ai_controls_update` | Saves the AI pause, token limit and write approval setting. | Write | Admins |
+| `chat.brain` | Shows what AI knows about the workspace, limited to what you may see. | Read | Everyone |
+| `chat.update_ai_chat` | Adds an AI chat to your sidebar or removes it, and changes its name and colour. | Write | Everyone |
+| `chat.ai_steer` | Sends Claude Code on your Mac another message while it works. | Write | **Claude Code or Codex on own computer** rule |
+| `chat.ai_desk_command` | Runs a command in the work folder on your Mac, if you allowed it there. | Write | **Claude Code or Codex on own computer** rule |
 
-## Meetings and calls {#meetings}
+## Calendar and calls {#meetings}
 
 | Action | What it does | Risk | Who |
 | --- | --- | --- | --- |
@@ -128,6 +145,8 @@ Using AI needs a plan that includes AI.
 | `meetings.delete_booking_link` | Deletes a booking link. Its maker or an admin. | Write | Members |
 | `meetings.restore_booking_link` | Restores a deleted booking link. | Write | Members |
 | `meetings.cancel_booking` | Cancels a booked meeting and emails the guest. The host, the link's maker or an admin. | Destructive | Members |
+| `meetings.invite_to_call` | Calls more people into a call that is running. | Write | Members |
+| `meetings.decline_call` | Declines an incoming call. | Write | Members |
 
 ## Mail {#mail}
 
@@ -217,6 +236,9 @@ Rules marked in the table are owner choices with these defaults. See [Feature ru
 | `crm.discard_mail_contacts` | Archives records a capture added that nobody changed. | Write | Members |
 | `crm.set_mail_sharing` | Turns contacts from your own mail on or off. | Write | Members |
 | `crm.share_email`, `crm.unshare_email` | Shows one of your emails on a record to the team, or stops sharing it. | Write | Members |
+| `crm.apollo_records` | Reads the people, companies or deals saved in your Apollo account. | Read | Members |
+| `crm.find_leads` | Searches Apollo for new people. Uses no Apollo credits. | Read | Members |
+| `crm.add_leads` | Reveals the chosen people and adds them to the CRM. Uses Apollo credits. | External | **Import data** rule |
 
 ## People {#people}
 
@@ -258,6 +280,10 @@ Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/
 | `engineering.deploy` | Deploys a version to an environment on the provider. | External | **Deploy to staging and previews** rule: Members; **Deploy to production**: Admins |
 | `engineering.rollback` | Deploys an earlier release again. | External | **Deploy to staging and previews** rule: Members; **Deploy to production**: Admins |
 | `engineering.decide_deployment` | Approves or rejects a deployment waiting for review. People only. | External | **Deploy to production** rule: Admins |
+| `engineering.set_issue_state` | Closes or reopens an issue at GitHub or GitLab. | Write | **Close and assign issues** rule |
+| `engineering.set_issue_assignees` | Changes who an issue is assigned to at GitHub or GitLab. | Write | **Close and assign issues** rule |
+| `engineering.link_account` | Links your own GitHub or GitLab account to your name. | Write | Members |
+| `engineering.unlink_account` | Unlinks your GitHub or GitLab account from your name. | Write | Members |
 
 ## Profile and notifications {#profile}
 
@@ -267,6 +293,12 @@ Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/
 | `inbox.mark_read` | Marks notifications read. | Write | Members |
 | `settings.save_notifications` | Saves your notification preferences. | Write | Members |
 | `settings.save_shortcuts` | Saves your keyboard shortcuts. | Write | Members |
+| `profiles.set_status` | Shows or clears your status. | Write | **Custom status** rule |
+| `profiles.set_focus` | Turns focus mode on, now or on a schedule. | Write | **Focus mode** rule |
+| `inbox.save_item` | Adds an item to your private Saved list. | Write | Members |
+| `inbox.unsave_item` | Removes an item from your Saved list. | Write | Members |
+| `inbox.record_activity` | Shows who changed a record you can open, and when. | Read | Members |
+| `inbox.read_deer_notices` | Saves which Deer notifications you have read. | Write | Your account |
 
 ## Skills {#skills}
 
@@ -290,6 +322,10 @@ Engineering needs a connected GitHub or GitLab account. See [Engineering](/docs/
 | `integrations.request` | Asks the Deer team to add an app or system. | Write | **Request an integration** rule: Members |
 | `integrations.withdraw_request` | Withdraws your request while it is new. | Write | Members |
 | `integrations.list_requests` | Lists integration requests. Owners and admins see all of them. | Read | Members |
+| `integrations.app_read` | Reads from a connected app for AI. | Read | Members |
+| `integrations.app_request` | Creates, changes, sends or deletes something in a connected app for AI. | External | Members |
+| `integrations.tool_result` | Reads the result of a tool run. | Read | Members |
+| `integrations.reconnect` | Opens sign-in again for an account Deer can no longer reach. | External | Members |
 
 ## MCP {#mcp}
 
@@ -333,6 +369,16 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.list_imports` | Lists moves and their progress. | Read | Owners and admins |
 | `settings.appearance_workspace` | Saves the workspace's default interface colors. | Write | Owners and admins |
 | `settings.appearance_personal` | Saves your own color preference in the workspace. | Write | Members with access |
+| `settings.member_update` | Changes a member's role. Only the owner can appoint admins. | Write | Admins |
+| `settings.billing_change_preview` | Shows the cost of a plan change before you make it. | Read | Admins |
+| `settings.billing_change` | Changes the plan, billing cycle or seats. | External | Admins |
+| `settings.billing_downgrade_schedule` | Schedules the move to Free for the end of the paid period. | External | Admins |
+| `settings.billing_downgrade_cancel` | Cancels the scheduled move to Free. | External | Admins |
+| `settings.billing_card_check` | Opens checkout to activate a new Free workspace. | External | Admins |
+| `settings.ai_credit_checkout` | Opens checkout for extra AI credits. | External | Admins |
+| `settings.billing_roster` | Lists members whose access is on hold. | Read | Admins |
+| `settings.billing_continue_free` | Keeps the members you choose on Free and pauses the others. | Write | Admins |
+| `settings.billing_remove_held` | Removes paused memberships after the retention period. | Destructive | Admins |
 
 ## Your account {#account}
 
@@ -345,6 +391,8 @@ Admins hold MCP access unless the owner restricts it.
 | `settings.account_deletion_options` | Lists the workspaces you own and who can take each one over. | Read | Your account |
 | `settings.delete_account` | Ends your sessions and deletes your account and private data in every workspace after 30 days. Each workspace you own is deleted or handed to another member. | Destructive | Your account |
 | `settings.cancel_account_deletion` | Keeps your account during the 30 days. | Write | Your account |
+| `settings.join_by_domain` | Joins a workspace that accepts your verified work email. | Write | Your account |
+| `settings.onboarding_emails` | Turns the getting started emails on or off. | Write | Your account |
 
 ## Public {#public}
 
