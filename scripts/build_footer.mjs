@@ -23,7 +23,7 @@ function statusPill() {
 
 export function buildFooter(page = 'home') {
   const groups = navigation.filter(item => typeof item === 'object' && item.id !== 'resources');
-  const resources = ['changelog', 'roadmap', 'blog', 'pricing', 'docs'];
+  const resources = ['changelog', 'roadmap', 'blog', 'pricing', 'own', 'docs'];
   const menuLinks = tiles => tiles.map(([id]) => link(id, page)).join('');
   const menuColumn = item => {
     if (item.id === 'product') {
