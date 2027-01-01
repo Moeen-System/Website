@@ -240,6 +240,17 @@ html[dir="rtl"] .card:hover .card__arrow { transform: scaleX(-1) translateX(3px)
 .shot__frame img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--background); }
 .shot figcaption { margin-top: 10px; color: var(--faint); font-size: 12px; text-align: center; }
 
+/* Product view: the app fades out toward the far side and the bottom. The bracket marks the part
+   the caption describes. --from and --to are fractions of the picture's height. */
+.view { --w: 640px; --h: calc(var(--w) * .8); --top: 36px; position: relative; height: calc(var(--top) + var(--h) * .76); margin-top: 28px; overflow: hidden; border-radius: 16px; background: var(--raised); }
+.view__window { position: absolute; inset-block-start: var(--top); inset-inline: 236px 0; height: var(--h); overflow: hidden; border: 1px solid #333333; border-inline-end: 0; border-start-start-radius: 12px; background: #101010;
+  --far: to right; -webkit-mask: linear-gradient(var(--far), #000 60%, transparent 98%), linear-gradient(#000 56%, transparent 76%); -webkit-mask-composite: source-in; mask: linear-gradient(var(--far), #000 60%, transparent 98%), linear-gradient(#000 56%, transparent 76%); mask-composite: intersect; }
+.view__window img { display: block; width: var(--w); max-width: none; height: auto; }
+[dir="rtl"] .view__window { --far: to left; }
+.view__caption { position: absolute; inset-inline-start: 24px; width: 194px; inset-block-start: calc(var(--top) + var(--h) * var(--from)); height: calc(var(--h) * (var(--to) - var(--from))); min-height: 28px; display: flex; align-items: center; padding-inline-end: 24px; color: var(--foreground); font-size: 15px; line-height: 24px; text-wrap: balance; }
+.view__caption::after { content: ''; position: absolute; inset-block: 0; inset-inline-end: 0; width: 7px; border: 1px solid #8A8A8A; border-inline-start: 0; }
+.prose .view + h2 { margin-top: 56px; }
+
 /* Article footer */
 .article__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--faint); }
 .article__meta a { display: inline-flex; align-items: center; gap: 6px; transition: color .15s var(--ease); }
@@ -387,6 +398,12 @@ html[dir="rtl"] .hero__search { padding: 0 12px 0 8px; }
   .starters { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
+  /* The caption sits above the window, and the window keeps its size and runs off the edge. */
+  .view { --w: 480px; --top: 0px; height: auto; padding-top: 18px; }
+  .view__caption { position: static; width: auto; height: auto; min-height: 0; padding: 0 18px 16px; }
+  .view__caption::after { display: none; }
+  .view__window { position: relative; display: block; inset: auto; margin-inline-start: 18px; height: 300px;
+    -webkit-mask-image: linear-gradient(var(--far), #000 60%, transparent), linear-gradient(#000 62%, transparent); mask-image: linear-gradient(var(--far), #000 60%, transparent), linear-gradient(#000 62%, transparent); }
   .article h1 { font-size: 26px; line-height: 34px; }
   .article:lang(ar) h1 { line-height: 40px; }
   .article__icon { display: none; }

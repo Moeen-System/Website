@@ -390,6 +390,7 @@ function markdownExport(page, locale) {
       .replace(/^@@\s+(.+)$/, '#### $1')
       .replace(/\s*\{#[\w-]+\}\s*$/, '')
       .replace(/\{\{badge:([^}]+)\}\}/g, '($1)')
+      .replace(/!\[([^\]]*)\]\(view:([\w-]+) "([^"]+)"\)/g, (match, alt, view, caption) => `![${alt}](${DOCS_ORIGIN}/assets/docs_views/${view}_${locale}.webp)\n\n${caption}`)
       .replace(/!\[([^\]]*)\]\(shot:([\w-]+)\)/g, (match, alt, shot) => `![${alt}](${ORIGIN}/assets/shots2/${shot}_${locale}_dark.png)`)
       .replace(/\]\((\/[^)\s]*)\)/g, (match, path) => `](${absolute(path)})`);
   });
@@ -404,11 +405,12 @@ const SHARED = ['assets/docs.css', 'assets/screenshot_edges.css', 'assets/docs.j
   'assets/fonts', 'assets/thmanyah_web.js', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'favicon.ico', 'apple_touch_icon.png', 'icon_192.png', 'icon_512.png', 'site.webmanifest'];
 async function copyAssets(root, out, order) {
   const shots = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].shots.map(shot => `assets/shots2/${shot}_${locale}_dark.png`))));
+  const views = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].views.map(view => `assets/docs_views/${view}_${locale}.webp`))));
   // The IndexNow key file proves the docs host too (scripts/indexnow.mjs).
   const listing = await readdir(root + 'dist/assets').catch(() => []);
   const packs = listing.filter(name => /^thmanyah_web\.[0-9a-f]{12}\.pack$/.test(name)).map(name => 'assets/' + name);
   const keys = (await readdir(root + 'dist')).filter(name => /^[0-9a-f]{32}\.txt$/.test(name));
-  await Promise.all([...SHARED, ...packs, ...keys, ...shots].map(async file => {
+  await Promise.all([...SHARED, ...packs, ...keys, ...shots, ...views].map(async file => {
     if (await exists(root + 'dist/' + file)) await cp(root + 'dist/' + file, `${out}/${file}`, { recursive: true });
   }));
 }
@@ -416,11 +418,12 @@ async function copyAssets(root, out, order) {
 export async function buildDocs(root, fontScript = '') {
   const symbols = await readFile(root + 'scripts/docs_icons.svg', 'utf8');
   const { sections, problems } = await loadPages(root);
+  const views = JSON.parse(await readFile(root + 'content/docs/views.json', 'utf8'));
   const order = sections.flatMap(section => section.pages);
   const pagesByUrl = new Map(order.map(page => [page.url, page]));
   for (const page of order) {
     page.rendered = {};
-    for (const locale of LOCALES) page.rendered[locale] = render(page.source[locale], { locale, pages: pagesByUrl });
+    for (const locale of LOCALES) page.rendered[locale] = render(page.source[locale], { locale, pages: pagesByUrl, views });
     const ids = LOCALES.map(locale => page.rendered[locale].toc.map(item => item.id).join(','));
     if (ids[0] !== ids[1]) problems.push(`${page.url}: Arabic and English heading ids differ`);
   }
@@ -432,6 +435,9 @@ export async function buildDocs(root, fontScript = '') {
       const target = pagesByUrl.get(path.endsWith('/') ? path : path + '/');
       if (path !== '/docs/' && !target) problems.push(`${page.url} (${locale}): broken link ${link}`);
       else if (hash && target && !target.rendered[locale].toc.some(item => item.id === hash)) problems.push(`${page.url} (${locale}): missing anchor ${link}`);
+    }
+    for (const view of page.rendered[locale].views) {
+      if (!views[view] || !(await exists(`${root}public/assets/docs_views/${view}_${locale}.webp`))) problems.push(`${page.url} (${locale}): missing view ${view}`);
     }
     for (const shot of page.rendered[locale].shots) {
       if (!(await exists(`${root}public/assets/shots2/${shot}_${locale}_dark.png`))) problems.push(`${page.url} (${locale}): missing screenshot ${shot}`);

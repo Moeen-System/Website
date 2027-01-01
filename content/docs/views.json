@@ -1,0 +1,82 @@
+{
+  "home": {
+    "from": 0.27,
+    "to": 0.55
+  },
+  "sidebar": {
+    "from": 0.07,
+    "to": 0.68
+  },
+  "activity": {
+    "from": 0.2,
+    "to": 0.68
+  },
+  "tasks": {
+    "from": 0.22,
+    "to": 0.68
+  },
+  "teams": {
+    "from": 0.23,
+    "to": 0.3
+  },
+  "chat": {
+    "from": 0.31,
+    "to": 0.57
+  },
+  "calendar": {
+    "from": 0.18,
+    "to": 0.68
+  },
+  "booking_links": {
+    "from": 0.21,
+    "to": 0.52
+  },
+  "mail": {
+    "from": 0.29,
+    "to": 0.68
+  },
+  "docs": {
+    "from": 0.33,
+    "to": 0.68
+  },
+  "files": {
+    "from": 0.16,
+    "to": 0.66
+  },
+  "crm": {
+    "from": 0.3,
+    "to": 0.68
+  },
+  "people": {
+    "from": 0.24,
+    "to": 0.68
+  },
+  "engineering": {
+    "from": 0.3,
+    "to": 0.58
+  },
+  "integrations": {
+    "from": 0.29,
+    "to": 0.68
+  },
+  "mcp": {
+    "from": 0.19,
+    "to": 0.6
+  },
+  "members": {
+    "from": 0.1,
+    "to": 0.68
+  },
+  "audit_log": {
+    "from": 0.1,
+    "to": 0.68
+  },
+  "ai_chats": {
+    "from": 0.3,
+    "to": 0.66
+  },
+  "ai_request": {
+    "from": 0.2,
+    "to": 0.64
+  }
+}

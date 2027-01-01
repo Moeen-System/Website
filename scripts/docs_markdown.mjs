@@ -277,6 +277,16 @@ export function blocks(source, context) {
       out.push(list(body, number, context));
       continue;
     }
+    // A product view: the app fading out, with a bracket and a caption beside it.
+    const view = line.match(/^!\[([^\]]*)\]\(view:([a-z0-9_]+) "([^"]+)"\)\s*$/);
+    if (view) {
+      const [, alt, name, caption] = view;
+      const { from = 0.2, to = 0.7 } = context?.views?.[name] ?? {};
+      context?.viewNames?.push(name);
+      out.push(`<figure class="view" style="--from:${from};--to:${to}"><figcaption class="view__caption"><span>${inline(caption, context)}</span></figcaption><span class="view__window"><img src="/assets/docs_views/${name}_${context.locale}.webp" alt="${escape(alt)}" width="1400" height="1120" loading="lazy" decoding="async"></span></figure>`);
+      i++;
+      continue;
+    }
     const figure = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/);
     if (figure) {
       out.push(`<figure class="shot"><span class="shot__frame">${image(figure[1], figure[2], context)}</span>${figure[1] ? `<figcaption>${escape(figure[1])}</figcaption>` : ''}</figure>`);
@@ -290,9 +300,9 @@ export function blocks(source, context) {
   return out.join('\n');
 }
 
-export function render(source, { locale, pages }) {
+export function render(source, { locale, pages, views = {} }) {
   const { data, body } = frontMatter(source);
-  const context = { locale, pages, toc: [], ids: new Set(), links: [], shots: [] };
+  const context = { locale, pages, toc: [], ids: new Set(), links: [], shots: [], views, viewNames: [] };
   const html = blocks(body, context);
-  return { data, html, toc: context.toc, links: context.links, shots: context.shots, text: body };
+  return { data, html, toc: context.toc, links: context.links, shots: context.shots, views: context.viewNames, text: body };
 }
