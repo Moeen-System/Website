@@ -232,7 +232,7 @@ export const infoPages = {
   },
   own: {
     path: '/own-deer/', label: pair('امتلك دير', 'Own Deer'), contentUpdated: '2027-01-01',
-    badge: pair('للشركات الناشئة والمؤسسات', 'For startups & organizations'),
+    badge: pair('للشركات أو المؤسسات', 'For companies or organizations'),
     seo: { title: pair('امتلك دير: استضافة ذاتية بدفعة واحدة', 'Own Deer: self-hosted with a one-time payment') },
     title: customOfferTitle,
     lead: pair('ادفع مرة واحدة، وشغّل دير على خادمك باسم شركتك.', 'Pay once. Run Deer on your own server, under your own name.'),
