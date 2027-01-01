@@ -6,6 +6,8 @@ nav: Home
 
 Home is the first page you see after you sign in. It answers one question: what needs me today? Everything on it opens the record it comes from, so you can act without searching.
 
+![The Home greeting with the tasks and today’s meetings cards](view:home "Your whole day, ready when you open Deer")
+
 ## What Home shows {#what-home-shows}
 
 At the top, Home greets you and shows the [Daily Brief](#daily-brief). Below it you see these sections:

@@ -1,0 +1,65 @@
+{
+  "tasks": {
+    "phone": 400
+  },
+  "chat": {
+    "phone": 470
+  },
+  "mail": {
+    "phone": 400
+  },
+  "crm": {
+    "phone": 400
+  },
+  "people": {
+    "phone": 400
+  },
+  "integrations": {
+    "phone": 400
+  },
+  "hybrid": {
+    "phone": 430
+  },
+  "palette": {
+    "phone": 400
+  },
+  "home": {
+    "phone": 496
+  },
+  "activity": {
+    "phone": 400
+  },
+  "teams": {
+    "phone": 370
+  },
+  "calendar": {
+    "phone": 400
+  },
+  "booking_links": {
+    "phone": 440
+  },
+  "docs": {
+    "phone": 400
+  },
+  "files": {
+    "phone": 400
+  },
+  "engineering": {
+    "phone": 440
+  },
+  "ai_request": {
+    "phone": 450
+  },
+  "ai_chats": {
+    "phone": 440
+  },
+  "mcp": {
+    "phone": 400
+  },
+  "members": {
+    "phone": 400
+  },
+  "audit_log": {
+    "phone": 430
+  }
+}

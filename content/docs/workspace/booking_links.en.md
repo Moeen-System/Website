@@ -6,6 +6,8 @@ nav: Booking links
 
 A booking link lets someone outside Deer pick a time that suits you both and book it. No account, and no back and forth by email. The meeting then appears in your [Calendar](/docs/workspace/calendar/).
 
+![A guest picks a day, then a time, and sees the booking confirmed](view:booking_links "Your guest picks a day and a time, and it is booked")
+
 ## Set your working hours {#working-hours}
 
 Guests only see times inside your working hours, so start here.

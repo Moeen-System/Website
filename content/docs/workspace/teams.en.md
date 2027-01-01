@@ -9,6 +9,8 @@ A team is the shared home for people who work on the same thing. It holds their 
 > [!NOTE]
 > A team is not a department. Departments describe a person's place in the company and come from [People](/docs/workspace/people/). One person can belong to many teams.
 
+![A team with its members, tasks, docs, files and channel around it](view:teams "Everything a team shares, around the team")
+
 ## Create a team {#create-a-project}
 
 :::steps

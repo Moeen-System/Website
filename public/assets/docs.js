@@ -50,7 +50,11 @@
   opener?.addEventListener('click', () => setSidebar(true));
   document.querySelector('[data-sidebar-close]')?.addEventListener('click', () => { setSidebar(false); opener?.focus(); });
   body.addEventListener('click', event => { if (body.classList.contains('sidebar-open') && !sidebar.contains(event.target) && !opener.contains(event.target)) setSidebar(false); });
-  sidebar?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
+  // Bring the open page into view inside the sidebar only. scrollIntoView would also scroll the
+  // document, so a page low in the list would open partway down.
+  const list = sidebar?.querySelector('.sidebar__scroll');
+  const here = list?.querySelector('[aria-current="page"]');
+  if (here) list.scrollTop += here.getBoundingClientRect().top - list.getBoundingClientRect().top - (list.clientHeight - here.offsetHeight) / 2;
 
   // Copy code
   document.addEventListener('click', async event => {

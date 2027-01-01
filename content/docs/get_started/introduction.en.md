@@ -8,6 +8,8 @@ Deer is an Arabic-first workspace for teams. Tasks, chat, calls, calendar, mail,
 
 Deer is also **hybrid**: people and AI work on the same records with the same rules. You can create a task yourself, ask AI to create it or have Claude Code create it. Deer checks the same permissions each time and keeps the same record.
 
+![Sara, AI and Claude Code working on one task](view:hybrid "Your team, AI and your other tools on the same task")
+
 ## The hybrid idea {#the-hybrid-idea}
 
 Most tools add AI as a separate layer with its own rules. Deer has one list of actions, such as **Create task** or **Invite member**. A person runs an action from a button, AI runs it from a conversation, and an external agent runs it over MCP.

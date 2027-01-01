@@ -6,6 +6,8 @@ nav: MCP
 
 Use Deer from Claude Code, Codex, Cursor or another AI client. It can read your tasks and docs, or do almost everything you can do in Deer if you give it full access. MCP works on every plan and uses no Deer AI credits.
 
+![A request in Claude Code creating a task in Deer](view:mcp "Ask in Claude Code, and the task appears in Deer")
+
 ## How it works {#what-mcp-is}
 
 The Model Context Protocol (MCP) is an open standard that lets an AI client use tools in another product. Each workspace has its own MCP server.

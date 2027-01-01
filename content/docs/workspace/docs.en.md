@@ -6,6 +6,8 @@ nav: Docs
 
 Write proposals, decisions, meeting notes and handbooks together. Where you keep a doc decides who sees it, and a long doc can hold pages inside it.
 
+![Team docs fanned out, with a sign-in spec in front](view:docs "Specs, notes and handbooks in one place")
+
 ## Choose where a doc lives {#places}
 
 Open **Docs** from the sidebar. Its pages are listed under it:
