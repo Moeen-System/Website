@@ -92,27 +92,17 @@ html[dir="rtl"] .search-trigger { padding: 0 10px 0 6px; }
 .sidebar__home { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; margin-bottom: 14px; border-radius: 8px; color: var(--muted-foreground); font-size: 13px; transition: background .15s var(--ease), color .15s var(--ease); }
 .sidebar__home:hover { background: var(--hover); color: var(--foreground); }
 .sidebar__home[aria-current="page"] { background: var(--muted); color: var(--foreground); }
-.sidebar__group + .sidebar__group { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
-.sidebar__label { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 8px; color: var(--muted-foreground); font-size: 13px; font-weight: 500; cursor: pointer; list-style: none; user-select: none; transition: background .15s var(--ease), color .15s var(--ease); }
-.sidebar__label::-webkit-details-marker { display: none; }
-.sidebar__label:hover { background: var(--hover); color: var(--foreground); }
-.sidebar__group[open] > .sidebar__label, .sidebar__group.is-current > .sidebar__label { color: var(--foreground); }
-.sidebar__label .i { color: var(--faint); }
-.sidebar__label > span { flex: 1; }
-.sidebar__chevron { transition: transform .2s var(--ease); }
-.sidebar__group:not([open]) .sidebar__chevron { transform: rotate(-90deg); }
-html[dir="rtl"] .sidebar__group:not([open]) .sidebar__chevron { transform: rotate(90deg); }
-.sidebar ul { list-style: none; padding: 0; position: relative; margin: 4px 0 8px; margin-inline-start: 18px; border-inline-start: 1px solid var(--border); }
-/* Open and close smoothly where the browser can animate details content. */
-@supports (interpolate-size: allow-keywords) {
-  .sidebar { interpolate-size: allow-keywords; }
-  .sidebar__group::details-content { height: 0; overflow: clip; transition: height .25s var(--ease), content-visibility .25s allow-discrete; }
-  .sidebar__group[open]::details-content { height: auto; }
-}
-.sidebar li a { position: relative; display: block; padding: 5px 12px; margin-inline-start: -1px; border-inline-start: 1px solid transparent; color: var(--muted-foreground); font-size: 13px; line-height: 20px; transition: color .15s var(--ease), border-color .15s var(--ease); }
-.sidebar li a:hover { color: var(--foreground); }
-.sidebar li a[aria-current="page"] { color: var(--foreground); font-weight: 500; border-inline-start-color: var(--foreground); }
-.sidebar li a[aria-current="page"]::before { content: ""; position: absolute; inset-block: 3px; inset-inline: 4px 0; z-index: -1; border-radius: 6px; background: var(--hover); }
+.sidebar__group + .sidebar__group { margin-top: 22px; }
+.sidebar__label { padding: 0 10px; margin-bottom: 4px; color: var(--foreground); font-size: 13px; line-height: 28px; font-weight: 600; }
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar li + li { margin-top: 1px; }
+.sidebar li a { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 5px 10px; border-radius: 8px; color: var(--muted-foreground); font-size: 13px; line-height: 20px; transition: background .15s var(--ease), color .15s var(--ease); }
+.sidebar li a .i { color: var(--faint); transition: color .15s var(--ease); }
+.sidebar li a:hover { color: var(--foreground); background: var(--hover); }
+.sidebar li a[aria-current="page"] { color: var(--foreground); font-weight: 500; background: var(--muted); }
+.sidebar li a:hover .i, .sidebar li a[aria-current="page"] .i { color: var(--foreground); }
+/* Detailed pages hang from their parent page on a thin line. */
+.sidebar li ul { margin: 2px 0 4px; margin-inline-start: 17px; padding-inline-start: 9px; border-inline-start: 1px solid var(--border); }
 .sidebar__version { display: flex; align-items: center; gap: 10px; padding: 12px 22px; border-top: 1px solid var(--border); color: var(--faint); font-size: 11px; }
 
 /* Article column with construction guides running down its edges. */
@@ -135,6 +125,11 @@ html[dir="rtl"] .sidebar__group:not([open]) .sidebar__chevron { transform: rotat
 .article:lang(ar) h1 { letter-spacing: 0; line-height: 46px; }
 .article__lead { margin-top: 14px; color: var(--muted-foreground); font-size: 16px; line-height: 26px; text-wrap: pretty; }
 .article:lang(ar) .article__lead { font-size: 17px; line-height: 30px; }
+
+.copy-page { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 32px; margin-inline-start: auto; padding: 0 11px; border: 0; border-radius: 8px; background: var(--raised); color: var(--muted-foreground); font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .15s var(--ease), color .15s var(--ease); }
+.copy-page:hover { background: var(--muted); color: var(--foreground); }
+.copy-page .i--done { display: none; color: var(--tip); }
+.copy-page.is-done .i--done { display: block; } .copy-page.is-done .i:not(.i--done) { display: none; }
 
 /* Prose */
 .prose { font-size: 15px; line-height: 26px; }
@@ -197,6 +192,16 @@ html[dir="rtl"] .callout { background: linear-gradient(to left, color-mix(in srg
 .step__title { color: var(--foreground); font-size: 16px; line-height: 30px; font-weight: 600; }
 .step__body { margin-top: 4px; }
 .step__body > * + * { margin-top: 12px; }
+
+/* Common questions */
+.questions { border-top: 1px solid var(--border); }
+.question { border-bottom: 1px solid var(--border); }
+.question summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; color: var(--foreground); font-weight: 500; cursor: pointer; list-style: none; }
+.question summary::-webkit-details-marker { display: none; }
+.question__chevron { color: var(--faint); transition: transform .2s var(--ease); }
+.question[open] .question__chevron { transform: rotate(180deg); }
+.question__body { padding-bottom: 18px; color: var(--muted-foreground); }
+.question__body > * + * { margin-top: 10px; }
 
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -385,6 +390,8 @@ html[dir="rtl"] .hero__search { padding: 0 12px 0 8px; }
   .article h1 { font-size: 26px; line-height: 34px; }
   .article:lang(ar) h1 { line-height: 40px; }
   .article__icon { display: none; }
+  .copy-page { width: 32px; padding: 0; justify-content: center; align-self: flex-start; }
+  .copy-page span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cards, .section-grid, .starters, .pager { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 40px; }
   .hero h1 { font-size: 32px; line-height: 40px; }

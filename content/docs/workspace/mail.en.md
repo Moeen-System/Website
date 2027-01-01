@@ -4,18 +4,14 @@ description: Connect your Gmail or Outlook account, then read, reply to and orga
 nav: Mail
 ---
 
-## What Mail does {#what-mail-does}
-
-Mail brings your own Gmail or Outlook mailbox into Deer, next to your tasks, chat and meetings. You read, reply, forward, archive and star messages without leaving the workspace, and every change goes back to your mail provider.
-
-Your mail stays yours. Only you see the messages from accounts you connect, in the workspace where you connected them. Other members, including owners and admins, do not see your mailbox.
+Mail brings your own Gmail or Outlook mailbox into Deer, next to your tasks, chat and calendar. Read, reply and archive without leaving the workspace. Every change also reaches your mailbox.
 
 > [!NOTE]
-> Workspace owners and members can use Mail. Guests do not have access to Mail. An admin can change who has Mail access in the workspace permissions. See [Roles and permissions](/docs/admin/roles_and_permissions/).
+> Your mail stays yours. Colleagues, owners and admins cannot see the messages from accounts you connect.
 
 ## Connect Gmail or Outlook {#connect-an-account}
 
-Deer reads and sends mail through an account you connect. You can connect more than one account, for example a Gmail and an Outlook mailbox.
+You can connect more than one account, for example a Gmail and an Outlook mailbox.
 
 :::steps
 #### Open Integrations
@@ -40,7 +36,7 @@ The connection uses only the permissions you approve, and it belongs to your acc
 
 ![The Mail reader showing a message with the To task button above it](shot:mail)
 
-Mail syncs when you open the page, then every minute while the page is open and active. When your provider can push changes, new mail arrives as it lands and the regular refresh slows to every five minutes. Select **Sync** to refresh now, or **Load older** to bring in earlier messages. If you connected several accounts, use the **Mail accounts** menu to show one account or **All mail accounts**.
+New mail appears on its own while the page is open. Select **Sync** to refresh now, or **Load older** to bring in earlier messages. If you connected several accounts, use the **Mail accounts** menu to show one of them or **All mail accounts**.
 
 The folder menu switches between **All mail**, **Inbox**, **Starred**, **Snoozed**, **Scheduled**, **Drafts**, **Sent**, **Archive**, **Spam** and **Trash**, and lists your labels. Above the list you can:
 
@@ -49,33 +45,29 @@ The folder menu switches between **All mail**, **Inbox**, **Starred**, **Snoozed
 - Show only messages **With attachments**.
 - Sort by **Newest first** or **Oldest first**.
 
-The list shows one row per conversation. Open it to read the whole conversation, oldest first, with earlier messages folded to one line. A message's body loads when you open it, so the list stays fast.
-
-Opening a message marks it as read. The reader shows the sender, the **To**, **Cc** and **Bcc** lines, and the account that received it.
+The list shows one row per conversation. Open it to read the whole conversation, with earlier messages folded to one line. Opening a conversation marks it as read.
 
 ### Focus and Other {#focus-and-other}
 
-**Inbox** and **All mail** are split into **Focus**, mail from people, and **Other**, for newsletters, promotions and automated notices. Deer uses the sorting that Gmail or Outlook already gives each message, then the newsletter and automated-sender signs in its headers. It never reads the body of your messages to decide, and nothing is sent to AI.
+**Inbox** and **All mail** are split into **Focus**, mail from people, and **Other**, for newsletters, promotions and automated notices. Deer relies on the sorting Gmail or Outlook already does, and never reads your messages or sends them to AI to decide.
 
 If a sender lands in the wrong place, right-click the message and choose **Move sender to Other** or **Move sender to Focus**. Deer remembers your choice for that sender. Your choices are private to you and do not change anything in Gmail or Outlook.
 
-### HTML mail {#html-mail}
+### Images and formatted mail {#html-mail}
 
-Formatted messages appear as the sender designed them, with their layout, colours, fonts and images. A layout wider than the reader is scaled down to fit. Deer isolates each message from the rest of the app:
+Messages look the way their sender designed them. Deer protects you while you read:
 
-- Scripts, forms and embedded frames are removed, and the message cannot run code.
-- The sender's styles cannot change how Deer looks.
-- Links open in a new tab, and Deer does not pass on the page you came from.
+- Messages cannot run code, and forms are removed.
+- Images load through Deer, so the sender cannot see where you are or when you opened the message. Tracking pixels are removed.
+- Links open in a new tab.
 
-Pictures from outside sites load through Deer, so the sender cannot see your address or when you opened the message, and tracking pixels are removed. Quoted history from earlier replies folds away so you read the new part first.
-
-Plain-text messages appear as text. If a message does not look right, choose **Show as plain text**.
+If a message does not look right, choose **Show as plain text**.
 
 ### Attachments {#attachments}
 
 Attachments are listed under the message. Select **Download** to save one. Images placed inside the body of a message are shown in place.
 
-## Organise messages {#organise-messages}
+## Organize your messages {#organise-messages}
 
 The buttons above an open message, and the **Message options** menu, let you:
 
@@ -106,9 +98,13 @@ After you press **Send**, you have five seconds to choose **Undo send**. If you 
 
 ### Send later {#send-later}
 
-Open the menu beside **Send** and choose **Send later**: tomorrow morning, Sunday morning or a time you pick, at least a minute ahead and within a year. The message waits in **Scheduled** until then. Open it there to change the time or cancel it. Scheduled sending is available when Deer runs with its cloud service.
+Open the menu beside **Send** and choose **Send later**: tomorrow morning, Sunday morning or a time you pick, at least a minute ahead and within a year. The message waits in **Scheduled** until then. Open it there to change the time or cancel it.
 
 After you send, Deer queues the request and shows its status. **Your mail provider accepted the message.** means it went out. If Deer shows **The result is uncertain. Check your mailbox before sending again to avoid duplicates.**, open your Sent folder before trying again.
+
+### Write with AI {#write-with-ai}
+
+{{badge:Plus}} In the composer, select **Write with AI**, then **Prepare reply** or **Prepare email** and say what you want. AI writes a draft in the composer for you to review. It does not send anything. Each use takes AI credits.
 
 ## Contacts {#contacts}
 
@@ -118,52 +114,44 @@ As you type in **To**, **Cc** or **Bcc**, Deer suggests people from:
 - people you have exchanged mail with,
 - members of your workspace.
 
-Contacts refresh once a day during a normal mail sync. Deer reads up to 5,000 Google contacts or 2,500 Outlook contacts. If contacts cannot sync, the composer tells you so, and addresses from your messages remain available.
+Contacts refresh once a day.
 
-The message list and reader show a workspace member's photo or a Google contact photo when one exists, and initials otherwise.
-
-## Turn mail into a task {#mail-to-task}
+## Turn an email into a task {#mail-to-task}
 
 ![A message turned into a task](shot:mod_mail)
 
 Select **To task** above an open message. The new task form opens with the subject as its title. Add an owner, a due date or more detail, then create the task. The task shows the email under **Source**, and the message lists the tasks made from it. See [Tasks](/docs/workspace/tasks/).
 
-Unread conversations in your **Focus** inbox also appear in the **For you** list in [Actions](/docs/workspace/actions/), so you can handle them with the rest of your day.
+Unread conversations in your **Focus** inbox also appear in the **For you** list in [Activity](/docs/workspace/activity/), so you can handle them with the rest of your day.
 
-## Meetings and chat from an email {#meetings-and-chat}
+## Start a meeting or a chat from an email {#meetings-and-chat}
 
-- **Schedule meeting** in the message toolbar opens a new meeting titled with the subject and invites everyone on the message. See [Meetings](/docs/workspace/meetings/).
+- **Schedule meeting** in the message toolbar opens a new meeting titled with the subject and invites everyone on the message. See [Calendar](/docs/workspace/calendar/).
 - **Share in chat** opens a chat message with the sender, subject and first lines, for you to review before sending.
 
-## AI, MCP and approvals {#ai-and-approvals}
+## Use AI with your mail {#ai-and-approvals}
 
-In a private AI chat, Deer AI can search your connected mailbox and ask for your approval to send a message. It cannot use mail actions in a shared channel.
+{{badge:Plus}} In a private AI chat, ask AI to search your mailbox or send a message. It shows you the message and waits for your [approval](/docs/ai/approvals/) before sending. AI cannot use your mail in shared channels.
 
-An MCP connection limited to tasks and docs has no mail tools. With [full access](/docs/connect/mcp/#what-it-can-do), the client can use supported mail actions within your permissions. Sending mail is an **External** action and requires [approval](/docs/ai/approvals/).
+An MCP client reaches your mail only if you give it [full access](/docs/connect/mcp/#what-it-can-do).
 
-## Mail actions {#mail-actions}
+## Common questions {#questions}
 
-Everything you do in Mail runs through these actions, with the same permission check and audit record.
+:::questions
+#### Can my manager or an admin read my mail?
+No. Only you see the accounts you connect.
 
-| Action | What it does | Risk |
-| --- | --- | --- |
-| `mail.sync` | Refreshes mail and contacts from a connected account. | Read |
-| `mail.read_message` | Loads one message's body and attachments when you open it. | Read |
-| `mail.refresh_message` | Fetches the original content of a message, including its HTML. | Read |
-| `mail.search` | Searches your whole Gmail or Outlook mailbox. | Read |
-| `mail.list_attachments` | Lists the attachments of a message. | Read |
-| `mail.download_attachment` | Downloads an attachment from your mail. | Read |
-| `mail.update` | Marks a message read or unread, stars it, or moves it to Inbox, Archive, Trash or Spam. | External |
-| `mail.send` | Sends a message, reply or forward, or saves a draft, from a connected account. It can also schedule a send. | External |
-| `mail.set_scheduled` | Changes the time of a scheduled message or cancels it. | Write |
-| `mail.snooze` | Snoozes a conversation until a time, or brings it back. | Write |
-| `mail.set_sender_focus` | Moves a sender to Focus or Other for you. | Write |
-| `mail.unsubscribe` | Unsubscribes from a mailing list through the sender's own link or address. | External |
+#### Does deleting a message in Deer delete it in Gmail or Outlook?
+It moves to the trash in your mailbox, as if you did it there.
 
-Read actions need the `mail:read` permission. The other actions need `mail:write`. See the [actions reference](/docs/developers/actions_reference/).
+#### Why can't I open Mail?
+Guests do not have access by default. Ask an admin to check your access in [Roles and permissions](/docs/admin/roles_and_permissions/).
+:::
+
+## Related guides {#related}
 
 :::cards
 - [Integrations](/docs/connect/integrations/) Connect Gmail, Outlook and other apps.
-- [Tasks](/docs/workspace/tasks/) Plan the work that comes out of your mail.
-- [Approvals](/docs/ai/approvals/) How non-human actions wait for a person.
+- [Tasks](/docs/workspace/tasks/) Plan the work that comes from your mail.
+- [Calendar](/docs/workspace/calendar/) Meet the people you write to.
 :::

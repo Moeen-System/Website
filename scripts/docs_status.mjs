@@ -23,15 +23,15 @@ const range = `${sync.app_commit}..${head}`;
 // Each App area and the docs pages that describe it.
 const areas = [
   [/modules\/tasks\//, ['workspace/tasks', 'connect/mcp_tools', 'developers/actions_reference']],
-  [/modules\/chat\//, ['workspace/chat', 'workspace/reminders']],
-  [/modules\/meetings\//, ['workspace/meetings']],
+  [/modules\/chat\//, ['workspace/chat', 'workspace/calls', 'workspace/reminders', 'workspace/notifications']],
+  [/modules\/meetings\//, ['workspace/calendar', 'workspace/booking_links', 'workspace/calls']],
   [/modules\/mail\//, ['workspace/mail']],
   [/modules\/data\//, ['workspace/files']],
-  [/modules\/projects\//, ['workspace/projects']],
-  [/modules\/inbox\//, ['workspace/actions']],
+  [/modules\/projects\//, ['workspace/teams']],
+  [/modules\/inbox\//, ['workspace/activity', 'workspace/reminders']],
   [/modules\/home\//, ['workspace/home']],
   [/modules\/(hr|profiles)\//, ['workspace/people']],
-  [/modules\/agents\//, ['ai/agents']],
+  [/modules\/agents\//, ['ai/ai_chats']],
   [/modules\/skills\//, ['ai/skills']],
   [/modules\/integrations\//, ['connect/integrations']],
   [/modules\/mcp\//, ['connect/mcp', 'connect/mcp_tools', 'developers/api']],
@@ -39,12 +39,15 @@ const areas = [
   [/modules\/(onboarding|auth)\/|apps\/api\/src\/auth/, ['get_started/quickstart', 'admin/security']],
   [/apps\/web\/src\/app\/ai\/|apps\/api\/src\/(ai|modules\/agents)/, ['ai/overview', 'ai/approvals', 'ai/usage']],
   [/billing|plans?\.ts/, ['admin/billing', 'ai/usage']],
-  [/apps\/desktop\//, ['get_started/desktop_app']],
+  [/apps\/desktop\//, ['get_started/desktop_app', 'ai/on_your_mac']],
+  [/apps\/mobile\//, ['get_started/mobile_app']],
+  [/modules\/crm\//, ['workspace/crm', 'workspace/find_leads']],
+  [/modules\/engineering\//, ['workspace/engineering']],
   [/apps\/web\/src\/app\/(shell|sidebar|command|page)/, ['get_started/navigation', 'resources/keyboard_shortcuts']],
   [/manifest\.ts$|packages\/core\/src\//, ['developers/actions_reference', 'developers/hybrid_model']],
   [/migrations\//, ['admin/data_and_privacy']],
 ];
-const userFacing = /^(apps\/(web|api|desktop)\/src|apps\/desktop|packages\/core\/src)\//;
+const userFacing = /^(apps\/(web|api|desktop|mobile)\/src|apps\/mobile\/app|apps\/desktop|packages\/core\/src)\//;
 
 const merges = git('log', '--first-parent', '--merges', '--format=%H%x09%cs%x09%s', range)
   .split('\n').filter(Boolean).map(line => {

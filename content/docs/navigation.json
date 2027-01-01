@@ -12,7 +12,8 @@
         "quickstart",
         "core_concepts",
         "navigation",
-        "desktop_app"
+        "desktop_app",
+        "mobile_app"
       ],
       "description": {
         "ar": "أنشئ مساحة عملك، وتعرّف إلى المفاهيم التي يقوم عليها دير.",
@@ -28,42 +29,59 @@
       "icon": "grid",
       "pages": [
         "home",
-        "actions",
+        "activity",
+        "teams",
         "tasks",
-        "projects",
-        "chat",
-        "meetings",
+        {
+          "page": "chat",
+          "pages": [
+            "calls"
+          ]
+        },
+        {
+          "page": "calendar",
+          "pages": [
+            "booking_links"
+          ]
+        },
         "mail",
         "docs",
         "files",
+        {
+          "page": "crm",
+          "pages": [
+            "find_leads"
+          ]
+        },
         "people",
-        "crm",
         "engineering",
-        "reminders"
+        "reminders",
+        "notifications"
       ],
       "description": {
-        "ar": "المهام والمحادثات والاجتماعات والبريد والمستندات والملفات، وكيف يرتبط بعضها ببعض.",
-        "en": "Tasks, chat, meetings, mail, docs and files, and how they connect."
+        "ar": "الفرق والمهام والمحادثات والتقويم والبريد والمستندات والملفات، وكيف يرتبط بعضها ببعض.",
+        "en": "Teams, tasks, chat, calendar, mail, docs and files, and how they connect."
       }
     },
     {
       "id": "ai",
       "label": {
-        "ar": "الذكاء الاصطناعي",
+        "ar": "AI",
         "en": "AI"
       },
       "icon": "bot",
       "pages": [
         "overview",
-        "agents",
+        "ai_chats",
         "skills",
         "knowledge_base",
+        "on_your_mac",
         "approvals",
         "usage"
       ],
       "description": {
-        "ar": "اطلب من AI، وأنشئ وكلاء الذكاء الاصطناعي والمهارات، وراجع ما ينتظر موافقتك.",
-        "en": "Ask AI, build AI agents and skills, and review what waits for your approval."
+        "ar": "اسأل AI، وكلّفه بالعمل، وراجع ما ينتظر موافقتك.",
+        "en": "Ask AI, hand work to it, and review what waits for your approval."
       }
     },
     {
@@ -79,8 +97,8 @@
         "mcp_tools"
       ],
       "description": {
-        "ar": "اربط بريدك وتقويمك وأدواتك، وأدخل وكلاءك الخارجيين عبر MCP.",
-        "en": "Connect mail, calendars and tools, and bring external agents in over MCP."
+        "ar": "اربط بريدك وتقويمك وأدواتك، وصِل Claude وCursor وغيرهما بدير عبر MCP.",
+        "en": "Connect mail, calendars and tools, and link Claude, Cursor and others to Deer over MCP."
       }
     },
     {

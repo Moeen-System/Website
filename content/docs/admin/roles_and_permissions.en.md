@@ -4,39 +4,41 @@ description: Understand the four workspace roles, change what a role or one memb
 nav: Roles and permissions
 ---
 
-## The four roles {#roles}
+Decide what each person can open and change. Start with their role, adjust a module when you need to, then set the finer rules inside each feature.
 
-Every person in a workspace has one role. The role sets what they can open and change in each module.
+## Understand the four roles {#roles}
 
 | Role | Who it is for |
 | --- | --- |
-| **Owner** | The person who created the workspace. Everything, including billing and deleting the workspace. |
+| **Owner** | Controls everything, including feature rules and deleting the workspace. |
 | **Admin** | Manages members, permissions and modules. Reads the audit log. |
 | **Member** | Works in the modules available to them. |
 | **Guest** | Sees only what was shared with them. |
 
-A workspace has one owner. The owner's access cannot be overridden or reduced.
+The person who creates the workspace is its owner. The owner's access cannot be reduced. To change someone's role, see [Members and teams](/docs/admin/members_and_teams/#change-access).
 
-## Default access by role {#default-access}
+## See the default access {#default-access}
 
 Each module grants one of four levels: **Admin**, **Read & write**, **Read** or **Hidden / denied**. These are the defaults before any override.
 
 | Module | Owner | Admin | Member | Guest |
 | --- | --- | --- | --- | --- |
-| Actions | Admin | Admin | Read & write | Hidden |
-| Projects | Admin | Admin | Read & write | Hidden |
+| Activity | Admin | Admin | Read & write | Hidden |
+| Teams | Admin | Admin | Read & write | Hidden |
 | Chat | Admin | Admin | Read & write | Read |
-| Meetings | Admin | Admin | Read & write | Hidden |
+| Calendar | Admin | Admin | Read & write | Hidden |
 | Mail | Admin | Admin | Read & write | Hidden |
 | Tasks | Admin | Admin | Read & write | Read |
+| Docs | Admin | Admin | Read & write | Read |
 | Files | Admin | Admin | Read & write | Read |
+| CRM | Admin | Admin | Read & write | Hidden |
 | Directory | Admin | Admin | Read & write | Read |
 | People | Admin | Admin | Read | Hidden |
 | Engineering | Admin | Admin | Read & write | Hidden |
 | Skills | Admin | Admin | Read & write | Hidden |
 | Integrations | Admin | Admin | Read & write | Hidden |
 | MCP | Admin | Admin | Hidden | Hidden |
-| Workspace settings | Admin | Admin | Hidden | Hidden |
+| Workspace settings | Admin | Admin | Read | Hidden |
 | Audit log | Admin | Read | Hidden | Hidden |
 
 Members only read **People** by default because it holds sensitive employment records. They can still request leave for themselves. See [People](/docs/workspace/people/).
@@ -44,9 +46,9 @@ Members only read **People** by default because it holds sensitive employment re
 > [!NOTE]
 > Your own preferences, such as **My account**, **Security & sign-in**, **Appearance & language** and **Notifications**, are personal settings. Every role can change their own. Members and guests can also view **Plans** and **AI control and usage**.
 
-Docs follows the same pattern without its own row: members read and write, and guests read only the docs shared with them. See [Docs](/docs/workspace/docs/#share).
+Guests read only what is shared with them. See [share a doc](/docs/workspace/docs/#share).
 
-## Modules and pages {#modules-and-access}
+## Turn modules on or off {#modules-and-access}
 
 **Settings**, **Modules & access** lets owners and admins shape the workspace for the team:
 
@@ -56,20 +58,20 @@ Docs follows the same pattern without its own row: members read and write, and g
 
 A module that Deer itself has paused shows **Turned off by Deer**.
 
-## What only the owner can do {#owner-controls}
+## Know what only the owner can do {#owner-controls}
 
 Owners and admins share most workspace settings: the workspace name and logo, members and guests, permissions for members and guests, billing details, AI controls, MCP connections and the sign-in policy. A few controls belong to the owner alone:
 
-- Invite an admin, cancel an admin's invitation and remove an admin.
+- Invite, appoint or remove an admin.
+- Change feature rules.
+- Let people [join by work email](/docs/admin/members_and_teams/#join-by-domain).
 - Change permissions for the **Admin** role or for any admin.
 - Export the workspace data. See [Data and privacy](/docs/admin/data_and_privacy/#export-workspace-data).
 - Delete the workspace.
 
-Owners and admins can set workspace colors, export audit results to CSV, and move Pumble channels in Plus and Pro workspaces. The full workspace archive is available to owners.
-
 Admins can open the audit log but, like everyone else, cannot change or delete its entries.
 
-## Permission overrides {#permission-overrides}
+## Change access with an override {#permission-overrides}
 
 An override changes access to one module, either for a whole role or for one member. Use it to hide a module from guests, give one member read-only access to Mail, or let a trusted guest write in Tasks.
 
@@ -107,75 +109,82 @@ Some limits always apply:
 
 The same check runs everywhere: the sidebar, pages, search, the AI, MCP clients and the server itself. Hiding a module removes it from the sidebar and blocks its pages, and the server refuses its actions even if someone tries them directly. Taking away a person's Chat access also ends any call they are in.
 
-## Feature rules {#feature-rules}
+## Limit salary data and CRM tables {#people-and-crm-access}
 
-Module access decides whether someone can open a module and edit in it. Feature rules go further: they are the owner's decisions inside each module, such as who deletes, who exports, who changes structure and whether messages can be edited after sending. Find them at the bottom of **Settings**, **Roles & permissions**, under **Feature rules**. Only the workspace owner changes them. Everyone else sees **Only the workspace owner changes these rules.**
+Two modules have finer choices in the same page, **Roles & permissions**:
+
+- **Employee data access** decides who works as an HR administrator. To keep salaries between the owner and the HR team, choose **Self-service** for the Admin role, then choose **HR administrator** for each person in HR.
+- **CRM pages** hides or shows each CRM table for a role or a person. Hiding a table also hides its views and attachments.
+
+## Set feature rules {#feature-rules}
+
+Module access decides whether someone can open a module and edit in it. Feature rules go further: they are the owner's decisions inside each module, such as who deletes, who exports, who changes structure and whether messages can be edited after sending. Find them at the bottom of **Settings**, **Roles & permissions**, under **Feature rules**. Only the owner can change them.
 
 | Module | Rule | Default |
 | --- | --- | --- |
-| Chat | **Edit messages after sending** | On. Edited messages are marked as edited. |
-| Chat | **Delete other people's messages** | Admins and owner |
-| Chat | **Delete messages** | Everyone, including guests |
-| Tasks | **Delete tasks** | Members, admins and owner |
-| CRM | **Archive records** | Members, admins and owner |
-| CRM | **Edit records others added** | Members, admins and owner |
-| CRM | **Tables and columns** | Admins and owner |
-| CRM | **Import data** | Members, admins and owner |
-| CRM | **Export data** | Members, admins and owner |
-| Tasks | **Time tracking** | On |
+| Home | **Daily Brief**, **Deer AI trial** | On |
+| Teams | **Create teams**, **Manage teams** | Everyone |
+| Tasks | **Task templates**, **Export time**, **Delete tasks** | Members and above |
 | Tasks | **Edit other people's time** | Admins and owner |
-| Tasks | **Export time** | Members, admins and owner |
-| Tasks | **Task templates** | Members, admins and owner |
-| Meetings | **Booking links** | Members, admins and owner |
-| Meetings | **Team booking links** | Admins and owner |
-| Chat | **AI memory** | On |
-| Chat | **AI routines** | Members, admins and owner |
-| Chat | **Workspace knowledge for AI** | On |
-| Chat | **Claude Code or Codex on own computer** | Members, admins and owner |
-| Docs | **Publish to the workspace home** | Members, admins and owner |
+| Tasks | **Time tracking**, **Repository issues in Tasks**, **Keep linked tasks, issues and pull requests in step** | On |
+| Chat and AI | **Delete messages** | Everyone |
+| Chat and AI | **AI routines**, **Claude Code or Codex on own computer**, **Polls**, **Approval requests in chat**, **Add people to a call** | Members and above |
+| Chat and AI | **Delete other people's messages** | Admins and owner |
+| Chat and AI | **Edit messages after sending**, **AI memory**, **Workspace knowledge for AI**, **Voice messages**, **Reply suggestions and rewrites**, **Voice message transcripts**, **Talk to AI**, **Send later**, **Snooze conversations**, **Channel huddles**, **Reply from notifications** | On |
+| Calendar | **Booking links** | Members and above |
+| Calendar | **Team booking links** | Admins and owner |
+| Docs | **Publish to the workspace home**, **Delete docs for good**, **Download docs** | Members and above |
 | Docs | **Archive other people's docs** | Admins and owner |
-| Docs | **Delete docs for good** | Members, admins and owner |
-| Docs | **Download docs** | Members, admins and owner |
+| Files | **Document scanning** | On |
+| CRM | **Archive records**, **Edit records others added**, **Import data**, **Export data** | Members and above |
+| CRM | **Tables and columns** | Admins and owner |
+| CRM | **Business card scanning** | On |
 | CRM | **Contacts from email** | Off |
-| Integrations | **Request an integration** | Members, admins and owner |
+| People | **Move candidates between stages** | Members and above |
 | People | **Edit employee records**, **See salaries**, **Prepare payroll**, **Decide leave outside own team**, **Manage job openings**, **See expected salaries of candidates**, **Export people data** | Admins and owner |
 | People | **Approve and pay payroll** | Owner |
 | People | **A second person approves payroll** | On |
-| People | **Move candidates between stages** | Members, admins and owner |
+| Engineering | **Merge pull requests**, **Close and assign issues**, **Run and cancel pipelines**, **Deploy to staging and previews** | Members and above |
 | Engineering | **Connect GitHub or GitLab and configure repositories**, **Deploy to production** | Admins and owner |
-| Engineering | **Merge pull requests**, **Run and cancel pipelines**, **Deploy to staging and previews** | Members, admins and owner |
-| Engineering | **Authors merge their own pull requests** | On |
 | Engineering | **Merge without meeting requirements** | Owner |
+| Engineering | **Authors merge their own pull requests** | On |
+| Integrations | **Full AI access to connected apps** | Everyone |
+| Integrations | **Request an integration** | Members and above |
+| Profiles | **Custom status**, **Automatic status from calendar and leave**, **Focus mode** | On |
+| Workspace settings | **Workspace overview** | Admins and owner |
 
-A rule names the least senior role allowed. Higher roles are always allowed too. The rules apply to the interface, AI and MCP alike, and Deer hides the controls a person is not allowed to use.
+A rule names the lowest role allowed. Higher roles are always allowed too. The rules apply to the interface, AI and MCP alike, and Deer hides the controls a person is not allowed to use.
 
-## AI, agents and MCP {#ai-and-mcp}
+## Understand what AI and MCP can do {#ai-and-mcp}
 
-AI, AI agents, MCP clients and automations never act on their own authority. Each one acts on behalf of a person, and its access is the overlap of two things: what that person may do, and what the AI or client was granted. A non-human actor can never do more than the person it acts for.
+AI, MCP clients and automations always act for a person. They can never do more than that person, and sensitive actions wait for that person's [approval](/docs/ai/approvals/).
 
-### AI and AI agents {#ai-agents}
+- **AI** uses your role, your overrides and the feature rules. To make every AI change wait for approval, turn on **Require approval for AI write actions** in **Settings**, then **AI control and usage**.
+- **MCP connections** are limited further by the access you chose when you created them. See [MCP](/docs/connect/mcp/#what-it-can-do).
 
-When you ask AI or an AI agent to do something, it acts as you. It can use only the actions your role and overrides allow, in the channels and records you can open. It asks for your approval before any action that:
+Everything they do is in the [audit log](/docs/admin/audit_log/), with the person they acted for.
 
-- sends something outside the workspace or deletes something;
-- needs admin access to a module;
-- changes an existing project, a channel's members or settings, or moves or shares files.
-
-Owners and admins can also require approval for every AI change in **Settings**, then **AI control and usage**, with **Require approval for AI write actions**. See [Approvals](/docs/ai/approvals/) and [Usage](/docs/ai/usage/).
-
-### MCP connections {#mcp-connections}
-
-An MCP connection lets an outside client, such as an AI desktop app, work in Deer under your identity. Owners and admins create connections in **Settings**, then **MCP**. Each connection belongs to the person who made it and has one scope:
-
-| Task access | Scope | What the client can do |
-| --- | --- | --- |
-| **Read** | `tasks:read` | List and read tasks. |
-| **Read & write** | `tasks:write` | Create, update, assign, comment on and delete tasks. |
-
-Deleting a task through MCP waits for your approval in Deer. A workspace can have up to 30 active connections. **Revoke** ends a connection immediately. See [MCP](/docs/connect/mcp/).
-
-Every action by AI, an agent, an MCP client or an automation is recorded with its actor and the person it acted for. See [Audit log](/docs/admin/audit_log/).
-
-## Not available yet {#not-available}
+## What is not available yet {#not-available}
 
 Custom roles, single sign-on with SAML and automatic member provisioning with SCIM are not available in the beta. Check the [roadmap](/roadmap/) for what is planned.
+
+## Common questions {#questions}
+
+:::questions
+#### I hid a module. Is its content deleted?
+No. It comes back when you show the module again.
+
+#### Why can't a member change something their role allows?
+Check for an override on that person and the feature rules of that module. Either one can limit them.
+
+#### Can I create my own roles?
+Not yet. Use overrides and feature rules to adjust the four roles.
+:::
+
+## Related guides {#related}
+
+:::cards
+- [Members and teams](/docs/admin/members_and_teams/) Invite people and change their role.
+- [Audit log](/docs/admin/audit_log/) See who did what.
+- [Approvals](/docs/ai/approvals/) See what AI must ask about.
+:::

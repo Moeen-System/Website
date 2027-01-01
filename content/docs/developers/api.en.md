@@ -10,13 +10,13 @@ Deer runs every change through [actions](/docs/developers/hybrid_model/). From o
 
 | Interface | Address | Authentication | What it runs |
 | --- | --- | --- | --- |
-| MCP endpoint | `https://app.deerapp.co/api/mcp/<workspace-id>` | Bearer token from an MCP connection | Eight task tools, as the connection owner |
+| MCP endpoint | `https://app.deerapp.co/api/mcp/<workspace-id>` | Bearer token from an MCP connection | Task and doc tools, or almost every action with full access, as the connection owner |
 | Public actions endpoint | `https://app.deerapp.co/api/public/actions` | None | One action: `settings.join_waitlist` |
 
 The Deer apps also talk to a private API with a signed-in browser session. It accepts requests only from Deer itself and is not a supported integration surface. Do not build on it.
 
 > [!NOTE]
-> A general public REST API {{badge:Soon}} and outgoing webhooks {{badge:Soon}} are not available yet. MCP tools for modules other than Tasks are not available yet either {{badge:Soon}}. See the [roadmap](/roadmap/).
+> A general public REST API {{badge:Soon}} and outgoing webhooks {{badge:Soon}} are not available yet. To work with other modules from outside Deer, use an MCP connection with [full access](/docs/connect/mcp/#what-it-can-do). See the [roadmap](/roadmap/).
 
 ## MCP endpoint {#mcp-endpoint}
 

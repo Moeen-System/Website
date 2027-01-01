@@ -15,7 +15,7 @@ docs.deerapp.co is a second Render static site (`deer-docs` in `render.yaml`) th
 
 ```
 content/docs/
-  navigation.json            sections, their order and the page order inside each
+  navigation.json            sections, page order, and the pages nested under another page
   <section>/<slug>.ar.md     Arabic page
   <section>/<slug>.en.md     English page
 ```
@@ -37,9 +37,12 @@ Document the behaviour of the current cloud beta only, verified against the App 
 ## Writing rules
 
 - No em dashes or en dashes anywhere. Use a comma, colon, period, parentheses or a simple hyphen.
-- Use the glossary terms in both languages. AI is written `AI` in both languages. In Arabic, write وكلاء الذكاء الاصطناعي, never bare وكلاء, and put tanween on the alif (عاماً).
+- Use the glossary terms in both languages. AI is written `AI` in both languages, except inside an interface label that spells it out. In Arabic, never write bare وكلاء: a coding agent is وكيل برمجة. Put tanween on the alif (عاماً).
 - Write interface labels exactly as the App shows them, in **bold**, in both languages.
 - Address the reader directly. Short sentences. One idea per paragraph. Lead with the task, then the detail.
+- Headings name a task and start with a verb: `Create a channel`, `أنشئ قناة`. Keep them short, because they are also the table of contents.
+- Put anything with an order in numbered steps, and key presses in `<kbd>`.
+- End a page with `## Common questions` / `## أسئلة شائعة`, when readers really ask them, then `## Related guides` / `## أدلة ذات صلة` with two or three cards.
 
 ## Front matter
 
@@ -52,6 +55,12 @@ nav: Tasks
 ```
 
 `title` is the page heading and the browser title. `description` is the lead paragraph and the meta description. `nav` is an optional shorter sidebar label.
+
+## Page layout
+
+Every page has an icon, set in `scripts/build_docs.mjs` and drawn from `scripts/docs_icons.svg`. The sidebar shows it beside the page name, and nested pages sit on a line under their parent. The page header holds the breadcrumb, the title and **Copy page**, which copies the page as Markdown for use in an AI assistant.
+
+When a page is renamed, move both language files, update `navigation.json` and add redirects for the old address, its Markdown copy and the English pair in `render.yaml`. Search the website for links to the old address too: the build fails on any that remain.
 
 ## Supported Markdown
 
@@ -88,7 +97,16 @@ Content for the second tab.
 :::
 ```
 
-Step titles (`####`) are not listed in the table of contents.
+Common questions use `####` for each question inside a `:::questions` block. Each one opens and closes on its own:
+
+```md
+:::questions
+#### Can a guest join a call?
+Yes. Share the call link with them.
+:::
+```
+
+Step titles and questions (`####`) are not listed in the table of contents.
 
 ## Keeping the docs current
 
