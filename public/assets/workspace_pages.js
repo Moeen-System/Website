@@ -108,7 +108,9 @@ function modulePage(page, locale) {
   const { t, L, cta, shot, faq } = layout(locale);
   const entry = infoPages[page];
   const { symbol, heading, sources, features, end } = moduleExamples[page](t);
-  const docs = docsUrl(entry.path.replace('/product/', '/docs/workspace/'), locale);
+  // The docs use the app's current names; these product pages keep their older addresses.
+  const guides = { '/product/projects/': '/docs/workspace/teams/', '/product/meetings/': '/docs/workspace/calendar/' };
+  const docs = docsUrl(guides[entry.path] ?? entry.path.replace('/product/', '/docs/workspace/'), locale);
   return `<article class="module-page">
     ${moduleHero(page, locale, `${icon(symbol)}${L(entry.label)}`, `${cta()}<a href="${docs}">${t('اقرأ الدليل', 'Read the guide')}${icon('arrow-up-right')}</a>`)}
     <section class="module-sources" data-demo>

@@ -1,120 +1,113 @@
 ---
 title: Navigation
-description: Find your way around Deer with the sidebar, the command palette, the side panel, notifications and the language and theme switches.
+description: Find your way around Deer with the sidebar, search, the side panel, your menu and settings.
 nav: Navigation
 ---
 
-Deer keeps the same layout on every page: the sidebar on one side, the page in the middle, and an optional panel beside it. In Arabic the sidebar sits on the right; in English it sits on the left.
+Every page in Deer has the same layout: the sidebar on one side, the page in the middle and an optional panel beside it. The sidebar is on the right in Arabic and on the left in English.
 
 ## Sidebar {#sidebar}
 
-The sidebar lists everything you can open. From top to bottom:
+From top to bottom, the sidebar has:
 
-- **The workspace menu**, with the workspace name and logo.
-- **Search or run…**, which opens the [command palette](#command-palette).
-- **Home**, **Actions**, **Projects** and **AI**, which opens the [AI page](/docs/ai/overview/#open-ai).
-- **Work**: **Meetings**, **Mail**, **Tasks**, **Docs**, **Files**, **People**, **CRM**, **Engineering**, **Skills** and **Integrations**.
-- **Chats**: your channels, direct messages and AI agents in one list.
-- **Projects**: the projects you belong to. This section starts collapsed.
-- At the bottom: the Deer version badge, **Upgrade** on the Free plan, **Settings**, and your name.
+| Part | What is there |
+| --- | --- |
+| **Workspace name** | Switch workspaces, invite members and open the workspace settings. |
+| **Search or run…** | [Search and actions](#command-palette). |
+| **Home**, **AI Agent**, **Teams**, **Activity** | The places you return to all day. |
+| **Work** | **Calendar**, **Mail**, **Tasks**, **Docs**, **Files**, **CRM**, **People**, **Engineering**, **Integrations** and the directory of your colleagues. |
+| **Chats** | What you pinned, then your channels, direct messages and the AI chats you added. |
+| Bottom | The Deer version, **Upgrade** on the Free plan, **Settings**, help and your name. |
 
-A module with several pages stays one row that names the page you are on, such as **CRM · Companies**. Point at the row, or select its arrow, to open its pages in a flyout beside the sidebar: **CRM**, for example, lists **Deals**, **Companies**, **People**, your own tables and the views you pinned, and **Docs** lists its places and the docs you pinned. Choose a page to go there. Right-clicking the row offers the same pages. On a narrow window, the pages open under the row instead.
+You see only the modules that your role allows and the workspace has turned on, so your sidebar may differ from a colleague's. A red count shows what you have not read.
 
-You see only the modules your role allows and the workspace has turned on, so two members may see different lists. **Actions** and **Mail** show a red count of unread items, and the version badge is blue.
+Some modules have pages of their own, such as **Deals** and **Companies** in **CRM**. Point at the module, or select its arrow, to choose one.
 
-To jump to a module from the keyboard, press <kbd>G</kbd> then its letter, such as <kbd>G</kbd> <kbd>T</kbd> for Tasks. See [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/#key-sequences).
-
-Hide or show the sidebar with <kbd>⌘</kbd> <kbd>\</kbd> (<kbd>Ctrl</kbd> <kbd>\</kbd> on Windows). Drag its edge to make it wider or narrower. On a narrow window, the sidebar opens over the page instead of beside it.
+To hide or show the sidebar, press <kbd>⌘</kbd> <kbd>\</kbd> (<kbd>Ctrl</kbd> <kbd>\</kbd> on Windows). Drag its edge to change its width.
 
 ### Workspace menu {#workspace-menu}
 
-Select the workspace name to:
+Select the workspace name to switch to another workspace, **Invite members**, open **Workspace settings** or create a **New workspace**.
 
-- switch to another workspace you belong to,
-- create a **New workspace**,
-- **Invite members**,
-- open **Workspace settings**.
+### AI Agent {#ai-agent}
+
+Select **AI Agent** to open the [AI page](/docs/ai/overview/). Its menu starts a **New chat**, opens AI with **Open in the side sheet** or takes you to **Set up AI**.
 
 ### Your menu {#your-menu}
 
-Select your name at the bottom of the sidebar to open **My profile**, **Preferences**, **Language**, **Appearance**, **Keyboard shortcuts** and **Sign out**. The **Help** button next to it opens **Help and shortcuts**.
+Select your name to:
 
-## Command palette {#command-palette}
+- **Set a status**, or **Focus for 1 hour**. See [Status and focus](/docs/workspace/notifications/#status).
+- Open **Saved** and **Reminders**.
+- Open **My profile** and **Preferences**.
+- Change the **Language** and **Appearance**.
+- See the **Keyboard shortcuts**, or **Sign out**.
 
-Press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> on Windows), or select **Search or run…** in the sidebar. One field lets you go somewhere, find a record, run an action or ask AI.
+### Help {#help}
 
-The palette groups its results:
+The **Help** button beside your name has **Contact support** on Plus and Pro, **Documentation**, **Changelog**, **System status** and **Keyboard shortcuts**.
 
-| Group | What you find |
+## Search and actions {#command-palette}
+
+Press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> on Windows), or select **Search or run…**. From one field you can find a record, go to a page, run an action or ask AI.
+
+| You can find | What happens |
 | --- | --- |
-| **Workspace members**, **Channels & conversations**, **Projects**, **Tasks**, **Messages**, **Files**, **Email** | Records that match what you type. |
-| **Contacts** | People you exchange mail with. Choose one to **Write an email**, **Invite to a meeting** or **Show emails with them**. |
-| **Apps** | Your integrations. |
-| **Go to** | Every module you can open. |
-| **Actions** | Every action available to you. Destructive and external actions carry a badge. |
-| **AI** | Send what you typed to AI. |
-| **Preferences** | Switch the language or the theme. |
+| Members, conversations, teams, tasks, messages, files and email | The record opens. |
+| **Contacts** | Write them an email, invite them to a meeting or show your emails with them. |
+| **Go to** | The module opens. |
+| **Actions** | The action's form opens. Actions that delete something or leave the workspace carry a badge. |
+| **AI** | What you typed goes to AI. |
+| **Preferences** | The language or theme changes. |
 
-Use <kbd>↑</kbd> <kbd>↓</kbd> to move and <kbd>Enter</kbd> to choose. If nothing matches, press <kbd>Enter</kbd> to ask AI. Press <kbd>Esc</kbd> to close.
+Move with <kbd>↑</kbd> <kbd>↓</kbd> and choose with <kbd>Enter</kbd>. If nothing matches, <kbd>Enter</kbd> asks AI. Results only include what you have access to.
 
-The **Actions** group is the same list that AI and MCP clients use, filtered by your permissions. The footer shows how many actions are available to you.
+### Search one page {#search}
 
-## Search {#search}
+Pages with long lists, such as **Tasks** and **Files**, have their own search field and filters. Press <kbd>/</kbd> to search from anywhere; in Mail it searches your mail.
 
-The command palette searches across the workspace: members, channels and conversations, projects, tasks, messages, files and your email. <kbd>/</kbd> also opens it, except in Mail. Pages with long lists, such as **Tasks** and **Files**, also have their own search field and filters for that page.
+## Top of the page {#page-header}
 
-## Page header {#page-header}
-
-Every page has the same controls at the top:
-
-- **Deer notifications** (the bell) opens account notices. A dot means you have unread notices.
-- **Ask AI** opens AI in the side panel. The shortcut is <kbd>⌘</kbd> <kbd>J</kbd> (<kbd>Ctrl</kbd> <kbd>J</kbd> on Windows).
-- An arrow opens the side panel or a separate window for a page.
-
-In the desktop app, the header also has **Refresh page**.
+- **Deer notifications** (the bell) has news about your account and the service. A dot means something is unread.
+- **Ask AI** opens AI beside the page. You can also press <kbd>⌘</kbd> <kbd>J</kbd> (<kbd>Ctrl</kbd> <kbd>J</kbd> on Windows).
+- The arrow reopens the side panel or opens a page in a separate window.
 
 ## Side panel {#side-panel}
 
-When you select a task, a file or another record in a list, it opens in a side panel next to the list. You keep the list in view while you read or edit the record.
+Select a task, a file or another record in a list and it opens beside the list, so you keep your place.
 
-The panel can hold several tabs. Use **Sheet view options** to choose **Side peek**, which docks the panel beside the page, or **Popover peek**, which floats it so you can move it. Drag the panel's edge to resize it. Press <kbd>Esc</kbd> to close the panel or an open menu.
+The panel can hold several tabs. Under **Sheet view options**, choose **Side peek** to dock it beside the page or **Popover peek** to let it float. Drag its edge to resize it, and press <kbd>Esc</kbd> to close it.
 
-## Language and theme {#language-and-theme}
+## Right-click menus {#context-menus}
 
-Deer works fully in Arabic and English. Switch from:
+Right-click a row, a card, a message or an entry in the sidebar to see what you can do with it. The menu has the same commands as the buttons, and only the ones you are allowed to use.
 
-- your menu at the bottom of the sidebar, under **Language** and **Appearance**,
-- the command palette, under **Preferences**,
-- **Settings**, under **Appearance & language**.
+## Language and appearance {#language-and-theme}
 
-The interface and its direction change immediately. The theme can be **Light**, **Dark** or **System**, which follows your device. These choices are saved on the device you are using.
+Switch language or theme from your menu, from search, or in **Settings**, under **Appearance & language**. The interface changes at once. The theme can be **Light**, **Dark** or **System**. These choices are saved on the device you are using.
 
 ### Interface colors {#interface-colors}
 
-In **Settings**, open **Appearance & language**, then **Interface colors**. Under **My colors**, follow the workspace defaults or choose your own. Pick an **Accent color** from the round swatches, **Deer default** or a **Custom color**, and turn on **Tint the sidebar** to give the sidebar a light touch of it. A small preview shows the result. Owners and admins can set **Workspace defaults** for people who follow them, and choose the workspace colors when they create a workspace.
+In **Appearance & language**, open **Interface colors** to choose your own accent color and tint the sidebar, or follow the workspace's colors. Owners and admins set the workspace's default colors.
 
 ## Undo {#undo}
 
-Press <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> on Windows) to undo your last change anywhere in Deer, such as editing a record, sending a message, archiving a CRM record or changing your name. A pill at the bottom of the window says what was undone. Press <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> to bring it back.
+Press <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> on Windows) to undo your last change anywhere in Deer: an edited task, a sent message, a moved file. A small pill names what was undone. Press <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> to bring the change back.
 
-In a text field that has text, the shortcut undoes typing instead. Undo covers your own changes, not work done by AI, MCP or automations. Deleting something that cannot come back asks you to confirm first, because it cannot be undone.
+Inside a text field, the shortcut undoes your typing instead. Undo covers your own changes, not those made by AI or connected agents. When something cannot be brought back, such as a file deleted for good, Deer asks you to confirm first.
 
-## Notifications {#notifications}
+## In a phone browser {#on-a-phone}
 
-- **Deer notifications** in the bell collects workspace access invitations, Deer updates, service notices and billing notices.
-- **Actions** in the sidebar shows task, project and meeting updates, workspace invitations and approval requests.
-- **Chat** shows messages, replies and mention indicators. Set message alerts in **Settings**, then **Notifications**. The desktop app can also show [system notices](/docs/get_started/desktop_app/#notifications).
-
-## On a phone {#on-a-phone}
-
-Deer works in a phone browser. On iPhone, choose **Add to Home Screen** in Safari's share menu, and Deer opens like an app, without browser bars.
-
-- A tab bar at the bottom holds **Home**, **Actions**, **Chat**, **Tasks** and **More**, which opens the sidebar. Unread counts show on the tabs.
-- Wide tables show each row as a card, and side panels in Mail and Files start closed.
-- To get alerts while Deer is closed, open **Settings**, then **Notifications**, and turn on **Alerts on this device**. Lock screens show only the kind of update and the workspace unless you turn on message previews. **Send a test alert** checks that they arrive. On iPhone, add Deer to the Home Screen first.
+The [mobile app](/docs/get_started/mobile_app/) is the best way to use Deer on a phone. Deer also works in the phone's browser, where a bar at the bottom has **Home**, **Activity**, **Chats**, **Tasks** and **More**, which opens the sidebar.
 
 ## Settings {#settings}
 
-Select **Settings** at the bottom of the sidebar. The sidebar then shows the settings pages, grouped into your account, your preferences, the workspace, plans and billing, and **About Deer**. Select **Workspace** at the top to return to your work. What you can change depends on your role. See [Members and projects](/docs/admin/members_and_teams/).
+Select **Settings** at the bottom of the sidebar. Its pages are grouped into your account, your preferences, the workspace, plans and billing, and **About Deer**. What you can change depends on your role. Select **Workspace** at the top to return to your work.
 
-For every shortcut, see [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/).
+## Related guides {#related}
+
+:::cards
+- [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/) Every shortcut, and how to change one.
+- [Notifications and focus](/docs/workspace/notifications/) Choose what reaches you, and when.
+- [Activity](/docs/workspace/activity/) See what happened and what needs you.
+:::

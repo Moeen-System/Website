@@ -43,7 +43,7 @@ If the workspace moves to Free, an existing support channel stays open for one m
 A good report lets us reproduce the problem quickly. Include:
 
 1. **Your Deer version.** It is on the badge near the bottom of the sidebar. See [Releases](/docs/resources/releases/#find-your-version).
-2. **Where you use Deer.** The web app with your browser name, or the desktop app with macOS or Windows.
+2. **Where you use Deer.** The web app with your browser name, the desktop app with macOS or Windows, or the mobile app with your phone model.
 3. **Language and theme.** Arabic or English, light or dark. Some problems appear only in one of them.
 4. **What you did.** The page you were on and the steps, in order.
 5. **What you expected, and what happened instead.** Copy any error message exactly.
@@ -66,6 +66,6 @@ Some problems are faster to solve inside your workspace:
 - **You cannot see a module or a button.** Your role may not allow it. Ask a workspace owner or admin to check **Roles & permissions**. See [Roles and permissions](/docs/admin/roles_and_permissions/).
 - **Your invitation expired.** Ask an owner or admin for a new one. Invitations last five days.
 - **You forgot your password.** Select **Forgot your password?** on the sign-in page.
-- **AI does not reply.** AI needs the Plus or Pro plan, and workspace limits can pause it. See [AI usage](/docs/ai/usage/).
+- **AI does not reply.** Full AI access needs the Plus or Pro plan, the credits may have run out, or an admin may have paused it. See [AI usage](/docs/ai/usage/).
 
 If none of these apply, [contact the team](#contact).

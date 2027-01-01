@@ -1,14 +1,14 @@
 ---
 title: Home
-description: See what needs you today on one page: your tasks, meetings, unread mail, pull requests, deals, docs and recent AI work.
+description: See your day on one page, from the Daily Brief and your tasks to meetings, mail and what needs your decision.
 nav: Home
 ---
 
-Home is the first page you see after you sign in. It answers one question: what needs my attention today? Everything on it links to the record it comes from, so you can act without searching.
+Home is the first page you see after you sign in. It answers one question: what needs me today? Everything on it opens the record it comes from, so you can act without searching.
 
 ## What Home shows {#what-home-shows}
 
-The heading greets you by name, with today's date under it. Your tasks come first. Today's meetings and recent automated activity sit beside them on a wide screen, and below them on a narrow one.
+At the top, Home greets you and shows the [Daily Brief](#daily-brief). Below it you see these sections:
 
 | Section | What it shows |
 | --- | --- |
@@ -24,9 +24,29 @@ The heading greets you by name, with today's date under it. Your tasks come firs
 
 A section appears only when your role can read the module behind it. For example, if your role cannot read Meetings, **Today’s meetings** does not appear.
 
-Home follows the modules you use. The Mail, Engineering, CRM, Docs and People sections appear when something waits for you there or you opened the module in the last 30 days, with the modules you use most first. Deer counts your visits on your device only and sends nothing to the server. See [Roles and permissions](/docs/admin/roles_and_permissions/).
+Home also follows the modules you use. The Mail, Engineering, CRM, Docs and People sections appear when something waits for you there or you opened the module in the last 30 days, with the ones you use most first.
 
 To add work, select **New task** at the top of the page.
+
+## Read the Daily Brief {#daily-brief}
+
+The **Daily Brief** sums up your day in a few lines: overdue and due tasks, today's meetings, and what is waiting for your reply or decision. Select **Refresh brief** to update it.
+
+- On every plan, the brief lists the facts from your work.
+- On Plus and Pro, AI writes it for you once a day {{badge:Plus}}. It does not use your workspace's AI credits.
+
+The brief only uses what you can open. The workspace owner can turn it off in **Settings**, under **Roles & permissions**.
+
+## Follow the first steps {#first-steps}
+
+In a new workspace, Home shows **First steps**:
+
+1. **Create a team**
+2. **Invite your team**
+3. **Connect GitHub or GitLab**
+4. **Connect your coding agent**
+
+Each step is checked off when it is done. Select **Hide first steps** when you no longer need the list.
 
 ## Work on your tasks {#my-tasks}
 
@@ -42,14 +62,14 @@ Select a row to open the task in [Tasks](/docs/workspace/tasks/), with its side 
 - **Join** appears on a meeting that is live now.
 - Select any other row to open it. Opening an item marks it read.
 
-Hover a row and select **Mark as read** to clear it without opening it. Select **Actions** to see everything in [Actions](/docs/workspace/actions/).
+Hover a row and select **Mark as read** to clear it without opening it. Select **Activity** to see everything in [Activity](/docs/workspace/activity/).
 
 > [!TIP]
 > When the list is empty, Home shows **You’re all caught up**. New mentions and requests appear here as they arrive.
 
 ## Join today's meetings {#todays-meetings}
 
-**Today’s meetings** shows your meetings for today that have not ended, with the start time or **All day**. A meeting in progress shows **Live now**: select it to join the call. Select **Meetings** to open the full agenda. See [Meetings](/docs/workspace/meetings/).
+**Today’s meetings** shows your meetings for today that have not ended, with the start time or **All day**. A meeting in progress shows **Live now**: select it to join the call. Select **Meetings** to open the full agenda. See [Calendar](/docs/workspace/calendar/).
 
 ## Review automated activity {#what-deer-did}
 
@@ -59,13 +79,15 @@ This section reads from the audit log, so workspace owners and admins see it. Se
 
 ## Ask AI {#ask-ai}
 
-Select **Ask AI** in the page header, or press <kbd>⌘</kbd> <kbd>J</kbd>, to open your AI conversation from Home. AI is part of the Plus and Pro plans {{badge:Plus}}. See [AI overview](/docs/ai/overview/).
+Select **Ask AI** in the page header, or press <kbd>⌘</kbd> <kbd>J</kbd>, to open AI from Home. AI is part of Plus and Pro {{badge:Plus}}.
 
-## Related pages {#related}
+On Free, Home may offer **Try Deer AI**: five messages a month to ask a question or request a short draft. This trial cannot read your workspace. See [AI overview](/docs/ai/overview/).
+
+## Related guides {#related}
 
 :::cards
-- [Actions](/docs/workspace/actions/) Follow updates to your tasks, projects and meetings.
+- [Activity](/docs/workspace/activity/) See what happened and answer requests.
 - [Tasks](/docs/workspace/tasks/) Plan work with assignees, due dates and status.
-- [Approvals](/docs/ai/approvals/) How Deer pauses AI and MCP work for a person.
+- [Approvals](/docs/ai/approvals/) What AI asks you before it acts.
 - [Keyboard shortcuts](/docs/resources/keyboard_shortcuts/) Open search, AI and the sidebar from the keyboard.
 :::

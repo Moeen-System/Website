@@ -22,17 +22,17 @@ The sidebar shows a **Beta** badge with the version you are running.
 Deer uses `0.x` versions until its first stable release, 1.0.0. A version looks like this:
 
 ```bash
-0.43.2-beta.1
+0.70.2-beta.1
 ```
 
 | Part | Example | When it changes |
 | --- | --- | --- |
 | Major | `0` | Stays at 0 until the stable 1.0.0 release. |
-| Minor | `43` | A release that adds features. |
+| Minor | `70` | A release that adds features. |
 | Patch | `2` | A release that only fixes problems. |
 | Pre-release | `beta.1` | Marks a beta build. |
 
-So a jump from `0.43.2` to `0.44.0` brings new features, and a jump from `0.43.1` to `0.43.2` brings fixes.
+So a jump from `0.70.2` to `0.71.0` brings new features, and a jump from `0.70.1` to `0.70.2` brings fixes.
 
 ## Find your version {#find-your-version}
 

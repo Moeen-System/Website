@@ -66,6 +66,80 @@ services:
     staticPublishPath: dist_docs
     domains:
       - docs.deerapp.co
+    routes:
+      # Renamed pages keep their old addresses.
+      - type: redirect
+        source: /workspace/projects
+        destination: /workspace/teams/
+      - type: redirect
+        source: /workspace/projects/
+        destination: /workspace/teams/
+      - type: redirect
+        source: /workspace/projects.md
+        destination: /workspace/teams.md
+      - type: redirect
+        source: /en/workspace/projects
+        destination: /en/workspace/teams/
+      - type: redirect
+        source: /en/workspace/projects/
+        destination: /en/workspace/teams/
+      - type: redirect
+        source: /en/workspace/projects.md
+        destination: /en/workspace/teams.md
+      - type: redirect
+        source: /workspace/actions
+        destination: /workspace/activity/
+      - type: redirect
+        source: /workspace/actions/
+        destination: /workspace/activity/
+      - type: redirect
+        source: /workspace/actions.md
+        destination: /workspace/activity.md
+      - type: redirect
+        source: /en/workspace/actions
+        destination: /en/workspace/activity/
+      - type: redirect
+        source: /en/workspace/actions/
+        destination: /en/workspace/activity/
+      - type: redirect
+        source: /en/workspace/actions.md
+        destination: /en/workspace/activity.md
+      - type: redirect
+        source: /workspace/meetings
+        destination: /workspace/calendar/
+      - type: redirect
+        source: /workspace/meetings/
+        destination: /workspace/calendar/
+      - type: redirect
+        source: /workspace/meetings.md
+        destination: /workspace/calendar.md
+      - type: redirect
+        source: /en/workspace/meetings
+        destination: /en/workspace/calendar/
+      - type: redirect
+        source: /en/workspace/meetings/
+        destination: /en/workspace/calendar/
+      - type: redirect
+        source: /en/workspace/meetings.md
+        destination: /en/workspace/calendar.md
+      - type: redirect
+        source: /ai/agents
+        destination: /ai/ai_chats/
+      - type: redirect
+        source: /ai/agents/
+        destination: /ai/ai_chats/
+      - type: redirect
+        source: /ai/agents.md
+        destination: /ai/ai_chats.md
+      - type: redirect
+        source: /en/ai/agents
+        destination: /en/ai/ai_chats/
+      - type: redirect
+        source: /en/ai/agents/
+        destination: /en/ai/ai_chats/
+      - type: redirect
+        source: /en/ai/agents.md
+        destination: /en/ai/ai_chats.md
     envVars:
       - key: WAITLIST_API_URL
         value: https://app.deerapp.co/api/public/actions
