@@ -403,14 +403,14 @@ function markdownExport(page, locale) {
 // (dist/), so production font handling carries over. Screenshots are copied as used.
 const SHARED = ['assets/docs.css', 'assets/screenshot_edges.css', 'assets/docs.js', 'assets/prefs.js', 'assets/arabic_font.css', 'assets/brand',
   'assets/fonts', 'assets/thmanyah_web.js', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'favicon.ico', 'apple_touch_icon.png', 'icon_192.png', 'icon_512.png', 'site.webmanifest'];
-async function copyAssets(root, out, order) {
+async function copyAssets(root, out, order, views) {
   const shots = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].shots.map(shot => `assets/shots2/${shot}_${locale}_dark.png`))));
-  const views = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].views.map(view => `assets/docs_views/${view}_${locale}.webp`))));
+  const pictures = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].views.flatMap(view => [`assets/docs_views/${view}_${locale}.webp`, ...(views[view]?.phone ? [`assets/docs_views/${view}_phone_${locale}.webp`] : [])]))));
   // The IndexNow key file proves the docs host too (scripts/indexnow.mjs).
   const listing = await readdir(root + 'dist/assets').catch(() => []);
   const packs = listing.filter(name => /^thmanyah_web\.[0-9a-f]{12}\.pack$/.test(name)).map(name => 'assets/' + name);
   const keys = (await readdir(root + 'dist')).filter(name => /^[0-9a-f]{32}\.txt$/.test(name));
-  await Promise.all([...SHARED, ...packs, ...keys, ...shots, ...views].map(async file => {
+  await Promise.all([...SHARED, ...packs, ...keys, ...shots, ...pictures].map(async file => {
     if (await exists(root + 'dist/' + file)) await cp(root + 'dist/' + file, `${out}/${file}`, { recursive: true });
   }));
 }
@@ -471,7 +471,7 @@ export async function buildDocs(root, fontScript = '') {
     }));
   }));
   await writeFile(out + '/search_index.json', JSON.stringify(searchIndex(order)));
-  await copyAssets(root, out, order);
+  await copyAssets(root, out, order, views);
   for (const problem of problems) console.warn(`docs: ${problem}`);
   if (process.env.DOCS_STRICT && problems.length) throw new Error(`${problems.length} docs problems`);
   console.log(`Built ${order.length} docs pages in ${sections.length} sections, in Arabic and English, with Markdown copies.`);

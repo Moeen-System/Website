@@ -7,10 +7,11 @@
 // it out and draws a bracket and a caption beside it as live text (see docs/docs_site.md).
 // The App checkout needs its dependencies. Chrome is used unless CHROME_PATH names a browser.
 import { createRequire } from 'node:module';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { englishSamples } from './home_visuals/english.mjs';
+import { SCENES } from './docs_scenes.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const app = path.resolve(process.env.DEER_APP_DIR || path.join(root, '../App'));
@@ -84,6 +85,58 @@ const ENGLISH = {
   'هدى القحطاني': 'Huda Al-Qahtani',
 };
 
+async function translate(page, selector) {
+  await page.evaluate(({ words, selector }) => {
+    const walk = document.createTreeWalker(document.querySelector(selector), NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) for (const [ar, en] of Object.entries(words)) if (walk.currentNode.data.includes(ar)) {
+      walk.currentNode.data = walk.currentNode.data.replace(ar, en);
+      walk.currentNode.parentElement.dir = 'ltr';
+    }
+  }, { words: ENGLISH, selector });
+  await page.evaluate(englishSamples, selector);
+}
+
+async function save(page, png, file) {
+  const webp = await page.evaluate(async data => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + data;
+    await img.decode();
+    const surface = document.createElement('canvas');
+    surface.width = img.width; surface.height = img.height;
+    surface.getContext('2d').drawImage(img, 0, 0);
+    return surface.toDataURL('image/webp', 0.9).split(',')[1];
+  }, png.toString('base64'));
+  await writeFile(`${output}${file}.webp`, Buffer.from(webp, 'base64'));
+}
+
+// Draws one scene over the App page, so the pieces keep the App's own styles and fonts.
+async function draw(page, origin, locale, name) {
+  const scene = SCENES[name];
+  const t = (ar, en) => (locale === 'ar' ? ar : en);
+  const visit = async route => {
+    await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('main')?.innerText.trim().length > 30);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(500);
+  };
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const parts = await scene.parts({ page, t, visit });
+  const logo = await readFile(root + 'public/assets/brand/mark_black.svg', 'utf8');
+  for (const [suffix, width, height] of [['', 744, 400], ['_phone', 350, scene.phone ?? 400]]) {
+    await page.evaluate(({ markup, css, width, height, sign }) => {
+      document.getElementById('docs-art')?.remove();
+      const art = document.createElement('div');
+      art.id = 'docs-art';
+      art.style.cssText = `position:fixed;top:0;left:0;z-index:2147483647;width:${width}px;height:${height}px;overflow:hidden;background:#141414;container:art / inline-size;--s:${sign}`;
+      art.innerHTML = `<style>#docs-art * { animation: none !important; transition: none !important } #docs-art .hidden { display: flex !important }${css}</style><div class="scene" style="position:absolute;inset:0">${markup}</div>`;
+      document.body.append(art);
+    }, { markup: scene.html(parts, t, { logo }), css: scene.css, width, height, sign: locale === 'ar' ? -1 : 1 });
+    if (locale === 'en') await translate(page, '#docs-art');
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('#docs-art img')].map(img => img.decode().catch(() => {}))));
+    await save(page, await page.locator('#docs-art').screenshot({ animations: 'disabled' }), `${name}${suffix}_${locale}`);
+  }
+}
+
 async function capture(page, origin, locale, name, view) {
   const t = (ar, en) => (locale === 'ar' ? ar : en);
   await page.setViewportSize({ width: view.width ?? 1040, height: view.height ?? 720 });
@@ -93,14 +146,7 @@ async function capture(page, origin, locale, name, view) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
   if (locale === 'en') {
-    await page.evaluate(words => {
-      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walk.nextNode()) for (const [ar, en] of Object.entries(words)) if (walk.currentNode.data.includes(ar)) {
-        walk.currentNode.data = walk.currentNode.data.replace(ar, en);
-        walk.currentNode.parentElement.dir = 'ltr';
-      }
-    }, ENGLISH);
-    await page.evaluate(englishSamples, 'body');
+    await translate(page, 'body');
   }
   // Notices that only the demo shows are not part of the product.
   await page.evaluate(() => {
@@ -115,20 +161,11 @@ async function capture(page, origin, locale, name, view) {
   const edge = view.start ?? (locale === 'ar' ? size.width - box.x - box.width : box.x);
   const clip = { ...CLIP, y: view.top ?? 0, x: locale === 'ar' ? size.width - edge - CLIP.width : edge };
   const png = await page.screenshot({ animations: 'disabled', clip });
-  const webp = await page.evaluate(async data => {
-    const img = new Image();
-    img.src = 'data:image/png;base64,' + data;
-    await img.decode();
-    const surface = document.createElement('canvas');
-    surface.width = img.width; surface.height = img.height;
-    surface.getContext('2d').drawImage(img, 0, 0);
-    return surface.toDataURL('image/webp', 0.9).split(',')[1];
-  }, png.toString('base64'));
-  await writeFile(`${output}${name}_${locale}.webp`, Buffer.from(webp, 'base64'));
+  await save(page, png, `${name}_${locale}`);
 }
 
 const only = process.argv.slice(2);
-const names = Object.keys(VIEWS).filter(name => !only.length || only.includes(name));
+const names = [...new Set([...Object.keys(VIEWS), ...Object.keys(SCENES)])].filter(name => !only.length || only.includes(name));
 await mkdir(output, { recursive: true });
 process.env.VITE_API_MODE = 'demo';
 const server = await createServer({ root: path.join(app, 'apps/web'), logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false } });
@@ -147,7 +184,7 @@ try {
       localStorage.setItem('moeen.session', JSON.stringify({ state: { status: 'signed-in', onboarding: false } }));
     }, { locale });
     for (const name of names) {
-      try { await capture(page, origin, locale, name, VIEWS[name]); } catch (error) { console.error(`${name} ${locale}: ${error.message.split('\n')[0]}`); process.exitCode = 1; }
+      try { await (SCENES[name] ? draw(page, origin, locale, name) : capture(page, origin, locale, name, VIEWS[name])); } catch (error) { console.error(`${name} ${locale}: ${error.message.split('\n')[0]}`); process.exitCode = 1; }
     }
   }));
 } finally {

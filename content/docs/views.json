@@ -12,16 +12,14 @@
     "to": 0.68
   },
   "tasks": {
-    "from": 0.22,
-    "to": 0.68
+    "phone": 400
   },
   "teams": {
     "from": 0.23,
     "to": 0.3
   },
   "chat": {
-    "from": 0.31,
-    "to": 0.57
+    "phone": 470
   },
   "calendar": {
     "from": 0.18,
@@ -32,8 +30,7 @@
     "to": 0.52
   },
   "mail": {
-    "from": 0.29,
-    "to": 0.68
+    "phone": 400
   },
   "docs": {
     "from": 0.33,
@@ -44,20 +41,17 @@
     "to": 0.66
   },
   "crm": {
-    "from": 0.3,
-    "to": 0.68
+    "phone": 400
   },
   "people": {
-    "from": 0.24,
-    "to": 0.68
+    "phone": 400
   },
   "engineering": {
     "from": 0.3,
     "to": 0.58
   },
   "integrations": {
-    "from": 0.29,
-    "to": 0.68
+    "phone": 400
   },
   "mcp": {
     "from": 0.19,

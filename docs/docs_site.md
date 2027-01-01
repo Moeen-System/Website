@@ -118,6 +118,8 @@ DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs          # every vie
 DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs tasks    # one view
 ```
 
+A visual is drawn for what its page explains, so no two pages share a composition. Scenes are in `scripts/docs_scenes.mjs`: each one copies real pieces of the demo workspace, arranges them, and is drawn once for wide screens and once for phones. In `views.json`, a scene has `phone`, the height of its phone picture, instead of a bracket.
+
 Capture from the App's current `main`, and capture again when a page's design changes. The script hides demo-only notices and stops when sample text in an English view is still in Arabic. The caption, the bracket and the fade are page markup, so changing them does not need a new capture.
 
 ## Keeping the docs current

@@ -240,6 +240,11 @@ html[dir="rtl"] .card:hover .card__arrow { transform: scaleX(-1) translateX(3px)
 .shot__frame img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--background); }
 .shot figcaption { margin-top: 10px; color: var(--faint); font-size: 12px; text-align: center; }
 
+/* A scene: a picture drawn for its page, with the caption below. */
+.scene { margin-top: 28px; }
+.scene img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--raised); }
+.scene figcaption { margin-top: 12px; color: var(--muted-foreground); font-size: 13px; text-align: center; text-wrap: balance; }
+
 /* Product view: the app fades out toward the far side and the bottom. The bracket marks the part
    the caption describes. --from and --to are fractions of the picture's height. */
 .view { --w: 640px; --h: calc(var(--w) * .8); --top: 36px; position: relative; height: calc(var(--top) + var(--h) * .76); margin-top: 28px; overflow: hidden; border-radius: 16px; background: var(--raised); }

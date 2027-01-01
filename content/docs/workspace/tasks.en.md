@@ -6,7 +6,7 @@ nav: Tasks
 
 Plan what needs doing, who does it and when. A task can belong to a [team](/docs/workspace/teams/) or stand on its own. Change it once and it changes everywhere it appears: on Home, in its team and in chat.
 
-![The task list grouped by status](view:tasks "Your team’s tasks, grouped by status")
+![One task with its parts named: status, name, priority, team, due date and assignee](view:tasks "What every task tells you at a glance")
 
 ## Open Tasks {#open-tasks}
 

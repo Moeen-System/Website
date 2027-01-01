@@ -6,7 +6,7 @@ nav: CRM
 
 Keep your customers, companies and deals next to the work you do for them. Each deal has an owner from your team, and its follow-ups are ordinary tasks.
 
-![The deals board split by stage](view:crm "Drag a deal to its next stage")
+![A deal being dragged to the next column](view:crm "Drag a deal to its next stage")
 
 ## Learn the three tables {#what-crm-holds}
 

@@ -6,7 +6,7 @@ nav: People
 
 Keep your profile current, ask for time off and see your pay. HR staff run employee records, leave, payroll and hiring from the same module.
 
-![The employee directory with department and status](view:people "Every employee, with their department and status")
+![The company’s org chart, from the founder to each team](view:people "Who reports to whom, in one org chart")
 
 ## Know the two places for people {#overview}
 

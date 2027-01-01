@@ -9,7 +9,7 @@ Mail brings your own Gmail or Outlook mailbox into Deer, next to your tasks, cha
 > [!NOTE]
 > Your mail stays yours. Colleagues, owners and admins cannot see the messages from accounts you connect.
 
-![The message list beside an open message](view:mail "Messages from all your accounts in one list")
+![An email turning into a task with the same name](view:mail "Turn any email into a task")
 
 ## Connect Gmail or Outlook {#connect-an-account}
 
