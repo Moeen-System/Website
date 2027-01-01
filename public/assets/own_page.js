@@ -1,5 +1,5 @@
 // Own Deer: the one-time, self-hosted offer. The hero follows the mobile page's black photograph, and
-// one grid shows nine reasons to own Deer, each with a small drawing of its own.
+// one grid shows twelve reasons to own Deer, each with a small drawing of its own.
 // The pricing page's Own your Deer card keeps its own shorter list in `ownFeatures`.
 import { infoPages } from './site_content.js';
 
@@ -20,7 +20,7 @@ export const ownFeatures = [
 
 const people = [['خ', 'K', 'green'], ['س', 'S', 'orange'], ['ع', 'O', 'purple'], ['ن', 'N', 'teal'], ['ف', 'F', 'pink'], ['ر', 'R', 'red'], ['ه', 'H', 'green']];
 
-/** The nine cells: a drawing, a title and one line. The drawings are decorative. */
+/** The twelve cells: a drawing, a title and one line. The drawings are decorative. */
 function reasons(t) {
   const unit = live => `<div class="own-unit${live ? ' is-live' : ''}">${live ? deer : ''}<i></i><i></i><i></i><b></b></div>`;
   const avatar = n => { const [ar, en, tone] = people[n % people.length]; return `<span class="own-face own-face--${tone}">${t(ar, en)}</span>`; };
@@ -45,6 +45,12 @@ function reasons(t) {
       `<div class="own-stack">${row(t('قاعدة البيانات', 'Database'), tick)}${row(t('الملفات', 'Files'), tick)}${row(t('النسخ الاحتياطية', 'Backups'), tick)}</div><span class="own-shield">${icon('shield')}</span>`],
     ['all', t('دير بكل وحداته', 'Every module included'), t('من المهام والمحادثات إلى العملاء والموارد البشرية.', 'From tasks and chat to CRM and people.'),
       `<div class="own-apps">${['tasks', 'chat', 'calendar', 'mail', '', 'docs', 'meetings', 'folder', 'hr'].map(name => `<span>${name ? glyph(name) : deer}</span>`).join('')}</div>`],
+    ['help', t('دعم لمدة سنة', 'One year of support'), t('فريق دير معك في التثبيت وما بعده.', 'The Deer team helps you install it and keep it running.'),
+      `<div class="own-talk"><p>${t('كيف ننقل بياناتنا إلى الخادم الجديد؟', 'How do we move our data to the new server?')}</p><p class="is-deer">${deer}<span>${t('نرتّبها معك خطوة بخطوة.', 'We’ll walk you through it, step by step.')}</span></p></div>`],
+    ['fresh', t('تحديثات مدى الحياة', 'Updates forever'), t('كل إصدار جديد من دير يصل إلى نسختك.', 'Every new Deer release reaches your copy.'),
+      `<div class="own-sheet"></div><div class="own-sheet"></div><div class="own-sheet own-update">${deer}<div><strong>${t('إصدار جديد من دير', 'New release')}</strong><span>${t('بلا تكلفة إضافية', 'No extra cost')}</span></div><span class="own-pill">${t('حدّث', 'Update')}</span></div>`],
+    ['shell', t('دخول كامل عبر <bdi dir="ltr">SSH</bdi>', 'Full SSH access'), t('ادخل إلى الخادم وأدره كما يناسبك.', 'Log in to the server and manage it your way.'),
+      `<div class="own-term" dir="ltr"><div><i></i><i></i><i></i></div><p><b>$</b> ssh admin@deer.yourcompany.com</p><p><span>Connected to your server</span></p><p><b>$</b> <u></u></p></div>`],
   ];
 }
 
@@ -81,7 +87,7 @@ export function ownPage(locale, contactEmail = 'team@deerapp.co') {
     <section class="own-end">
       <div>
         <h2 data-plain>${t('ادفع مرة،', 'Pay once.')} <span class="dim">${t('وابدأ العمل.', 'Make it yours.')}</span></h2>
-        <p>${t('يشمل السعر أيضاً الدخول عبر <bdi dir="ltr">SSH</bdi> وتحديثات مدى الحياة ودعماً لمدة سنة.', 'The price also covers SSH access, lifetime updates and one year of support.')}</p>
+        <p>${t('أخبرنا عن فريقك وأين تريد تشغيل دير، ونرسل لك عرض السعر.', 'Tell us about your team and where you want to run Deer, and we’ll send you a quote.')}</p>
       </div>
       ${quote}
       <small>${t('تدفع تكلفة الاستضافة والخدمات الخارجية التي تربطها، مثل الذكاء الاصطناعي والمكالمات، لمزوّديها. وتطبيقات الجوال وسطح المكتب المنشورة تتصل بسحابة دير.', 'Hosting and the outside services you connect, such as AI and calls, are billed by their providers. The published phone and desktop apps connect to Deer’s cloud.')}</small>
