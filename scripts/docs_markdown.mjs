@@ -277,20 +277,13 @@ export function blocks(source, context) {
       out.push(list(body, number, context));
       continue;
     }
-    // A product view: the app fading out, with a bracket and a caption beside it.
+    // A visual drawn for its page: one picture for wide screens, one for phones, and a caption.
     const view = line.match(/^!\[([^\]]*)\]\(view:([a-z0-9_]+) "([^"]+)"\)\s*$/);
     if (view) {
       const [, alt, name, caption] = view;
-      const { from = 0.2, to = 0.7 } = context?.views?.[name] ?? {};
+      const file = `/assets/docs_views/${name}`;
       context?.viewNames?.push(name);
-      // A scene is drawn for its page, in one picture for wide screens and one for phones.
-      if (context?.views?.[name]?.phone) {
-        const file = `/assets/docs_views/${name}`;
-        out.push(`<figure class="scene"><picture><source media="(max-width: 640px)" srcset="${file}_phone_${context.locale}.webp" width="700" height="${context.views[name].phone * 2}"><img src="${file}_${context.locale}.webp" alt="${escape(alt)}" width="1488" height="800" loading="lazy" decoding="async"></picture><figcaption>${inline(caption, context)}</figcaption></figure>`);
-        i++;
-        continue;
-      }
-      out.push(`<figure class="view" style="--from:${from};--to:${to}"><figcaption class="view__caption"><span>${inline(caption, context)}</span></figcaption><span class="view__window"><img src="/assets/docs_views/${name}_${context.locale}.webp" alt="${escape(alt)}" width="1400" height="1120" loading="lazy" decoding="async"></span></figure>`);
+      out.push(`<figure class="scene"><picture><source media="(max-width: 640px)" srcset="${file}_phone_${context?.locale}.webp" width="700" height="${(context?.views?.[name]?.phone ?? 400) * 2}"><img src="${file}_${context?.locale}.webp" alt="${escape(alt)}" width="1488" height="800" loading="lazy" decoding="async"></picture><figcaption>${inline(caption, context)}</figcaption></figure>`);
       i++;
       continue;
     }

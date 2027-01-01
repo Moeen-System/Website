@@ -6,7 +6,7 @@ nav: Navigation
 
 Every page in Deer has the same layout: the sidebar on one side, the page in the middle and an optional panel beside it. The sidebar is on the right in Arabic and on the left in English.
 
-![The Deer sidebar beside the Tasks page](view:sidebar "Open any page from here, with your chats below")
+![The ⌘ and K keys in front of search and actions](view:palette "Press ⌘ K anywhere to open a page or run an action")
 
 ## Sidebar {#sidebar}
 

@@ -6,7 +6,7 @@ nav: Audit log
 
 Find out who did what in your workspace, and when. The log covers people, AI, MCP clients and automations, including attempts that were refused or failed.
 
-![The audit log with actions by people, AI and MCP](view:audit_log "Who did what and when: a person, AI or an MCP client")
+![Actions by people, AI, MCP and automations on one time axis](view:audit_log "Who did what and when: a person, AI or an MCP client")
 
 ## Open the audit log {#open-the-audit-log}
 

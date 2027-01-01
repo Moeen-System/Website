@@ -6,7 +6,7 @@ nav: Engineering
 
 Follow your code from the same place as your tasks. Engineering shows pull requests, issues, pipelines and deployments from GitHub or GitLab, and lets you act on them.
 
-![Open pull requests and their review status](view:engineering "Open pull requests, and the ones waiting for you")
+![A pull request passing checks and review, then merged, with its task done](view:engineering "From a pull request to a finished task")
 
 ## Connect GitHub or GitLab {#connect}
 

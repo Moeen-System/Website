@@ -8,7 +8,7 @@ nav: Activity
 
 Before version 0.65, this page was called Actions, and before that Inbox.
 
-![The Activity page with today’s updates](view:activity "What changed in your work, newest first")
+![A timeline of what colleagues and AI did, newest first](view:activity "What changed in your work, newest first")
 
 ## What appears in Activity {#what-appears}
 

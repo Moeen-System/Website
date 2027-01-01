@@ -1,10 +1,10 @@
-// Captures the product views shown in the docs from the App's demo workspace.
+// Draws the visuals shown in the docs from the App's demo workspace.
 //
-//   DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs            every view
-//   DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs tasks mail only these views
+//   DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs            every visual
+//   DEER_APP_DIR=/path/to/App node scripts/build_docs_views.mjs tasks mail only these visuals
 //
-// Each view is the start corner of one App page, in Arabic and English, dark. The docs page fades
-// it out and draws a bracket and a caption beside it as live text (see docs/docs_site.md).
+// Each visual is a scene from docs_scenes.mjs, drawn in Arabic and English, for wide screens and
+// for phones. The caption under it is live text on the page (see docs/docs_site.md).
 // The App checkout needs its dependencies. Chrome is used unless CHROME_PATH names a browser.
 import { createRequire } from 'node:module';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -20,41 +20,7 @@ const { chromium } = requireApp('playwright-core');
 const { createServer } = await import(pathToFileURL(requireApp.resolve('vite')));
 
 const output = root + 'public/assets/docs_views/';
-const CLIP = { width: 700, height: 560 };
 
-const tab = (ar, en) => ({ page, t }) => page.getByRole('tab', { name: t(ar, en) }).first().click();
-const scroll = top => ({ page }) => page.evaluate(top => {
-  const area = [...document.querySelectorAll('main *')].find(node => node.scrollHeight > node.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(node).overflowY));
-  if (area) area.scrollTop = top;
-}, top);
-// The span each bracket covers is in content/docs/views.json, beside the view's size.
-const VIEWS = {
-  home: { route: '/', open: scroll(400) },
-  sidebar: { route: '/tasks', start: 0 },
-  activity: { route: '/inbox' },
-  tasks: { route: '/tasks' },
-  teams: { route: '/projects/p_app' },
-  chat: { route: '/chat?channel=c_product', top: 135 },
-  calendar: { route: '/meetings', open: tab('القادمة', 'Agenda') },
-  booking_links: { route: '/meetings', open: tab('روابط الحجز', 'Booking links') },
-  mail: { route: '/mail', start: 248 },
-  docs: { route: '/docs/recent', open: ({ page, t }) => page.getByText(t('قائمة', 'List'), { exact: true }).first().click() },
-  files: { route: '/data', top: 176 },
-  crm: { route: '/crm/deals' },
-  people: { route: '/hr/employees' },
-  engineering: { route: '/engineering/pulls' },
-  integrations: { route: '/integrations' },
-  mcp: { route: '/settings/mcp' },
-  members: { route: '/settings/members', top: 160 },
-  audit_log: { route: '/settings/audit', height: 960, top: 340, open: scroll(190) },
-  ai_chats: { route: '/ai', top: 130 },
-  ai_request: { route: '/ai', async open({ page, t }) {
-    const box = page.locator('main').getByRole('textbox').first();
-    await box.fill(t('أنشئ مهمة بعنوان راجع ملاحظات الإطلاق', 'Create a task titled Review launch notes'));
-    await box.press('Enter');
-    await page.locator('main article[aria-label="AI"]').last().locator(':scope > .grid').first().waitFor();
-  } },
-};
 // Sample records the demo keeps in Arabic that home_visuals/english.mjs does not translate.
 const ENGLISH = {
   'أرسلت لك النسخة المعدّلة من العقد بعد ملاحظات الفريق القانوني.': 'I sent the revised contract after Legal reviewed it.',
@@ -120,7 +86,8 @@ async function draw(page, origin, locale, name) {
     await page.waitForTimeout(500);
   };
   await page.setViewportSize({ width: 1440, height: 900 });
-  const parts = await scene.parts({ page, t, visit });
+  await visit('/');
+  const parts = await scene.parts?.({ page, t, visit });
   const logo = await readFile(root + 'public/assets/brand/mark_black.svg', 'utf8');
   for (const [suffix, width, height] of [['', 744, 400], ['_phone', 350, scene.phone ?? 400]]) {
     await page.evaluate(({ markup, css, width, height, sign }) => {
@@ -137,35 +104,8 @@ async function draw(page, origin, locale, name) {
   }
 }
 
-async function capture(page, origin, locale, name, view) {
-  const t = (ar, en) => (locale === 'ar' ? ar : en);
-  await page.setViewportSize({ width: view.width ?? 1040, height: view.height ?? 720 });
-  await page.goto(origin + view.route, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => document.querySelector('main')?.innerText.trim().length > 30);
-  await view.open?.({ page, t });
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(500);
-  if (locale === 'en') {
-    await translate(page, 'body');
-  }
-  // Notices that only the demo shows are not part of the product.
-  await page.evaluate(() => {
-    for (const link of document.querySelectorAll('a[href^="/settings/platform"]')) link.style.visibility = 'hidden';
-    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) if (/عرض تجريبي|نسخة تجريبية|حسابات تجريبية|بيئة تجريبية|اتصال تجريبي|ربط تجريبي|لا تُحفظ|^تجريبي|^Demo\b|Interface demo|^Beta$|^v0\./.test(walk.currentNode.data.trim())) walk.currentNode.parentElement.style.visibility = 'hidden';
-  });
-  // The running call and its Join button sit in every page header; leave them to the Calls page.
-  await page.evaluate(() => { for (const node of document.querySelectorAll('header *, main *')) if (/^\S+\s+12:00\s+(انضمام|Join)$/.test(node.innerText?.trim() ?? '')) node.style.visibility = 'hidden'; });
-  const box = await page.locator('main').first().boundingBox();
-  const size = page.viewportSize();
-  const edge = view.start ?? (locale === 'ar' ? size.width - box.x - box.width : box.x);
-  const clip = { ...CLIP, y: view.top ?? 0, x: locale === 'ar' ? size.width - edge - CLIP.width : edge };
-  const png = await page.screenshot({ animations: 'disabled', clip });
-  await save(page, png, `${name}_${locale}`);
-}
-
 const only = process.argv.slice(2);
-const names = [...new Set([...Object.keys(VIEWS), ...Object.keys(SCENES)])].filter(name => !only.length || only.includes(name));
+const names = Object.keys(SCENES).filter(name => !only.length || only.includes(name));
 await mkdir(output, { recursive: true });
 process.env.VITE_API_MODE = 'demo';
 const server = await createServer({ root: path.join(app, 'apps/web'), logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false } });
@@ -184,7 +124,7 @@ try {
       localStorage.setItem('moeen.session', JSON.stringify({ state: { status: 'signed-in', onboarding: false } }));
     }, { locale });
     for (const name of names) {
-      try { await (SCENES[name] ? draw(page, origin, locale, name) : capture(page, origin, locale, name, VIEWS[name])); } catch (error) { console.error(`${name} ${locale}: ${error.message.split('\n')[0]}`); process.exitCode = 1; }
+      try { await draw(page, origin, locale, name); } catch (error) { console.error(`${name} ${locale}: ${error.message.split('\n')[0]}`); process.exitCode = 1; }
     }
   }));
 } finally {

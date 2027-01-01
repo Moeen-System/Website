@@ -403,9 +403,9 @@ function markdownExport(page, locale) {
 // (dist/), so production font handling carries over. Screenshots are copied as used.
 const SHARED = ['assets/docs.css', 'assets/screenshot_edges.css', 'assets/docs.js', 'assets/prefs.js', 'assets/arabic_font.css', 'assets/brand',
   'assets/fonts', 'assets/thmanyah_web.js', 'favicon.svg', 'favicon.png', 'favicon_16.png', 'favicon_32.png', 'favicon.ico', 'apple_touch_icon.png', 'icon_192.png', 'icon_512.png', 'site.webmanifest'];
-async function copyAssets(root, out, order, views) {
+async function copyAssets(root, out, order) {
   const shots = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].shots.map(shot => `assets/shots2/${shot}_${locale}_dark.png`))));
-  const pictures = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].views.flatMap(view => [`assets/docs_views/${view}_${locale}.webp`, ...(views[view]?.phone ? [`assets/docs_views/${view}_phone_${locale}.webp`] : [])]))));
+  const pictures = new Set(order.flatMap(page => LOCALES.flatMap(locale => page.rendered[locale].views.flatMap(view => [`assets/docs_views/${view}_${locale}.webp`, `assets/docs_views/${view}_phone_${locale}.webp`]))));
   // The IndexNow key file proves the docs host too (scripts/indexnow.mjs).
   const listing = await readdir(root + 'dist/assets').catch(() => []);
   const packs = listing.filter(name => /^thmanyah_web\.[0-9a-f]{12}\.pack$/.test(name)).map(name => 'assets/' + name);
@@ -437,7 +437,7 @@ export async function buildDocs(root, fontScript = '') {
       else if (hash && target && !target.rendered[locale].toc.some(item => item.id === hash)) problems.push(`${page.url} (${locale}): missing anchor ${link}`);
     }
     for (const view of page.rendered[locale].views) {
-      if (!views[view] || !(await exists(`${root}public/assets/docs_views/${view}_${locale}.webp`))) problems.push(`${page.url} (${locale}): missing view ${view}`);
+      if (!views[view] || !(await exists(`${root}public/assets/docs_views/${view}_${locale}.webp`)) || !(await exists(`${root}public/assets/docs_views/${view}_phone_${locale}.webp`))) problems.push(`${page.url} (${locale}): missing view ${view}`);
     }
     for (const shot of page.rendered[locale].shots) {
       if (!(await exists(`${root}public/assets/shots2/${shot}_${locale}_dark.png`))) problems.push(`${page.url} (${locale}): missing screenshot ${shot}`);
@@ -471,7 +471,7 @@ export async function buildDocs(root, fontScript = '') {
     }));
   }));
   await writeFile(out + '/search_index.json', JSON.stringify(searchIndex(order)));
-  await copyAssets(root, out, order, views);
+  await copyAssets(root, out, order);
   for (const problem of problems) console.warn(`docs: ${problem}`);
   if (process.env.DOCS_STRICT && problems.length) throw new Error(`${problems.length} docs problems`);
   console.log(`Built ${order.length} docs pages in ${sections.length} sections, in Arabic and English, with Markdown copies.`);

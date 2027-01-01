@@ -6,7 +6,7 @@ nav: Docs
 
 Write proposals, decisions, meeting notes and handbooks together. Where you keep a doc decides who sees it, and a long doc can hold pages inside it.
 
-![The list of recent docs](view:docs "Your team’s docs, with their owner and location")
+![Team docs fanned out, with a sign-in spec in front](view:docs "Specs, notes and handbooks in one place")
 
 ## Choose where a doc lives {#places}
 
