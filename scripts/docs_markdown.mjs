@@ -189,6 +189,15 @@ function tabs(source, context) {
   return `<div class="tabs" data-tabs><div class="tabs__list" role="tablist">${list}</div>${panels}</div>`;
 }
 
+// Common questions: each #### title is a question that opens to its answer.
+function questions(source, context) {
+  const parts = source.split(/^(?=#### )/m).filter(part => part.startsWith('#### '));
+  return `<div class="questions">${parts.map(part => {
+    const [first, ...rest] = part.split('\n');
+    return `<details class="question"><summary>${inline(first.slice(5).trim(), context)}${icon('chevron-down', 'i i--sm question__chevron')}</summary><div class="question__body">${blocks(rest.join('\n'), context)}</div></details>`;
+  }).join('')}</div>`;
+}
+
 const isBlockStart = line => /^(```|:::|#{2,4} |>|\||[-*] |\d+\. |!\[|---\s*$)/.test(line);
 
 function list(lines, ordered, context) {
@@ -222,7 +231,7 @@ export function blocks(source, context) {
       out.push(codeBlock(fence[1], body.join('\n'), context));
       continue;
     }
-    const container = line.match(/^:::(steps|cards|tabs)\s*$/);
+    const container = line.match(/^:::(steps|cards|tabs|questions)\s*$/);
     if (container) {
       const body = [];
       let inFence = false;
@@ -232,7 +241,7 @@ export function blocks(source, context) {
         body.push(lines[i++]);
       }
       i++;
-      const render = { steps, cards, tabs }[container[1]];
+      const render = { steps, cards, tabs, questions }[container[1]];
       out.push(render(body.join('\n'), context));
       continue;
     }

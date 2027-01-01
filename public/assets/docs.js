@@ -50,20 +50,6 @@
   opener?.addEventListener('click', () => setSidebar(true));
   document.querySelector('[data-sidebar-close]')?.addEventListener('click', () => { setSidebar(false); opener?.focus(); });
   body.addEventListener('click', event => { if (body.classList.contains('sidebar-open') && !sidebar.contains(event.target) && !opener.contains(event.target)) setSidebar(false); });
-  // Sidebar groups: closed by default, the current section open, and any group the
-  // reader opens stays open while they move between pages in this visit.
-  const GROUPS = 'deer.docs.open_groups';
-  let opened = [];
-  try { opened = JSON.parse(sessionStorage.getItem(GROUPS) || '[]'); } catch {}
-  document.querySelectorAll('.sidebar__group').forEach(group => {
-    if (opened.includes(group.dataset.group)) group.open = true;
-    group.addEventListener('toggle', () => {
-      const ids = new Set(opened);
-      group.open ? ids.add(group.dataset.group) : ids.delete(group.dataset.group);
-      opened = [...ids];
-      try { sessionStorage.setItem(GROUPS, JSON.stringify(opened)); } catch {}
-    });
-  });
   sidebar?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
 
   // Copy code
@@ -77,6 +63,23 @@
       button.setAttribute('aria-label', t('نُسخ', 'Copied'));
       setTimeout(() => { button.classList.remove('is-done'); button.setAttribute('aria-label', t('نسخ', 'Copy')); }, 1600);
     } catch {}
+  });
+
+  // Copy the whole page as Markdown, ready to paste into an AI assistant.
+  document.querySelectorAll('[data-copy-page]').forEach(button => {
+    const label = button.querySelector('span');
+    const idle = label.textContent;
+    button.addEventListener('click', async () => {
+      const text = fetch(button.dataset.copyPage).then(response => { if (!response.ok) throw new Error(response.status); return response.text(); });
+      try {
+        // Safari only allows the write inside the click, so it takes the pending text.
+        if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(value => new Blob([value], { type: 'text/plain' })) })]);
+        else await navigator.clipboard.writeText(await text);
+        button.classList.add('is-done');
+        label.textContent = button.dataset.done;
+        setTimeout(() => { button.classList.remove('is-done'); label.textContent = idle; }, 1800);
+      } catch { location.assign(button.dataset.copyPage); }
+    });
   });
 
   // Tabs
