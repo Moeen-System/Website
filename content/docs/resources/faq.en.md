@@ -16,13 +16,13 @@ People, AI and MCP clients use the same permissions and audit log for supported 
 
 ### Is Deer finished? {#is-it-finished}
 
-No. Deer is in a cloud beta. Your work is saved and shared with your workspace, and some areas are still on the way, such as automations, spreadsheets and finance. See [Releases](/docs/resources/releases/) and the [roadmap](/roadmap/).
+No. Deer is in a cloud beta. Your work is saved and shared with your workspace, and some areas are still on the way, such as automations and finance. See [Releases](/docs/resources/releases/) and the [roadmap](/roadmap/).
 
 ## AI and approvals {#ai-and-approvals}
 
 ### Which plan includes AI? {#which-plan-ai}
 
-Plus and Pro include AI and AI agents. Plus includes 50 AI credits per seat each month. Pro includes 200 and adds the company knowledge base. Everyone in the workspace shares the credits. See [Pricing](/pricing/) and [AI usage](/docs/ai/usage/).
+Plus and Pro. Plus includes 50 AI credits per seat each month. Pro includes 200 and lets AI search inside your files. Everyone in the workspace shares the credits. Free includes 5 messages a month to try AI. On any plan, you can use [Claude Code or Codex on your Mac](/docs/ai/on_your_mac/) with your own account. See [AI usage](/docs/ai/usage/).
 
 ### Can AI change things without asking me? {#ai-without-asking}
 
@@ -34,11 +34,11 @@ The person who asked AI. The approval card shows the exact action and its detail
 
 ### How can I tell what AI or an MCP client changed? {#see-what-changed}
 
-Anything created or changed by AI, an AI agent or an MCP client carries its mark. Owners and admins can also open **Settings**, then **Audit log**, to see every action with its actor and result. See [Audit log](/docs/admin/audit_log/).
+Anything created or changed by AI or an MCP client carries its mark. Owners and admins can also open **Settings**, then **Audit log**, to see every action with its actor and result. See [Audit log](/docs/admin/audit_log/).
 
 ### Is my workspace data used to train AI models? {#data-training}
 
-AI is optional. When you use it, your request and the context it needs are sent to the AI provider Deer has configured, which processes them under its own terms. Deer does not yet show a training guarantee inside the product. Deer's [privacy policy](https://app.deerapp.co/privacy.html) states that sign-in data from Google is not used for advertising or to train AI models. See [Data and privacy](/docs/admin/data_and_privacy/).
+AI is optional. When you use it, your request and the context it needs are sent to the AI provider, which processes them under its own terms. Deer does not yet show a training guarantee inside the product. Deer's [privacy policy](https://app.deerapp.co/privacy.html) states that sign-in data from Google is not used for advertising or to train AI models. See [Data and privacy](/docs/admin/data_and_privacy/).
 
 ## Plans and billing {#plans-and-billing}
 
@@ -48,7 +48,11 @@ Up to three seats per workspace. The owner, every other member and every pending
 
 ### Can I pay online? {#pay-online}
 
-Not yet. Online payment is not available in the beta {{badge:Soon}}, and no card is charged. Prices are on the [pricing page](/pricing/). To ask about a paid plan, write to [team@deerapp.co](mailto:team@deerapp.co).
+Yes. An owner or admin opens **Settings**, then **Plans**, chooses Plus or Pro and pays by card. See [Plans and billing](/docs/admin/billing/#subscribe).
+
+### Are old messages deleted on the Free plan? {#free-messages}
+
+Yes. On Free, team messages are deleted 60 days after they are sent, with their attachments. Tasks, docs, files and AI chats stay. Plus and Pro keep all messages.
 
 ## Apps and devices {#apps-and-devices}
 
@@ -58,9 +62,7 @@ Yes, for macOS on Apple silicon and for 64-bit Windows. It adds system notificat
 
 ### Is there a mobile app? {#mobile-app}
 
-Not as a store app yet. Native apps for iOS and Android are on the [roadmap](/roadmap/) {{badge:Soon}}. Today, open [app.deerapp.co](https://app.deerapp.co) in your phone's browser. Deer fits the phone screen, with a tab bar for Home, Actions, Chat and Tasks, and tables shown as cards.
-
-To keep Deer on your phone, add it to your Home Screen. On iPhone and iPad, open the Share menu in Safari and choose **Add to Home Screen**. On Android, choose **Install app** or **Add to Home screen** from the browser menu. Then turn on [alerts on this device](/docs/workspace/reminders/#device-alerts) to hear about mentions, direct messages and approvals while Deer is closed.
+Yes, for iPhone, iPad and Android. Open [app.deerapp.co](https://app.deerapp.co) in your phone's browser and follow **Get the Deer app**. See [Mobile app](/docs/get_started/mobile_app/).
 
 ### Can I connect Claude, Cursor or another AI client? {#mcp}
 
@@ -80,11 +82,11 @@ In Deer's cloud service in Frankfurt, Germany. To check your workspace's region,
 
 ### How do I delete my account? {#delete-account}
 
-Go to **Settings**, then **My account**, and select **Delete account** under **Irreversible actions**. This deletes your account and private data across all workspaces and signs you out on the web and desktop. Shared work stays, without your name. Delete or transfer the workspaces you own first. See [Data and privacy](/docs/admin/data_and_privacy/).
+Go to **Settings**, then **My account**, and select **Delete account** under **Irreversible actions**. This deletes your account and private data across all workspaces and signs you out on the web and desktop. Shared work stays, without your name. For each workspace you own, you choose to delete it or transfer it to someone else. You have 30 days to change your mind. See [Data and privacy](/docs/admin/data_and_privacy/).
 
 ### How do I delete a workspace? {#delete-workspace}
 
-Only the owner can. Go to **Settings**, then **General**, and select **Delete workspace** under **Irreversible actions**. This deletes the workspace's files, projects, tasks, messages and member data for everyone. Member accounts and their other workspaces remain. Export your data first if you need it.
+Only the owner can. Go to **Settings**, then **General**, and select **Delete workspace** under **Irreversible actions**. This deletes the workspace's files, teams, tasks, messages and member data for everyone. Member accounts and their other workspaces remain. Export your data first if you need it.
 
 ### My invitation has expired. What now? {#invitation-expired}
 

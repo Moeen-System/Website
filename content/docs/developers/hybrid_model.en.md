@@ -13,7 +13,7 @@ Everything that changes data in Deer is an **action**: create a task, send a mes
 - MCP clients, through the tools on the workspace MCP server,
 - automations, when they run a step.
 
-Because there is one definition, a person and an agent fill in the same fields, pass the same permission check and leave the same kind of audit record. A capability cannot exist for people and be missing for AI, or the other way round. Nothing writes to a workspace around an action.
+Because there is one definition, a person and an AI client fill in the same fields, pass the same permission check and leave the same kind of audit record. Nothing writes to a workspace around an action.
 
 ## Anatomy of an action {#anatomy}
 
@@ -35,8 +35,8 @@ Every run has an **actor**. Non-human actors always act on behalf of a person an
 | Actor | Who it is | Acts for | Permission it gets | Where approvals happen |
 | --- | --- | --- | --- | --- |
 | `user` | A signed-in person. | Themselves. | Their role and overrides. | No approval. Destructive actions ask them to confirm. |
-| `ai` | AI or an AI agent in a conversation. | The person who asked. | That person's permission, limited further by the conversation's audience. | In the conversation, by the person who asked. |
-| `mcp` | An external client using an MCP connection. | The person who created the connection. | That person's permission, limited to the connection's task scope. | In **Settings**, **MCP**, by the connection owner. |
+| `ai` | AI in a conversation. | The person who asked. | That person's permission, limited further by the conversation's audience. | In the conversation, by the person who asked. |
+| `mcp` | An external client using an MCP connection. | The person who created the connection. | That person's permission, limited to the access chosen for the connection. | In **Activity** or **Settings**, **MCP**, by the connection owner. |
 | `automation` | A workflow step or a scheduled job. | The automation's owner. | The owner's permission, limited to the automation's grants. | Workflows {{badge:Soon}}. |
 | `system` | Deer itself, for maintenance. | Nobody. | Server-defined. | Not applicable. |
 
@@ -55,7 +55,7 @@ Each role has default access per module:
 | Owner | `admin` on every module. Cannot be restricted. |
 | Admin | `admin` on every module except the audit log, which is `read`. |
 | Member | `write` on most modules. `read` on Settings and People. No access to MCP or the audit log. |
-| Guest | `read` on Tasks, Chat, Files and profiles. Nothing else. |
+| Guest | `read` on Tasks, Chat, Docs, Files and profiles. Nothing else. |
 
 Owners and admins can override access for a role or for one person, per module, in the workspace permissions. See [Roles and permissions](/docs/admin/roles_and_permissions/).
 
@@ -75,7 +75,7 @@ An MCP connection with `tasks:write`, owned by an admin whose task access was lo
 | `destructive` | Deletes, or cannot be undone. | Confirms first. | **Stops for a person's approval.** |
 | `external` | Leaves the workspace: sends email, calls an app, schedules with a provider. | Runs, and the form warns. | **Stops for a person's approval.** |
 
-The approval rule for `destructive` and `external` cannot be loosened. AI also asks for approval before administrative actions and before changes to channel, project or file access. See [Approvals](/docs/ai/approvals/).
+The approval rule for `destructive` and `external` cannot be loosened. AI also asks for approval before administrative actions and before changes to channel, team or file access. See [Approvals](/docs/ai/approvals/).
 
 ## Approvals {#approvals}
 
@@ -84,7 +84,7 @@ An approval is bound to the exact request: the action, its arguments and the cur
 - **AI** shows the proposed action in the conversation. The person who asked approves or rejects it there.
 - **MCP** returns `MCP_APPROVAL_REQUIRED` with an approval id. The connection owner decides in Settings, and the client retries with the id. See [MCP tools](/docs/connect/mcp_tools/#approval-flow).
 
-The AI requester or MCP connection owner can review their pending requests in **Actions**, under **Approvals**.
+The AI requester or MCP connection owner can review their pending requests in **Activity**, under **Approvals**.
 
 ## Audit events {#audit-events}
 
@@ -98,7 +98,7 @@ Every attempt to run an action writes an audit event, including attempts that ar
 | `pending-approval` | The action stopped to wait for a person. |
 | `rejected` | A person rejected a request from AI. |
 
-Each event records the action id, the person, the actor kind and, for AI and MCP, which agent or connection acted. Owners and admins read these in the [audit log](/docs/admin/audit_log/).
+Each event records the action id, the person, the actor kind and, for AI and MCP, which conversation or connection acted. Owners and admins read these in the [audit log](/docs/admin/audit_log/).
 
 ## Idempotency {#idempotency}
 
@@ -113,8 +113,8 @@ Work that leaves Deer, such as sending mail or running an app tool, is never ret
 | Surface | What it can run in the cloud beta |
 | --- | --- |
 | Interface | Every action in the [actions reference](/docs/developers/actions_reference/) that your role allows. |
-| AI | Native Deer actions in the conversation, under your permission and approvals. Mail, connected apps and provider calendars are excluded. |
-| MCP | Eight task tools. See [MCP tools](/docs/connect/mcp_tools/). |
+| AI | Almost every action you can run, under your permission and approvals. Mail, People, leads and connected apps run only in your private AI chats. AI never runs sign-in, billing, MCP or account deletion actions. |
+| MCP | Task and doc tools, or almost every action with full access. See [MCP tools](/docs/connect/mcp_tools/). |
 | Automations | Workflows {{badge:Soon}}. |
 | Public endpoint | One action: `settings.join_waitlist`. See [API](/docs/developers/api/). |
 

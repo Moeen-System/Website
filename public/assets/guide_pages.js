@@ -22,8 +22,8 @@ function support(locale, { contactEmail = 'team@deerapp.co', questions }) {
     ]],
     [t('إعداد مساحة العمل', 'Workspace setup'), 'layers', 'get_started/quickstart/', items(0).map(item => [L(item.title), L(item.body), item.href])],
     [t('المهام والاجتماعات', 'Tasks and meetings'), 'task', 'workspace/tasks/',
-      ['tasks', 'meetings'].flatMap(key => pageStories[key].blocks[2].items.map(item =>
-        [L(item.title), L(item.body), guide('workspace/' + key, locale)]))],
+      [['tasks', 'tasks'], ['meetings', 'calendar']].flatMap(([key, slug]) => pageStories[key].blocks[2].items.map(item =>
+        [L(item.title), L(item.body), guide('workspace/' + slug, locale)]))],
     [t('الاشتراك والفواتير', 'Plans and billing'), 'file', 'admin/billing/', [
       [t('كيف أطلب استرداد المبلغ؟', 'How do I request a refund?'),t('يمكنك طلب استرداد أول دفعة لبلس أو برو خلال 14 يوماً. راجع السياسة لمعرفة التفاصيل وطريقة التواصل.', 'You can request a refund within 14 days of your first Plus or Pro payment. See the refund policy for the steps and exceptions.'), '/refund/'],
       ...questions.map(item => [L(item.title), L(item.body)]),
@@ -66,7 +66,7 @@ function support(locale, { contactEmail = 'team@deerapp.co', questions }) {
       <p>${t('مع برو يمكنك طلب ميزة تحتاجها ومناقشتها مع الفريق.', 'Pro also lets you request features directly from the team.')}</p></div>
     </section>
     <nav class="g-band help-guides">${[
-      ['workspace/tasks', 'task', t('المهام','Tasks')],['workspace/meetings','video',t('الاجتماعات','Meetings')],['resources/support','book',t('الدعم حسب الخطة','Support by plan')],['admin/roles_and_permissions','shield',t('الصلاحيات','Permissions')],
+      ['workspace/tasks', 'task', t('المهام','Tasks')],['workspace/calendar','video',t('التقويم','Calendar')],['resources/support','book',t('الدعم حسب الخطة','Support by plan')],['admin/roles_and_permissions','shield',t('الصلاحيات','Permissions')],
     ].map(([path,icon,name])=>`<a href="${guide(path,locale)}">${ic(icon)}${name}${arrow}</a>`).join('')}</nav>
     </article>`;
 }
@@ -111,7 +111,7 @@ function assistant(locale) {
     </section>
     <section class="g-band agent-options">${[
       ['book',t('ثبّت طريقة العمل','Save your process'),t('احفظ صيغة تقريرك الأسبوعي كمهارة واخترها قبل إرسال الطلب التالي.', 'Save your weekly report format as a skill and select it before sending your next request.'),'/ai/skills/'],
-      ['layers',t('أنشئ وكيلاً للفريق','Build a team agent'),t('اختر له اسماً وتعليمات ومهارات وشاركه مع زملائك.', 'Give an agent instructions and skills, then share it with teammates.'), guide('ai/agents',locale)],
+      ['layers',t('استخدم Claude Code أو Codex','Use Claude Code or Codex'),t('شغّله من دير على جهاز Mac بحسابك أنت، في كل الخطط.', 'Run it from Deer on your Mac with your own account, on every plan.'), guide('ai/on_your_mac',locale)],
       ['file',t('اسأل عن مستند','Ask about a file'),t('تضيف برو إجابات من ملفات الفريق مع روابط للمصادر.', 'Pro adds answers backed by links to your team’s files.'),'/ai/knowledge-base/'],
     ].map(([icon,title,body,url])=>`<a href="${url}">${ic(icon)}<h3>${title}${arrow}</h3><p>${body}</p></a>`).join('')}</section>
     <section class="g-band g-split agent-plans"><h2>${t('كم رصيداً يحتاج الفريق؟','How many credits does your team get?')}</h2>

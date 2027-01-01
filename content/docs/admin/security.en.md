@@ -4,12 +4,14 @@ description: Sign in safely, turn on two-step verification, manage your sessions
 nav: Security
 ---
 
-## Sign-in methods {#sign-in-methods}
+Protect your account with a strong password and a second step, and see every device where you are signed in.
+
+## Sign in {#sign-in-methods}
 
 You can sign in to Deer at https://app.deerapp.co in two ways:
 
 - **Email and password.** Choose **Continue with email**, then enter your email and password.
-- **A Google, GitHub or Microsoft account.** Choose **Continue with Google**, **Continue with GitHub** or **Continue with Microsoft**. The sign-in screen shows only the providers that are turned on.
+- **A Google, Apple, GitHub or Microsoft account.** Choose **Continue with** and the provider. The sign-in screen shows only the providers that are turned on.
 
 If provider sign-in cannot finish, Deer returns you to the sign-in or sign-up screen with an explanation. Try again there or choose another sign-in method.
 
@@ -19,11 +21,11 @@ Single sign-on with SAML and automatic provisioning with SCIM are not available 
 
 ### Passwords {#passwords}
 
-A Deer password must be 12 to 128 characters long and include an uppercase letter, a lowercase letter, a number and a symbol.
+A Deer password has 12 to 128 characters and at least five different ones. A long phrase you can remember works well.
 
-### Email verification {#email-verification}
+### Confirm your email {#email-verification}
 
-A new account must confirm its email address before it can sign in. Deer emails a verification link when you sign up. If it does not arrive, request another with **Send verification link**. Accepting a workspace invitation from its email link also confirms your address.
+A new account must confirm its email address before it can sign in. Deer emails you a code and a link when you sign up. Enter the code or open the link. If nothing arrives, select **Resend code and link**. Accepting a workspace invitation from its email link also confirms your address.
 
 ## Reset your password {#reset-your-password}
 
@@ -43,48 +45,46 @@ Enter your **New password**, confirm it and select **Save password**.
 
 After a reset, Deer signs you out on every device, including the desktop app. Sign in again with the new password.
 
-If you signed up with Google, GitHub or Microsoft, you can use the same steps to create a Deer password for your account.
+If you signed up with another provider, you can use the same steps to create a Deer password for your account.
 
-## Two-step verification {#two-step-verification}
+## Turn on two-step verification {#two-step-verification}
 
-Two-step verification asks for a code from an authenticator app on your phone after your password, so a password alone cannot open your account. You need an app such as Google Authenticator, Microsoft Authenticator or 1Password.
+Add a second step after your password, so a stolen password alone cannot open your account. You can use one method or more:
+
+| Method | How it works |
+| --- | --- |
+| **Code by email** | Deer emails you a code each time you sign in. It works for 10 minutes. The easiest to set up. |
+| **Authenticator app** | An app such as Google Authenticator or 1Password shows a code, even offline. |
+| **Phone with Face ID or fingerprint** | The Deer app confirms sign-in on that phone without a code. |
 
 :::steps
-#### Open Security & sign-in
-Open **Settings**, then **Security & sign-in**. Under **Two-step verification**, select **Set up**.
+#### Open the setting
+Open **Settings**, then **Security & sign-in**. Under **Two-step verification**, select **Turn on**.
 
-#### Confirm your password
-Enter your **Current password** and select **Continue**.
+#### Confirm and choose
+Enter your **Current password**, choose a **Verification method** and select **Continue**.
 
-#### Scan the code
-Scan the QR code with your authenticator app. If you cannot scan it, select **Copy key** and enter the key in the app by hand. Then enter the **Code from the app** and select **Turn on**.
+#### Finish the method
+For email, your codes go to your account's address. For an app, scan the QR code, or select **Copy key** and enter the key by hand. Then enter the **Code from the app**.
 
 #### Save your backup codes
-Deer shows a set of backup codes. **Copy** or **Download** them and keep them somewhere safe. Each code works once if you lose your phone, and they are not shown again.
+Select **Copy** or **Download** and keep the codes somewhere safe. Each code works once, and they are not shown again.
 :::
 
-From now on, Deer asks for a code when you sign in with your password. On a device you trust, tick **Remember this device for 30 days**. If you do not have your phone, choose **Use a backup code**.
+To add Face ID or fingerprint, open the Deer app on your phone, then **Settings**, then **Security**.
 
-To get a fresh set of backup codes, choose **New backup codes**, enter your password and select **Create new codes**. Your old codes stop working at once. To turn the feature off, choose **Turn off** and confirm with your password. Once it is off, workspaces that require two-step verification close to you until you turn it back on.
+When you sign in on a device you trust, tick **Remember this device for 30 days**. If you cannot reach your email or phone, choose **Use a backup code**. For a fresh set, select **New codes**.
 
 > [!NOTE]
-> Two-step verification in Deer protects password sign-in. If you only sign in with Google, GitHub or Microsoft, that account's own verification protects you. To use an authenticator app in Deer, create a Deer password first through **Forgot your password?**
+> This protects password sign-in. If you sign in only with Google, Apple, GitHub or Microsoft, that account's own settings protect you. To use two-step verification in Deer, create a password first with **Forgot your password?**
 
 ### Require it for everyone {#require-two-step-verification}
 
-Owners and admins can require two-step verification for every member of the workspace.
+Owners and admins can require it for the whole workspace. Turn it on for your own account first, then open **Settings**, **Security & sign-in** and turn on **Require two-step verification**.
 
-:::steps
-#### Turn it on for yourself
-Set up two-step verification on your own account first, so the workspace does not close to you.
+Members who have not set it up cannot open the workspace until they do. AI and MCP clients cannot change this policy.
 
-#### Turn on the requirement
-Open **Settings**, then **Security & sign-in**, and turn on **Require two-step verification**.
-:::
-
-Once it is on, members who have not set up an authenticator app cannot open the workspace. Deer asks them to turn it on to continue. Only a person can change this policy: AI and MCP clients cannot.
-
-## Sessions and signing out {#sessions}
+## See where you are signed in {#sessions}
 
 | Where | How long you stay signed in |
 | --- | --- |
@@ -111,3 +111,24 @@ To sign out of the device you are using, open the menu under your name in the si
 ## Report a security issue {#report-a-security-issue}
 
 If you find a security problem in Deer, email team@deerapp.co. Include what you found, the steps to reproduce it and the address of the affected page. Please do not access or change other people's data while testing, and give us time to fix the problem before you share it publicly.
+
+## Common questions {#questions}
+
+:::questions
+#### I lost my phone. How do I sign in?
+Choose **Use a backup code** and enter one of the codes you saved, or ask for a code by email if you turned that method on.
+
+#### I think someone knows my password. What should I do?
+Reset it. A reset signs you out of every device.
+
+#### Does Deer support SAML or SCIM?
+Not yet. See the [roadmap](/roadmap/).
+:::
+
+## Related guides {#related}
+
+:::cards
+- [Data and privacy](/docs/admin/data_and_privacy/) Who can see your data.
+- [Members and teams](/docs/admin/members_and_teams/) Remove access when someone leaves.
+- [Audit log](/docs/admin/audit_log/) See who did what.
+:::

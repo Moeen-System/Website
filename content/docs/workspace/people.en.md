@@ -4,14 +4,12 @@ description: Keep your profile current, and run HR in People: employee records, 
 nav: People
 ---
 
-## Profiles and the People module {#overview}
+Keep your profile current, ask for time off and see your pay. HR staff run employee records, leave, payroll and hiring from the same module.
 
-Deer has two places for people:
+## Know the two places for people {#overview}
 
 - **Your profile** is how colleagues see you across the workspace: your name, photo, bio and location. Every member has one.
 - **People** is the HR module in the sidebar. It holds employee records, pay, time off, payroll runs and recruitment.
-
-Profiles open from anywhere a person appears. People is a module with its own permissions, because employment records are sensitive.
 
 ## Your profile {#your-profile}
 
@@ -40,27 +38,31 @@ Your email address is shown in **My account**. You sign in with it and receive i
 > [!NOTE]
 > Your profile is visible to members of every workspace you join. You can edit only your own profile.
 
-### What others see {#what-others-see}
+### Know what others see {#what-others-see}
 
 Open someone's profile from a mention, from **View profile** on a chat message or conversation, or by searching for their name. A profile page shows:
 
 - their photo and name
 - **About**, with their bio
 - their email address and location
-- **Projects** they belong to, if you can read Projects
+- **Teams** they belong to, if you can read Teams
 - **Current tasks** assigned to them that are not done, if you can read Tasks
 
 On someone else's profile, **Send message** opens a direct message with them. See [Chat](/docs/workspace/chat/).
 
 A profile opens in a side sheet beside the page you are on, so you do not lose your place. It shows the person's status, role, department and current tasks.
 
-## The People module {#people-module}
+## Open the People module {#people-module}
 
-People has five pages, listed under it in the sidebar: **Overview**, **Employees**, **Time off**, **Payroll** and **Recruitment**. **Request leave** is always at the top. Employees are workspace members: invite someone in Settings and they appear here.
+People lists its pages in the sidebar: **Overview**, **My employment**, **Employees**, **Time off**, **Payroll** and **Recruitment**. You see the ones you have access to. Employees are workspace members: invite someone and they appear here.
+
+### See your own employment {#my-employment}
+
+**My employment** is yours alone. It shows your details and documents, **Annual leave left**, your **Monthly pay incl. allowances**, **My time off** and **My payslips**. A payslip appears after payday.
 
 ### Who can do what {#who-can-open-it}
 
-Access to People follows workspace roles, and owners and admins can change it per role or per member in [Roles and permissions](/docs/admin/roles_and_permissions/). On top of that, these rules decide the sensitive parts:
+Owners and admins choose who works in HR by giving a role or a person access to People in [Roles and permissions](/docs/admin/roles_and_permissions/). These rules decide the sensitive parts:
 
 | Rule | Default | What it decides |
 | --- | --- | --- |
@@ -77,17 +79,17 @@ Access to People follows workspace roles, and owners and admins can change it pe
 
 Guests have no access to People by default.
 
-## Overview {#overview-page}
+## See what needs attention {#overview-page}
 
 **Overview** collects what needs you today: **Needs your decision** for leave and payroll waiting on you, people **Out today**, probation periods that have ended, **Headcount**, **People by department**, **Contract types**, **Net payroll this month** if you can see pay, and the **Hiring funnel** with **Open jobs** and **Interviews this week**.
 
-## Employees {#employee-directory}
+## Find an employee {#employee-directory}
 
 **Employees** lists every member as a **Directory** or an **Org chart**. Use **Find an employee…** to filter by name. Select a person to open their record, with **Details**, **Pay**, **Time off**, **Documents** and **History**.
 
 ### Edit an employee record {#edit-an-employee-record}
 
-People who pass **Edit employee records** see **Edit all fields** on a record:
+People who pass **Edit employee records** can change these fields on a record:
 
 | Field | Values |
 | --- | --- |
@@ -99,13 +101,15 @@ People who pass **Edit employee records** see **Edit all fields** on a record:
 | **Annual leave balance** | A whole number of days from 0 to 366. |
 | **Documents** | Employment contract, national ID, passport, residency permit or certificate, each with an expiry date. Expired documents are marked **Expired**. |
 
+Admins can also change a person's **Department** and **Workspace role** from here.
+
 The manager you set here decides that person's leave requests. **Export CSV** downloads the directory for people who pass **Export people data**.
 
-### Standing pay {#standing-pay}
+### Set standing pay {#standing-pay}
 
 **Pay** holds a person's monthly pay: base pay and allowances such as housing and transport, in the workspace currency. Choose **Add pay** or **Edit pay**. Standing pay fills every new payroll run, so you enter it once. The person sees their own pay, and others see it only when **See salaries** allows them. Everyone else sees **Pay is hidden from you**.
 
-## Time off {#leave}
+## Manage time off {#leave}
 
 **Time off** shows **Requests**, **Balances** and the **Team calendar**.
 
@@ -113,7 +117,7 @@ The manager you set here decides that person's leave requests. **Export CSV** do
 
 :::steps
 #### Choose Request leave
-The button is at the top of every People page.
+Select **Request leave** in **My employment** or at the top of the other People pages.
 
 #### Fill in the request
 Pick a type: **Annual**, **Sick**, **Unpaid** or **Hajj**. Set the dates, and add an optional note of up to 500 characters.
@@ -130,7 +134,7 @@ A request is decided by the employee's direct manager, or by people who pass **D
 
 **Balances** shows each person's annual leave taken and left. The **Team calendar** shows who is out over the coming days, with requests still awaiting approval shown faded.
 
-## Payroll {#payroll}
+## Run payroll {#payroll}
 
 Payroll runs prepare each month's pay from standing pay, let a second person check it, and record the payment.
 
@@ -153,7 +157,7 @@ A run moves through **Draft**, **In review**, **Approved** and **Paid**. A draft
 > [!WARNING]
 > Payroll in Deer is a record. It does not pay anyone, calculate tax, or produce bank files. Every view and export of payroll is recorded in the [audit log](/docs/admin/audit_log/).
 
-## Recruitment {#recruitment}
+## Hire people {#recruitment}
 
 **Recruitment** follows candidates from application to hire.
 
@@ -163,35 +167,32 @@ A run moves through **Draft**, **In review**, **Approved** and **Paid**. A draft
 - **Scorecards.** Each interviewer writes one with **Add my scorecard**, from **Strong yes** to **Strong no**.
 - **Hire.** When a candidate is hired, **Invite as member** adds them to the workspace with an employee record.
 
-## AI {#ai}
+## Use AI in HR {#ai}
 
-Buttons such as **Review the run with AI**, **Rank candidates with AI** and **Summarize the candidate with AI** open your AI conversation with that request. AI works with your own permissions, so it never sees pay or expected salaries that the rules hide from you. MCP clients cannot reach People.
+Buttons such as **Review the run with AI**, **Rank candidates with AI** and **Summarize the candidate with AI** open your AI conversation with that request. AI works with your own permissions, so it never sees pay or expected salaries that the rules hide from you. An MCP client reaches People only with full access, and only what you can see.
 
-## Actions {#actions}
-
-Everything in People runs through actions, with a permission check and an audit record. Most can be undone with <kbd>⌘</kbd> <kbd>Z</kbd>. See [Actions](/docs/workspace/actions/).
-
-| Action | What it does | Risk |
-| --- | --- | --- |
-| `profiles.update` | Updates your name, photo, bio and location. | Write |
-| `hr.save_employee` | Adds or edits a member's employment details. | Write |
-| `hr.save_compensation` | Saves a person's standing monthly pay. | Write |
-| `hr.request_leave` | Submits a leave request for yourself. | Write |
-| `hr.cancel_leave` | Cancels your pending request. | Write |
-| `hr.decide_leave` | Approves or rejects a pending leave request. | Write |
-| `hr.reopen_leave` | Returns a decided request to pending. | Write |
-| `hr.create_payroll_run` | Creates a month's payroll run from standing pay. | Write |
-| `hr.update_payslip` | Changes the amounts or note on a payslip. | Write |
-| `hr.set_payroll_status` | Sends a run for review, approves it, returns it to draft or marks it paid. | Write |
-| `hr.delete_payroll_run` | Deletes a draft run. | Destructive |
-| `hr.save_payroll` | Saves the payroll amounts for one person and month. | Write |
-| `hr.read_payroll` | Loads or exports payroll and audits it. | Read |
-| `hr.save_job`, `hr.set_job_status`, `hr.remove_job` | Creates, edits, publishes, pauses, closes or removes a job. | Write |
-| `hr.add_candidate`, `hr.move_candidate`, `hr.remove_candidate` | Adds a candidate, moves them between stages or removes them. | Write |
-| `hr.schedule_interview`, `hr.set_interview_status` | Schedules an interview and marks it done or cancelled. | Write |
-| `hr.add_scorecard`, `hr.remove_scorecard` | Adds or removes your scorecard. | Write |
-
-## Limits in the current beta {#limits}
+## Know the current limits {#limits}
 
 - Payroll does not calculate tax, social insurance or entitlements. Amounts start from standing pay and are adjusted by hand.
 - Leave balances and employee status are entered by hand. Approving leave does not change **Status** or reduce the balance, and Deer does not accrue leave over the year.
+
+## Common questions {#questions}
+
+:::questions
+#### Can my colleagues see my salary?
+No. Only you and the people allowed by **See salaries** can see it.
+
+#### Does Deer pay salaries?
+No. It prepares the payroll and records the payment after you make the bank transfer.
+
+#### Who approves my leave?
+Your direct manager, or someone allowed to decide leave for the whole workspace.
+:::
+
+## Related guides {#related}
+
+:::cards
+- [Members and teams](/docs/admin/members_and_teams/) Invite people to the workspace.
+- [Roles and permissions](/docs/admin/roles_and_permissions/) Protect sensitive records.
+- [Teams](/docs/workspace/teams/) Bring people together around work.
+:::

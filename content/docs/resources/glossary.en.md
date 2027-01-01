@@ -11,23 +11,26 @@ Deer uses one word for each idea, in both languages. This page lists the terms y
 | English | Arabic | Meaning |
 | --- | --- | --- |
 | Deer | دير | The product. Written the same way everywhere. |
-| Workspace | مساحة العمل | A company's space: its members, projects, work and settings. |
+| Workspace | مساحة العمل | A company's space: its members, teams, work and settings. |
 | Module | وحدة | One area of the product, such as Tasks or Chat. |
 | Home | الرئيسية | Your day in one place. |
-| Actions | الإجراءات | Updates to your tasks, projects and meetings, and invitations. Also the name of the action list in the command palette. |
-| Projects | المشاريع | Shared pieces of work, each with its members, brief, tasks, docs, files and channel. |
+| Activity | النشاط | Updates to your work, approvals and invitations in one list. |
+| Teams | الفرق | Groups that share tasks, docs, files and a channel. |
 | Chat | المحادثات | Channels, direct messages and huddles. |
-| Meetings | الاجتماعات | Meetings, calendars and voice and video calls. |
+| Calendar | التقويم | Your meetings and events, with synced calendars. |
+| Calls | المكالمات | Voice and video calls in Deer. |
+| CRM | العملاء | People, companies and deals your team follows. |
 | Mail | البريد | Email from a connected account. |
 | Tasks | المهام | Work items in lists and boards. |
-| Docs | المستندات | Written work, such as proposals, specs and handbooks, kept in My docs, a project or the workspace home. |
-| Files | الملفات | Private, project and channel files and folders. |
+| Docs | المستندات | Written work, such as proposals, specs and handbooks, kept in My docs, a team or the workspace home. |
+| Files | الملفات | Private, team and channel files and folders. |
 | People | الموارد البشرية | Employee records, pay, time off, payroll and recruitment. |
 | Engineering | الهندسة | Pull requests, repositories and pipelines from a connected GitHub or GitLab account. |
 | Booking link | رابط الحجز | A link people outside Deer use to book time with you. |
 | Coding agent | وكيل برمجة | An agent such as Claude Code or Codex that you connect to Deer over MCP with full access, instead of Deer AI. |
 | On this Mac | على هذا الجهاز | Claude Code or Codex that the Deer Mac app runs on your own Mac to answer your private AI conversations. |
-| Voice note | رسالة صوتية | A recorded audio message. AI reads its transcript. |
+| Voice message | رسالة صوتية | A recorded audio message. Deer can turn it into text. |
+| Saved | المحفوظات | Your private list of messages, tasks and docs to return to. |
 | Issue | مشكلة | A GitHub or GitLab issue read into Engineering. |
 | Deployment | نشر | A release of a repository version to an environment, started at GitHub or GitLab from Engineering. |
 | Organization | منظمة | A GitHub organization or GitLab group whose repositories Engineering reads. |
@@ -46,10 +49,10 @@ Deer uses one word for each idea, in both languages. This page lists the terms y
 | English | Arabic | Meaning |
 | --- | --- | --- |
 | Member | عضو | A person in the workspace. Plural: أعضاء. |
-| Project | مشروع | A shared group of members, a brief, tasks, docs, files and a linked channel. Called Team between 0.32 and 0.54. |
+| Team | فريق | A group of members with shared tasks, docs, files and a linked channel. It was called Project before version 0.64. |
 | Department | قسم | Where a person sits in the company, from their record in People. |
 | Invite | دعوة | Ask someone by email to join the workspace. |
-| Channel | قناة | A shared conversation for a topic or project. |
+| Channel | قناة | A shared conversation for a topic or team. |
 | Direct message | رسالة مباشرة | A private conversation between people. |
 | Mention | إشارة | Naming someone with `@` so they get notified. |
 | Replies | الردود | A thread under one message. |
@@ -67,11 +70,14 @@ Deer uses one word for each idea, in both languages. This page lists the terms y
 
 | English | Arabic | Meaning |
 | --- | --- | --- |
-| AI | AI | The built-in AI agent every workspace has. Written AI in both languages. |
+| AI | AI | The assistant built into Deer. Written AI in both languages. |
+| AI Agent | وكيل AI | The page where you chat with AI. |
 | Ask AI | اسأل AI | The button that opens AI. |
-| AI agent | وكيل ذكاء اصطناعي | An agent a person creates with a name, instructions and skills. Plural: وكلاء الذكاء الاصطناعي. |
-| Skill | مهارة | Reusable instructions that AI agents follow. |
-| Knowledge base | قاعدة المعرفة | Company documents and context that AI can search and use in its answers. Part of Pro. |
+| AI chat | محادثة AI | A private conversation between you and AI. |
+| Skill | مهارة | Saved instructions AI can follow again. |
+| Workspace knowledge | معرفة مساحة العمل | The docs, files and company information AI can use in its answers. Searching inside files is part of Pro. |
+| AI credits | رصيد AI | What AI usage is measured in. The whole workspace shares them. |
+| Plan | الخطة | The steps AI writes down before a longer request. |
 | MCP | MCP | The protocol that lets external AI clients use Deer's actions. |
 | Automation | أتمتة | A workflow started by an event. Running automations is coming soon. |
 | Action | إجراء | Something that can be done, such as Create task. |
@@ -82,7 +88,7 @@ Deer uses one word for each idea, in both languages. This page lists the terms y
 | Approval | موافقة | A person allowing a non-human action before it runs. |
 | Awaiting approval | بانتظار موافقة | A request that is waiting for a person's decision. |
 | Approve / Reject | موافقة / رفض | The buttons on an approval card. |
-| Run | عملية / تشغيل | One piece of work by an agent (عملية) or an automation (تشغيل). |
+| Run | عملية / تشغيل | One piece of work by AI (عملية) or an automation (تشغيل). |
 | Created by AI | أنشأه AI / أنشأها AI | The mark on something AI created. |
 
 ## Administration and plans {#administration-and-plans}

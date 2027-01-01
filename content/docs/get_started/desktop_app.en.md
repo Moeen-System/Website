@@ -4,18 +4,17 @@ description: Install Deer on macOS or Windows, sign in, turn on system notificat
 nav: Desktop app
 ---
 
-The Deer desktop app opens the same workspace as the web app, in its own window. Your screens, actions, permissions and data are the same in both. The desktop app adds system notifications, a sign-in that lasts, and a few native touches.
+The Deer desktop app opens the same workspace as the web app, in its own window. Your screens, permissions and data are the same in both. The desktop app adds system notifications, a sign-in that lasts and, on a Mac, AI that works on your own computer.
 
 ## What the desktop app adds {#what-it-adds}
 
 - **System notifications** for new messages, even when Deer is hidden. See [Notifications](#notifications).
 - **Stay signed in.** The app keeps you signed in until you sign out, end the session or reset your password. Your session is stored in the device's credential vault: Keychain on macOS, Credential Manager on Windows.
+- **Claude Code and Codex on your Mac.** Use the agent you already have to answer your AI chats and work on your files. See [Claude Code and Codex on your Mac](/docs/ai/on_your_mac/).
 - **Separate windows.** Choose **Popover peek** for the side panel and it opens in its own window that you can move anywhere.
 - **Refresh page** in the page header.
-- **Calls that float.** A call you join floats in a small box outside the Deer window, so it stays visible over other apps. Full screen opens in its own window. See [Calls](/docs/workspace/meetings/#calls).
-- **A window that fits.** Deer opens with a window that fills most of the screen height each time you start it.
-- **Reconnects by itself.** If Deer's server restarts while you work, the app shows Deer's own screen and reconnects on its own, instead of an error page.
-- **A clean title bar on macOS.** The workspace button sits on the same row as the sidebar button, and the window buttons appear when you point at the end of that row.
+- **Calls that float.** A call you join floats in a small box outside the Deer window, so it stays visible over other apps. Full screen opens in its own window. See [Calls](/docs/workspace/calls/).
+- **Reconnects by itself.** If the connection drops, the app shows Deer's own screen and reconnects on its own.
 - **On macOS**, a **Transparent sidebar** with five looks (**Balanced**, **Clear**, **Focus**, **Warm**, **Cool**) and an **App icon color** for the Dock (**Black**, **White** or **Blue**). Find both in **Settings**, under **Appearance & language**.
 
 Deer asks for the microphone, camera or screen only when you turn one on, never at launch.
@@ -50,7 +49,7 @@ Run the installer. It installs Deer for your user account and adds the Microsoft
 When Deer starts, it shows **Connecting to Deer…** and then opens your workspace. The app needs an internet connection. If it cannot connect, check your connection and select **Retry**.
 
 - **With email and password**, sign in inside the app. If you are asked to verify your email, the link in your inbox brings you back to the app.
-- **With Google, GitHub or Microsoft**, Deer opens your browser to finish signing in, then returns you to the app.
+- **With Google, GitHub, Microsoft or Apple**, when your sign-in page shows them, Deer opens your browser to finish signing in, then returns you to the app.
 - **With an invitation**, the invitation email can open the app directly. You still accept the invitation with the invited address.
 
 To see how long you stay signed in, open **Settings**, then **Security & sign-in**.
@@ -70,7 +69,7 @@ Select **Send a test**. If nothing appears, select **System settings** and allow
 
 Alerts appear when you are in another app, on another page, or when Deer's window is hidden. Your current conversation and muted conversations do not alert. Click an alert to open its conversation.
 
-Message details are hidden by default. Switch on **Message previews in notifications** to show the sender and the text. Your system decides whether alerts show on the lock screen.
+Alerts show the sender and a short part of the message. Switch off **Message previews in notifications** to hide both. Your system decides whether alerts show on the lock screen. For sounds, muting and focus, see [Notifications and focus](/docs/workspace/notifications/).
 
 > [!NOTE]
 > Notifications arrive only while Deer is running. On macOS, closing the window hides Deer and keeps alerts working. Click the Dock icon to bring it back. Quit fully with <kbd>⌘</kbd> <kbd>Q</kbd>, and alerts stop until you open it again.

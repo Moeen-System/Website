@@ -1,90 +1,84 @@
 ---
-title: Knowledge base
-description: Let AI answer from your workspace documents and company context, without ever showing anyone a document they cannot open.
-nav: Knowledge base
+title: Workspace knowledge
+description: Let AI answer from your docs, files and company information, without showing anyone something they cannot open.
+nav: Workspace knowledge
 ---
 
-The knowledge base lets AI search the documents in your workspace and answer with links to its sources. It is part of the {{badge:Pro}} plan, together with AI.
+AI answers better when it knows your company. It can look in your docs and files, and use the facts you write for it. Every answer links to its source.
 
-File storage itself is available on every plan. On Free and Plus, your files stay in **Files** as usual. Only AI indexing and search need Pro.
+## See what AI can use {#what-gets-indexed}
 
-![Workspace documents in Files that AI can search on Pro](shot:ai_scene_library)
-
-## What gets indexed {#what-gets-indexed}
-
-On Pro, Deer indexes two kinds of files:
-
-- Files in **Files**: private, project and workspace files alike.
-- Files sent in channels and direct messages, including files you attach in your conversations with AI.
-
-Deer looks for new and changed files every 30 seconds and indexes them in the background. When a file changes, it is indexed again. When a file is deleted, its passages leave the index.
-
-Indexing does not use your workspace's monthly AI credits.
-
-### Formats {#formats}
-
-| Format | How it is read |
+| Source | Plan |
 | --- | --- |
-| PDF with a text layer | Page by page. |
-| Word (DOCX, DOCM, DOTX) and OpenDocument text | Paragraph by paragraph. |
-| Excel (XLSX, XLSM, XLTX) and OpenDocument sheets | Row by row, keeping the row numbers. |
-| PowerPoint (PPTX, PPTM, POTX, PPSX) and OpenDocument slides | Slide by slide, with speaker notes. |
-| EPUB, RTF and HTML | Section by section, or as one text. |
-| Plain text such as CSV, TSV, JSON, Markdown, XML or YAML | As text. |
+| A short overview of your workspace: people, departments, teams, channels, CRM tables and workspace docs | Every plan with AI |
+| Company knowledge you write in Settings | Every plan with AI |
+| Your Deer docs, searched by their words | Every plan |
+| Your Deer docs and uploaded files, searched by meaning | Pro {{badge:Pro}} |
 
-Files larger than 10 MB, scanned PDFs without a text layer, images, audio, video, archives and encrypted or damaged files are not indexed. Older formats (DOC, XLS, PPT, Pages, Numbers, Keynote) are not read: save them as DOCX, XLSX or PPTX.
+Searching by meaning finds the right passage even when you use different words. On Plus, AI can still read a file you attach or name.
 
-You can still attach a scanned PDF or an image to a message, and AI can look at it with that request when your workspace's AI reads images. See [Read attached files](/docs/ai/overview/#attached-files).
+Other AI apps connected through [MCP](/docs/connect/mcp/), and Claude Code or Codex on your Mac, use the same search with the same access checks.
 
-## Company knowledge {#company-knowledge}
+## Write company knowledge {#company-knowledge}
 
-Company knowledge is a short shared text that AI reads with every request in the workspace. Use it for facts people would otherwise repeat: what the company does, which team owns what, the terms you use and your approved procedures.
+Write the facts people would otherwise repeat: what the company does, which team is responsible for what, your terms and your procedures.
 
 :::steps
 #### Open the setting
-Go to **Settings**, then **General**. Workspace owners and admins see **Company knowledge for AI**.
+Go to **Settings**, then **General**. Owners find **Workspace memory** under **Company and access**. On Pro, admins can edit the same text under **Company knowledge for AI**.
 
-#### Write it
-Fill in **Company information and procedures**, up to 60,000 characters.
+#### Write the facts
+Write up to 60,000 characters.
 
 #### Save
-Select **Save company context**.
+Save the section. New answers use the text right away.
 :::
 
-Everyone in the workspace benefits from this text through AI, so do not put anything in it that some members should not see. AI treats it as reference facts. It cannot change permissions or approvals.
+> [!IMPORTANT]
+> AI uses this text for everyone in the workspace. Do not add anything some members should not know.
 
-## How AI finds answers {#how-ai-finds-answers}
+## Ask about your docs and files {#how-ai-finds-answers}
 
-When a question needs your documents, AI searches the knowledge base by meaning, not only by exact words.
+Ask a normal question, such as “What is our refund policy?”. AI searches, answers, and links each fact to its doc or file, with the page or row when it can.
 
-- **Passages, not whole libraries.** Each search returns up to 12 matching passages, and AI can read a whole indexed document when it needs more.
-- **Answers cite their sources.** AI links each fact to the document it came from, with the page, paragraph, row or slide where it can. Opening a link downloads the original file after Deer checks your access again.
-- **A file name narrows the search.** Write the exact file name, such as `pricing_2026.pdf`, to search only that file. If you cannot open a file with that name, AI finds nothing rather than searching other files.
-- **Live records are read live.** Tasks, projects, meetings and messages are read directly from Deer when AI needs them, so they are always current.
+To search one file only, write its exact name, such as `pricing_2026.pdf`.
 
-## Permissions are respected {#permissions}
+## Know which files are searched {#formats}
 
-AI never uses a document to answer someone who cannot open it.
+On Pro, AI searches files in **Files** and files sent in chat, as long as they are 10 MB or smaller:
 
-| Where you ask | What AI can use |
-| --- | --- |
-| Your private conversation with AI or an agent | Documents and conversations you can open. |
-| A channel or direct message | Only what everyone in that conversation can open, plus the conversation's own history and attachments. |
+- PDF files that contain text, Word, Excel and PowerPoint.
+- OpenDocument, EPUB, RTF, HTML and plain text, such as CSV and Markdown.
 
-Deer checks access to every source at each stage: before searching, before AI uses a passage, before it writes generated content anywhere and before it publishes its reply.
+Images, scanned PDFs, audio, video and old formats such as DOC are not searched. You can still [attach](/docs/ai/overview/#attached-files) an image or a scan to a message.
 
-- **Links do not grant access.** Posting a link to a private file in a channel does not let anyone else open it, and AI will not use it there.
-- **Private content stays private.** Before AI writes into a channel, project or shared file, Deer checks that everyone who can read the destination can also read every source AI used.
-- **Answers follow their sources.** If a source is later deleted or its sharing narrows, answers built on it are hidden and show that the source's access changed.
+New files are ready shortly after you upload them. A doc is ready about one minute after the last edit. This does not use AI credits.
 
-## Limits {#limits}
+## Access is always respected {#permissions}
 
-| Limit | Value |
-| --- | --- |
-| Plan | Pro |
-| Largest file AI reads | 10 MB |
-| Passages per search | Up to 12 |
-| Company knowledge | 60,000 characters |
-| New and changed files | Picked up every 30 seconds |
+- In your private AI chats, AI uses only what you can open.
+- In a channel or direct message, it uses only what everyone there can open.
+- If a source is deleted or you lose access to it, answers based on it are hidden.
 
-Indexing pauses while AI is paused for the workspace or the monthly token limit is reached, and resumes on its own afterwards. If a workspace leaves Pro, AI stops searching and indexing. Your files stay in **Files**. See [Usage and limits](/docs/ai/usage/).
+An owner can stop AI from reading the workspace overview by turning off **Workspace knowledge for AI** in [Roles and permissions](/docs/admin/roles_and_permissions/).
+
+## Common questions {#questions}
+
+:::questions
+#### Why didn't AI find my file?
+Check its format and size, that you can open it, and that your plan is Pro. On other plans, attach the file to your message.
+
+#### Does AI read salaries or my mail for everyone?
+No. The workspace overview never includes salaries, mail or private content.
+
+#### What happens if we leave Pro?
+Files stay in **Files**. AI stops searching inside them, but still searches your docs by their words.
+:::
+
+## Related guides {#related}
+
+:::cards
+- [Docs](/docs/workspace/docs/) Write what the team should know.
+- [Files](/docs/workspace/files/) Upload and share files.
+- [Skills](/docs/ai/skills/) Tell AI how to do the work.
+:::

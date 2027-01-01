@@ -1,135 +1,111 @@
 ---
 title: Integrations
-description: Browse the app directory, connect your own app accounts to Deer and understand what Deer reads and writes through each connection.
+description: Connect Gmail, Google Calendar, GitHub, Slack, Notion and other apps to Deer, and control what Deer can do with them.
 nav: Integrations
 ---
 
-## What integrations do {#what-integrations-do}
-
-Integrations connect an app account you already use, such as Gmail or Google Calendar, to your account in a Deer workspace. Some apps power Deer features directly: Mail reads and sends through Gmail or Outlook, and Meetings syncs and schedules through your calendars. Other apps can be connected and used through their app tools.
-
-A connection is personal. It belongs to you, in the workspace where you made it. Other members, including owners and admins, cannot use your connection or see what it reads.
+Connect the apps you already use and work with them from Deer. Your connection is yours alone: nobody else in the workspace, including admins, can use it or see what it reads.
 
 ![The Integrations page with the app directory](shot:integrations)
-
-## The app directory {#app-directory}
-
-Open **Integrations** to see the **App directory**. Search by app or category, filter with **App category**, or select **Connected accounts** to show only the apps you have connected.
-
-| App | Category | What Deer does with it today |
-| --- | --- | --- |
-| Gmail | Communication | Powers [Mail](/docs/workspace/mail/): read, organise, reply and send. |
-| Outlook | Communication | Powers [Mail](/docs/workspace/mail/): read, organise, reply and send. |
-| Google Calendar | Calendars & meetings | Powers [Meetings](/docs/workspace/meetings/): calendar sync, scheduling and Google Meet links. |
-| Outlook Calendar | Calendars & meetings | Powers [Meetings](/docs/workspace/meetings/): calendar sync, scheduling and Microsoft Teams links. |
-| Zoom | Calendars & meetings | Creates Zoom links when you schedule a meeting in Meetings. |
-| GitHub, GitLab | Development | Powers [Engineering](/docs/workspace/engineering/): repositories, pull requests and pipelines. |
-| Google Drive, Google Sheets, Google Docs, OneDrive, Calendly, Cal.com, Google Meet, Apple Calendar, Yahoo Calendar | Files and calendars | Account connection and app tools only. No dedicated Deer screen uses these connections yet. |
-
-> [!NOTE]
-> An app being listed does not mean it can be connected in your workspace today. Each app panel checks availability first. If it shows **Account connections are currently unavailable for this app.**, that app cannot be connected yet.
-
-Can't find the app you use, or have your own system? Select **Request an integration**, choose the **Request type** and describe what Deer should do with it, then **Send request**. Your requests and their status appear under **Integration requests** on the same page, and you can **Withdraw request** while it is new. Owners and admins see every request in the workspace.
-
-Calendar files are a separate path. You can import an iCalendar (ICS) file exported from Apple Calendar, Yahoo Calendar, Cal.com or any other calendar in Meetings, without connecting an account.
-
-## Who can connect apps {#who-can-connect}
-
-| Role | View the directory | Connect your own accounts |
-| --- | --- | --- |
-| Owner | Yes | Yes |
-| Admin | Yes | Yes |
-| Member | Yes | Yes |
-| Guest | No | No |
-
-Viewing needs the `integrations:read` permission and connecting needs `integrations:write`. An owner or admin can change these for a role or a person in the workspace permissions. See [Roles and permissions](/docs/admin/roles_and_permissions/).
 
 ## Connect an app {#connect-an-app}
 
 :::steps
-#### Open the app
-Open **Integrations** and select the app in the **App directory**. Its panel opens beside the list. From Mail you can also select **Manage accounts**, and from Meetings, **Connect apps and calendars**.
+#### Choose the app
+Open **Integrations** and select the app in the **App directory**. You can search, or filter with **App category**.
 
-#### Check availability
-The panel checks whether the app can be connected and, when it can, shows the number of **Available tools**.
+#### Start the connection
+Select **Connect account**, then **Open browser**. To use another browser, select **Copy link** and open it there.
 
-#### Connect the account
-Select **Connect account**. The app's own authorization window opens. Review the permissions it asks for and approve them.
-
-#### Return to Deer
-Finish in the window, then come back to Deer. Deer verifies that the new connection belongs to you and this workspace before it marks the app **Connected**. In the desktop app, the authorization opens in your browser and Deer checks for completion on its own.
+#### Approve the permissions
+Sign in to the app, review what it asks for and approve. Then return to Deer. The app shows **Connected**.
 :::
 
-To link a second account of the same app, for example a second mailbox, select **Connect another account**.
+To add a second account, such as another mailbox, select **Connect another account**.
 
-> [!TIP]
-> If the window closes before you finish, or Deer shows **Connection timed out. Try again.**, start again from **Connect account**. An unfinished attempt is never treated as connected.
+> [!NOTE]
+> If the panel shows **Account connections are currently unavailable for this app.**, the app cannot be connected in your workspace yet.
 
-## Run an app tool {#app-tools}
+## See what each app does {#app-directory}
 
-Each connected app offers a list of tools from its provider, for example reading a file or creating an issue. Tools run with your connected account and only within the permissions you approved.
-
-:::steps
-#### Show the tools
-In the app panel, select **Show tools** to load the full list for that app.
-
-#### Choose a tool and its input
-Select a tool, or type its name in **Tool name**. Enter its input as a JSON object in **Tool input as JSON**.
-
-#### Confirm
-Select **Confirm tool execution**. Deer queues the request and shows its status.
-:::
-
-| Status | Meaning |
+| App | What you can do in Deer |
 | --- | --- |
-| **The request is being processed.** | The tool is queued or running. |
-| **Tool execution completed.** | The app accepted the request. |
-| **The result is uncertain. Check the app account before retrying.** | Deer could not confirm the outcome. Check the app before you run the tool again. |
-| **Execution stopped because account or connection access is no longer available.** | Your permission or the connection changed before the tool ran. |
+| Gmail, Outlook | Read, organise and send mail in [Mail](/docs/workspace/mail/). |
+| Google Calendar, Outlook Calendar | Sync events and schedule meetings with Google Meet or Teams links in [Calendar](/docs/workspace/calendar/). |
+| Zoom | Add a Zoom link when you schedule a meeting. |
+| GitHub, GitLab | Follow repositories, pull requests and pipelines in [Engineering](/docs/workspace/engineering/). |
+| Apollo | [Find leads](/docs/workspace/find_leads/) and add them to your CRM. |
+| HubSpot | Browse your records from [CRM](/docs/workspace/crm/). |
+| Linear | Browse your issues from Tasks and Engineering. |
+| Notion | Browse your pages from [Docs](/docs/workspace/docs/). |
+| Google Drive, OneDrive | Browse your files from [Files](/docs/workspace/files/). |
+| Slack | Browse your channel list from Chat. |
+| Calendly, Cal.com | Browse your appointments from Calendar. |
+| Google Docs, Google Sheets | Ask AI to read or update them. |
 
-Deer never retries a tool automatically after an uncertain result. This prevents a second email, a second deletion or any other duplicate change in the app.
+## Browse an app's content in Deer {#browse}
 
-## What Deer reads and writes {#what-deer-reads-and-writes}
+After you connect an app, its logo appears in the header of the page it belongs to. Only you see it. Select it to browse your files, pages, issues or records.
 
-- **Reads.** Deer reads from an app only for a feature you use: Mail syncs your recent messages and contacts, and Meetings syncs your calendars. Synced mail stays private to you, and synced calendar events are private unless you share them.
-- **Writes.** Deer changes something in an app only when you ask: sending or organising mail, scheduling, editing or cancelling a meeting, or running an app tool. These are **External** actions.
-- **Credentials.** Deer does not show or store your app password in the interface. The authorization is held on the server side, and only the permissions you approved apply.
-- **Updates from apps.** Deer fetches changes when a feature syncs. Apps do not push changes to Deer yet {{badge:Soon}}. See the [roadmap](/roadmap/).
+Deer shows this content live and does not save a copy. Each item opens in its own app.
+
+## Ask AI to use your apps {#ai-and-mcp}
+
+In your private AI chats, ask for what you need: “Find the contract in Google Drive”, “Update this issue in Linear”, or “Add a row to the sales sheet”. AI reads without asking, and waits for your [approval](/docs/ai/approvals/) before it creates, sends, changes or deletes anything.
+
+This does not work in shared conversations, because results come from your personal account. An owner controls it with **Full AI access to connected apps** in [Roles and permissions](/docs/admin/roles_and_permissions/).
+
+## Reconnect an account {#reconnect}
+
+If Deer can no longer open an account, for example after you changed its password, the app shows **Reconnect**. Select it and sign in again.
 
 ## Disconnect an app {#disconnect}
 
-Open the app's panel in Integrations. It lists your connected accounts, each with **Disconnect**. Deer stops accessing the account and removes the mail and calendar copies it saved from it. Your mail and calendar at the provider are not touched.
+Open the app in Integrations and select **Disconnect** beside the account. Deer stops reaching it and deletes the mail and calendar copies it saved. Nothing changes in the app itself.
 
-Your connections are also removed when you leave or are removed from the workspace, when you delete your account, or when the workspace is deleted. You can also withdraw Deer's access from the security or connected apps settings of your account at the app's provider.
+Your connections are also removed when you leave the workspace or delete your account.
 
-## AI, MCP and integrations {#ai-and-mcp}
+## Import a calendar file {#import-calendar}
 
-In your private AI chat, you can ask Deer AI to use supported tools from connected apps, search your mail or sync your calendar. These actions are unavailable in shared channels. An MCP connection limited to tasks and docs cannot use integrations. See [MCP access](/docs/connect/mcp/#what-it-can-do).
+To bring in events from any other calendar, export an ICS file from it, then select **Import a calendar file** in Integrations. The file can be up to 5 MB.
 
-The approval rule is already part of every integration action. `integrations.connect` and `integrations.run_tool` are **External**. When an AI agent, an MCP client or an automation asks to run an External action, it stops for a person's approval. See [Approvals](/docs/ai/approvals/).
+## Request an app {#request}
 
-## Move channels from Pumble {#move-from-pumble}
+Select **Request an integration**, choose **An existing app** or **Our own system** and describe what you need. Follow its status under **Integration requests**. You can select **Withdraw request** while it is new.
 
-    To bring over public channel history, messages and files, use **Move from another app** in workspace settings. See [Move channels from Pumble](/docs/admin/move_from_pumble/).
+To bring your message history from Pumble, see [Move channels from Pumble](/docs/admin/move_from_pumble/).
 
-## Integration actions {#integration-actions}
+## Run an app tool yourself {#app-tools}
 
-Everything on this page runs through these actions, with the same permission check and audit record.
+This option is for advanced users. In the app's panel, select **Show tools**, choose a tool, enter its input as JSON, then select **Confirm tool execution**.
 
-| Action | What it does | Risk | Permission |
-| --- | --- | --- | --- |
-| `integrations.connect` | Opens app authorization for your account in this workspace. | External | `integrations:write` |
-| `integrations.confirm_connection` | Verifies that the new app connection belongs to you. | Write | `integrations:write` |
-| `integrations.tools` | Lists the tools of a connected app. | Read | `integrations:read` |
-| `integrations.run_tool` | Queues one app tool run with your connected account. | External | `integrations:write` |
-| `integrations.disconnect` | Disconnects one of your connected accounts and removes what Deer saved from it. | Destructive | `integrations:write` |
-| `integrations.request` | Asks the Deer team to add an app or system. | Write | `integrations:read` |
-| `integrations.withdraw_request` | Withdraws your request while it is new. | Write | `integrations:read` |
-| `integrations.list_requests` | Lists integration requests: all of them for owners and admins, your own for others. | Read | `integrations:read` |
+If you see **The result is uncertain. Check the app account before retrying.**, check the app first. Deer does not repeat the request, so nothing is sent or deleted twice.
+
+## What Deer reads and changes {#what-deer-reads-and-writes}
+
+- Deer reads from an app only for a feature you use, and never changes anything there unless you ask.
+- Synced mail stays private to you. Synced events are private unless you share them.
+- Deer never sees your password for the app. Only the permissions you approved apply.
+- Changes in an app appear in Deer at the next sync, not instantly.
+
+## Common questions {#questions}
+
+:::questions
+#### Who can connect apps?
+Owners, admins and members can. Guests cannot. An admin can change this for a role or a person.
+
+#### Can an admin see my connected mailbox?
+No. Every connection belongs to the person who made it.
+
+#### The connection timed out. What should I do?
+Start again from **Connect account**. An unfinished attempt is never saved as connected.
+:::
+
+## Related guides {#related}
 
 :::cards
-- [Mail](/docs/workspace/mail/) Read and send mail from a connected Gmail or Outlook account.
-- [Meetings](/docs/workspace/meetings/) Sync calendars and schedule meetings.
-- [MCP](/docs/connect/mcp/) Let an external AI client work with your tasks.
-- [Actions reference](/docs/developers/actions_reference/) Every action, its risk and who may run it.
+- [Mail](/docs/workspace/mail/) Read and send mail from Gmail or Outlook.
+- [Calendar](/docs/workspace/calendar/) Sync calendars and schedule meetings.
+- [MCP](/docs/connect/mcp/) Let an external AI client work in Deer.
+- [Approvals](/docs/ai/approvals/) See what waits for your decision.
 :::
