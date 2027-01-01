@@ -91,7 +91,7 @@ export function ownPage(locale, contactEmail = 'team@deerapp.co') {
     </section>
 
     <section class="own-modules">
-      <div class="own-head"><h2>${t('أقسام دير كلها معك', 'Your whole company, in one place')}</h2>
+      <div class="own-head"><h2>${t('عمل الشركة كله في نسختك', 'Your whole company, in one place')}</h2>
         <p>${t('بالعربية والإنجليزية، ومن اليمين إلى اليسار كما ينبغي.', 'In Arabic and English, with a full right-to-left interface.')}</p></div>
       <ul role="list">${modules.map(([id, drawing]) => `<li><a href="${sitePages[id].path}"><img loading="lazy" decoding="async" src="/assets/iso/light/${drawing}.svg" data-light="/assets/iso/light/${drawing}.svg" data-dark="/assets/iso/dark/${drawing}.svg" width="40" height="40" alt=""><span><strong>${L(sitePages[id].label)}</strong><small>${L(sitePages[id].teaser)}</small></span></a></li>`).join('')}</ul>
     </section>

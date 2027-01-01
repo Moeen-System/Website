@@ -29,7 +29,7 @@
 .own-modules ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px clamp(16px, 3vw, 40px); margin-block-start: 32px; }
 .module-page .own-modules a { display: flex; gap: 16px; block-size: 100%; padding-block: 14px; text-decoration: none; }
 .own-modules img { flex: none; inline-size: 40px; block-size: 40px; object-fit: contain; }
-.own-modules span { display: grid; gap: 2px; align-content: center; }
+.own-modules a > span { display: grid; gap: 2px; align-content: center; }
 .own-modules strong { color: var(--ink); font-size: 15px; font-weight: 500; }
 .own-modules small { color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.5; }
 .own-modules a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
