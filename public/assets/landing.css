@@ -233,7 +233,7 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .nav__login { margin-inline-start: 4px; }
 .nav__welcome { font-size: 14px; color: var(--muted); }
 .nav__welcome bdi { font-weight: 500; color: var(--ink); }
-.nav__end .nav__welcome { margin-inline: 6px; max-inline-size: 200px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.nav__end .nav__welcome { margin-inline: 2px; font-size: 13px; max-inline-size: 200px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .nav__end > :not(.nav__welcome) { flex-shrink: 0; }
 .sheet__list .nav__welcome { padding-block: 12px; overflow-wrap: anywhere; border-block-end: 1px solid var(--line); }
 @media (width >= 640px) { .sheet__list .nav__welcome { display: none; } }
@@ -344,58 +344,14 @@ html[lang="en"] .wordmark__ar, html:not([lang="en"]) .wordmark__en { display: no
 .section { position: relative; padding-block: calc(var(--seam) + 104px) 104px; }
 @media (max-width: 639px) { .section { padding-block: calc(var(--seam) + 64px) 64px; } }
 
-/* The waves animate behind the stationary product screenshot. */
-.hero { position: relative; padding-block: 84px 0; overflow: hidden; }
-.hero__art {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  inline-size: 100%;
-  block-size: 78%;
-  opacity: .32;
-  mask-image: linear-gradient(to bottom, transparent, #000 52%);
-  pointer-events: none;
-}
-.hero::before { z-index: 1; }
+/* The headline sits above a desk photograph with the real task board on the laptop. */
+.hero { padding-block: 84px 0; overflow: hidden; }
 .hero .wrap { z-index: 2; }
 .hero__text { display: grid; justify-items: center; gap: 22px; max-inline-size: 840px; margin-inline: auto; text-align: center; }
-.hero .btn-row { justify-content: center; }
-.hero .btn-row { margin-block-start: 6px; }
-.hero .stage {
-  --board-ratio: calc(2910 / 1754);
-  position: relative;
-  margin-block-start: clamp(32px, 4vw, 52px);
-  /* Keep 90% of the board visible above the section edge. */
-  aspect-ratio: calc(var(--board-ratio) / .9);
-  overflow: hidden;
-}
-.stage__window { display: block; }
-.stage__window img {
-  --corner: clamp(8px, 1vw, 14px);
-  inline-size: 100%;
-  border-radius: var(--corner) var(--corner) 0 0;
-  outline: 1px solid var(--screenshot-edge);
-  outline-offset: -1px;
-}
-/* Only the question floats. Leave the board itself at its native aspect ratio. */
-.stage__question {
-  position: absolute;
-  inset-inline-end: 1.8%;
-  inset-block-end: 2.5%;
-  width: 37.5%;
-  display: grid;
-  grid-template-columns: 8.5% 1fr;
-  gap: 3%;
-  filter: drop-shadow(0 5px 12px rgb(0 0 0 / .09));
-}
-.stage__question img { width: 100%; }
-.stage__question img:first-child { margin-block-start: 28%; }
-@media (max-width: 639px) {
-  .hero { padding-block-start: 48px; }
-  .hero__art { block-size: 46%; }
-  .hero .stage { --board-ratio: calc(1228 / 1076); }
-  .stage__question { display: none; }
-}
+.hero .btn-row { justify-content: center; margin-block-start: 6px; }
+.hero__panorama { margin-block-start: clamp(8px, 2vw, 28px); block-size: max(300px, 33vw); }
+.hero__panorama img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 0; mask-image: linear-gradient(transparent, #000 13%); }
+@media (max-width: 639px) { .hero { padding-block-start: 48px; } }
 
 /* Logos: a grid of cells that share their lines. */
 .section--logos { border-block: 1px solid var(--line); }
@@ -1400,6 +1356,16 @@ figure.ai-tool__art { grid-template-rows: minmax(0, 1fr); }
 /* Pages that are not open yet carry a quiet Soon tag. */
 .tile__tag--soon, [data-theme="dark"] .tile__tag--soon { background: var(--sunken); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 .soon-tag { margin-inline-start: 6px; padding: 0 6px; border-radius: 5px; color: var(--muted); font-size: 10.5px; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Who an offer is for, beside its name in the navigation and on its page. */
+.nav-badge { padding: 0 7px; border-radius: 999px; background: #6b42d8; color: #fff; font-size: 10.5px; font-weight: 500; line-height: 18px; white-space: nowrap; }
+/* The English names and badge are longer. Keep the whole row inside the page rails. */
+@media (width >= 1200px) {
+  :root:lang(en) .nav__bar { gap: 10px; }
+  :root[data-density]:lang(en) .nav__menu > .nav__item { padding-inline: 5px; }
+  :root:lang(en) .nav__item .nav-badge { padding-inline: 6px; }
+}
+.sheet__list .nav-badge { margin-inline-start: 10px; font-size: 11.5px; line-height: 20px; }
 
 /* System status: one dot colour per state, shared by the footer link and the status page. */
 :root { --status-ok: #16a34a; --status-warn: #d97706; --status-down: #dc2626; }

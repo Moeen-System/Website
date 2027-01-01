@@ -64,7 +64,7 @@ function pageDocument(page, locale, context, symbols, fontScript, seo, rendered)
   const data = JSON.stringify(context).replaceAll('<', '\\u003c');
   const path = sitePages[page].path;
   const meta = structuredData(page, locale, seo);
-  const dark = page === 'architecture' || page === 'mobile';
+  const dark = page === 'architecture' || page === 'mobile' || page === 'own';
   const chrome = html => (locale === 'en' ? englishChrome(html) : html);
   const roadmapFeed = locale === 'ar' ? 'خريطة الطريق بصيغة JSON' : 'The roadmap as JSON';
   const document = `<!doctype html>
@@ -150,6 +150,7 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
   }
   const teamIcons = docsIcons.match(/<symbol id="d-(?:board|chat|docs|code|tasks|folder|hr|mail|meetings|database|copy|agents)"[\s\S]*?<\/symbol>/g).join('');
   const moduleIcons = docsIcons.match(/<symbol id="d-(?:tasks|arrow-up-right|board|list|calendar|folder|history|chat|mail|code|close|chevron-end|database|meetings|hr|docs|users|check|hash|link|inbox|edit|rocket|grid|book)"[\s\S]*?<\/symbol>/g).join('');
+  const ownIcons = docsIcons.match(/<symbol id="d-(?:tasks|chat|calendar|mail|docs|meetings|folder|hr|key)"[\s\S]*?<\/symbol>/g).join('');
   // About and Changelog share the App contribution record.
   const releases = changelog && { count: changelog.releases.length, latest: changelog.releases[0].version };
   const commits = JSON.parse(await readFile(root + 'scripts/commit_log.json', 'utf8'));
@@ -167,7 +168,7 @@ export async function buildProductPages(root, origin, landing, fontScript, conta
     const context = { origin, contactEmail, feed: feeds[page] ?? null, ...(page === 'changelog' ? { activity, captureNames } : {}) };
     if (Object.hasOwn(teamPages, page)) context.workflow = teamWorkflows[page];
     const rendered = content[page][locale] = renderContent(page, locale, context);
-    const pageIcons = context.workflow ? teamIcons : moduleIds.includes(page) ? moduleIcons : '';
+    const pageIcons = context.workflow ? teamIcons : moduleIds.includes(page) ? moduleIcons : page === 'own' ? ownIcons : '';
     await writeFile(folder + 'index.html', pageDocument(page, locale, context, symbols + pageIcons, fontScript, seo, rendered));
   })));
   // Preserve shared links to former paths on static hosts, in both languages: the assistant, Files

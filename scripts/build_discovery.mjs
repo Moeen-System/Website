@@ -105,7 +105,7 @@ function facts(locale, { email, version }) {
     version ? `Current release: ${version}, a public cloud beta` : `Public cloud beta. Release history at ${localeUrl('/changelog/', 'en')}`,
     `Platforms: web browser, macOS for Apple silicon and Windows 64-bit (${DOWNLOADS})`,
     'Languages: Arabic (full right-to-left interface) and English',
-    `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} per seat per month with annual billing`).join('; ')}. Prices are in USD before tax. Request a quote for the one-time "${customOfferTitle.en}" offer (${localeUrl('/pricing/', 'en')})`,
+    `Pricing: ${free.title.en} for up to ${free.seats} seats per workspace; ${paid.map(plan => `${plan.title.en} $${dollars(plan.monthly)} per seat per month, or $${dollars(plan.annual)} per seat per month with annual billing`).join('; ')}. Prices are in USD before tax. Request a quote for the one-time "${customOfferTitle.en}" offer, which can be self-hosted (${localeUrl(sitePages.own.path, 'en')})`,
     `Plan limits: AI is included in Plus with ${plus.aiCredits} AI credits per seat each month and in Pro with ${pro.aiCredits}, shared by the workspace. Credits renew at the start of each calendar month (UTC). Pro adds the company knowledge base; storage is one pool per workspace: 5 GB on Free, 250 GB on Plus and 1 TB on Pro. Free keeps team chat for 60 days after each message; paid plans start at two seats. (${docsUrl('/docs/admin/billing/', 'en')})`,
     'Data: the cloud beta is hosted in Frankfurt, Germany. Storage regions in Saudi Arabia and the UAE are planned',
     `Contact: ${email}`,
@@ -117,7 +117,7 @@ function facts(locale, { email, version }) {
     version ? `الإصدار الحالي: ${version}، نسخة تجريبية سحابية متاحة للجميع` : `نسخة تجريبية سحابية متاحة للجميع. سجل الإصدارات على ${localeUrl('/changelog/', 'ar')}`,
     `المنصات: المتصفح، وmacOS لأجهزة Apple silicon، وWindows بنظام 64 بت (${DOWNLOADS})`,
     'اللغات: العربية بواجهة كاملة من اليمين إلى اليسار، والإنجليزية',
-    `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} لكل مقعد شهرياً عند الدفع السنوي`).join('؛ ')}. الأسعار بالدولار الأمريكي قبل الضريبة. لشراء نسخة مخصّصة من دير بدفعة واحدة، اطلب عرض سعر من صفحة الأسعار (${localeUrl('/pricing/', 'ar')})`,
+    `الأسعار: الخطة ${free.title.ar} حتى ${free.seats} مقاعد لكل مساحة عمل؛ ${paid.map(plan => `${plan.title.ar} ${dollarsAr(plan.monthly)} لكل مقعد شهرياً، أو ${dollarsAr(plan.annual)} لكل مقعد شهرياً عند الدفع السنوي`).join('؛ ')}. الأسعار بالدولار الأمريكي قبل الضريبة. لامتلاك نسخة من دير بدفعة واحدة وتشغيلها على خادمك، اطلب عرض سعر (${localeUrl(sitePages.own.path, 'ar')})`,
     `حدود الخطط: يضيف كل مقعد في بلس ${plus.aiCredits} رصيداً شهرياً إلى مساحة العمل، وفي برو ${pro.aiCredits} رصيد. تتجدد الأرصدة في بداية كل شهر ميلادي بتوقيت UTC. وتضيف برو قاعدة معرفة الشركة. والتخزين لمساحة العمل كلها: 5 GB في المجانية، و250 GB في بلس، و1 TB في برو. وتحذف المجانية رسائل محادثات الفريق بعد 60 يوماً من إرسالها، والخطط المدفوعة تبدأ من مقعدين. (${docsUrl('/docs/admin/billing/', 'ar')})`,
     'البيانات: تُستضاف النسخة السحابية التجريبية في فرانكفورت بألمانيا، ونخطط لحفظ البيانات في مناطق إضافية في السعودية والإمارات',
     `التواصل: ${email}`,
@@ -138,7 +138,7 @@ function siteSections(locale) {
     }
   }
   sections.push([locale === 'ar' ? 'مقارنات دير' : 'Compare Deer', Object.keys(comparisonPages)]);
-  sections.push([locale === 'ar' ? 'الأسعار وخريطة الطريق' : 'Pricing and roadmap', ['pricing', 'roadmap']]);
+  sections.push([locale === 'ar' ? 'الأسعار وخريطة الطريق' : 'Pricing and roadmap', ['pricing', 'own', 'roadmap']]);
   if (blogPosts.length) sections.push([locale === 'ar' ? 'المدوّنة' : 'Blog posts', blogPosts]);
   sections.push([locale === 'ar' ? 'الحالة والخصوصية والشروط' : 'Status, privacy and terms', ['status', 'privacy', 'terms', 'refund']]);
   return sections.map(([title, ids]) => `## ${title}\n\n${ids.map(id => pageLink(id, locale)).join('\n')}`).join('\n\n');
