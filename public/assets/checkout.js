@@ -35,7 +35,7 @@ const frame = $('[data-frame]'), done = $('[data-done]'), backLink = $('[data-ba
 
 const words = {
   brand: ['دير', 'Deer'],
-  paddle: ['تعالج Paddle مدفوعاتك بأمان.', 'Payments are processed securely by Paddle.'],
+  paddle: ['تُعالَج مدفوعاتك بأمان.', 'Payments are processed securely.'],
   pricing: ['الأسعار', 'Pricing'],
   terms: ['الشروط والأحكام', 'Terms and conditions'],
   refund: ['سياسة الاسترداد', 'Refund policy'],
@@ -100,7 +100,7 @@ function finish(data) {
     ? t('لم نخصم أي مبلغ. ارجع إلى دير لمتابعة إعداد مساحة العمل بعد تأكيد البطاقة.', 'Nothing was charged. Return to Deer to continue setup after card confirmation.')
     : cardUpdate
     ? t('حفظنا بطاقتك الجديدة، وتُستخدم في الدفعات القادمة.', 'Your new card is saved and will be used for future payments.')
-    : creditPack ? t('يظهر رصيد الذكاء الاصطناعي في مساحة العمل بعد تأكيد الدفعة من Paddle.', 'AI credits appear in your workspace after Paddle confirms the payment.')
+    : creditPack ? t('يظهر رصيد الذكاء الاصطناعي في مساحة العمل بعد تأكيد الدفعة.', 'AI credits appear in your workspace once the payment is confirmed.')
     : t('وصلتنا دفعتك. سنرسل الإيصال إلى بريدك، وتُفعَّل الخطة في مساحة العمل خلال لحظات.', 'We received your payment. Your receipt is on its way to your email, and the plan turns on in your workspace in a few moments.');
   const button = document.createElement('a');
   button.className = 'checkout__button';
