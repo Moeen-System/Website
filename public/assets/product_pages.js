@@ -3,7 +3,6 @@ import { initNavigation } from './navigation.js';
 import { localizeLinks } from './locale_paths.js';
 import { contributionCalendar, initContributionCalendar, showLatestContributions } from './contribution_calendar.js';
 import { initFeaturePage } from './feature_pages.js';
-import { initOwnPage } from './own_page.js';
 import { applyPricingCurrency, initCompanyPage, refreshSeatPickers } from './company_pages.js';
 import { CURRENCY_OPTIONS, DEFAULT_CURRENCY, detectPricingCurrency } from './pricing_currency.js';
 
@@ -12,7 +11,6 @@ const page = root.dataset.productPage;
 const content = document.querySelector('[data-product-content]');
 const language = document.querySelector('[data-language]');
 const renderNavigation = initNavigation();
-if (page === 'own') initOwnPage();
 const context = JSON.parse(document.getElementById('product-data').textContent);
 let locale = root.lang === 'en' ? 'en' : 'ar';
 const themeLock = root.dataset.themeLock;

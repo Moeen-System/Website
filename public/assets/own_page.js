@@ -1,11 +1,13 @@
-// Own Deer: the one-time, self-hosted offer on one short black page. Its only illustration is the
-// address the customer's team would open, which visitors can change to their own company name.
-// The pricing page's Own your Deer card lists the same features from `ownFeatures`.
-import { infoPages, sitePages } from './site_content.js';
+// Own Deer: the one-time, self-hosted offer. The hero follows the mobile page's black photograph, and
+// one grid shows nine reasons to own Deer, each with a small drawing of its own.
+// The pricing page's Own your Deer card keeps its own shorter list in `ownFeatures`.
+import { infoPages } from './site_content.js';
 
 const arrow = '<svg class="i i--sm flip" aria-hidden="true"><use href="#i-arrow"/></svg>';
+const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const glyph = name => `<svg class="i" aria-hidden="true"><use href="#d-${name}"/></svg>`;
+const deer = '<img src="/assets/brand/app_icon_white.svg" alt="" width="64" height="64">';
 const pair = (ar, en) => ({ ar, en });
-const SAMPLE = 'yourcompany';
 
 export const ownFeatures = [
   { icon: 'spark', title: pair('شعارك وهويتك البصرية', 'Your logo and branding') },
@@ -16,48 +18,73 @@ export const ownFeatures = [
   { icon: 'users', title: pair('دعم لمدة سنة', 'One year of support') },
 ];
 
-const modules = ['tasks', 'chat', 'teams', 'documents', 'data', 'meetings', 'mail', 'crm', 'people', 'engineering', 'ai_moeen', 'mcp'];
+const people = [['خ', 'K', 'green'], ['س', 'S', 'orange'], ['ع', 'O', 'purple'], ['ن', 'N', 'teal'], ['ف', 'F', 'pink'], ['ر', 'R', 'red'], ['ه', 'H', 'green']];
 
-function quoteLink(locale, address, company = '') {
-  const ar = locale === 'ar';
-  const subject = ar ? 'عرض سعر لامتلاك نسخة من دير' : 'Own Deer quote request';
-  const body = ar
-    ? `الشركة: ${company}\nعدد أعضاء الفريق:\nأين تريد تشغيل دير (خادمك أو السحابة):\nالميزات التي تحتاجها:\n`
-    : `Company: ${company}\nTeam size:\nWhere you want to run Deer (your server or the cloud):\nFeatures you need:\n`;
-  return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+/** The nine cells: a drawing, a title and one line. The drawings are decorative. */
+function reasons(t) {
+  const unit = live => `<div class="own-unit${live ? ' is-live' : ''}">${live ? deer : ''}<i></i><i></i><i></i><b></b></div>`;
+  const avatar = n => { const [ar, en, tone] = people[n % people.length]; return `<span class="own-face own-face--${tone}">${t(ar, en)}</span>`; };
+  const row = (label, end) => `<div class="own-row"><span>${label}</span>${end}</div>`;
+  const tick = `<span class="own-tick">${icon('check')}</span>`;
+  return [
+    ['rack', t('خوادمك أنت', 'Your own servers'), t('شغّل دير على أجهزتك أو في سحابتك.', 'Run Deer on your hardware or in your own cloud.'),
+      unit() + unit(true) + unit()],
+    ['deed', t('ملكك إلى الأبد', 'Own it forever'), t('تدفع مرة واحدة، بلا اشتراك يتجدد.', 'Pay once, with no subscription to renew.'),
+      `<div class="own-sheet"></div><div class="own-sheet own-deed">${deer}<strong>${t('نسخة شركتك من دير', 'Your company’s Deer')}</strong>${row(t('الدفع', 'Payment'), `<span>${t('مرة واحدة', 'Once')}</span>`)}${row(t('تنتهي في', 'Expires'), `<span>${t('لا تنتهي', 'Never')}</span>`)}</div>`],
+    ['store', t('تخزين بلا حدود', 'Unlimited storage'), t('احفظ كل ما تتسع له خوادمك.', 'Keep as much as your servers can hold.'),
+      `<div class="own-files"><span>${glyph('docs')}</span><span>${glyph('folder')}</span><span>${glyph('meetings')}</span></div><div class="own-meter"><div>${'<i></i>'.repeat(30)}</div></div><em>∞</em>`],
+    ['crowd', t('أعضاء بلا حدود', 'Unlimited team members'), t('أضف فريقك كله، بلا رسوم على كل عضو.', 'Add the whole company, with no per‑seat fee.'),
+      `<div class="own-faces">${Array.from({ length: 45 }, (_, n) => avatar(n * 2 + Math.floor(n / 9) * 2)).join('')}</div><span class="own-pill">${icon('plus')}${t('دعوة عضو', 'Invite member')}</span>`],
+    ['engine', t('<bdi>Deer AI</bdi> أو <bdi>AI</bdi> الذي تختاره', 'Deer AI or your own AI'), t('استخدم ما نوفّره لك، أو اربط حسابك لدى مزوّد آخر.', 'Use ours, or connect your own provider account.'),
+      `<div class="own-choice is-on"><img src="/assets/brand/ai_bot.svg" alt="" width="28" height="28"><span><bdi>Deer AI</bdi></span><u></u></div><div class="own-or">${t('أو', 'or')}</div><div class="own-choice"><span class="own-key">${glyph('key')}</span><span>${t('<bdi>AI</bdi> الخاص بك', 'Your own AI')}</span><u></u></div>`],
+    ['brand', t('خصّصه كما تريد', 'Customize it as you want'), t('شعارك وألوانك، وأي ميزة تطلب منا إضافتها.', 'Your logo, your colors and the features you ask us to add.'),
+      `<div class="own-panel">${row(t('الشعار', 'Logo'), `<span class="own-drop">${icon('plus')}</span>`)}${row(t('اللون', 'Color'), '<span class="own-swatches"><i></i><i></i><i></i><i></i></span>')}${row(t('ميزة خاصة بك', 'Your custom feature'), '<u class="is-on"></u>')}</div>`],
+    ['domain', t('على نطاقك', 'On your own domain'), t('يفتح فريقك دير من عنوان شركتك.', 'Your team opens Deer at your company’s address.'),
+      `<div class="own-browser" dir="ltr"><div><i></i><i></i><i></i></div><p>${icon('globe')}<span>deer.<b>yourcompany</b>.com</span></p><div class="own-login">${deer}</div></div>`],
+    ['vault', t('بياناتك تبقى عندك', 'Your data stays with you'), t('قاعدة البيانات والملفات والنسخ الاحتياطية في يدك.', 'The database, files and backups are in your hands.'),
+      `<div class="own-stack">${row(t('قاعدة البيانات', 'Database'), tick)}${row(t('الملفات', 'Files'), tick)}${row(t('النسخ الاحتياطية', 'Backups'), tick)}</div><span class="own-shield">${icon('shield')}</span>`],
+    ['all', t('دير بكل وحداته', 'Every module included'), t('من المهام والمحادثات إلى العملاء والموارد البشرية.', 'From tasks and chat to CRM and people.'),
+      `<div class="own-apps">${['tasks', 'chat', 'calendar', 'mail', '', 'docs', 'meetings', 'folder', 'hr'].map(name => `<span>${name ? glyph(name) : deer}</span>`).join('')}</div>`],
+  ];
 }
 
 export function ownPage(locale, contactEmail = 'team@deerapp.co') {
-  const t = (ar, en) => (locale === 'ar' ? ar : en);
+  const ar = locale === 'ar';
+  const t = (a, e) => (ar ? a : e);
   const entry = infoPages.own;
+  const subject = t('عرض سعر لامتلاك نسخة من دير', 'Own Deer quote request');
+  const body = t(
+    'الشركة:\nعدد أعضاء الفريق:\nأين تريد تشغيل دير (خادمك أو السحابة):\nالميزات التي تحتاجها:\n',
+    'Company:\nTeam size:\nWhere you want to run Deer (your server or the cloud):\nFeatures you need:\n');
+  const quote = `<a class="own-quote" href="mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">${t('اطلب عرض سعر', 'Request a quote')}${arrow}</a>`;
   return `<article class="own">
     <header class="own-hero">
-      <h1>${entry.title[locale]}</h1>
-      <label class="own-address" dir="ltr" style="--n:${SAMPLE.length}">
-        <span aria-hidden="true">deer.</span><span class="own-address__name" data-value="${SAMPLE}"><input data-own-name type="text" maxlength="24" placeholder="${SAMPLE}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('اكتب اسم شركتك', 'Type your company name')}"></span><span aria-hidden="true">.com</span>
-      </label>
-      <p>${entry.lead[locale]}</p>
-      <a class="btn btn--solid btn--lg" data-own-quote data-email="${contactEmail}" href="${quoteLink(locale, contactEmail).replaceAll('&', '&amp;')}">${t('اطلب عرض سعر', 'Request a quote')}${arrow}</a>
+      <div class="own-panorama">
+        <img fetchpriority="high" src="/assets/own/hero-${locale}.webp" width="3420" height="1200" alt="${t('حاسوب محمول يعرض لوحة المهام في دير أمام أضواء المدينة ليلاً', 'A laptop showing the Deer task board in front of city lights at night')}">
+      </div>
+      <div class="own-intro">
+        <div>
+          <div class="own-label">${entry.label[locale]}<span>${entry.badge[locale]}</span></div>
+          <h1 data-plain>${t('دير ملكك،', 'Your Deer,')} <span class="dim">${t('على خوادمك.', 'on your servers.')}</span></h1>
+          <p>${entry.lead[locale]}</p>
+        </div>
+        <div class="own-actions">
+          <p><strong>${t('دفعة واحدة', 'One payment')}</strong>${t('بلا اشتراك شهري', 'No monthly subscription')}</p>
+          ${quote}
+        </div>
+      </div>
     </header>
-    <section class="own-lists">
-      <div><h2 data-plain>${t('دفعة واحدة تشمل', 'One payment covers')}</h2><ul role="list">${ownFeatures.map(item => `<li>${item.title[locale]}</li>`).join('')}</ul></div>
-      <div><h2 data-plain>${t('وكل أقسام دير', 'And all of Deer')}</h2><ul role="list">${modules.map(id => `<li><a href="${sitePages[id].path}">${sitePages[id].label[locale]}</a></li>`).join('')}</ul></div>
+    <section class="own-nine" aria-labelledby="own-nine-title">
+      <h2 id="own-nine-title" data-plain>${t('كل ما يعنيه', 'Everything that comes')} <span class="dim">${t('أن تملك دير.', 'with owning it.')}</span></h2>
+      <ul role="list">${reasons(t).map(([id, title, line, art]) => `<li><div class="own-art own-art--${id}" aria-hidden="true">${art}</div><h3>${title}</h3><p>${line}</p></li>`).join('')}</ul>
     </section>
-    <p class="own-note">${t('تدفع تكلفة الاستضافة والخدمات الخارجية التي تربطها، مثل الذكاء الاصطناعي والمكالمات، لمزوّديها. وتطبيقات الجوال وسطح المكتب المنشورة تتصل بسحابة دير.', 'Hosting and the outside services you connect, such as AI and calls, are billed by their providers. The published phone and desktop apps connect to Deer’s cloud.')}</p>
+    <section class="own-end">
+      <div>
+        <h2 data-plain>${t('ادفع مرة،', 'Pay once.')} <span class="dim">${t('وابدأ العمل.', 'Make it yours.')}</span></h2>
+        <p>${t('يشمل السعر أيضاً الدخول عبر <bdi dir="ltr">SSH</bdi> وتحديثات مدى الحياة ودعماً لمدة سنة.', 'The price also covers SSH access, lifetime updates and one year of support.')}</p>
+      </div>
+      ${quote}
+      <small>${t('تدفع تكلفة الاستضافة والخدمات الخارجية التي تربطها، مثل الذكاء الاصطناعي والمكالمات، لمزوّديها. وتطبيقات الجوال وسطح المكتب المنشورة تتصل بسحابة دير.', 'Hosting and the outside services you connect, such as AI and calls, are billed by their providers. The published phone and desktop apps connect to Deer’s cloud.')}</small>
+    </section>
   </article>`;
-}
-
-/** Visitors type their company into the address. The quote email then carries the name. */
-export function initOwnPage() {
-  document.addEventListener('input', event => {
-    const input = event.target.closest('[data-own-name]');
-    if (!input) return;
-    const clean = input.value.toLowerCase().replace(/\s+/g, '-').replace(/[^\p{L}\p{M}\p{N}-]/gu, '');
-    if (clean !== input.value) input.value = clean;
-    const shown = clean || SAMPLE;
-    input.parentElement.dataset.value = shown;
-    input.closest('.own-address').style.setProperty('--n', Math.max(shown.length, 4));
-    const quote = document.querySelector('[data-own-quote]');
-    quote.href = quoteLink(document.documentElement.lang === 'en' ? 'en' : 'ar', quote.dataset.email, clean);
-  });
 }
