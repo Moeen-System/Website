@@ -358,7 +358,8 @@ export const navigation = [
     tiles: Object.entries(teamPages).map(([id, entry]) => [id, entry.drawing]) },
   { id: 'resources', label: pair('الموارد', 'Resources'),
     tiles: [['docs', 'notes'], ['changelog', 'audit'], ['blog', 'mail']] },
-  'roadmap', 'pricing', 'own',
+  'roadmap', 'pricing',
   { id: 'company', label: pair('الشركة', 'Company'),
     tiles: [['about', 'teams'], ['affiliate', 'workflow'], ['support', 'chat'], ['join', 'people']] },
+  'own',
 ];
