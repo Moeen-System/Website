@@ -3,6 +3,8 @@
 // (?_ptxn=txn_...). The page reads the public Paddle client token from the App, opens Paddle's
 // inline checkout and sends the person back to the App afterwards. The plan changes when Paddle's
 // signed notification reaches the App, not from anything this page does.
+// A one-time offer agreed with a client opens with ?offer=<name> instead and creates its own
+// transaction. Deer does not grant a plan from it: the team sets the workspace's access after payment.
 const APP = 'https://app.deerapp.co';
 const DESKTOP = 'moeen://open';
 
@@ -15,14 +17,23 @@ root.classList.remove('i18n-pending');
 const t = (ar, en) => (locale === 'ar' ? ar : en);
 
 const transactionId = query.get('_ptxn') ?? '';
-const valid = /^txn_[a-z0-9]{26}$/.test(transactionId) && query.getAll('_ptxn').length === 1;
-const fromDesktop = query.get('from') === 'desktop';
-const cardUpdate = query.get('purpose') === 'payment_method';
-const creditPack = query.get('purpose') === 'ai_credits';
-const cardCheck = query.get('purpose') === 'card_check';
-const activation = query.get('purpose') === 'free_activation';
+const offers = {
+  pro_30: {
+    price: 'pri_01mbb4hxh3vx9fm5x2a43hcbrk',
+    note: ['خطة Pro لما يصل إلى 30 شخصاً. تدفع مرة واحدة وتستخدم دير مدى الحياة، مع دعم لمدة 6 أشهر.',
+      'Deer Pro plan for up to 30 people. One-time payment for lifetime access, with 6 months of support.'],
+  },
+};
+const offerName = query.get('offer') ?? '';
+const offer = !query.has('_ptxn') && Object.hasOwn(offers, offerName) ? offers[offerName] : null;
+const valid = Boolean(offer) || (/^txn_[a-z0-9]{26}$/.test(transactionId) && query.getAll('_ptxn').length === 1);
+const fromDesktop = !offer && query.get('from') === 'desktop';
+const cardUpdate = !offer && query.get('purpose') === 'payment_method';
+const creditPack = !offer && query.get('purpose') === 'ai_credits';
+const cardCheck = !offer && query.get('purpose') === 'card_check';
+const activation = !offer && query.get('purpose') === 'free_activation';
 const setupCheckout = cardCheck || activation;
-const onboardingPlan = query.get('purpose') === 'onboarding_plan';
+const onboardingPlan = !offer && query.get('purpose') === 'onboarding_plan';
 const returnToSetup = setupCheckout || onboardingPlan;
 const setup = APP + '/onboarding?card=return';
 const billing = APP + '/settings/billing';
@@ -48,11 +59,14 @@ const checkoutTitle = activation ? t('تفعيل الخطة المجانية', '
 document.title = checkoutTitle + t(' · دير', ' · Deer');
 title.textContent = checkoutTitle;
 backLink.href = back;
+backLink.hidden = Boolean(offer);
 backLink.textContent = fromDesktop ? t('العودة إلى تطبيق دير', 'Back to the Deer app') : returnToSetup ? t('العودة إلى الإعداد', 'Back to setup') : creditPack ? t('عرض استخدام الذكاء الاصطناعي', 'View AI usage') : t('العودة إلى الفوترة', 'Back to billing');
 
 const fail = () => {
   status.hidden = false;
-  status.textContent = setupCheckout
+  status.textContent = offer
+    ? t('تعذّر فتح صفحة الدفع. حدّث الصفحة، وإن تكررت المشكلة فتواصل مع من أرسل إليك الرابط.', 'Could not open checkout. Refresh the page, and if it still fails, contact the person who sent you this link.')
+    : setupCheckout
     ? t('تعذّر فتح صفحة التحقق. ارجع إلى إعداد مساحة العمل في دير وحاول مرة أخرى.', 'Could not open the card check. Return to workspace setup in Deer and try again.')
     : t('تعذّر فتح صفحة الدفع. افتح رابط الدفع مجدداً من إعدادات الفوترة في دير.', 'Could not open checkout. Open the payment link again from Billing settings in Deer.');
   status.dataset.tone = 'warning';
@@ -73,9 +87,10 @@ function showSummary(data) {
   const { totals, currency_code: currency, items = [], recurring_totals: recurring } = data;
   const seats = items.reduce((total, item) => total + item.quantity, 0);
   const cycle = items[0]?.billing_cycle;
+  const oneTime = creditPack || activation || Boolean(offer);
   const rows = [
-    ...(items[0] ? [row((creditPack || activation) ? t('الشراء', 'Purchase') : t('الخطة', 'Plan'), (creditPack || activation) ? (items[0].price_name || items[0].product.name) : items[0].product.name)] : []),
-    ...(!creditPack && !activation ? [row(t('المقاعد', 'Seats'), new Intl.NumberFormat(locale).format(seats))] : []),
+    ...(items[0] ? [row(oneTime ? t('الشراء', 'Purchase') : t('الخطة', 'Plan'), oneTime ? (items[0].price_name || items[0].product.name) : items[0].product.name)] : []),
+    ...(!oneTime ? [row(t('المقاعد', 'Seats'), new Intl.NumberFormat(locale).format(seats))] : []),
     row(t('المجموع الفرعي', 'Subtotal'), money(totals.subtotal, currency)),
     ...(totals.discount > 0 ? [row(t('الخصم', 'Discount'), money(totals.discount, currency))] : []),
     row(t('الضريبة', 'Tax'), money(totals.tax, currency)),
@@ -92,6 +107,15 @@ function finish(data) {
   summary.hidden = true;
   backLink.hidden = true;
   status.hidden = true;
+  if (offer) {
+    title.textContent = t('اكتمل الدفع', 'Payment complete');
+    const text = document.createElement('p');
+    text.textContent = t('وصلتنا دفعتك، وسنرسل الإيصال إلى بريدك. سيفعّل فريق دير الخطة في مساحة عملك.', 'We received your payment, and your receipt is on its way to your email. The Deer team will turn on the plan in your workspace.');
+    done.replaceChildren(text);
+    done.hidden = false;
+    showSummary(data);
+    return;
+  }
   title.textContent = activation ? t('اكتمل الدفع', 'Payment complete') : cardCheck ? t('أضفت بطاقتك', 'Card submitted')
     : cardUpdate ? t('حُدّثت طريقة الدفع', 'Payment method updated') : creditPack ? t('تم الدفع', 'Payment complete') : t('شكراً لاشتراكك', 'Thank you for subscribing');
   const destination = returnToSetup || creditPack || cardUpdate || fromDesktop ? back : billing + '?checkout=complete';
@@ -140,6 +164,10 @@ async function start() {
   if (!valid) return fail();
   if (cardUpdate) {
     note.textContent = t('أدخل البطاقة الجديدة. لن نخصم أي مبلغ الآن، وتُستخدم البطاقة في الدفعات القادمة.', 'Enter your new card. Nothing is charged now; future payments use this card.');
+    note.hidden = false;
+  }
+  if (offer) {
+    note.textContent = t(...offer.note);
     note.hidden = false;
   }
   let completed = false;
@@ -192,6 +220,7 @@ async function start() {
         } else if (event.name === 'checkout.error' && !frame.dataset.loaded) fail();
       },
     });
+    if (offer) Paddle.Checkout.open({ items: [{ priceId: offer.price, quantity: 1 }] });
   } catch {
     clearTimeout(timeout);
     fail();
