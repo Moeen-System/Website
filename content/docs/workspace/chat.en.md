@@ -102,6 +102,8 @@ Drop or paste files into the message box, or select **Attach a file or record** 
 | Plus | 25 MB |
 | Pro | 2 GB |
 
+Files larger than 50 MB upload from Deer in your browser only.
+
 Images, audio, video, PDF, Word, Excel, CSV and text files open inside Deer. Every file is also kept in the conversation's folder in [Files](/docs/workspace/files/), where only people who can read the conversation can open it.
 
 ## Send and read voice messages {#voice}
